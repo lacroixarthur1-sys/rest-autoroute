@@ -49,57 +49,9 @@ BRAND_CANONICAL_NAMES = {
     "brioche dorée": "Brioche Dorée",
 }
 
-WIDGETS_JS = """
-  function reportAireError(btn, ev, aireName, routeId, pageUrl) {
-    if (ev) { ev.preventDefault(); ev.stopPropagation(); }
-    if (btn.disabled) return;
-    btn.disabled = true;
-    btn.textContent = 'Envoi...';
-    fetch('""" + FORMSPREE_URL + """', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify({
-        type: "Signalement d'erreur",
-        _subject: "Signalement Rest'Autoroute : " + aireName,
-        aire: aireName,
-        autoroute: routeId,
-        page: pageUrl
-      })
-    }).then(function (r) {
-      btn.textContent = r.ok ? 'Signalé, merci ✓' : 'Erreur, réessayez';
-      btn.disabled = r.ok;
-    }).catch(function () {
-      btn.textContent = 'Erreur, réessayez';
-      btn.disabled = false;
-    });
-  }
-
-  function sendFeedback(btn) {
-    var wrap = btn.closest('.feedback-widget');
-    wrap.querySelectorAll('.feedback-btn').forEach(function (b) { b.disabled = true; });
-    fetch('""" + FORMSPREE_URL + """', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify({
-        type: 'Sondage : site utile ?',
-        _subject: "Rest'Autoroute — sondage : " + btn.dataset.val,
-        reponse: btn.dataset.val,
-        page: location.href
-      })
-    }).then(function (r) {
-      wrap.querySelector('.feedback-q').style.display = 'none';
-      wrap.querySelectorAll('.feedback-btn').forEach(function (b) { b.style.display = 'none'; });
-      var t = wrap.querySelector('.feedback-thanks');
-      t.textContent = r.ok ? 'Merci pour votre retour !' : "Erreur d'envoi, réessayez plus tard.";
-      t.hidden = false;
-    }).catch(function () {
-      var t = wrap.querySelector('.feedback-thanks');
-      t.textContent = "Erreur d'envoi, réessayez plus tard.";
-      t.hidden = false;
-      wrap.querySelectorAll('.feedback-btn').forEach(function (b) { b.style.display = 'none'; });
-    });
-  }
-"""
+# Signalement d'erreur (avec description) + sondage « site utile ? » (avec
+# explication possible sur « Non »). Source unique partagée avec index.html.
+WIDGETS_JS = (ROOT / "scripts" / "widgets.js").read_text(encoding="utf-8").replace("__FORMSPREE_URL__", FORMSPREE_URL)
 
 WIDGETS_CSS = """
   .report-btn {
@@ -1362,6 +1314,12 @@ PAGE_CSS = """
     .route-badge { font-size: 26px; }
   }
 """ + WIDGETS_CSS
+
+# DA « noir + doré » (même direction que Leakpok) : couche posée après les
+# styles de base. Source unique partagée avec index.html (scripts/apply_theme.py).
+FONT_IMPORT = "@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');"
+THEME_CSS = (ROOT / "scripts" / "theme_gold.css").read_text(encoding="utf-8")
+PAGE_CSS = FONT_IMPORT + "\n" + PAGE_CSS + "\n" + THEME_CSS
 
 
 def render_glossary_page(all_routes):

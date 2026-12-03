@@ -19,60 +19,131 @@
   gtag('js', new Date());
   gtag('config', 'G-HBTCYGW0FW');
 </script>
-<script>
+<script>/* RA-WIDGETS — signalement d'erreur + sondage « site utile ? ».
+   Source unique : scripts/widgets.js (injecté par generate_seo_pages.py et
+   par apply_theme.py). https://formspree.io/f/xdenkryr est remplacé à l'injection. */
+  function raPost(data) {
+    return fetch("https://formspree.io/f/xdenkryr", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify(data)
+    }).then(function (r) { return r.ok; }).catch(function () { return false; });
+  }
+
+  /* Petite fenêtre avec un champ texte, puis envoi à Formspree. */
+  function raAskText(o) {
+    var d = document.createElement("dialog");
+    d.className = "ra-dialog";
+    d.innerHTML = '<form class="ra-dialog-box">'
+      + '<p class="ra-dialog-title"></p><p class="ra-dialog-sub"></p>'
+      + '<textarea rows="4" maxlength="2000"></textarea>'
+      + '<p class="ra-dialog-status" hidden></p>'
+      + '<div class="ra-dialog-actions">'
+      + '<button type="button" class="ra-btn ra-cancel">Annuler</button>'
+      + '<button type="submit" class="ra-btn ra-send">Envoyer</button>'
+      + '</div></form>';
+    d.querySelector(".ra-dialog-title").textContent = o.title;
+    var sub = d.querySelector(".ra-dialog-sub");
+    if (o.sub) sub.textContent = o.sub; else sub.remove();
+    var ta = d.querySelector("textarea");
+    ta.placeholder = o.placeholder || "";
+    ta.required = !!o.required;
+    var st = d.querySelector(".ra-dialog-status");
+    var send = d.querySelector(".ra-send");
+    var sent = false;
+    function close() { if (d.open) d.close(); }
+    d.addEventListener("close", function () {
+      if (!sent && o.onCancel) o.onCancel();
+      d.remove();
+    });
+    d.querySelector(".ra-cancel").addEventListener("click", close);
+    d.addEventListener("click", function (e) { if (e.target === d) close(); });
+    d.querySelector("form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var msg = ta.value.trim();
+      if (o.required && !msg) { ta.focus(); return; }
+      send.disabled = true;
+      send.textContent = "Envoi...";
+      var data = { message: msg };
+      for (var k in o.payload) data[k] = o.payload[k];
+      raPost(data).then(function (ok) {
+        st.hidden = false;
+        if (ok) {
+          sent = true;
+          st.textContent = "Merci, c'est bien reçu ✓";
+          if (o.onSent) o.onSent();
+          setTimeout(close, 1200);
+        } else {
+          st.textContent = "Erreur d'envoi, réessayez.";
+          send.disabled = false;
+          send.textContent = "Envoyer";
+        }
+      });
+    });
+    document.body.appendChild(d);
+    d.showModal();
+    ta.focus();
+  }
+
   function reportAireError(btn, ev, aireName, routeId, pageUrl) {
     if (ev) { ev.preventDefault(); ev.stopPropagation(); }
     if (btn.disabled) return;
-    btn.disabled = true;
-    btn.textContent = 'Envoi...';
-    fetch('https://formspree.io/f/xdenkryr', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify({
+    raAskText({
+      title: "Signaler une erreur",
+      sub: aireName + (routeId ? " · " + routeId : ""),
+      placeholder: "Décrivez l'erreur : restaurant fermé ou manquant, mauvais sens de circulation, service absent…",
+      required: true,
+      payload: {
         type: "Signalement d'erreur",
         _subject: "Signalement Rest'Autoroute : " + aireName,
         aire: aireName,
-        autoroute: routeId,
-        page: pageUrl
-      })
-    }).then(function (r) {
-      btn.textContent = r.ok ? 'Signalé, merci ✓' : 'Erreur, réessayez';
-      btn.disabled = r.ok;
-    }).catch(function () {
-      btn.textContent = 'Erreur, réessayez';
-      btn.disabled = false;
+        autoroute: routeId || "",
+        page: pageUrl || location.href
+      },
+      onSent: function () {
+        btn.textContent = "Signalé, merci ✓";
+        btn.disabled = true;
+      }
     });
   }
 
   function sendFeedback(btn) {
-    var wrap = btn.closest('.feedback-widget');
-    wrap.querySelectorAll('.feedback-btn').forEach(function (b) { b.disabled = true; });
-    fetch('https://formspree.io/f/xdenkryr', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify({
-        type: 'Sondage : site utile ?',
-        _subject: "Rest'Autoroute — sondage : " + btn.dataset.val,
-        reponse: btn.dataset.val,
-        page: location.href
-      })
-    }).then(function (r) {
-      wrap.querySelector('.feedback-q').style.display = 'none';
-      wrap.querySelectorAll('.feedback-btn').forEach(function (b) { b.style.display = 'none'; });
-      var t = wrap.querySelector('.feedback-thanks');
-      t.textContent = r.ok ? 'Merci pour votre retour !' : "Erreur d'envoi, réessayez plus tard.";
+    var wrap = btn.closest(".feedback-widget");
+    var val = btn.dataset.val;
+    var payload = {
+      type: "Sondage : site utile ?",
+      _subject: "Rest'Autoroute — sondage : " + val,
+      reponse: val,
+      page: location.href
+    };
+    function finish(ok) {
+      wrap.querySelector(".feedback-q").style.display = "none";
+      wrap.querySelectorAll(".feedback-btn").forEach(function (b) { b.style.display = "none"; });
+      var t = wrap.querySelector(".feedback-thanks");
+      t.textContent = ok ? "Merci pour votre retour !" : "Erreur d'envoi, réessayez plus tard.";
       t.hidden = false;
-    }).catch(function () {
-      var t = wrap.querySelector('.feedback-thanks');
-      t.textContent = "Erreur d'envoi, réessayez plus tard.";
-      t.hidden = false;
-      wrap.querySelectorAll('.feedback-btn').forEach(function (b) { b.style.display = 'none'; });
-    });
+    }
+    wrap.querySelectorAll(".feedback-btn").forEach(function (b) { b.disabled = true; });
+    if (val === "Non") {
+      /* Le « Non » est envoyé dans tous les cas, avec ou sans explication. */
+      raAskText({
+        title: "Dommage ! Qu'est-ce qui n'allait pas ?",
+        sub: "Facultatif, mais ça nous aide à améliorer le site.",
+        placeholder: "ex : il manque une aire, un restaurant a fermé, je n'ai pas trouvé ce que je cherchais…",
+        payload: payload,
+        onSent: function () { finish(true); },
+        onCancel: function () { raPost(payload).then(finish); }
+      });
+      return;
+    }
+    raPost(payload).then(finish);
   }
+/* RA-WIDGETS:end */
 </script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Rest'Autoroute", "item": "https://restautoroute.fr/"}, {"@type": "ListItem", "position": 2, "name": "Autoroutes", "item": "https://restautoroute.fr/aires/"}, {"@type": "ListItem", "position": 3, "name": "A620", "item": "https://restautoroute.fr/aires/a620/"}, {"@type": "ListItem", "position": 4, "name": "Aire de service de Purpan (Extérieur)", "item": "https://restautoroute.fr/aires/a620/aire-de-service-de-purpan-exterieur/"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Combien de restaurants sur Aire de service de Purpan (Extérieur) ?", "acceptedAnswer": {"@type": "Answer", "text": "1 restaurant sur Aire de service de Purpan (Extérieur) : Les 4 petits cochons (Self-service)."}}, {"@type": "Question", "name": "Quels services sont disponibles sur Aire de service de Purpan (Extérieur) ?", "acceptedAnswer": {"@type": "Answer", "text": "Aucun service annexe (carburant, borne électrique...) recensé sur cette aire, hors restauration."}}, {"@type": "Question", "name": "Aire de service de Purpan (Extérieur) est-elle une aire de repos ou une aire de service ?", "acceptedAnswer": {"@type": "Answer", "text": "Dans le langage courant, Aire de service de Purpan (Extérieur) est souvent appelée aire de repos. Elle compte 1 restaurant, ce qui en fait techniquement une aire de service."}}, {"@type": "Question", "name": "Y a-t-il une autre aire avec restaurant après Aire de service de Purpan (Extérieur) vers Toulouse (A61) ?", "acceptedAnswer": {"@type": "Answer", "text": "Non, Aire de service de Purpan (Extérieur) est la dernière aire avec restaurant sur l'A620 avant d'arriver à Toulouse (A61)."}}, {"@type": "Question", "name": "Dans quel sens se trouve Aire de service de Purpan (Extérieur) sur l'A620 ?", "acceptedAnswer": {"@type": "Answer", "text": "Aire de service de Purpan (Extérieur) est au PK 0 de l'A620, dans le sens Toulouse (A62) → Toulouse (A61)."}}, {"@type": "Question", "name": "Où se trouve exactement Aire de service de Purpan (Extérieur) ?", "acceptedAnswer": {"@type": "Answer", "text": "Aire de service de Purpan (Extérieur) se situe sur la commune de Toulouse (département : Haute-Garonne)."}}, {"@type": "Question", "name": "Peut-on recharger une voiture électrique près de Aire de service de Purpan (Extérieur) ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, 52 points de recharge (10 stations) sont recensés à moins d'1 km, jusqu'à 300 kW (CHAdeMO, Combo CCS, EF, Type 2), accès libre, 24h/24 7j/7, paiement par carte bancaire possible, accessible PMR. Source : base nationale IRVE."}}]}</script>
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
 
   :root {
     --ink: #12151a; --surface-1: #ffffff; --surface-2: #eef0f4; --surface-3: #e2e6ec;
@@ -225,6 +296,268 @@
   .feedback-btn:disabled { opacity: 0.6; cursor: default; }
   .feedback-thanks { font-weight: 600; color: var(--sign-blue); }
 
+
+/* DA-GOLD:start — DA « noir neutre + doré » (même direction que Leakpok).
+   Couche posée après les styles d'origine : elle redéfinit les variables
+   et restyle les composants. Source unique : scripts/theme_gold.css
+   (injectée dans index.html et dans les pages générées). */
+:root, :root[data-theme] {
+  color-scheme: dark;
+  --ink: #f2f2f0;
+  --paper: #0d0e10;
+  --surface-1: #141518;
+  --surface-2: #1c1d21;
+  --surface-3: #24262a;
+  --line: #2a2c30;
+  --text: #f2f2f0;
+  --text-dim: #a9abb0;
+  --sign-blue: #d8b25a;
+  --sign-blue-deep: #f2f2f0;
+  --sign-blue-pale: #141518;
+  --amber: #d8b25a;
+  --amber-deep: #e7c97f;
+  --amber-pale: rgba(216, 178, 90, 0.1);
+  --good: #a3c99d;
+  --good-pale: rgba(163, 201, 157, 0.1);
+  --gold: #d8b25a;
+  --gold-soft: rgba(216, 178, 90, 0.14);
+  --gold-line: rgba(216, 178, 90, 0.5);
+  --radius: 16px;
+  --shadow: 0 24px 48px -30px rgba(0, 0, 0, 0.9);
+  --font-display: Inter, -apple-system, system-ui, 'Segoe UI', Roboto, sans-serif;
+  --font-body: Inter, -apple-system, system-ui, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: Inter, -apple-system, system-ui, 'Segoe UI', Roboto, sans-serif;
+}
+body {
+  background: var(--paper);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: 'tnum' 1, 'cv11' 1;
+}
+::selection { background: rgba(216, 178, 90, 0.35); }
+
+/* ---------- titres : capitales espacées, doré ---------- */
+h1, .brand-name {
+  font-family: var(--font-display);
+  font-weight: 300;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--gold);
+  font-size: 30px;
+}
+h1 span, .brand-name span { color: var(--gold); font-weight: 500; }
+.route-h1 {
+  color: var(--gold) !important;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 14px !important;
+  line-height: 1.4;
+}
+h2, .results-meta h2, .faq-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 13px;
+  color: var(--gold);
+}
+.results-meta h2.dim, #routeSummary { letter-spacing: 0; color: var(--text-dim); }
+.services { flex-wrap: wrap; gap: 8px 14px; }
+.service { white-space: nowrap; }
+.results-meta .count { color: var(--text); }
+.tagline, .lead, .context, .practical { color: var(--text-dim); }
+.theme-note a, .practical a, footer.legal a { color: var(--gold) !important; }
+
+/* ---------- logo ---------- */
+.brand-mark {
+  background: var(--surface-1);
+  border: 1px solid var(--gold-line);
+  border-radius: 12px;
+  box-shadow: none;
+}
+.brand-mark svg { stroke: var(--gold); }
+
+/* ---------- panneaux de commande ---------- */
+.console, .trip-panel {
+  background: linear-gradient(160deg, #17181c, #111215);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  color: var(--text);
+  box-shadow: var(--shadow);
+}
+.console-label, .ruler-caption, .filters .filters-label, .stat-num-label, .ev-spec-k {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--text-dim);
+  text-transform: uppercase;
+}
+.console select, .console input[type="number"], .console input[type="text"],
+.trip-panel input[type="text"], .trip-panel input[type="time"] {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  color: var(--text);
+  border-radius: 10px;
+}
+.console select:focus, .console input:focus, .trip-panel input:focus { border-color: var(--gold-line); outline: none; }
+.console select option { background: var(--surface-1); color: var(--text); }
+.console input[type="text"]::placeholder, .trip-panel input[type="text"]::placeholder { color: #6c6e73; }
+.route-select { font-weight: 600 !important; letter-spacing: 0.02em; }
+.trip-summary { border-top-color: var(--line); color: var(--text-dim); }
+.trip-summary b { color: var(--gold); }
+.locate-status { color: var(--text-dim); }
+
+/* sens de circulation : contrôle segmenté */
+.direction-toggle { background: var(--surface-3); border: 0; border-radius: 10px; padding: 3px; gap: 3px; }
+.direction-toggle button { color: var(--text-dim); border-radius: 8px; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+.direction-toggle button.active { background: var(--gold-soft); color: var(--gold); box-shadow: inset 0 0 0 1px var(--gold-line); }
+
+/* ---------- boutons ---------- */
+.locate-btn, .locate-cta {
+  background: var(--gold);
+  color: #17130a;
+  border: 0;
+  border-radius: 12px;
+  font-weight: 600;
+  box-shadow: none;
+}
+.locate-btn:hover, .locate-cta:hover { background: #e7c97f; box-shadow: 0 10px 28px -12px rgba(216, 178, 90, 0.6); }
+.locate-cta svg { stroke: #17130a; }
+.cta-link {
+  background: transparent;
+  color: var(--gold);
+  border: 1px solid var(--gold-line);
+  border-radius: 12px;
+  font-weight: 600;
+}
+.cta-link:hover { background: var(--gold-soft); border-color: var(--gold); }
+
+#modeRouteBtn, #modeTripBtn {
+  background: var(--surface-1);
+  border: 1px solid var(--line);
+  color: var(--text-dim);
+  border-radius: 14px;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  box-shadow: none;
+}
+#modeRouteBtn:hover, #modeTripBtn:hover { color: var(--text); }
+#modeRouteBtn.active, #modeTripBtn.active { background: var(--gold-soft); border-color: var(--gold-line); color: var(--gold); }
+
+/* ---------- puces ---------- */
+.chip {
+  font-family: var(--font-display);
+  background: var(--surface-1);
+  border-color: var(--line);
+  color: var(--text-dim);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+}
+a.chip:hover, button.chip:hover { color: var(--text); border-color: #3a3c41; }
+.chip.active { background: var(--gold); border-color: var(--gold); color: #17130a; font-weight: 600; }
+.chip.reset { color: var(--gold); border-color: var(--gold-line); }
+
+/* ---------- cartes ---------- */
+.card {
+  background: var(--surface-1);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+a.card:hover, .hub-tile:hover { border-color: var(--gold-line); box-shadow: var(--shadow); }
+.card.next { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold-line), var(--shadow); }
+.card-head { background: transparent; border-bottom: 1px solid var(--line); padding-top: 14px; }
+.aire-name {
+  font-family: var(--font-display);
+  color: var(--text);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  font-size: 14px;
+}
+.hub-tile .aire-name { letter-spacing: 0.1em; color: var(--gold); }
+.next-badge { font-family: var(--font-display); background: var(--gold); color: #17130a; border-radius: 6px; letter-spacing: 0.1em; }
+.stat-num { font-family: var(--font-display); font-weight: 400; font-size: 26px; letter-spacing: -0.02em; color: var(--text); }
+.stat:first-child .stat-num { color: var(--good); }
+.r-chip { background: var(--surface-2); color: var(--text); border-radius: 8px; }
+.r-chip .icon-badge { background: var(--gold-soft); }
+.r-chip .icon-badge svg { stroke: var(--gold); }
+.services { border-top: 1px solid var(--line); }
+.maps-link { color: var(--gold); }
+.route-badge {
+  font-family: var(--font-display);
+  background: transparent;
+  color: var(--gold);
+  border: 1.5px solid var(--gold-line);
+  border-radius: 12px;
+  font-weight: 300;
+  letter-spacing: 0.08em;
+}
+.route-sign-cities { font-family: var(--font-display); letter-spacing: 0.16em; color: var(--text-dim); opacity: 1; font-weight: 600; font-size: 12px; }
+.route-sign-stats { font-weight: 300; letter-spacing: -0.01em; }
+
+/* ---------- blocs de contenu ---------- */
+.faq-item, .ev-box { background: var(--surface-1); border-color: var(--line); border-radius: 14px; }
+.faq-item summary::before { color: var(--gold); }
+.ev-title { color: var(--gold); text-transform: uppercase; letter-spacing: 0.14em; font-size: 12px; }
+.empty-state { border-color: var(--line); }
+.search-results { background: var(--surface-1); border-color: var(--line); }
+.search-result-item { border-bottom-color: var(--line); }
+.search-result-item .route-tag { color: var(--gold); font-family: var(--font-display); letter-spacing: 0.1em; }
+.feedback-btn { background: var(--surface-1); border-color: var(--line); color: var(--text); }
+.feedback-btn:hover:not(:disabled) { border-color: var(--gold-line); color: var(--gold); }
+.feedback-thanks { color: var(--gold); }
+.report-btn:hover:not(:disabled) { color: var(--gold); }
+footer.legal { border-top-color: var(--line); }
+
+/* ---------- fenêtre « signaler une erreur » / « pourquoi non ? » ---------- */
+.ra-dialog {
+  width: min(460px, calc(100vw - 32px));
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface-1);
+  color: var(--text);
+  box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.9);
+}
+.ra-dialog::backdrop { background: rgba(5, 5, 6, 0.7); backdrop-filter: blur(2px); }
+.ra-dialog-box { padding: 22px 22px 18px; display: flex; flex-direction: column; gap: 10px; margin: 0; }
+.ra-dialog-title {
+  margin: 0; color: var(--gold); font-family: var(--font-display);
+  font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.16em;
+}
+.ra-dialog-sub { margin: -4px 0 2px; color: var(--text-dim); font-size: 13px; }
+.ra-dialog textarea {
+  width: 100%; resize: vertical; min-height: 96px;
+  background: var(--paper); color: var(--text);
+  border: 1px solid var(--line); border-radius: 12px;
+  padding: 11px 12px; font: 400 14px/1.45 var(--font-body);
+}
+.ra-dialog textarea:focus { outline: none; border-color: var(--gold-line); }
+.ra-dialog textarea::placeholder { color: #6c6e73; }
+.ra-dialog-status { margin: 0; font-size: 13px; font-weight: 600; color: var(--gold); }
+.ra-dialog-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 4px; }
+.ra-btn {
+  -webkit-appearance: none; appearance: none; cursor: pointer;
+  font: 600 13.5px var(--font-body); padding: 10px 18px; border-radius: 12px;
+}
+.ra-cancel { background: transparent; color: var(--text-dim); border: 1px solid var(--line); }
+.ra-cancel:hover { color: var(--text); }
+.ra-send { background: var(--gold); color: #17130a; border: 0; }
+.ra-send:hover:not(:disabled) { background: #e7c97f; }
+.ra-send:disabled { opacity: 0.6; cursor: default; }
+
+button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible, .chip:focus-visible {
+  outline: 2px solid var(--gold); outline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+  h1, .brand-name { font-size: 22px; letter-spacing: 0.12em; }
+}
+/* DA-GOLD:end */
 </style>
 </head>
 <body>
