@@ -68,7 +68,7 @@
   <url><loc>https://restautoroute.fr/aires/a9/aire-de-tavel-nord/</loc></url>
   <url><loc>https://restautoroute.fr/aires/a10/</loc></url>
   <url><loc>https://restautoroute.fr/aires/a10/aire-de-l-estalot/</loc></url>
-  <url><loc>https://restautoroute.fr/aires/a10/aire-de-saugon-est/</loc></url>
+  <url><loc>https://restautoroute.fr/aires/a10/aire-des-terres-de-l-estuaire/</loc></url>
   <url><loc>https://restautoroute.fr/aires/a10/aire-de-saugon-ouest/</loc></url>
   <url><loc>https://restautoroute.fr/aires/a10/aire-de-saint-leger-est/</loc></url>
   <url><loc>https://restautoroute.fr/aires/a10/aire-de-fenioux/</loc></url>
@@ -388,6 +388,15 @@
   <url><loc>https://restautoroute.fr/restaurants/stratto/a89/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/stratto/a1/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/stratto/a16/</loc></url>
+  <url><loc>https://restautoroute.fr/restaurants/bonjour/</loc></url>
+  <url><loc>https://restautoroute.fr/restaurants/bonjour/a6/</loc></url>
+  <url><loc>https://restautoroute.fr/restaurants/bonjour/a7/</loc></url>
+  <url><loc>https://restautoroute.fr/restaurants/bonjour/a8/</loc></url>
+  <url><loc>https://restautoroute.fr/restaurants/bonjour/a9/</loc></url>
+  <url><loc>https://restautoroute.fr/restaurants/bonjour/a20/</loc></url>
+  <url><loc>https://restautoroute.fr/restaurants/bonjour/a61/</loc></url>
+  <url><loc>https://restautoroute.fr/restaurants/bonjour/a63/</loc></url>
+  <url><loc>https://restautoroute.fr/restaurants/bonjour/a89/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/pomme-de-pain/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/pomme-de-pain/a8/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/pomme-de-pain/a9/</loc></url>
@@ -408,14 +417,15 @@
   <url><loc>https://restautoroute.fr/restaurants/burger-king/a71/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/burger-king/a4/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/burger-king/a5/</loc></url>
-  <url><loc>https://restautoroute.fr/restaurants/bonjour/</loc></url>
-  <url><loc>https://restautoroute.fr/restaurants/bonjour/a7/</loc></url>
-  <url><loc>https://restautoroute.fr/restaurants/bonjour/a8/</loc></url>
-  <url><loc>https://restautoroute.fr/restaurants/bonjour/a9/</loc></url>
-  <url><loc>https://restautoroute.fr/restaurants/bonjour/a20/</loc></url>
-  <url><loc>https://restautoroute.fr/restaurants/bonjour/a61/</loc></url>
-  <url><loc>https://restautoroute.fr/restaurants/bonjour/a63/</loc></url>
-  <url><loc>https://restautoroute.fr/restaurants/bonjour/a89/</loc></url>
+  <url><loc>https://restautoroute.fr/restaurants/columbus-cafe-co/</loc></url>
+  <url><loc>https://restautoroute.fr/restaurants/columbus-cafe-co/a6/</loc></url>
+  <url><loc>https://restautoroute.fr/restaurants/columbus-cafe-co/a7/</loc></url>
+  <url><loc>https://restautoroute.fr/restaurants/columbus-cafe-co/a8/</loc></url>
+  <url><loc>https://restautoroute.fr/restaurants/columbus-cafe-co/a10/</loc></url>
+  <url><loc>https://restautoroute.fr/restaurants/columbus-cafe-co/a40/</loc></url>
+  <url><loc>https://restautoroute.fr/restaurants/columbus-cafe-co/a51/</loc></url>
+  <url><loc>https://restautoroute.fr/restaurants/columbus-cafe-co/a71/</loc></url>
+  <url><loc>https://restautoroute.fr/restaurants/columbus-cafe-co/a13/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/lunch-grill/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/lunch-grill/a9/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/lunch-grill/a10/</loc></url>
@@ -440,14 +450,6 @@
   <url><loc>https://restautoroute.fr/restaurants/phileas/a89/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/phileas/a26/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/phileas/a57/</loc></url>
-  <url><loc>https://restautoroute.fr/restaurants/columbus-cafe-co/</loc></url>
-  <url><loc>https://restautoroute.fr/restaurants/columbus-cafe-co/a6/</loc></url>
-  <url><loc>https://restautoroute.fr/restaurants/columbus-cafe-co/a7/</loc></url>
-  <url><loc>https://restautoroute.fr/restaurants/columbus-cafe-co/a8/</loc></url>
-  <url><loc>https://restautoroute.fr/restaurants/columbus-cafe-co/a10/</loc></url>
-  <url><loc>https://restautoroute.fr/restaurants/columbus-cafe-co/a51/</loc></url>
-  <url><loc>https://restautoroute.fr/restaurants/columbus-cafe-co/a71/</loc></url>
-  <url><loc>https://restautoroute.fr/restaurants/columbus-cafe-co/a13/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/leo-resto/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/leo-resto/a9/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/leo-resto/a10/</loc></url>
@@ -458,13 +460,8 @@
   <url><loc>https://restautoroute.fr/restaurants/leo-resto/a85/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/leo-resto/a19/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/leo-resto/a4/</loc></url>
-  <url><loc>https://restautoroute.fr/restaurants/a-table/</loc></url>
-  <url><loc>https://restautoroute.fr/restaurants/a-table/a6/</loc></url>
-  <url><loc>https://restautoroute.fr/restaurants/a-table/a7/</loc></url>
-  <url><loc>https://restautoroute.fr/restaurants/a-table/a46/</loc></url>
-  <url><loc>https://restautoroute.fr/restaurants/a-table/a1/</loc></url>
-  <url><loc>https://restautoroute.fr/restaurants/a-table/a26/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/autogrill/</loc></url>
+  <url><loc>https://restautoroute.fr/restaurants/autogrill/a40/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/autogrill/a43/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/autogrill/a71/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/autogrill/a75/</loc></url>
@@ -473,6 +470,12 @@
   <url><loc>https://restautoroute.fr/restaurants/autogrill/a26/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/autogrill/a4/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/autogrill/a77/</loc></url>
+  <url><loc>https://restautoroute.fr/restaurants/a-table/</loc></url>
+  <url><loc>https://restautoroute.fr/restaurants/a-table/a6/</loc></url>
+  <url><loc>https://restautoroute.fr/restaurants/a-table/a7/</loc></url>
+  <url><loc>https://restautoroute.fr/restaurants/a-table/a46/</loc></url>
+  <url><loc>https://restautoroute.fr/restaurants/a-table/a1/</loc></url>
+  <url><loc>https://restautoroute.fr/restaurants/a-table/a26/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/les-comptoirs-casino/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/les-comptoirs-casino/a9/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/les-comptoirs-casino/a10/</loc></url>
