@@ -9,6 +9,7 @@ read as the same product, not a separate SEO bolt-on.
 Run from anywhere: python3 scripts/generate_seo_pages.py
 """
 import json
+import os
 import re
 import shutil
 import time
@@ -24,7 +25,10 @@ INDEX_HTML = ROOT / "index.html"
 DOMAIN = "https://restautoroute.fr"
 GEOCODE_CACHE_PATH = ROOT / "scripts" / "geocode_cache.json"
 EV_CACHE_PATH = ROOT / "scripts" / "ev_cache.json"
-NOMINATIM_UA = "RestAutorouteBot/1.0 (contact: lacroix.arthur1@gmail.com)"
+# Nominatim exige un User-Agent identifiable. Le contact n'est pas versionné :
+# définir RESTAUTOROUTE_UA (ex. "RestAutorouteBot/1.0 (contact: ...)") pour le
+# préciser. Si le cache couvre toutes les aires, aucune requête n'est faite.
+NOMINATIM_UA = os.environ.get("RESTAUTOROUTE_UA", "RestAutorouteBot/1.0 (+https://restautoroute.fr)")
 FORMSPREE_URL = "https://formspree.io/f/xdenkryr"
 
 # Only enseignes with at least this many aires (after grouping sub-formats
@@ -263,7 +267,8 @@ def brand_page_head(title, description, canonical, depth, ld_jsons):
 <style>
 {PAGE_CSS}
 {HUB_CSS}
-</style>"""
+
+{THEME_CSS}</style>"""
 
 
 def render_restaurants_hub_page(brands, all_routes):
@@ -867,7 +872,8 @@ def render_aire_page(aire, route, all_routes):
 <script type="application/ld+json">{json.dumps(faq_ld_json, ensure_ascii=False)}</script>
 <style>
 {PAGE_CSS}
-</style>
+
+{THEME_CSS}</style>
 </head>
 <body>
 {SVG_DEFS}
@@ -1014,7 +1020,8 @@ def render_route_page(route, all_routes):
 <script type="application/ld+json">{json.dumps(ld_json, ensure_ascii=False)}</script>
 <style>
 {PAGE_CSS}
-</style>
+
+{THEME_CSS}</style>
 </head>
 <body>
 {SVG_DEFS}
@@ -1120,7 +1127,8 @@ def render_hub_page(all_routes):
 <style>
 {PAGE_CSS}
 {HUB_CSS}
-</style>
+
+{THEME_CSS}</style>
 </head>
 <body>
 {SVG_DEFS}
@@ -1319,7 +1327,9 @@ PAGE_CSS = """
 # styles de base. Source unique partagée avec index.html (scripts/apply_theme.py).
 FONT_IMPORT = "@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');"
 THEME_CSS = (ROOT / "scripts" / "theme_gold.css").read_text(encoding="utf-8")
-PAGE_CSS = FONT_IMPORT + "\n" + PAGE_CSS + "\n" + THEME_CSS
+# Le thème est inséré en dernier dans chaque <style> (après HUB_CSS sur les
+# hubs), comme le fait apply_theme.py : il doit rester la couche finale.
+PAGE_CSS = FONT_IMPORT + "\n" + PAGE_CSS
 
 
 def render_glossary_page(all_routes):
@@ -1414,7 +1424,8 @@ def render_glossary_page(all_routes):
 <style>
 {PAGE_CSS}
 {HUB_CSS}
-</style>
+
+{THEME_CSS}</style>
 </head>
 <body>
 {SVG_DEFS}
