@@ -125,6 +125,7 @@
   <url><loc>https://restautoroute.fr/aires/a43/aire-de-saint-julien-mont-denis/</loc></url>
   <url><loc>https://restautoroute.fr/aires/a43/aire-du-val-gelon/</loc></url>
   <url><loc>https://restautoroute.fr/aires/a43/aire-du-granier/</loc></url>
+  <url><loc>https://restautoroute.fr/aires/a43/aire-de-romagnieu/</loc></url>
   <url><loc>https://restautoroute.fr/aires/a43/aire-du-guiers/</loc></url>
   <url><loc>https://restautoroute.fr/aires/a43/aire-de-l-isle-d-abeau-sud/</loc></url>
   <url><loc>https://restautoroute.fr/aires/a43/aire-de-manissieux-saint-priest/</loc></url>
@@ -414,6 +415,7 @@
   <url><loc>https://restautoroute.fr/restaurants/bonjour/a7/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/bonjour/a8/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/bonjour/a9/</loc></url>
+  <url><loc>https://restautoroute.fr/restaurants/bonjour/a20/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/bonjour/a61/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/bonjour/a63/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/bonjour/a89/</loc></url>
@@ -465,6 +467,15 @@
   <url><loc>https://restautoroute.fr/restaurants/a-table/a46/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/a-table/a1/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/a-table/a26/</loc></url>
+  <url><loc>https://restautoroute.fr/restaurants/autogrill/</loc></url>
+  <url><loc>https://restautoroute.fr/restaurants/autogrill/a43/</loc></url>
+  <url><loc>https://restautoroute.fr/restaurants/autogrill/a71/</loc></url>
+  <url><loc>https://restautoroute.fr/restaurants/autogrill/a75/</loc></url>
+  <url><loc>https://restautoroute.fr/restaurants/autogrill/a1/</loc></url>
+  <url><loc>https://restautoroute.fr/restaurants/autogrill/a19/</loc></url>
+  <url><loc>https://restautoroute.fr/restaurants/autogrill/a26/</loc></url>
+  <url><loc>https://restautoroute.fr/restaurants/autogrill/a4/</loc></url>
+  <url><loc>https://restautoroute.fr/restaurants/autogrill/a77/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/les-comptoirs-casino/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/les-comptoirs-casino/a9/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/les-comptoirs-casino/a10/</loc></url>
@@ -473,14 +484,12 @@
   <url><loc>https://restautoroute.fr/restaurants/les-comptoirs-casino/a75/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/les-comptoirs-casino/a81/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/les-comptoirs-casino/a84/</loc></url>
-  <url><loc>https://restautoroute.fr/restaurants/autogrill/</loc></url>
-  <url><loc>https://restautoroute.fr/restaurants/autogrill/a43/</loc></url>
-  <url><loc>https://restautoroute.fr/restaurants/autogrill/a71/</loc></url>
-  <url><loc>https://restautoroute.fr/restaurants/autogrill/a1/</loc></url>
-  <url><loc>https://restautoroute.fr/restaurants/autogrill/a19/</loc></url>
-  <url><loc>https://restautoroute.fr/restaurants/autogrill/a26/</loc></url>
-  <url><loc>https://restautoroute.fr/restaurants/autogrill/a4/</loc></url>
-  <url><loc>https://restautoroute.fr/restaurants/autogrill/a77/</loc></url>
+  <url><loc>https://restautoroute.fr/restaurants/ciao/</loc></url>
+  <url><loc>https://restautoroute.fr/restaurants/ciao/a6/</loc></url>
+  <url><loc>https://restautoroute.fr/restaurants/ciao/a9/</loc></url>
+  <url><loc>https://restautoroute.fr/restaurants/ciao/a43/</loc></url>
+  <url><loc>https://restautoroute.fr/restaurants/ciao/a49/</loc></url>
+  <url><loc>https://restautoroute.fr/restaurants/ciao/a1/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/subway/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/subway/a7/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/subway/a20/</loc></url>
@@ -506,17 +515,6 @@
   <url><loc>https://restautoroute.fr/restaurants/l-atelier-charal/a8/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/l-atelier-charal/a9/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/l-atelier-charal/a71/</loc></url>
-  <url><loc>https://restautoroute.fr/restaurants/tasty/</loc></url>
-  <url><loc>https://restautoroute.fr/restaurants/tasty/a6/</loc></url>
-  <url><loc>https://restautoroute.fr/restaurants/tasty/a9/</loc></url>
-  <url><loc>https://restautoroute.fr/restaurants/tasty/a71/</loc></url>
-  <url><loc>https://restautoroute.fr/restaurants/tasty/a72/</loc></url>
-  <url><loc>https://restautoroute.fr/restaurants/tasty/a75/</loc></url>
-  <url><loc>https://restautoroute.fr/restaurants/ciao/</loc></url>
-  <url><loc>https://restautoroute.fr/restaurants/ciao/a6/</loc></url>
-  <url><loc>https://restautoroute.fr/restaurants/ciao/a9/</loc></url>
-  <url><loc>https://restautoroute.fr/restaurants/ciao/a49/</loc></url>
-  <url><loc>https://restautoroute.fr/restaurants/ciao/a1/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/kfc/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/kfc/a7/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/kfc/a61/</loc></url>
@@ -551,6 +549,11 @@
   <url><loc>https://restautoroute.fr/restaurants/flunch/a63/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/flunch/a1/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/flunch/a88/</loc></url>
+  <url><loc>https://restautoroute.fr/restaurants/tasty/</loc></url>
+  <url><loc>https://restautoroute.fr/restaurants/tasty/a6/</loc></url>
+  <url><loc>https://restautoroute.fr/restaurants/tasty/a9/</loc></url>
+  <url><loc>https://restautoroute.fr/restaurants/tasty/a71/</loc></url>
+  <url><loc>https://restautoroute.fr/restaurants/tasty/a72/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/mezzo-di-pasta/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/mezzo-di-pasta/a7/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/mezzo-di-pasta/a10/</loc></url>
