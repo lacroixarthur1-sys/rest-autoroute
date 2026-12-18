@@ -1,10 +1,10 @@
 {
   "_aide": "Informations légales de l'éditeur (obligatoires pour un professionnel, LCEN art. 6-III). Remplacez chaque valeur « À COMPLÉTER », puis lancez : python3 scripts/generate_seo_pages.py",
-  "nom": "À COMPLÉTER (prénom et nom, ou dénomination)",
-  "statut": "À COMPLÉTER (ex. Entrepreneur individuel / micro-entreprise)",
-  "adresse": "À COMPLÉTER (adresse postale professionnelle)",
-  "siret": "À COMPLÉTER",
-  "email": "À COMPLÉTER (adresse e-mail de contact)",
-  "telephone": "À COMPLÉTER",
-  "directeur_publication": "À COMPLÉTER (en général vous-même)"
+  "nom": "Arthur Lacroix",
+  "statut": "Entrepreneur individuel",
+  "adresse": "27 rue Pharaon 31000 Toulouse",
+  "siret": "900779794",
+  "email": "lacroix.arthur1@gmail.com",
+  "telephone": "+33 761899010",
+  "directeur_publication": "Arthur Lacroix"
 }
