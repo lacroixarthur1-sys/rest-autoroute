@@ -80,6 +80,27 @@ WIDGETS_CSS = """
   .feedback-thanks { font-weight: 600; color: var(--sign-blue); }
 """
 
+# Consent Mode v2 : tout est refusé par défaut. Le message de consentement
+# AdSense (CMP certifiée Google, à publier dans AdSense > Confidentialité et
+# messages) met à jour ces valeurs quand le visiteur accepte.
+CONSENT_JS = (
+    "gtag('consent', 'default', {ad_storage: 'denied', ad_user_data: 'denied', "
+    "ad_personalization: 'denied', analytics_storage: 'denied', wait_for_update: 500});"
+)
+
+# Liens légaux ajoutés en bas de chaque page. « Gérer les cookies » rouvre le
+# message de consentement de Google.
+LEGAL_LINKS_HTML = (
+    '<p class="legal-links"><a href="/mentions-legales/">Mentions légales</a> · '
+    '<a href="/confidentialite/">Confidentialité</a> · '
+    '<a href="#" onclick="window.googlefc=window.googlefc||{};'
+    'googlefc.callbackQueue=googlefc.callbackQueue||[];'
+    'googlefc.callbackQueue.push(function(){googlefc.showRevocationMessage();});return false;">'
+    'Gérer les cookies</a></p>'
+)
+
+EDITEUR_PATH = ROOT / "scripts" / "editeur.json"
+
 FEEDBACK_WIDGET_HTML = """
   <div class="feedback-widget">
     <span class="feedback-q">Ce site vous a-t-il été utile ?</span>
@@ -259,6 +280,7 @@ def brand_page_head(title, description, canonical, depth, ld_jsons):
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){{dataLayer.push(arguments);}}
+  {CONSENT_JS}
   gtag('js', new Date());
   gtag('config', 'G-HBTCYGW0FW');
 </script>
@@ -333,7 +355,7 @@ def render_restaurants_hub_page(brands, all_routes):
   </div>
   <p class="lead">{len(brands)} enseignes recensées sur les aires d'autoroute françaises couvertes par Rest'Autoroute.</p>
   <div class="hub-grid">{tiles}</div>
-  <footer class="legal"><a href="../">← Retour à Rest'Autoroute</a></footer>
+  <footer class="legal"><a href="../">← Retour à Rest'Autoroute</a>{LEGAL_LINKS_HTML}</footer>
   {FEEDBACK_WIDGET_HTML}
 </div>
 </body>
@@ -435,7 +457,7 @@ def render_brand_page(brand, all_routes):
   </div>
   <footer class="legal">
     Rest'Autoroute — les restaurants et aires listés ici proviennent d'OpenStreetMap et peuvent avoir changé depuis la collecte. Vérifiez sur place. <a href="../../">Retour à l'accueil</a> · <a href="../">Toutes les enseignes</a>.
-  </footer>
+  {LEGAL_LINKS_HTML}</footer>
   {FEEDBACK_WIDGET_HTML}
 </div>
 </body>
@@ -556,7 +578,7 @@ def render_brand_route_page(brand, route_id, entries, all_routes):
   </div>
   <footer class="legal">
     Rest'Autoroute — les restaurants et aires listés ici proviennent d'OpenStreetMap et peuvent avoir changé depuis la collecte. Vérifiez sur place. <a href="../../../">Retour à l'accueil</a> · <a href="../">Tous les {name}</a> · <a href="../../../aires/{route_slug}/">Toutes les aires de l'{route_id}</a>.
-  </footer>
+  {LEGAL_LINKS_HTML}</footer>
   {FEEDBACK_WIDGET_HTML}
 </div>
 </body>
@@ -864,6 +886,7 @@ def render_aire_page(aire, route, all_routes):
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){{dataLayer.push(arguments);}}
+  {CONSENT_JS}
   gtag('js', new Date());
   gtag('config', 'G-HBTCYGW0FW');
 </script>
@@ -938,7 +961,7 @@ def render_aire_page(aire, route, all_routes):
 
   <footer class="legal">
     Rest'Autoroute — les restaurants et aires listés ici proviennent d'OpenStreetMap et peuvent avoir changé depuis la collecte. Vérifiez sur place. <a href="../../../">Retour à l'accueil</a> · <a href="../">Toutes les aires de l'{route['id']}</a>.
-  </footer>
+  {LEGAL_LINKS_HTML}</footer>
   {FEEDBACK_WIDGET_HTML}
 </div>
 </body>
@@ -1013,6 +1036,7 @@ def render_route_page(route, all_routes):
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){{dataLayer.push(arguments);}}
+  {CONSENT_JS}
   gtag('js', new Date());
   gtag('config', 'G-HBTCYGW0FW');
 </script>
@@ -1076,7 +1100,7 @@ def render_route_page(route, all_routes):
 
   <footer class="legal">
     Rest'Autoroute — les restaurants et aires listés ici proviennent d'OpenStreetMap et peuvent avoir changé depuis la collecte. Vérifiez sur place. <a href="../../">Retour à l'accueil</a>.
-  </footer>
+  {LEGAL_LINKS_HTML}</footer>
   {FEEDBACK_WIDGET_HTML}
 </div>
 </body>
@@ -1120,6 +1144,7 @@ def render_hub_page(all_routes):
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){{dataLayer.push(arguments);}}
+  {CONSENT_JS}
   gtag('js', new Date());
   gtag('config', 'G-HBTCYGW0FW');
 </script>
@@ -1157,7 +1182,7 @@ def render_hub_page(all_routes):
     </div>
   </div>
   <div class="hub-grid">{tiles}</div>
-  <footer class="legal"><a href="../">← Retour à Rest'Autoroute</a> · <a href="../aire-de-repos/">Aire de repos ou aire de service : la différence</a></footer>
+  <footer class="legal"><a href="../">← Retour à Rest'Autoroute</a> · <a href="../aire-de-repos/">Aire de repos ou aire de service : la différence</a>{LEGAL_LINKS_HTML}</footer>
   {FEEDBACK_WIDGET_HTML}
 </div>
 </body>
@@ -1415,6 +1440,7 @@ def render_glossary_page(all_routes):
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){{dataLayer.push(arguments);}}
+  {CONSENT_JS}
   gtag('js', new Date());
   gtag('config', 'G-HBTCYGW0FW');
 </script>
@@ -1475,7 +1501,7 @@ def render_glossary_page(all_routes):
     {faq_html}
   </div>
 
-  <footer class="legal"><a href="../">← Retour à Rest'Autoroute</a></footer>
+  <footer class="legal"><a href="../">← Retour à Rest'Autoroute</a>{LEGAL_LINKS_HTML}</footer>
   {FEEDBACK_WIDGET_HTML}
 </div>
 </body>
@@ -1483,8 +1509,154 @@ def render_glossary_page(all_routes):
 """
 
 
+def load_editeur():
+    data = json.loads(EDITEUR_PATH.read_text(encoding="utf-8")) if EDITEUR_PATH.exists() else {}
+    missing = [k for k, v in data.items() if not k.startswith("_") and "À COMPLÉTER" in str(v)]
+    if missing:
+        print(f"ATTENTION : scripts/editeur.json incomplet ({', '.join(missing)}) : mentions légales à compléter.")
+    return {k: html_escape(str(v)) for k, v in data.items()}
+
+
+def html_escape(text):
+    return text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
+
+
+def render_static_page(slug, title, description, h1, body_html):
+    return f"""<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="{description}">
+<link rel="canonical" href="{DOMAIN}/{slug}/">
+<link rel="icon" href="../icons/favicon-32.png" sizes="32x32">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8743184001828384" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HBTCYGW0FW"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){{dataLayer.push(arguments);}}
+  {CONSENT_JS}
+  gtag('js', new Date());
+  gtag('config', 'G-HBTCYGW0FW');
+</script>
+<style>
+{PAGE_CSS}
+.static-text {{ max-width: 760px; font-size: 14.5px; line-height: 1.65; }}
+.static-text h2 {{ font-size: 16px; margin: 26px 0 8px; }}
+.static-text p, .static-text li {{ margin: 0 0 10px; }}
+
+{THEME_CSS}</style>
+</head>
+<body>
+{SVG_DEFS}
+<div class="hero">
+  <div class="brand">
+    <a href="../" style="text-decoration:none;"><div class="brand-mark"><svg viewBox="0 0 24 24"><use href="#i-road"/></svg></div></a>
+    <div>
+      <p class="brand-name">Rest'<span>Autoroute</span></p>
+      <p class="tagline">{h1}</p>
+    </div>
+  </div>
+  <div class="theme-note"><a href="../">← Accueil</a></div>
+</div>
+<div class="page">
+  <h1 class="route-h1" style="font-size:19px; margin-bottom:14px;">{h1}</h1>
+  <div class="static-text">
+{body_html}
+  </div>
+  <footer class="legal"><a href="../">← Retour à Rest'Autoroute</a>{LEGAL_LINKS_HTML}</footer>
+</div>
+</body>
+</html>
+"""
+
+
+def render_mentions_legales(ed):
+    body = f"""    <h2>Éditeur du site</h2>
+    <p>Le site restautoroute.fr est édité par {ed.get('nom', '')}, {ed.get('statut', '')}.<br>
+    Adresse : {ed.get('adresse', '')}<br>
+    SIRET : {ed.get('siret', '')}<br>
+    E-mail : {ed.get('email', '')} · Téléphone : {ed.get('telephone', '')}</p>
+    <p>Directeur de la publication : {ed.get('directeur_publication', '')}.</p>
+
+    <h2>Hébergement</h2>
+    <p>GitHub Pages, service de GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis (github.com).</p>
+
+    <h2>Contenu et responsabilité</h2>
+    <p>Les informations sur les aires et leurs restaurants proviennent de sources publiques (OpenStreetMap, sites des
+    sociétés d'autoroutes et des enseignes) et de signalements d'utilisateurs. Elles sont fournies à titre indicatif et
+    peuvent être incomplètes ou ne plus être à jour. Les distances et temps de trajet sont approximatifs. Le site ne
+    remplace pas la signalisation routière ; ne le consultez pas en conduisant.</p>
+    <p>Une erreur ? Utilisez le bouton « Signaler une erreur » présent sur chaque aire.</p>
+
+    <h2>Propriété intellectuelle</h2>
+    <p>Les noms et marques des enseignes citées appartiennent à leurs propriétaires respectifs et sont mentionnés à
+    seule fin d'information. Données cartographiques © les contributeurs d'OpenStreetMap (licence ODbL).</p>
+
+    <h2>Données personnelles</h2>
+    <p>Voir la <a href="/confidentialite/">politique de confidentialité</a>.</p>"""
+    return render_static_page(
+        "mentions-legales",
+        "Mentions légales | Rest'Autoroute",
+        "Mentions légales du site Rest'Autoroute : éditeur, hébergeur, responsabilité.",
+        "Mentions légales",
+        body,
+    )
+
+
+def render_confidentialite(ed):
+    body = f"""    <p>Cette page explique quelles données sont traitées quand vous utilisez restautoroute.fr, et pourquoi.
+    Responsable du traitement : {ed.get('nom', '')} ({ed.get('email', '')}). Le site ne demande ni compte ni inscription.</p>
+
+    <h2>Mesure d'audience (Google Analytics)</h2>
+    <p>Avec votre accord, nous utilisons Google Analytics 4 (Google Ireland Ltd.) pour mesurer la fréquentation et
+    l'usage des fonctionnalités (pages vues, recherches d'itinéraire, clics). Des cookies sont déposés uniquement si vous
+    l'acceptez. Durée de conservation des données : 14 mois.</p>
+
+    <h2>Publicité (Google AdSense)</h2>
+    <p>Le site est financé par des annonces Google AdSense. Avec votre accord, Google et ses partenaires utilisent des
+    cookies pour afficher des annonces personnalisées et en mesurer la performance. Sans accord, des annonces non
+    personnalisées peuvent s'afficher. En savoir plus :
+    <a href="https://policies.google.com/technologies/partner-sites" rel="nofollow">comment Google utilise les données des sites partenaires</a>.</p>
+
+    <h2>Votre consentement</h2>
+    <p>Au premier passage, un message de consentement (outil certifié de Google, conforme au cadre IAB TCF) vous permet
+    d'accepter, de refuser ou de personnaliser ces cookies. Vous pouvez changer d'avis à tout moment avec le lien
+    « Gérer les cookies » en bas de chaque page.</p>
+
+    <h2>Recherche d'itinéraire et géolocalisation</h2>
+    <p>Si vous tapez une adresse, elle est envoyée à Nominatim (OpenStreetMap Foundation) pour obtenir ses coordonnées.
+    Si vous utilisez « Me localiser », votre navigateur vous demande l'autorisation ; votre position n'est pas enregistrée
+    par nous. Les coordonnées de départ et d'arrivée sont envoyées au service de calcul d'itinéraire OSRM
+    (router.project-osrm.org) pour calculer le trajet.</p>
+
+    <h2>Signalements et sondage</h2>
+    <p>Les signalements d'erreur et les réponses au sondage sont transmis via Formspree (Formspree, Inc., États-Unis) :
+    votre message, le type de signalement, l'aire et la page concernées. Aucune adresse e-mail n'est demandée ;
+    n'indiquez pas de données personnelles dans le message.</p>
+
+    <h2>Polices de caractères</h2>
+    <p>Les polices sont chargées depuis Google Fonts, ce qui transmet votre adresse IP à Google.</p>
+
+    <h2>Transferts hors de l'Union européenne</h2>
+    <p>Certains prestataires (Google, Formspree, GitHub) peuvent traiter des données aux États-Unis, dans le cadre du
+    Data Privacy Framework UE–États-Unis ou de clauses contractuelles types.</p>
+
+    <h2>Vos droits</h2>
+    <p>Vous disposez d'un droit d'accès, de rectification, d'effacement, d'opposition et de limitation sur vos données.
+    Pour l'exercer : {ed.get('email', '')}. Vous pouvez aussi saisir la CNIL (cnil.fr).</p>"""
+    return render_static_page(
+        "confidentialite",
+        "Politique de confidentialité et cookies | Rest'Autoroute",
+        "Données personnelles et cookies sur Rest'Autoroute : mesure d'audience, publicité, consentement, vos droits.",
+        "Politique de confidentialité",
+        body,
+    )
+
+
 def build_sitemap(all_routes, brands):
-    urls = [f"{DOMAIN}/", f"{DOMAIN}/aires/", f"{DOMAIN}/aire-de-repos/", f"{DOMAIN}/restaurants/"]
+    urls = [f"{DOMAIN}/", f"{DOMAIN}/aires/", f"{DOMAIN}/aire-de-repos/", f"{DOMAIN}/restaurants/", f"{DOMAIN}/mentions-legales/", f"{DOMAIN}/confidentialite/"]
     for r in all_routes:
         slug = r["id"].lower()
         urls.append(f"{DOMAIN}/aires/{slug}/")
@@ -1542,6 +1714,12 @@ def main():
     glossary_dir.mkdir(exist_ok=True)
     (glossary_dir / "index.html").write_text(render_glossary_page(routes), encoding="utf-8")
 
+    editeur = load_editeur()
+    for slug, render in (("mentions-legales", render_mentions_legales), ("confidentialite", render_confidentialite)):
+        page_dir = ROOT / slug
+        page_dir.mkdir(exist_ok=True)
+        (page_dir / "index.html").write_text(render(editeur), encoding="utf-8")
+
     n_aire_pages = 0
     for route in routes:
         slug = route["id"].lower()
@@ -1581,7 +1759,7 @@ def main():
 
     print(
         f"Generated {len(routes)} route pages + {n_aire_pages} aire pages + "
-        f"{len(brands)} brand hubs + {n_brand_pages} brand×route pages + hub + sitemap.xml + robots.txt"
+        f"{len(brands)} brand hubs + {n_brand_pages} brand×route pages + hub + pages légales + sitemap.xml + robots.txt"
     )
 
 
