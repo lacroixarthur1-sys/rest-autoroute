@@ -1,10 +1,10 @@
-<title>Rest'Autoroute — Aire de Repos et d'Autoroute avec Restaurant</title>
+<title>Aire d'autoroute à proximité avec restaurant | Rest'Autoroute</title>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Trouvez une aire de repos ou d'autoroute à proximité avec restaurant (self, burger, pizza, boulangerie...) avant de manquer la sortie.">
 <link rel="canonical" href="https://restautoroute.fr/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Rest'Autoroute — Aire de Repos et d'Autoroute avec Restaurant">
+<meta property="og:title" content="Aire d'autoroute à proximité avec restaurant | Rest'Autoroute">
 <meta property="og:description" content="Trouvez une aire de repos ou d'autoroute à proximité avec restaurant (self, burger, pizza, boulangerie...) avant de manquer la sortie.">
 <meta property="og:url" content="https://restautoroute.fr/">
 <meta name="theme-color" content="#0d0e10">
@@ -962,6 +962,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
   </div>
   <div class="theme-note">
     <a href="aires/" style="color:var(--sign-blue); text-decoration:none; font-weight:600;">Voir les 48 autoroutes couvertes →</a><br>
+    <a href="aire-de-repos-sur-mon-trajet/" style="color:var(--sign-blue); text-decoration:none; font-weight:600; font-size:13px;">Les aires de repos sur mon trajet →</a><br>
     <a href="restaurants/" style="color:var(--sign-blue); text-decoration:none; font-weight:600; font-size:13px;">Chercher par enseigne (McDonald's, Starbucks...) →</a><br>
     <a href="aire-de-repos/" style="color:var(--sign-blue); text-decoration:none; font-weight:600; font-size:13px;">Aire de repos ou de service : quelle différence ? →</a>
   </div>
@@ -8557,6 +8558,22 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
 
   setupSlider();
   render();
+
+  // Arrivée depuis /aire-de-repos-sur-mon-trajet/ : villes lues une seule fois.
+  if (new URLSearchParams(location.search).get("trajet") === "1") {
+    setMode("trip");
+    try {
+      var savedTrip = JSON.parse(sessionStorage.getItem("restautoroute-trip") || "null");
+      sessionStorage.removeItem("restautoroute-trip");
+      if (savedTrip && savedTrip.from && savedTrip.to) {
+        tripFrom.value = savedTrip.from;
+        tripTo.value = savedTrip.to;
+        if (!tripDeparture.value) tripDeparture.value = currentHHMM();
+        computeTrip();
+      }
+    } catch (e) {}
+    document.getElementById("tripPanel").scrollIntoView({ block: "start" });
+  }
 
   if (new URLSearchParams(location.search).get("locate") === "1") {
     locateBtn.click();

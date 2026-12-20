@@ -296,8 +296,95 @@ def brand_page_head(title, description, canonical, depth, ld_jsons):
 {THEME_CSS}</style>"""
 
 
+# Grandes villes indiquées sur les panneaux : (sens « forward », sens « reverse »).
+# Les gens cherchent « A20 direction Paris », pas « Cœur de Causse → Issoudun ».
+DIRECTIONS = {
+    "A1": ("Lille", "Paris"), "A4": ("Strasbourg", "Paris"), "A5": ("Troyes", "Paris"),
+    "A6": ("Paris", "Lyon"), "A7": ("Lyon", "Marseille"), "A8": ("Nice", "Aix-en-Provence"),
+    "A9": ("Nîmes", "Perpignan"), "A10": ("Paris", "Bordeaux"), "A11": ("Paris", "Nantes"),
+    "A13": ("Paris", "Caen"), "A16": ("Calais", "Paris"), "A19": ("Sens", "Orléans"),
+    "A20": ("Paris", "Toulouse"), "A26": ("Calais", "Troyes"), "A29": ("Amiens", "Le Havre"),
+    "A31": ("Nancy", "Beaune"), "A36": ("Mulhouse", "Beaune"), "A39": ("Bourg-en-Bresse", "Dijon"),
+    "A40": ("Mâcon", "Genève"), "A42": ("Genève", "Lyon"), "A43": ("Lyon", "Chambéry"),
+    "A48": ("Grenoble", "Lyon"), "A49": ("Grenoble", "Valence"), "A50": ("Marseille", "Toulon"),
+    "A51": ("Gap", "Marseille"), "A61": ("Toulouse", "Narbonne"), "A62": ("Bordeaux", "Toulouse"),
+    "A63": ("Bordeaux", "Espagne"), "A64": ("Bayonne", "Toulouse"), "A68": ("Albi", "Toulouse"),
+    "A71": ("Paris", "Clermont-Ferrand"), "A72": ("Saint-Étienne", "Clermont-Ferrand"),
+    "A75": ("Clermont-Ferrand", "Montpellier"), "A77": ("Paris", "Nevers"), "A81": ("Rennes", "Le Mans"),
+    "A83": ("Niort", "Nantes"), "A84": ("Caen", "Rennes"), "A85": ("Vierzon", "Tours"),
+    "A87": ("La Roche-sur-Yon", "Angers"), "A89": ("Lyon", "Bordeaux"),
+}
+# Sens à vérifier (incohérent avec le côté indiqué dans le nom) : pas de direction affichée.
+DIRECTION_A_VERIFIER = {"Aire de Labenne Ouest", "Aire de service de Lacq-Audéjos (Sud)"}
+TITLE_MAX = 66
+DESC_MAX = 155
+
+
+def direction_of(route, sens):
+    pair = DIRECTIONS.get(route["id"])
+    return pair[0 if sens == "forward" else 1] if pair else None
+
+
+def fit_names(prefix, names, limit=TITLE_MAX):
+    """prefix + autant de noms que possible sans dépasser limit (« … » si coupé)."""
+    names = list(dict.fromkeys(names))
+    for k in range(len(names), 0, -1):
+        text = prefix + ", ".join(names[:k]) + ("…" if k < len(names) else "")
+        if len(text) <= limit:
+            return text
+    return None
+
+
+def aire_title(aire, route):
+    names = [r["n"] for r in aire["restaurants"]]
+    word = "restaurants" if len(names) > 1 else "restaurant"
+    base = f"{aire['name']} ({route['id']})"
+    short = base.replace("Aire de service de ", "Aire de ")
+    for prefix in (f"{base} : {word} ", f"{short} : {word} ", f"{short} : "):
+        title = fit_names(prefix, names)
+        if title:
+            return title
+    return f"{short} : {word}"
+
+
+def aire_description(aire, route, ev):
+    name = aire["name"][0].lower() + aire["name"][1:]
+    city = None if aire["name"] in DIRECTION_A_VERIFIER else direction_of(route, aire.get("direction"))
+    where = f"{route['id']}, direction {city}" if city else route["id"]
+    prefix = f"Où manger à l'{name} ({where}) ? "
+    text = fit_names(prefix, [r["n"] for r in aire["restaurants"]], DESC_MAX - 1) or prefix.strip()
+    text += "" if text.endswith(("…", "?")) else "."
+    svc = [SERVICES[x][0].lower() for x in aire.get("services", []) if x in SERVICES and x != "ev"]
+    extras = [f"Services : {', '.join(svc)}."] if svc else []
+    if ev:
+        extras.append(f"Recharge électrique jusqu'à {ev['max_power_kw']} kW.")
+    for extra in extras:
+        if len(text) + 1 + len(extra) <= DESC_MAX:
+            text += " " + extra
+    return text
+
+
+def route_title(route, n_restos):
+    base = f"Restaurant autoroute {route['id']} : {n_restos} resto{'s' if n_restos > 1 else ''}"
+    pair = DIRECTIONS.get(route["id"])
+    for tail in ([f", direction {pair[0]} ou {pair[1]}", f", {pair[0]} ou {pair[1]}"] if pair else []) + [" sur les aires", ""]:
+        if len(base + tail) <= TITLE_MAX:
+            return base + tail
+
+
+def sens_heading(route, sens):
+    a, b = (route["from"], route["to"]) if sens == "forward" else (route["to"], route["from"])
+    city = direction_of(route, sens)
+    return f"Direction {city} ({a} → {b})" if city else f"Sens {a} → {b}"
+
+
+def is_thin_brand_route(entries):
+    """Une seule aire : la page répète la fiche de l'aire, inutile dans Google."""
+    return len({a["_slug"] for _, a, _ in entries}) < 2
+
+
 def render_restaurants_hub_page(brands, all_routes):
-    title = "Restaurant Autoroute par Enseigne : McDonald's, Starbucks, Burger King... | Rest'Autoroute"
+    title = "McDonald's, Starbucks, Burger King… sur quelles aires ?"
     description = (
         "Trouvez sur quelle autoroute et quelle aire manger dans votre enseigne préférée : "
         "McDonald's, Burger King, Starbucks, KFC, Paul, Brioche Dorée... Liste par enseigne et par autoroute."
@@ -389,7 +476,7 @@ def render_brand_page(brand, all_routes):
         for route_id, entries in sorted(brand["routes_map"].items(), key=lambda x: -len(x[1]))
     )
 
-    title = f"{name} sur Autoroute : sur quelles aires le trouver ? | Rest'Autoroute"
+    title = f"{name} sur autoroute : sur quelles aires le trouver ?"
     description = (
         f"{n_aires} {name} recensés sur {n_routes} autoroute{'s' if n_routes > 1 else ''} françaises. "
         f"Retrouvez l'aire {name} la plus proche de votre trajet, autoroute par autoroute."
@@ -503,7 +590,8 @@ def render_brand_route_page(brand, route_id, entries, all_routes):
     forward_section = section(f"{route['from']} → {route['to']}", "forward")
     reverse_section = section(f"{route['to']} → {route['from']}", "reverse")
 
-    title = f"{name} sur l'Autoroute {route_id} : quelle aire ? | Rest'Autoroute"
+    title = f"{name} sur l'autoroute {route_id} : sur quelles aires ?"
+    robots = '\n<meta name="robots" content="noindex, follow">' if is_thin_brand_route(entries) else ""
     description = (
         f"{len(entries)} {name} recensés sur l'autoroute {route_id} ({route['from']} → {route['to']}), "
         f"dans les deux sens de circulation. Aire, PK et lien vers la fiche complète."
@@ -535,7 +623,7 @@ def render_brand_route_page(brand, route_id, entries, all_routes):
             {"@type": "ListItem", "position": 4, "name": route_id, "item": f"{DOMAIN}/restaurants/{slug}/{route_slug}/"},
         ],
     }
-    head = brand_page_head(title, description, f"{DOMAIN}/restaurants/{slug}/{route_slug}/", 3, [ld_json, faq_ld_json])
+    head = brand_page_head(title, description, f"{DOMAIN}/restaurants/{slug}/{route_slug}/", 3, [ld_json, faq_ld_json]) + robots
     return f"""<!doctype html>
 <html lang="fr">
 <head>
@@ -739,18 +827,8 @@ def render_aire_page(aire, route, all_routes):
     origin = route["from"] if sens == "forward" else route["to"]
     ev = aire.get("_ev")
 
-    title = (
-        f"Restaurant {aire['name']} ({route['id']}) : {resto_names}"
-        + (" + borne de recharge électrique" if ev else "")
-        + " | Rest'Autoroute"
-    )
-    description = (
-        f"{aire['name']}, aire de repos avec restaurant sur l'autoroute {route['id']} "
-        f"(PK {fmt_pk(aire['pk'])}, sens {sens_label}) : "
-        f"{resto_names}."
-        + (f" Borne de recharge électrique à proximité ({ev['n_points']} points, jusqu'à {ev['max_power_kw']} kW)." if ev else "")
-        + " Horaires, avis et services (carburant, boutique, aire de jeux...)."
-    )
+    title = aire_title(aire, route)
+    description = aire_description(aire, route, ev)
 
     other_aires = [a for a in route["aires"] if a["_slug"] != aire_slug]
     other_chips = "".join(
@@ -987,11 +1065,12 @@ def render_route_page(route, all_routes):
         f'<span class="chip"><svg><use href="#{CUISINE.get(t, ("", "i-self"))[1]}"/></svg>{CUISINE.get(t, (t, ""))[0]} · {c}</span>'
         for t, c in sorted(counts.items(), key=lambda x: -x[1])
     )
-    title = f"Restaurant Autoroute {route['id']} : tous les restos des aires ({route['from']} → {route['to']}) | Rest'Autoroute"
+    title = route_title(route, n_restos)
+    pair = DIRECTIONS.get(route["id"])
+    trip_text = f"direction {pair[0]} ou {pair[1]}" if pair else f"entre {route['from']} et {route['to']}"
     description = (
-        f"Liste complète des {n_restos} restaurants sur les aires de repos et de service de l'autoroute "
-        f"{route['id']} entre {route['from']} et {route['to']} : self-service, burger, pizza, "
-        f"boulangerie... Trouvez où manger avant de manquer la sortie."
+        f"Où manger sur l'{route['id']}, {trip_text} ? {n_restos} restaurant{'s' if n_restos > 1 else ''} "
+        f"sur {n_aires} aire{'s' if n_aires > 1 else ''}, sens par sens, avec les services de chaque aire."
     )
 
     other_routes_chips = "".join(
@@ -1016,14 +1095,14 @@ def render_route_page(route, all_routes):
         cards = "".join(render_card(a, route) for a in aires)
         return f"""
       <div class="results-meta">
-        <h2>Sens {sens}</h2>
-        <h2 class="dim">{len(aires)} aires</h2>
+        <h2>{sens}</h2>
+        <h2 class="dim">{len(aires)} aire{'s' if len(aires) > 1 else ''}</h2>
       </div>
       <div class="grid">{cards}
       </div>"""
 
-    forward_section = section(f"{route['from']} → {route['to']}", forward_aires)
-    reverse_section = section(f"{route['to']} → {route['from']}", reverse_aires)
+    forward_section = section(sens_heading(route, "forward"), forward_aires)
+    reverse_section = section(sens_heading(route, "reverse"), reverse_aires)
 
     return f"""<!doctype html>
 <html lang="fr">
@@ -1092,7 +1171,7 @@ def render_route_page(route, all_routes):
     </div>
   </div>
 
-  <p class="lead">Toutes les aires de repos et aires de service avec restaurant sur l'{route['id']}.</p>
+  <p class="lead">Toutes les aires de repos et aires de service avec restaurant sur l'{route['id']}, {trip_text}. Vous prenez plusieurs autoroutes ? <a href="../../aire-de-repos-sur-mon-trajet/" style="color:var(--gold)">Voir les aires sur tout votre trajet</a>.</p>
 
   <div class="filters">
     <span class="filters-label">Types de restaurants sur l'{route['id']} :</span>
@@ -1132,7 +1211,7 @@ def render_hub_page(all_routes):
         </a>"""
         for r in sorted(all_routes, key=route_sort_key)
     )
-    title = "Restaurant Aire d'Autoroute : toutes les autoroutes couvertes | Rest'Autoroute"
+    title = "Restaurants sur les aires d'autoroute : choisir son autoroute"
     description = "Trouvez une aire d'autoroute à proximité avec restaurant (aire de repos ou de service), sur toutes les autoroutes françaises couvertes par Rest'Autoroute : A6, A7, A10, A71..."
     return f"""<!doctype html>
 <html lang="fr">
@@ -1367,7 +1446,7 @@ PAGE_CSS = FONT_IMPORT + "\n" + PAGE_CSS
 
 
 def render_glossary_page(all_routes):
-    title = "Aire de repos : définition, différence avec une aire de service | Rest'Autoroute"
+    title = "Aire de repos ou aire de service : quelle différence ?"
     description = (
         "Qu'est-ce qu'une aire de repos ? Différence avec une aire de service, comment trouver "
         "l'aire de repos avec restaurant la plus proche de vous, sur les 48 autoroutes couvertes "
@@ -1582,6 +1661,72 @@ def render_static_page(slug, title, description, h1, body_html):
 """
 
 
+def render_trip_page(all_routes):
+    n_aires = sum(len(r["aires"]) for r in all_routes)
+    faq = [
+        ("Comment trouver les aires de repos sur mon trajet ?",
+         "Indiquez votre ville de départ et votre ville d'arrivée, puis lancez le calcul. Vous obtenez les aires avec "
+         "restaurant dans l'ordre où vous les rencontrerez, avec la distance et le temps estimé."),
+        ("Comment connaître la prochaine aire quand je suis déjà sur la route ?",
+         "Demandez à un passager d'ouvrir le site et d'utiliser « Me localiser ». Ne consultez pas votre téléphone en conduisant."),
+        ("Toutes les aires sont-elles affichées ?",
+         f"Non : uniquement les aires avec au moins un restaurant, soit {n_aires} aires sur {len(all_routes)} autoroutes. "
+         "Les aires de repos sans restaurant ne sont pas listées."),
+        ("À quelle fréquence faut-il s'arrêter ?",
+         "La Sécurité routière recommande une pause au moins toutes les deux heures, et dès les premiers signes de fatigue."),
+    ]
+    faq_html = "".join(f'<details class="faq-item"><summary>{q}</summary><p>{a}</p></details>' for q, a in faq)
+    trips = [("Paris", "Lyon"), ("Paris", "Bordeaux"), ("Lyon", "Marseille"), ("Paris", "Lille"), ("Paris", "Toulouse"),
+             ("Paris", "Strasbourg"), ("Lyon", "Montpellier"), ("Bordeaux", "Toulouse")]
+    trip_chips = "".join(f'<button type="button" class="chip trip-chip" data-from="{a}" data-to="{b}">{a} → {b}</button>' for a, b in trips)
+    route_chips = "".join(f'<a class="chip" href="../aires/{r["id"].lower()}/">{r["id"]}</a>' for r in sorted(all_routes, key=route_sort_key))
+    body = f"""    <p>Indiquez votre départ et votre arrivée : vous verrez toutes les <strong>aires de repos avec restaurant sur votre
+    trajet</strong>, dans l'ordre, avec la distance, l'heure de passage estimée et les enseignes présentes.</p>
+    <style>
+      .trip-form {{ display: grid; gap: 12px; margin: 18px 0; }}
+      .trip-form label {{ display: grid; gap: 6px; font-size: 13px; font-weight: 600; }}
+      .trip-form input {{ font: inherit; font-size: 16px; padding: 13px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel, #0d0e10); color: var(--text); width: 100%; box-sizing: border-box; }}
+      .trip-form button {{ font: inherit; font-weight: 700; padding: 14px; border-radius: 12px; border: 0; background: var(--gold); color: #17130a; cursor: pointer; }}
+      .trip-chip {{ font: inherit; cursor: pointer; }}
+    </style>
+    <form class="trip-form" id="tripForm">
+      <label>Départ <input id="tf" name="depart" placeholder="ex : Paris" autocomplete="off" required></label>
+      <label>Arrivée <input id="tt" name="arrivee" placeholder="ex : Montpellier" autocomplete="off" required></label>
+      <button type="submit">Voir les aires sur mon trajet</button>
+    </form>
+    <h2>Trajets fréquents</h2>
+    <div class="filters">{trip_chips}</div>
+    <h2>Déjà sur la route ?</h2>
+    <p><a href="../?locate=1">Me localiser</a> pour trouver la prochaine aire avec restaurant (à faire par un passager).</p>
+    <h2>Questions fréquentes</h2>
+    <div class="faq">{faq_html}</div>
+    <h2>Chercher par autoroute</h2>
+    <div class="filters">{route_chips}</div>
+    <script>
+      (function () {{
+        // Les villes passent par sessionStorage, pas par l'URL : elles ne partent pas vers Analytics ou AdSense.
+        function go(from, to) {{
+          try {{ sessionStorage.setItem("restautoroute-trip", JSON.stringify({{ from: from, to: to }})); }} catch (e) {{}}
+          location.href = "../?trajet=1";
+        }}
+        document.getElementById("tripForm").addEventListener("submit", function (e) {{
+          e.preventDefault(); go(document.getElementById("tf").value.trim(), document.getElementById("tt").value.trim());
+        }});
+        document.querySelectorAll(".trip-chip").forEach(function (b) {{
+          b.addEventListener("click", function () {{ go(b.dataset.from, b.dataset.to); }});
+        }});
+      }})();
+    </script>"""
+    page = render_static_page(
+        "aire-de-repos-sur-mon-trajet",
+        "Aires de repos sur mon trajet, avec restaurant",
+        "Entrez votre départ et votre arrivée : toutes les aires de repos avec restaurant sur votre trajet, dans l'ordre, avec l'heure de passage estimée.",
+        "Aires de repos sur mon trajet",
+        body,
+    )
+    return page.replace(SVG_DEFS + "\n", SVG_DEFS + "\n" + TOP_AD_HTML + "\n", 1)
+
+
 def render_mentions_legales(ed):
     body = f"""    <h2>Éditeur du site</h2>
     <p>Le site restautoroute.fr est édité par {ed.get('nom', '')}, {ed.get('statut', '')}.<br>
@@ -1666,7 +1811,7 @@ def render_confidentialite(ed):
 
 
 def build_sitemap(all_routes, brands):
-    urls = [f"{DOMAIN}/", f"{DOMAIN}/aires/", f"{DOMAIN}/aire-de-repos/", f"{DOMAIN}/restaurants/", f"{DOMAIN}/mentions-legales/", f"{DOMAIN}/confidentialite/"]
+    urls = [f"{DOMAIN}/", f"{DOMAIN}/aires/", f"{DOMAIN}/aire-de-repos/", f"{DOMAIN}/aire-de-repos-sur-mon-trajet/", f"{DOMAIN}/restaurants/", f"{DOMAIN}/mentions-legales/", f"{DOMAIN}/confidentialite/"]
     for r in all_routes:
         slug = r["id"].lower()
         urls.append(f"{DOMAIN}/aires/{slug}/")
@@ -1674,7 +1819,9 @@ def build_sitemap(all_routes, brands):
             urls.append(f"{DOMAIN}/aires/{slug}/{aire['_slug']}/")
     for b in brands:
         urls.append(f"{DOMAIN}/restaurants/{b['slug']}/")
-        for route_id in b["routes_map"]:
+        for route_id, entries in b["routes_map"].items():
+            if is_thin_brand_route(entries):
+                continue
             urls.append(f"{DOMAIN}/restaurants/{b['slug']}/{route_id.lower()}/")
     body = "".join(f"  <url><loc>{u}</loc></url>\n" for u in urls)
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{body}</urlset>\n'
@@ -1723,6 +1870,10 @@ def main():
     glossary_dir = ROOT / "aire-de-repos"
     glossary_dir.mkdir(exist_ok=True)
     (glossary_dir / "index.html").write_text(render_glossary_page(routes), encoding="utf-8")
+
+    trip_dir = ROOT / "aire-de-repos-sur-mon-trajet"
+    trip_dir.mkdir(exist_ok=True)
+    (trip_dir / "index.html").write_text(render_trip_page(routes), encoding="utf-8")
 
     editeur = load_editeur()
     for slug, render in (("mentions-legales", render_mentions_legales), ("confidentialite", render_confidentialite)):
