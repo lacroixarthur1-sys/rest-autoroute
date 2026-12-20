@@ -564,13 +564,6 @@
   }
   .aire-name { font-size: 16px; font-weight: 700; color: var(--sign-blue-deep); line-height: 1.15; margin: 0; }
   .aire-route { font-size: 11px; color: var(--text-dim); text-transform: none; font-family: var(--font-body); margin-top: 2px; }
-  .aire-source { font-size: 10px; color: var(--text-dim); text-transform: none; font-family: var(--font-body); margin-top: 3px; opacity: 0.75; }
-  .aire-source { font-size: 10px; color: var(--text-dim); text-transform: none; font-family: var(--font-body); margin-top: 3px; opacity: 0.75; }
-  .aire-source { font-size: 10px; color: var(--text-dim); text-transform: none; font-family: var(--font-body); margin-top: 3px; opacity: 0.75; }
-  .aire-source { font-size: 10px; color: var(--text-dim); text-transform: none; font-family: var(--font-body); margin-top: 3px; opacity: 0.75; }
-  .aire-source { font-size: 10px; color: var(--text-dim); text-transform: none; font-family: var(--font-body); margin-top: 3px; opacity: 0.75; }
-  .aire-source { font-size: 10px; color: var(--text-dim); text-transform: none; font-family: var(--font-body); margin-top: 3px; opacity: 0.75; }
-  .aire-source { font-size: 10px; color: var(--text-dim); text-transform: none; font-family: var(--font-body); margin-top: 3px; opacity: 0.75; }
   .next-badge {
     background: var(--amber);
     color: #241703;
@@ -1061,6 +1054,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
 
   <footer class="legal">
     Rest'Autoroute. Distances et temps de trajet calculés à vol d'oiseau à partir de repères kilométriques approximatifs, à titre indicatif uniquement. Ne remplace pas la signalisation routière ni les applis officielles des sociétés d'autoroutes. Ne consultez pas cette application en conduisant.
+    <p>Données des aires : © les contributeurs d'<a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a>, sites des sociétés d'autoroutes et signalements des utilisateurs.</p>
     <p class="legal-links"><a href="/mentions-legales/">Mentions légales</a> · <a href="/confidentialite/">Confidentialité</a> · <a href="#" onclick="window.googlefc=window.googlefc||{};googlefc.callbackQueue=googlefc.callbackQueue||[];googlefc.callbackQueue.push(function(){googlefc.showRevocationMessage();});return false;">Gérer les cookies</a></p>
   </footer>
 
@@ -1240,7 +1234,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
           "wc"
         ],
         "direction": "forward",
-        "source": "Vérifié sur place par l'équipe Rest'Autoroute (2026-12-15)",
+        "source": "OpenStreetMap + Ulys + signalements utilisateurs (corrigé le 2026-12-15)",
         "slug": "aire-des-bruyeres-paisy",
         "official": "https://ulys.com/aire/aire-de-les-bruyeres---paisy/"
       },
@@ -2949,7 +2943,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
           "wc"
         ],
         "direction": "forward",
-        "source": "Vérifié sur place par l'équipe Rest'Autoroute (2026-12-15)",
+        "source": "OpenStreetMap + Ulys + signalements utilisateurs (corrigé le 2026-12-15)",
         "slug": "aire-des-terres-de-l-estuaire",
         "official": "https://ulys.com/aire/aire-de-terres-de-l-estuaire/"
       },
@@ -4035,7 +4029,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
           "wc"
         ],
         "direction": "forward",
-        "source": "Vérifié sur place par l'équipe Rest'Autoroute (2026-12-15)",
+        "source": "OpenStreetMap + Ulys + signalements utilisateurs (corrigé le 2026-12-15)",
         "slug": "aire-de-bourg-jasseron",
         "official": "https://ulys.com/aire/aire-de-bourg---jasseron/"
       },
@@ -8415,7 +8409,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
     head.className = "card-head";
     head.innerHTML =
       '<div><p class="aire-name">' + a.name + '</p><p class="aire-route">' + routeLabel + "</p>" +
-      '<p class="aire-source">Source : ' + (a.source || "OpenStreetMap") + "</p></div>" +
+      "</div>" +
       (isNext ? '<span class="next-badge">Prochaine</span>' : "");
     card.appendChild(head);
 
