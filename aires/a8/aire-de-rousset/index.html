@@ -580,6 +580,22 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
     <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke-width="2"/><path d="M12 11v5M12 8v.01" stroke-width="2" stroke-linecap="round"/></symbol>
   </defs>
 </svg>
+<!-- TOP-AD:start (source : scripts/top_ad.html) -->
+<style>
+  /* Hauteur réservée : la page ne saute pas quand l'annonce se charge. */
+  .top-ad { text-align: center; padding: 8px 0 12px; }
+  .top-ad-label { display: block; font-size: 10px; line-height: 14px; letter-spacing: 0.08em; opacity: 0.55; }
+  .top-ad .top-ad-unit { display: inline-block; width: 320px; height: 100px; }
+  @media (min-width: 500px) { .top-ad .top-ad-unit { width: 468px; height: 60px; } }
+  @media (min-width: 800px) { .top-ad .top-ad-unit { width: 728px; height: 90px; } }
+  .top-ad:has(ins[data-ad-status="unfilled"]) { display: none; }
+</style>
+<div class="top-ad">
+  <span class="top-ad-label">Publicité</span>
+  <ins class="adsbygoogle top-ad-unit" data-ad-client="ca-pub-8743184001828384" data-ad-slot="1321812063"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<!-- TOP-AD:end -->
 
 <div class="hero">
   <div class="brand">

@@ -101,6 +101,9 @@ LEGAL_LINKS_HTML = (
 
 EDITEUR_PATH = ROOT / "scripts" / "editeur.json"
 
+# Bannière AdSense en haut de page (absente des pages légales).
+TOP_AD_HTML = (ROOT / "scripts" / "top_ad.html").read_text(encoding="utf-8").rstrip("\n")
+
 FEEDBACK_WIDGET_HTML = """
   <div class="feedback-widget">
     <span class="feedback-q">Ce site vous a-t-il été utile ?</span>
@@ -329,6 +332,7 @@ def render_restaurants_hub_page(brands, all_routes):
 </head>
 <body>
 {SVG_DEFS}
+{TOP_AD_HTML}
 <div class="hero">
   <div class="brand">
     <a href="../" style="text-decoration:none;"><div class="brand-mark"><svg viewBox="0 0 24 24"><use href="#i-road"/></svg></div></a>
@@ -429,6 +433,7 @@ def render_brand_page(brand, all_routes):
 </head>
 <body>
 {SVG_DEFS}
+{TOP_AD_HTML}
 <div class="hero">
   <div class="brand">
     <a href="../../" style="text-decoration:none;"><div class="brand-mark"><svg viewBox="0 0 24 24"><use href="#i-road"/></svg></div></a>
@@ -538,6 +543,7 @@ def render_brand_route_page(brand, route_id, entries, all_routes):
 </head>
 <body>
 {SVG_DEFS}
+{TOP_AD_HTML}
 <div class="hero">
   <div class="brand">
     <a href="../../../" style="text-decoration:none;"><div class="brand-mark"><svg viewBox="0 0 24 24"><use href="#i-road"/></svg></div></a>
@@ -900,6 +906,7 @@ def render_aire_page(aire, route, all_routes):
 </head>
 <body>
 {SVG_DEFS}
+{TOP_AD_HTML}
 
 <div class="hero">
   <div class="brand">
@@ -1049,6 +1056,7 @@ def render_route_page(route, all_routes):
 </head>
 <body>
 {SVG_DEFS}
+{TOP_AD_HTML}
 
 <div class="hero">
   <div class="brand">
@@ -1157,6 +1165,7 @@ def render_hub_page(all_routes):
 </head>
 <body>
 {SVG_DEFS}
+{TOP_AD_HTML}
 <div class="hero">
   <div class="brand">
     <a href="../" style="text-decoration:none;"><div class="brand-mark"><svg viewBox="0 0 24 24"><use href="#i-road"/></svg></div></a>
@@ -1455,6 +1464,7 @@ def render_glossary_page(all_routes):
 </head>
 <body>
 {SVG_DEFS}
+{TOP_AD_HTML}
 <div class="hero">
   <div class="brand">
     <a href="../" style="text-decoration:none;"><div class="brand-mark"><svg viewBox="0 0 24 24"><use href="#i-road"/></svg></div></a>
