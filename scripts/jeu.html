@@ -491,10 +491,10 @@ __PAYS__
     return s;
   }
 
-  function serves(a, brand) { return a.restos.some(function (r) { return r.indexOf(brand) === 0; }); }
+  function serves(a, brands) { return a.restos.some(function (r) { return brands.some(function (b) { return r.indexOf(b) === 0; }); }); }
   function total(f) { return AIRES.filter(f).length; }
-  var isMcdo = function (a) { return serves(a, "McDonald's"); };
-  var isBk = function (a) { return serves(a, "Burger King"); };
+  var isMcdo = function (a) { return serves(a, __MCDO__); };
+  var isBk = function (a) { return serves(a, __BK__); };
   var isPizza = function (a) { return !!a.pizza; };
   // Régions : dessinées à la main pour la France ; ailleurs, le cinquième des aires le plus au nord, au sud, etc.
   function edge(key, part) {

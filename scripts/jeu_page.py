@@ -7,7 +7,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.append(str(HERE / "pays"))
-from langues import NOMS, PAYS, langues_de  # noqa: E402
+from langues import HORS_EUROPE, NOMS, PAYS, langues_de  # noqa: E402
 from langues_jeu import LOCALE, textes  # noqa: E402
 
 
@@ -17,6 +17,14 @@ def js(data):
 
 def autoroutes():
     return json.loads((HERE / "pays" / "data" / "autoroutes.json").read_text(encoding="utf-8"))
+
+
+MCDO, BK = ["McDonald's", "マクドナルド", "맥도날드"], ["Burger King", "バーガーキング", "버거킹"]  # début du nom, dans toutes les écritures du site
+
+
+def autoroutes_de(c):
+    """Ce que voit une page du jeu : l'Europe et le Maroc, plus le pays de la page (Turquie, Japon, Corée)."""
+    return {k: v for k, v in autoroutes().items() if k == c or k not in HORS_EUROPE}
 
 
 def country_name(c, lang):
@@ -44,7 +52,7 @@ def europe_url(lang):
 
 
 def europe_langs():
-    return list(dict.fromkeys(["fr", "en"] + [v[0] for v in PAYS.values()]))
+    return list(dict.fromkeys(["fr", "en"] + [v[0] for c, v in PAYS.items() if c not in HORS_EUROPE]))
 
 
 def tabs(c, lang, here, home, cls="version-switch"):
@@ -59,7 +67,7 @@ def tabs(c, lang, here, home, cls="version-switch"):
     aires, europe = ("Jeu des aires", "Jeu des autoroutes d'Europe") if lang == "fr" else (g("Le jeu des aires d'autoroute"), g("Autoroutes d'Europe"))
     game = game_url(c, lang)
     out = nav(cls, "Version du site", (("home", home, g("Trouver une aire")), ("game", game, g("Le jeu"))), "home" if here == "home" else "game")
-    if here != "home":
+    if here != "home" and c not in HORS_EUROPE:
         out += "\n" + nav("j-jeux", "Le jeu", (("game", game, aires), ("europe", europe_url(lang), europe)), here)
     return out
 
@@ -81,6 +89,10 @@ def body(c, lang, aires, api, generic=(), selector="", home="../"):
             s = txt[s]
         return s if s.startswith("<strong>") else escape(s, quote=True).replace("&#x27;", "'")
 
+    if c in HORS_EUROPE:  # pas de jeu des autoroutes : on ne gagne une autoroute qu'en s'arrêtant sur une aire
+        a = "par autoroute différente du pays : en roulant dessus, ou en validant une de ses aires."
+        assert src.count(a) == 1
+        src = src.replace(a, "par autoroute différente du pays, en validant une de ses aires.")
     start = src.index("<style>")
     src = src[:start] + re.sub(r"\{\{(.+?)\}\}", html, src[start:])
     code = src[src.index("<script>"):]
@@ -89,7 +101,7 @@ def body(c, lang, aires, api, generic=(), selector="", home="../"):
            "noms": {k: country_name(k, lang) for k in autoroutes()}, "generic": sorted(set(generic)), "txt": used}
     if c != "eu": cfg["contour"] = json.loads((HERE / "pays" / "data" / "contours.json").read_text(encoding="utf-8"))[c]
     if c != "eu": cfg["jeux"] = {k: game_url(k, lang_for(k, lang)) for k in PAYS}
-    for a, b in (("__CFG__", js(cfg)), ("__AIRES__.map", js(aires) + ".map"), ("__AUTO__", js(autoroutes())), ("__ONGLETS__", tabs("fr" if c == "eu" and lang == "en" else home_country(lang) if c == "eu" else c, lang, "europe" if c == "eu" else "game", home, "j-switch")),
+    for a, b in (("__CFG__", js(cfg)), ("__AIRES__.map", js(aires) + ".map"), ("__AUTO__", js(autoroutes_de(c))), ("__MCDO__", js(MCDO)), ("__BK__", js(BK)), ("__ONGLETS__", tabs("fr" if c == "eu" and lang == "en" else home_country(lang) if c == "eu" else c, lang, "europe" if c == "eu" else "game", home, "j-switch")),
                  ("__PAYS__", selector)):
         assert src.count(a) == 1, a
         src = src.replace(a, b)

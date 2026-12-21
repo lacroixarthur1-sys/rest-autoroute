@@ -11,9 +11,9 @@ from pathlib import Path
 import numpy as np
 
 from build_autoroutes import ISO, in_country, polygons, refs, simplify
-from build_data import LEFT_DRIVING, RINGS, both_sides, check_direction, nearest_road, slug
+from build_data import LEFT_DRIVING, RINGS, both_sides, check_direction, nearest_road, slug, contredits
 
-from langues import PAYS, langues_de  # noqa: E402
+from langues import HORS_EUROPE, PAYS, langues_de  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 LANGS = {c: langues_de(c) for c in PAYS}
@@ -217,12 +217,17 @@ def cyr(s):
     return "".join(dict(zip("абвгдежзийклмнопрстуфхцчшщъьюя", ["a", "b", "v", "g", "d", "e", "zh", "z", "i", "y", "k", "l", "m", "n", "o", "p", "r", "s", "t", "u", "f", "h", "ts", "ch", "sh", "sht", "a", "y", "yu", "ya"])).get(x, x) for x in s.lower())
 
 
+# autour de la baie de Tokyo, la grande ville la plus proche à vol d'oiseau est sur l'autre rive
+BOUTS = {("jp", "c4", "from"): ("茅ヶ崎", "Chigasaki"), ("jp", "c4", "to"): ("木更津", "Kisarazu"), ("jp", "ca", "to"): ("木更津", "Kisarazu"), ("jp", "e14", "to"): ("館山", "Tateyama"),
+         ("jp", "e16", "from"): ("横浜", "Yokohama"), ("jp", "e16", "to"): ("横須賀", "Yokosuka"), ("jp", "e84", "to"): ("茅ヶ崎", "Chigasaki"), ("jp", "e42", "to"): ("松阪", "Matsusaka"),
+         ("jp", "e30", "to"): ("坂出", "Sakaide"), ("jp", "e93", "from"): ("加古川", "Kakogawa")}
 # noms anglais dans GeoNames, absents des traductions de Natural Earth
-LOCAL = {"en": {"An Muileann gCearr": "Mullingar", "Droichead Nua": "Newbridge", "Loch Garman": "Wexford", "An Cabhán": "Cavan"},
-         "it": {"Padua": "Padova", "Syracuse": "Siracusa", "Mantua": "Mantova", "Leghorn": "Livorno"},
+LOCAL = {"en": {"Oujda": "Oujda", "Biel/Bienne": "Biel", "An Muileann gCearr": "Mullingar", "Droichead Nua": "Newbridge", "Loch Garman": "Wexford", "An Cabhán": "Cavan"},
+         "de": {"Biel/Bienne": "Biel"},
+         "it": {"Biel/Bienne": "Bienna", "Chur": "Coira", "Solothurn": "Soletta", "Naters": "Briga", "Padua": "Padova", "Syracuse": "Siracusa", "Mantua": "Mantova", "Leghorn": "Livorno"},
          "da": {"Copenhagen": "København", "Århus": "Aarhus"}, "sv": {"Gothenburg": "Göteborg"}, "cs": {"Prague": "Praha", "Pilsen": "Plzeň"},
          "ro": {"Bucharest": "București"}, "nl": {"Brussels": "Brussel", "The Hague": "Den Haag", "Antwerp": "Antwerpen", "Liège": "Luik", "Ghent": "Gent", "Bruges": "Brugge", "Namur": "Namen", "Mons": "Bergen", "Arlon": "Aarlen", "Tournai": "Doornik", "Mouscron": "Moeskroen", "Saint-Vith": "Sankt Vith"},
-         "fr": {"Brussels": "Bruxelles", "Antwerpen": "Anvers", "Antwerp": "Anvers", "Gent": "Gand", "Ghent": "Gand", "Brugge": "Bruges", "Leuven": "Louvain", "Mechelen": "Malines", "Kortrijk": "Courtrai", "Oostende": "Ostende", "Ostend": "Ostende", "Luxembourg": "Luxembourg", "Aalst": "Alost", "Koksijde": "Coxyde", "Padua": "Padoue", "Aosta": "Aoste", "Ventimiglia": "Vintimille", "Siena": "Sienne", "Aachen": "Aix-la-Chapelle", "Girona": "Gérone", "Figueres": "Figueras", "Bragança": "Bragance", "Castelló de la Plana": "Castellón de la Plana", "Castellón de la Plana": "Castellón de la Plana", "Trier": "Trèves", "Hasselt": "Hasselt"}}
+         "fr": {"Biel/Bienne": "Bienne", "Chur": "Coire", "Solothurn": "Soleure", "Naters": "Brigue", "Brussels": "Bruxelles", "Antwerpen": "Anvers", "Antwerp": "Anvers", "Gent": "Gand", "Ghent": "Gand", "Brugge": "Bruges", "Leuven": "Louvain", "Mechelen": "Malines", "Kortrijk": "Courtrai", "Oostende": "Ostende", "Ostend": "Ostende", "Luxembourg": "Luxembourg", "Aalst": "Alost", "Koksijde": "Coxyde", "Padua": "Padoue", "Aosta": "Aoste", "Ventimiglia": "Vintimille", "Siena": "Sienne", "Aachen": "Aix-la-Chapelle", "Girona": "Gérone", "Figueres": "Figueras", "Bragança": "Bragance", "Castelló de la Plana": "Castellón de la Plana", "Castellón de la Plana": "Castellón de la Plana", "Trier": "Trèves", "Hasselt": "Hasselt"}}
 
 
 def load_cities(cities_txt, places):
@@ -241,13 +246,20 @@ def load_cities(cities_txt, places):
                 for q, pr in near[(round(p[0]) + i, round(p[1]) + j)]:
                     ascii_ = lambda s: "".join(x for x in unicodedata.normalize("NFD", s or "") if not unicodedata.combining(x)).lower()
                     if dist(p, q) < 12 and (ascii_(pr["NAME"]) in [ascii_(x) for x in [f[1], f[2]] + alt]) and pop > 60000:
-                        names = {k: pr["NAME_" + k.upper()] for k in ("en", "es", "pt", "it", "de", "pl", "el", "fr", "nl", "hu", "sv") if pr.get("NAME_" + k.upper())}
+                        names = {k: pr["NAME_" + k.upper()] for k in ("en", "es", "pt", "it", "de", "pl", "el", "fr", "nl", "hu", "sv", "ja", "ko", "tr") if pr.get("NAME_" + k.upper())}
         if f[8] == "BG":
             cy = [a for a in alt if re.fullmatch("[А-Яа-яЪъЬь -]+", a) and not re.search("[ыэё]", a)]
             if cy: names["bg"] = max(cy, key=lambda a: difflib.SequenceMatcher(None, cyr(a), plain(f[2])).ratio())
         if f[8] == "GR" and "el" not in names:
             gk = [a for a in alt if re.search("[Α-Ωα-ωά-ώ]", a) and not re.search("[ἀ-῿]", a)]
             if gk: names["el"] = max(gk, key=lambda a: difflib.SequenceMatcher(None, latin(a), plain(f[2])).ratio())
+        if f[8] == "KR":  # 천안시, 서울특별시 -> 천안, 서울
+            ko = [names["ko"]] if "ko" in names else sorted((a for a in alt if re.fullmatch("[가-힣]{2,}", a)), key=len)
+            if ko: names["ko"] = re.sub("(특별자치시|특별시|광역시|(?<=..)[시군])$", "", ko[0])
+        if f[8] == "JP":
+            ja = [names["ja"]] if "ja" in names else sorted((a for a in alt if re.fullmatch("[一-龯々ヶケノァ-ヴーぁ-ん]+", a) and re.search("[一-龯]", a) and a.encode("shift_jis", "ignore").decode("shift_jis") == a), key=lambda a: (a[-1] not in "市町村", len(a)))
+            if ja: names["ja"] = "東京" if ja[0] == "東京都" else re.sub("(?<=.)[市町村]$", "", ja[0])
+        if f[8] in ("KR", "JP"): names["en"] = re.sub("-(si|gun|shi)$", "", names.get("en", f[1]))
         for l in LANGS.get(back[f[8]], []):
             if f[1] in LOCAL.get(l, {}): names[l] = LOCAL[l][f[1]]
         if f[8] == "RO": names["ro"] = names.get("ro", f[1]).replace("ţ", "ț").replace("ş", "ș").replace("Ţ", "Ț").replace("Ş", "Ș")
@@ -269,15 +281,20 @@ def main(raw, ne10, ne50, cities_txt, places):
         k = next((c for c, i in ISO.items() if i == iso), "")
         for poly in g["coordinates"] if g["type"] == "MultiPolygon" else [g["coordinates"]]:
             r = [(y, x) for x, y in poly[0]]
-            if max(q[0] for q in r) < 34 or min(q[0] for q in r) > 62 or max(q[1] for q in r) < -12 or min(q[1] for q in r) > 32: continue
+            if max(q[0] for q in r) < 29.5 or min(q[0] for q in r) > 62 or max(q[1] for q in r) < -12 or min(q[1] for q in r) > 32: continue
             if f["properties"]["CONTINENT"] not in ("Europe", "Asia", "Africa"): continue
             r = [(min(72, max(28, a)), min(50, max(-20, b))) for a, b in r]
             s = simplify(r[:len(r) // 2 + 1], 2500) + simplify(r[len(r) // 2:], 2500)[1:]
             if len(s) > 4: land[k].append(enc([(round(a * 1e2), round(b * 1e2)) for a, b in s]))
     order = list(ISO)
+    for r in json.loads((HERE / "data" / "jp.json").read_text(encoding="utf-8")):
+        v = [(a["n"], axes["jp"][r["slug"]]["areas"][a["id"]]) for a in r["areas"] if a["id"] in axes["jp"][r["slug"]]["areas"]]
+        for i in contredits([n for n, _ in v], [x[1] for _, x in v]): v[i][1][1] = None
+    for (c, r, bout), (ici, en) in BOUTS.items():
+        axes[c][r][bout] = {PAYS[c][0]: ici, "en": en}
     (HERE / "data" / "axes.json").write_text(json.dumps({c: axes[c] for c in order if c in PAYS and c in axes and c != "fr"}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     out = HERE.parent.parent / "jeu" / "europe.json"
-    out.write_text(json.dumps({"land": land, "roads": {c: {s: [enc(l) for l in ls] for s, ls in lines[c].items()} for c in order if c in lines}}, separators=(",", ":")))
+    out.write_text(json.dumps({"land": land, "roads": {c: {s: [enc(l) for l in ls] for s, ls in lines[c].items()} for c in order if c in lines and c not in HORS_EUROPE}}, separators=(",", ":")))
     print("carte", out.stat().st_size // 1024, "Ko")
 
 

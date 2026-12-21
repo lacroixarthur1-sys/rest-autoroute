@@ -82,8 +82,10 @@ VILLES = {
     "hu": {"hu": ("Budapest", "Szeged"), "en": ("Budapest", "Szeged")}, "si": {"sl": ("Ljubljana", "Maribor"), "en": ("Ljubljana", "Maribor")},
     "hr": {"hr": ("Zagreb", "Split"), "en": ("Zagreb", "Split")}, "ro": {"ro": ("București", "Constanța"), "en": ("Bucharest", "Constanța")},
     "bg": {"bg": ("София", "Бургас"), "en": ("Sofia", "Burgas")}, "lt": {"lt": ("Vilnius", "Kaunas"), "en": ("Vilnius", "Kaunas")},
+    "ch": {"de": ("Zürich", "Bern"), "fr": ("Genève", "Lausanne"), "it": ("Lugano", "Zurigo"), "en": ("Zurich", "Geneva")}, "ma": {"fr": ("Casablanca", "Marrakech"), "en": ("Casablanca", "Marrakesh")},
+    "tr": {"tr": ("İstanbul", "Ankara"), "en": ("Istanbul", "Ankara")}, "jp": {"ja": ("東京", "名古屋"), "en": ("Tokyo", "Nagoya")}, "kr": {"ko": ("서울", "부산"), "en": ("Seoul", "Busan")},
 }
-VITESSE = {"uk": 105, "es": 115, "pt": 115, "gr": 120, "nl": 100, "be": 112, "lu": 118, "dk": 118, "se": 108, "fi": 110, "ie": 112}  # km/h, pour estimer les temps ; 125 ailleurs, comme en France
+VITESSE = {"uk": 105, "es": 115, "pt": 115, "gr": 120, "nl": 100, "be": 112, "lu": 118, "dk": 118, "se": 108, "fi": 110, "ie": 112, "ch": 110, "ma": 112, "tr": 112, "jp": 88, "kr": 98}  # km/h, pour estimer les temps ; 125 ailleurs, comme en France
 CODE_NOMINATIM = {"uk": "gb"}
 
 

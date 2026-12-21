@@ -9,13 +9,14 @@ from collections import defaultdict
 from pathlib import Path
 
 from build_data import E_ROUTES, slug
+from langues import HORS_EUROPE
 
 HERE = Path(__file__).resolve().parent
 TILES = HERE.parent.parent / "jeu" / "routes"
 ISO = {"fr": "FR", "es": "ES", "pt": "PT", "it": "IT", "de": "DE", "uk": "GB", "at": "AT", "pl": "PL", "gr": "GR",
-       "nl": "NL", "be": "BE", "lu": "LU", "dk": "DK", "se": "SE", "fi": "FI", "ie": "IE", "cz": "CZ", "sk": "SK", "hu": "HU", "si": "SI", "hr": "HR", "ro": "RO", "bg": "BG", "lt": "LT", "lv": "LV", "cy": "CY"}
+       "nl": "NL", "be": "BE", "lu": "LU", "dk": "DK", "se": "SE", "fi": "FI", "ie": "IE", "cz": "CZ", "sk": "SK", "hu": "HU", "si": "SI", "hr": "HR", "ro": "RO", "bg": "BG", "lt": "LT", "lv": "LV", "cy": "CY", "ch": "CH", "ma": "MA", "tr": "TR", "jp": "JP", "kr": "KR"}
 # en France et en Allemagne, quelques nationales ont des tronçons aux normes autoroute : on garde les vraies autoroutes
-VRAIES = {"se": r"E?\d+", "dk": r"E?\d+|O\d", "fr": r"A\d+[A-Z]?|M[67]", "de": r"A\d+[A-Z]?", "at": r"[AS]\d+", "pl": r"[AS]\d+[A-Z]?", "pt": r"A\d.*|PVG", "es": r"(?!N-|.*BUS|ARA)[A-Z]+-[A-Z]?\w+|N-I", "it": r"(A|RA)\d+\w*|SPV"}
+VRAIES = {"tr": r"O-\d+[A-Z]?", "jp": r"[EC]\d+[A-Z]?|CA|B", "se": r"E?\d+", "dk": r"E?\d+|O\d", "fr": r"A\d+[A-Z]?|M[67]", "de": r"A\d+[A-Z]?", "at": r"[AS]\d+", "pl": r"[AS]\d+[A-Z]?", "pt": r"A\d.*|PVG", "es": r"(?!N-|.*BUS|ARA)[A-Z]+-[A-Z]?\w+|N-I", "it": r"(A|RA)\d+\w*|SPV"}
 MIN_KM = 3  # en dessous : bretelle ou bout de rocade, trop court pour être détecté
 
 
@@ -111,6 +112,7 @@ def main(raw, ne):
     with Pool(5) as pool:
         for c, l, ts in pool.imap(country, [(c, raw, ne) for c in ISO if (Path(raw) / f"{c}.json").exists()]):
             listing[c] = l
+            if c in HORS_EUROPE: continue  # pas de trajet à reconnaître dans ces pays
             for t, d in ts.items(): tiles[t].update(d)
     if TILES.exists(): shutil.rmtree(TILES)
     TILES.mkdir(parents=True)

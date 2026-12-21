@@ -15,7 +15,7 @@ import partage  # noqa: E402
 import accueil as A  # noqa: E402
 from langues_accueil import accueil as mots  # noqa: E402
 import voyageurs as V
-from langues import NOM_LANGUE, PAYS, T, langues_de  # noqa: E402
+from langues import HORS_EUROPE, NOM_LANGUE, PAYS, T, langues_de  # noqa: E402
 from langues_jeu import SEO, SEO_EUROPE, textes  # noqa: E402
 
 ROOT, DOMAIN = G.ROOT, G.DOMAIN
@@ -212,6 +212,12 @@ def page(c, lang, slug, title, desc, tagline, body, extra_l=None, ld=None, ad=Tr
 """
 
 
+def nom_route(r, lang):
+    """« 경부고속도로 » ou « E1 東名高速道路 » : le nom que les gens connaissent, quand il y en a un."""
+    n = r.get("noms", {}).get(lang)
+    return r["ref"] if not n else n if lang == "ko" else f'{r["ref"]} {n}' if lang == "ja" else f'{r["ref"]} ({n})'
+
+
 def area_name(L, a, ref):
     return (L is T["en"] and a.get("e")) or a["n"] or f"{L['area']} {ref}"
 
@@ -247,8 +253,9 @@ def brands_of(routes):
 def route_page(c, lang, r, routes):
     L, where = T[lang], PAYS[c][3].get(lang) or PAYS[c][3]["en"]
     names = brands_of([r])
-    prefix = L["route_title"].format(ref=r["ref"])
-    tip, h1, intro = "", L["route_h1"].format(ref=r["ref"]), L["route_intro"].format(ref=r["ref"])
+    nom = nom_route(r, lang)
+    prefix = L["route_title"].format(ref=nom if lang != "en" else r["ref"])
+    tip, h1, intro = "", L["route_h1"].format(ref=nom), L["route_intro"].format(ref=nom)
     if lang == "fr":
         a = V.article(r["ref"])
         prefix = f"Aires de {a} {where} : où manger".replace("de le ", "du ")
@@ -260,7 +267,7 @@ def route_page(c, lang, r, routes):
     k = len(names)
     listed = names or list(dict.fromkeys(L["generic"][t] for a in r["areas"] for _, t in a["f"]))
     while True:
-        desc = L["route_desc"].format(ref=r["ref"], c=where, names=", ".join(listed[:k] if names else listed))
+        desc = L["route_desc"].format(ref=nom, c=where, names=", ".join(listed[:k] if names else listed))
         if lang == "fr": desc = V.fr(desc, r["ref"])
         if len(desc) <= G.DESC_MAX or k <= 1: break
         k -= 1
@@ -269,11 +276,11 @@ def route_page(c, lang, r, routes):
     if len(dirs) > 1:
         chips = f'  <div class="w-dirs" role="group"><button type="button" aria-pressed="true" data-f="">{esc(L["every"])}</button>' + "".join(
             f'<button type="button" aria-pressed="false" data-f="{esc(d)}">{esc(direction(L, d))}</button>' for d in dirs) + "</div>\n"
-    brand = f'  <h2>{esc(L["brands"])}</h2>\n  <p class="w-text">{esc(", ".join(names))}.</p>\n' if names else ""
-    others = "".join(f'<a class="chip" href="../{o["slug"]}/">{esc(o["ref"])}</a>' for o in routes if o is not r)
+    brand = f'  <h2>{esc(L["brands"])}</h2>\n  <p class="w-text">{esc(", ".join(names))}{"。" if lang == "ja" else "."}</p>\n' if names else ""
+    others = "".join(f'<a class="chip" href="../{o["slug"]}/">{esc(nom_route(o, lang) if lang == "ko" else o["ref"])}</a>' for o in routes if o is not r)
     body = f"""  <p><a href="../" style="color:var(--gold);font-weight:600;">← {esc(L["all"])}</a></p>
   <h1 class="route-h1" style="font-size:20px !important;letter-spacing:.02em;text-transform:none;">{esc(h1)}</h1>
-  <p class="w-note">{esc(intro)} {esc(L["count"].format(n=len(r["areas"])) + ".") if len(r["areas"]) > 1 else ""}</p>
+  <p class="w-note">{esc(intro)} {esc(L["count"].format(n=len(r["areas"])) + ("。" if lang == "ja" else ".")) if len(r["areas"]) > 1 else ""}</p>
 {chips}  <div class="grid">
 {chr(10).join(card(L, a, r["ref"]) for a in r["areas"])}
   </div>
@@ -295,7 +302,7 @@ def home_page(c, lang, routes, axes):
     L, W, where = T[lang], mots(lang), PAYS[c][3].get(lang) or PAYS[c][3]["en"]
     title, desc = L["home_title"].format(c=where), L["home_desc"].format(c=where)
     if len(title) + 17 <= G.TITLE_MAX: title += " | Rest'Autoroute"
-    tiles = "".join(f'<a href="{r["slug"]}/"><b>{esc(r["ref"])}</b><small>{esc(L["count"].format(n=len(r["areas"]))) if len(r["areas"]) > 1 else esc(L["area"]) + ": 1"}</small></a>' for r in routes)
+    tiles = "".join(f'<a href="{r["slug"]}/"><b>{esc(r["ref"])}</b><small>{esc(r["noms"][lang]) + " · " if r.get("noms", {}).get(lang) else ""}{esc(L["count"].format(n=len(r["areas"]))) if len(r["areas"]) > 1 else esc(L["area"]) + ": 1"}</small></a>' for r in routes)
     faq = "".join(f'<details class="faq-item"><summary>{esc(L["q" + i])}</summary><p>{esc(L["a" + i])}</p></details>' for i in "123")
     link = 'style="color:var(--sign-blue); text-decoration:none; font-weight:600; font-size:13px;"'
     note = (f'    <a href="#motorways" {link}>{esc(W["voir_routes"].format(n=len(routes)))}</a><br>\n'
@@ -307,7 +314,7 @@ def home_page(c, lang, routes, axes):
 {V.conseils_html(c) if lang == "fr" else ""}  <h2 class="w-h2">{esc(L["faq"])}</h2>
   <div class="faq">{faq}</div>
 """
-    h = A.render(HOME_SRC, c, lang, L, A.route_data(c, lang, routes, axes, area_name, L), head, note, J.tabs(c, lang, "home", ""), extra,
+    h = A.render(HOME_SRC, c, lang, L, A.route_data(c, lang, routes, axes, area_name, L, lambda r: nom_route(r, lang)), head, note, J.tabs(c, lang, "home", ""), extra,
                  footer(L).replace("<footer class=\"legal\">", f'<footer class="legal"><p>{esc(W["pied"])}</p>'), esc(L["ad"]), brands_of(routes)[:3])
     i = h.rindex("</style>", 0, h.index('<div class="hero">'))
     return h[:i] + HOME_CSS + h[i:]
@@ -345,7 +352,8 @@ def game_shell(h, L):
 
 def europe_page(lang):
     """Autoroutes d'Europe : une page par langue."""
-    auto = J.autoroutes(); n, p = sum(map(len, auto.values())), len(auto)
+    auto = {k: v for k, v in J.autoroutes().items() if k not in (*HORS_EUROPE, "ma")}  # le Maroc est jouable, mais n'est pas compté parmi les pays d'Europe
+    n, p = sum(map(len, auto.values())), len(auto)
     title, desc = SEO_EUROPE[lang][0], SEO_EUROPE[lang][1].format(n=n, p=p)
     h1 = textes(lang).get("Autoroutes d'Europe", "Autoroutes d'Europe")
     c = J.home_country(lang)
@@ -403,6 +411,7 @@ def legal_pages(ed):
 def write(path, text):
     path.parent.mkdir(parents=True, exist_ok=True)
     if path.name == "index.html": text = partage.ajouter(text, re.search(r'<html lang="(\w+)"', text)[1])
+    if path.name == "index.html" and '<html lang="ko"' in text: text = text.replace("</head>", "<style>body{word-break:keep-all;overflow-wrap:anywhere}</style>\n</head>", 1)  # le coréen se coupe entre les mots
     path.write_text(text, encoding="utf-8")
 
 
@@ -415,6 +424,14 @@ def accueil_francais():
     s, b = re.subn(r"<!--PAYS-->.*?<!--/PAYS-->", lambda _: f"<!--PAYS-->Autres pays : {links}<!--/PAYS-->", s)
     assert a == b == 1
     write(p, s)
+
+
+def en_anglais(c, routes):
+    """Pages en anglais du Japon et de la Corée : enseignes en alphabet latin quand leur nom anglais est connu."""
+    f = HERE / "data" / f"enseignes_{c}.json"
+    if not f.exists(): return routes
+    noms = json.loads(f.read_text(encoding="utf-8"))
+    return [r | {"areas": [a | {"f": [[noms.get(n, n), t] for n, t in a["f"]]} for a in r["areas"]]} for r in routes]
 
 
 def main():
@@ -433,8 +450,10 @@ def main():
         if c != "fr":  # listes lues par le serveur du classement
             write(top / "game" / "aires.json", js({r["slug"]: [a["id"] for a in r["areas"]] for r in routes}))
         langs = langues_de(c)
+        locales = routes
         for lang in langs:
             b = base(c, lang); d = ROOT / b.strip("/")
+            routes = en_anglais(c, locales) if lang == "en" else locales
             write(d / "index.html", home_page(c, lang, routes, axes.get(c))); urls.append(b)
             write(d / "game" / "index.html", game_page(c, lang, routes)); urls.append(f"{b}game/")
             write(d / "game" / "manifest.webmanifest", manifest(c, lang))
@@ -447,9 +466,10 @@ def main():
     # nombre d'aires par enseigne, pour les points des badges « toutes les aires avec… » (lu par le serveur du classement)
     enseignes = {}
     for c in PAYS:
+        if c != "fr" and not (HERE / "data" / f"{c}.json").exists(): continue
         h = (ROOT / J.game_url(c, langues_de(c)[0] if c != "fr" else "fr").strip("/") / "index.html").read_text(encoding="utf-8")
         aires = json.loads(re.search(r"AIRES = (\[.*?\])\.map", h)[1])
-        enseignes[c] = {k: sum(any(r.startswith(m) for r in a[6]) for a in aires) for k, m in (("mcdo", "McDonald's"), ("bk", "Burger King"))} | {"pizza": sum(1 for a in aires if a[7])}
+        enseignes[c] = {k: sum(any(r.startswith(tuple(m)) for r in a[6]) for a in aires) for k, m in (("mcdo", J.MCDO), ("bk", J.BK))} | {"pizza": sum(1 for a in aires if a[7])}
     write(ROOT / "jeu" / "badges.json", js(enseignes))
     for lang in J.europe_langs():
         u = J.europe_url(lang); d = ROOT / u.strip("/")

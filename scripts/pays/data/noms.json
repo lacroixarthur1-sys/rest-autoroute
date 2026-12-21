@@ -25,7 +25,12 @@
 "bg": "Bulgarie",
 "lt": "Lituanie",
 "lv": "Lettonie",
-"cy": "Chypre"
+"cy": "Chypre",
+"ch": "Suisse",
+"ma": "Maroc",
+"tr": "Turquie",
+"jp": "Japon",
+"kr": "Corée du Sud"
 },
 "en": {
 "fr": "France",
@@ -53,7 +58,12 @@
 "bg": "Bulgaria",
 "lt": "Lithuania",
 "lv": "Latvia",
-"cy": "Cyprus"
+"cy": "Cyprus",
+"ch": "Switzerland",
+"ma": "Morocco",
+"tr": "Turkey",
+"jp": "Japan",
+"kr": "South Korea"
 },
 "es": {
 "fr": "Francia",
@@ -81,7 +91,12 @@
 "bg": "Bulgaria",
 "lt": "Lituania",
 "lv": "Letonia",
-"cy": "Chipre"
+"cy": "Chipre",
+"ch": "Suiza",
+"ma": "Marruecos",
+"tr": "Turquía",
+"jp": "Japón",
+"kr": "Corea del Sur"
 },
 "pt": {
 "fr": "França",
@@ -109,7 +124,12 @@
 "bg": "Bulgária",
 "lt": "Lituânia",
 "lv": "Letónia",
-"cy": "Chipre"
+"cy": "Chipre",
+"ch": "Suíça",
+"ma": "Marrocos",
+"tr": "Turquia",
+"jp": "Japão",
+"kr": "Coreia do Sul"
 },
 "it": {
 "fr": "Francia",
@@ -137,7 +157,12 @@
 "bg": "Bulgaria",
 "lt": "Lituania",
 "lv": "Lettonia",
-"cy": "Cipro"
+"cy": "Cipro",
+"ch": "Svizzera",
+"ma": "Marocco",
+"tr": "Turchia",
+"jp": "Giappone",
+"kr": "Corea del Sud"
 },
 "de": {
 "fr": "Frankreich",
@@ -165,7 +190,12 @@
 "bg": "Bulgarien",
 "lt": "Litauen",
 "lv": "Lettland",
-"cy": "Zypern"
+"cy": "Zypern",
+"ch": "Schweiz",
+"ma": "Marokko",
+"tr": "Türkei",
+"jp": "Japan",
+"kr": "Südkorea"
 },
 "pl": {
 "fr": "Francja",
@@ -193,7 +223,12 @@
 "bg": "Bułgaria",
 "lt": "Litwa",
 "lv": "Łotwa",
-"cy": "Cypr"
+"cy": "Cypr",
+"ch": "Szwajcaria",
+"ma": "Maroko",
+"tr": "Turcja",
+"jp": "Japonia",
+"kr": "Korea Południowa"
 },
 "el": {
 "fr": "Γαλλία",
@@ -221,7 +256,12 @@
 "bg": "Βουλγαρία",
 "lt": "Λιθουανία",
 "lv": "Λετονία",
-"cy": "Κύπρος"
+"cy": "Κύπρος",
+"ch": "Ελβετία",
+"ma": "Μαρόκο",
+"tr": "Τουρκία",
+"jp": "Ιαπωνία",
+"kr": "Νότια Κορέα"
 },
 "nl": {
 "fr": "Frankrijk",
@@ -249,7 +289,12 @@
 "bg": "Bulgarije",
 "lt": "Litouwen",
 "lv": "Letland",
-"cy": "Cyprus"
+"cy": "Cyprus",
+"ch": "Zwitserland",
+"ma": "Marokko",
+"tr": "Turkije",
+"jp": "Japan",
+"kr": "Zuid-Korea"
 },
 "da": {
 "fr": "Frankrig",
@@ -277,7 +322,12 @@
 "bg": "Bulgarien",
 "lt": "Litauen",
 "lv": "Letland",
-"cy": "Cypern"
+"cy": "Cypern",
+"ch": "Schweiz",
+"ma": "Marokko",
+"tr": "Tyrkiet",
+"jp": "Japan",
+"kr": "Sydkorea"
 },
 "sv": {
 "fr": "Frankrike",
@@ -305,7 +355,12 @@
 "bg": "Bulgarien",
 "lt": "Litauen",
 "lv": "Lettland",
-"cy": "Cypern"
+"cy": "Cypern",
+"ch": "Schweiz",
+"ma": "Marocko",
+"tr": "Turkiet",
+"jp": "Japan",
+"kr": "Sydkorea"
 },
 "fi": {
 "fr": "Ranska",
@@ -333,7 +388,12 @@
 "bg": "Bulgaria",
 "lt": "Liettua",
 "lv": "Latvia",
-"cy": "Kypros"
+"cy": "Kypros",
+"ch": "Sveitsi",
+"ma": "Marokko",
+"tr": "Turkki",
+"jp": "Japani",
+"kr": "Etelä-Korea"
 },
 "cs": {
 "fr": "Francie",
@@ -361,7 +421,12 @@
 "bg": "Bulharsko",
 "lt": "Litva",
 "lv": "Lotyšsko",
-"cy": "Kypr"
+"cy": "Kypr",
+"ch": "Švýcarsko",
+"ma": "Maroko",
+"tr": "Turecko",
+"jp": "Japonsko",
+"kr": "Jižní Korea"
 },
 "sk": {
 "fr": "Francúzsko",
@@ -389,7 +454,12 @@
 "bg": "Bulharsko",
 "lt": "Litva",
 "lv": "Lotyšsko",
-"cy": "Cyprus"
+"cy": "Cyprus",
+"ch": "Švajčiarsko",
+"ma": "Maroko",
+"tr": "Turecko",
+"jp": "Japonsko",
+"kr": "Južná Kórea"
 },
 "hu": {
 "fr": "Franciaország",
@@ -417,7 +487,12 @@
 "bg": "Bulgária",
 "lt": "Litvánia",
 "lv": "Lettország",
-"cy": "Ciprus"
+"cy": "Ciprus",
+"ch": "Svájc",
+"ma": "Marokkó",
+"tr": "Törökország",
+"jp": "Japán",
+"kr": "Dél-Korea"
 },
 "sl": {
 "fr": "Francija",
@@ -445,7 +520,12 @@
 "bg": "Bolgarija",
 "lt": "Litva",
 "lv": "Latvija",
-"cy": "Ciper"
+"cy": "Ciper",
+"ch": "Švica",
+"ma": "Maroko",
+"tr": "Turčija",
+"jp": "Japonska",
+"kr": "Južna Koreja"
 },
 "hr": {
 "fr": "Francuska",
@@ -473,7 +553,12 @@
 "bg": "Bugarska",
 "lt": "Litva",
 "lv": "Latvija",
-"cy": "Cipar"
+"cy": "Cipar",
+"ch": "Švicarska",
+"ma": "Maroko",
+"tr": "Turska",
+"jp": "Japan",
+"kr": "Južna Koreja"
 },
 "ro": {
 "fr": "Franța",
@@ -501,7 +586,12 @@
 "bg": "Bulgaria",
 "lt": "Lituania",
 "lv": "Letonia",
-"cy": "Cipru"
+"cy": "Cipru",
+"ch": "Elveția",
+"ma": "Maroc",
+"tr": "Turcia",
+"jp": "Japonia",
+"kr": "Coreea de Sud"
 },
 "bg": {
 "fr": "Франция",
@@ -529,7 +619,12 @@
 "bg": "България",
 "lt": "Литва",
 "lv": "Латвия",
-"cy": "Кипър"
+"cy": "Кипър",
+"ch": "Швейцария",
+"ma": "Мароко",
+"tr": "Турция",
+"jp": "Япония",
+"kr": "Южна Корея"
 },
 "lt": {
 "fr": "Prancūzija",
@@ -557,6 +652,110 @@
 "bg": "Bulgarija",
 "lt": "Lietuva",
 "lv": "Latvija",
-"cy": "Kipras"
+"cy": "Kipras",
+"ch": "Šveicarija",
+"ma": "Marokas",
+"tr": "Turkija",
+"jp": "Japonija",
+"kr": "Pietų Korėja"
+},
+"ja": {
+"fr": "フランス",
+"es": "スペイン",
+"pt": "ポルトガル",
+"it": "イタリア",
+"de": "ドイツ",
+"uk": "イギリス",
+"at": "オーストリア",
+"pl": "ポーランド",
+"gr": "ギリシャ",
+"be": "ベルギー",
+"nl": "オランダ",
+"lu": "ルクセンブルク",
+"dk": "デンマーク",
+"se": "スウェーデン",
+"fi": "フィンランド",
+"ie": "アイルランド",
+"cz": "チェコ",
+"sk": "スロバキア",
+"hu": "ハンガリー",
+"si": "スロベニア",
+"hr": "クロアチア",
+"ro": "ルーマニア",
+"bg": "ブルガリア",
+"lt": "リトアニア",
+"lv": "ラトビア",
+"cy": "キプロス",
+"ch": "スイス",
+"ma": "モロッコ",
+"tr": "トルコ",
+"jp": "日本",
+"kr": "韓国"
+},
+"ko": {
+"fr": "프랑스",
+"es": "스페인",
+"pt": "포르투갈",
+"it": "이탈리아",
+"de": "독일",
+"uk": "영국",
+"at": "오스트리아",
+"pl": "폴란드",
+"gr": "그리스",
+"be": "벨기에",
+"nl": "네덜란드",
+"lu": "룩셈부르크",
+"dk": "덴마크",
+"se": "스웨덴",
+"fi": "핀란드",
+"ie": "아일랜드",
+"cz": "체코",
+"sk": "슬로바키아",
+"hu": "헝가리",
+"si": "슬로베니아",
+"hr": "크로아티아",
+"ro": "루마니아",
+"bg": "불가리아",
+"lt": "리투아니아",
+"lv": "라트비아",
+"cy": "키프로스",
+"ch": "스위스",
+"ma": "모로코",
+"tr": "튀르키예",
+"jp": "일본",
+"kr": "대한민국"
+},
+"tr": {
+"fr": "Fransa",
+"es": "İspanya",
+"pt": "Portekiz",
+"it": "İtalya",
+"de": "Almanya",
+"uk": "Birleşik Krallık",
+"at": "Avusturya",
+"pl": "Polonya",
+"gr": "Yunanistan",
+"be": "Belçika",
+"nl": "Hollanda",
+"lu": "Lüksemburg",
+"dk": "Danimarka",
+"se": "İsveç",
+"fi": "Finlandiya",
+"ie": "İrlanda",
+"cz": "Çekya",
+"sk": "Slovakya",
+"hu": "Macaristan",
+"si": "Slovenya",
+"hr": "Hırvatistan",
+"ro": "Romanya",
+"bg": "Bulgaristan",
+"lt": "Litvanya",
+"lv": "Letonya",
+"cy": "Kıbrıs",
+"ch": "İsviçre",
+"ma": "Fas",
+"tr": "Türkiye",
+"jp": "Japonya",
+"kr": "Güney Kore"
 }
 }

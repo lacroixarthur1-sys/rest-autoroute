@@ -7,14 +7,16 @@ from collections import defaultdict
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-LEFT_DRIVING = {"uk", "ie"}
+LEFT_DRIVING = {"uk", "ie", "jp"}
+ANGLAIS = {"マクドナルド": "McDonald's", "バーガーキング": "Burger King", "スターバックス": "Starbucks", "맥도날드": "McDonald's", "버거킹": "Burger King"}  # nom anglais des enseignes, pour les pages en anglais du Japon et de la Corée
 BRANDS = {"mcdonald's": "McDonald's", "mcdonalds": "McDonald's", "mc donald's": "McDonald's", "mcdonald’s": "McDonald's", "burger king": "Burger King",
           "starbucks": "Starbucks", "starbucks coffee": "Starbucks", "kfc": "KFC", "subway": "Subway", "costa": "Costa Coffee", "costa coffee": "Costa Coffee",
           "greggs": "Greggs", "nordsee": "Nordsee", "pret": "Pret A Manger", "pret a manger": "Pret A Manger", "autogrill": "Autogrill", "sarni": "Sarni", "chef express": "Chef Express"}
 
-BRANDS.update({"mychef": "My Chef", "sarniway": "Sarni Way", "wild bean café": "Wild Bean Cafe", "shell café": "Shell Cafe", "coffee fellows gmbh": "Coffee Fellows"})
+BRANDS.update({"スターバックスコーヒー": "スターバックス", "スターバックス コーヒー": "スターバックス", "ドトールコーヒー": "ドトール", "mychef": "My Chef", "sarniway": "Sarni Way", "wild bean café": "Wild Bean Cafe", "shell café": "Shell Cafe", "coffee fellows gmbh": "Coffee Fellows"})
 # aires présentes dans l'extrait d'un pays mais situées de l'autre côté de la frontière
-HORS = {"at": ["St. Margrethen Süd", "St. Margrethen Nord", (48.07104, 17.07297), (47.92253, 17.11301)],
+HORS = {"kr": [(37.49883, 127.14542)], "tr": ["EMEKTAR OTO ÖZEL SERVİS"],  # rue de restaurants à Séoul, garage
+        "at": ["St. Margrethen Süd", "St. Margrethen Nord", (48.07104, 17.07297), (47.92253, 17.11301)],
         "it": ["Raststation Brennersee", "Raststation Brennerpass"],
         "de": ["Raststation Walserberg Nord", "Raststation Walserberg Süd", "Mumpf-Nord", "Raststation Suben", "Raststation Bodensee Hörbranz", "Grensovergang Gennep Autoweg", "Poort van Groningen"]}
 # contour des pays trop grossier : ces aires sont bien dans le pays
@@ -25,18 +27,27 @@ NUMEROS = {"Bentheimer Wald": "A30", "Raststätte Niederdorf-Süd": "A40"}
 COTES = {"de": dict(nord="W", süd="E", ost="N", west="S"), "at": dict(nord="W", süd="E", ost="N", west="S"),
          "it": dict(nord="W", sud="E", est="N", ovest="S"), "pl": dict(północ="W", południe="E", wschód="N", zachód="S"),
          "nl": dict(noord="W", zuid="E", oost="N", west="S"), "be": dict(noord="W", zuid="E", oost="N", west="S", nord="W", sud="E", est="N", ouest="S"),
+         "ch": dict(nord="W", süd="E", sud="E", ost="N", est="N", west="S", ouest="S", ovest="S"),
          "lu": dict(nord="W", sud="E", est="N", ouest="S"), "dk": dict(nord="W", syd="E", øst="N", vest="S"), "se": dict(norra="W", södra="E", östra="N", västra="S"),
          "hr": dict(sjever="W", jug="E", istok="N", zapad="S"), "si": dict(sever="W", jug="E", vzhod="N", zahod="S")}
 
 # périphériques : on y tourne en rond, nord/sud n'y veut rien dire
-RINGS = {"be": ("R0",), "nl": ("A10",), "ie": ("M50",), "uk": ("M25", "M60"), "it": ("A90",), "es": ("M-30", "M-40", "M-50"), "de": ("A10",)}
+RINGS = {"be": ("R0",), "nl": ("A10",), "ie": ("M50",), "uk": ("M25", "M60"), "it": ("A90",), "es": ("M-30", "M-40", "M-50"), "de": ("A10",), "kr": ("100",)}
 
 
 def both_sides(c, a, l):
     """Aire à une sortie, accessible dans les deux sens : Autohof allemand, ou aire anglaise sans jumelle en face."""
     if re.search(r"auto(hof|port)", a["n"], re.I):
         return True
+    if c == "jp" and re.search("上り|下り|内回り|外回り|[東西南北]行き", a["n"]): return False
     return c in LEFT_DRIVING and not any(o is not a and meters((o["lat"], o["lng"]), (a["lat"], a["lng"])) < 1500 for o in l)
+
+
+def contredits(noms, sens):
+    """Japon : 上り (vers Tokyo) et 下り sont écrits dans le nom. Sur une autoroute, les aires dont le sens calculé (+1, -1, None)
+    contredit la majorité des autres sont renvoyées : on n'affiche pas de sens pour elles."""
+    v = {i: (1 if re.search("上り|内回り", n) else -1) * s for i, (n, s) in enumerate(zip(noms, sens)) if s and re.search("上り|内回り|下り|外回り", n)}
+    return [i for i, x in v.items() if x * sum(v.values()) < 0 or not sum(v.values())]
 
 
 def check_direction(c, name, d):
@@ -57,7 +68,12 @@ def slug(s):
     return re.sub(r"[^a-z0-9]+", "-", "".join(c for c in s if not unicodedata.combining(c))).strip("-")
 
 
-E_ROUTES = ("se", "dk", "be")  # pays où l'autoroute est connue par son numéro européen (E4, E45)
+E_ROUTES = ("se", "dk", "be", "jp")  # pays où l'autoroute est connue par son numéro européen (E4, E45)
+
+
+# Japon : la carte range aussi parmi les aires des coins fumeurs, des parkings et des relais de route ordinaire. On ne garde
+# que les SA / PA ; et les voies express urbaines (« 3 » existe à Tokyo et à Osaka) sont laissées de côté, sauf B (Daikoku PA).
+AIRE_JP = r"(SA|PA|ＳＡ|ＰＡ|サービスエリア|パーキングエリア|ハイウェイオアシス)"
 
 
 def clean_ref(tags, c=""):
@@ -74,13 +90,13 @@ def center(e):
 
 def kind(t):
     c, name = t.get("cuisine", "").lower(), (t.get("brand") or t.get("name") or "").lower()
-    if "pizza" in c or "pizza" in name:
+    if "pizza" in c or re.search("pizza|ピザ|피자", name):
         return "pizza"
-    if re.search(r"burger|chicken", c) or re.search(r"mcdonald|burger|kfc|five guys", name):
+    if re.search(r"burger|chicken", c) or re.search(r"mcdonald|burger|kfc|five guys|マクドナルド|バーガー|ケンタッキー|ロッテリア|맥도날드|버거|롯데리아|치킨|맘스터치", name):
         return "burger"
-    if re.search(r"bakery|sandwich|pastry", c) or re.search(r"greggs|subway|back|bäck|panader|paul\b", name):
+    if re.search(r"bakery|sandwich|pastry", c) or re.search(r"greggs|subway|back|bäck|panader|paul\b|ベーカリー|パン工房|パン屋|베이커리|파리바게|뚜레쥬르|빵", name):
         return "bakery"
-    if t.get("amenity") == "cafe" or "coffee" in c:
+    if t.get("amenity") == "cafe" or "coffee" in c or re.search("スターバックス|コーヒー|커피|카페", name):
         return "coffee"
     return "self"
 
@@ -113,6 +129,19 @@ def inside(p, e, margin):
     return b["minlat"] - my <= p[0] <= b["maxlat"] + my and b["minlon"] - mx <= p[1] <= b["maxlon"] + mx
 
 
+def route_names(c, roads):
+    """Au Japon et en Corée, on connaît l'autoroute par son nom (東名高速道路, 경부고속도로) plus que par son numéro : {numéro: {langue: nom}}."""
+    km = defaultdict(lambda: defaultdict(float))
+    for w in roads:
+        t, g = w["tags"], w["geometry"]
+        if t.get("name"): km[clean_ref(t, c)][(t["name"].split(";")[0], t.get("name:en", "").split(";")[0])] += sum(meters((a["lat"], a["lon"]), (b["lat"], b["lon"])) for a, b in zip(g, g[1:]))
+    out = {}
+    for r, l in km.items():
+        best = sorted(l.items(), key=lambda x: -x[1]); keep = [n for n, v in best if v > .3 * best[0][1]][:2]
+        out[r] = {k: "・".join(dict.fromkeys(n[i] for n in keep if n[i])) for i, k in ((0, {"jp": "ja", "kr": "ko"}[c]), (1, "en")) if keep[0][i]}
+    return out
+
+
 def give_ids(c, routes, old):
     """Identifiant de chaque aire dans le jeu (es/a-2/nom). Il est gardé d'une mise à jour à l'autre, même si le nom
     change : les aires déjà validées par les joueurs en dépendent."""
@@ -135,7 +164,7 @@ def give_ids(c, routes, old):
 def abroad(c, ne):
     """Fonction qui dit si un point est clairement dans un autre pays (les extraits débordent sur les voisins)."""
     from build_autoroutes import ISO, in_country, polygons
-    geo = {f["properties"]["ISO_A2_EH"]: polygons(f["geometry"]) for f in json.load(open(ne))["features"] if f["properties"]["CONTINENT"] in ("Europe", "Asia")}
+    geo = {f["properties"]["ISO_A2_EH"]: polygons(f["geometry"]) for f in json.load(open(ne))["features"] if f["properties"]["CONTINENT"] in ("Europe", "Asia", "Africa")}
     return lambda p: not in_country(geo[ISO[c]], *p) and any(in_country(g, *p) for i, g in geo.items() if i != ISO[c])
 
 
@@ -163,18 +192,29 @@ def build(c, raw, other=lambda p: False):
             if t.get("amenity") in ("restaurant", "fast_food", "cafe", "food_court"):
                 name = (t.get("brand") or t.get("name") or "").split(";")[0].strip()[:40]
                 name = re.sub(r"\s+(N/S|S/N)$", "", name)
-                if name == tag(s).get("name"): name = ""
+                if name == tag(s).get("name") or c == "jp" and re.search(AIRE_JP + r"( ?[(（].*)?$", name): name = ""
                 name = BRANDS.get(name.lower(), name)
+                en = (t.get("brand:en") or t.get("name:en") or "").split(";")[0].strip()[:40]
+                if c in ("jp", "kr") and name and en and en != name: ANGLAIS.setdefault(name, BRANDS.get(en.lower(), en))
                 food.setdefault((name.lower(), "" if name else kind(t)), [name, kind(t)])
         food = [f for f in food.values() if f[0]] or [f for f in food.values()][:1]
         if not food:
             stats["sans resto"] += 1; continue
+        if c == "jp" and (not re.search(AIRE_JP, tag(s).get("name", "")) or re.search("喫煙|駐車場", tag(s)["name"])):
+            stats["pas une aire d'autoroute"] += 1; continue
         p = center(s)
         if any(h == tag(s).get("name") if isinstance(h, str) else meters(h, p) < 50 for h in HORS.get(c, [])) or tag(s).get("name") not in DEDANS and other(p):
             stats["autre pays"] += 1; print("  autre pays :", c, tag(s).get("name"), p); continue
+        if c == "ma":  # beaucoup de restaurants marocains portent le nom de l'aire : c'est l'aire qu'il nomme
+            m = next((f for f in food if re.match(r"aire (de |se )?service", f[0], re.I)), None)
+            if m:
+                if not tag(s).get("name"): s["tags"] = tag(s) | {"name": m[0].replace("Aire se", "Aire de")}
+                food = [f for f in food if not re.match(r"aire (de |se )?service", f[0], re.I)] or [["", m[1]]]
         r = nearest_road(p, near_roads(p))
         if not r or r[0] > 400:
             stats["loin d'une autoroute"] += 1; continue
+        if c == "jp" and not re.fullmatch(r"[EC]\d+[A-Z]?|CA|B", clean_ref(tag(r[1]), c)):
+            stats["voie urbaine"] += 1; continue
         am = [t.get("amenity") or t.get("leisure") for t in attached[n]] + ["fuel" if tag(s).get("fuel") == "yes" else ""]
         sv = [k for k, a in (("fuel", "fuel"), ("ev", "charging_station"), ("wc", "toilets"), ("play", "playground")) if a in am]
         good = r[3] == (-1 if c in LEFT_DRIVING else 1) and tag(r[1]).get("oneway") != "no"
@@ -194,6 +234,7 @@ def build(c, raw, other=lambda p: False):
             if dup["b"] is None: dup["b"] = a["b"]
         else:
             kept.append(a)
+    names = route_names(c, roads) if c in ("jp", "kr") else {}
     routes = defaultdict(list)
     for a in kept:
         routes[a["ref"]].append(a)
@@ -212,9 +253,11 @@ def build(c, raw, other=lambda p: False):
             a["d"] = "" if v is None or abs(v) < .35 else ("N" if v > 0 else "S") if ns else ("E" if v > 0 else "W")
             a["d"] = "" if ref in RINGS.get(c, ()) or both_sides(c, a, l) and not re.search("bound", a["n"], re.I) else check_direction(c, a["n"], a["d"])
             a["f"].sort(key=lambda f: f[0].lower())
-        out.append({"ref": ref, "slug": slug(ref), "areas": l})
+        if c == "jp":
+            for i in contredits([a["n"] for a in l], [{"": None, "N": 1, "E": 1}.get(a["d"], -1) for a in l]): l[i]["d"] = ""
+        out.append({"ref": ref, "slug": slug(ref), "areas": l} | ({"noms": names[ref]} if names.get(ref) else {}))
     out.sort(key=lambda r: [int(x) if x.isdigit() else x for x in re.split(r"(\d+)", r["ref"])] )
-    if c == "be": out.sort(key=lambda r: r["ref"][0] != "E")  # les grandes autoroutes d'abord
+    if c in ("be", "jp"): out.sort(key=lambda r: r["ref"][0] != "E")  # les grandes autoroutes d'abord
     n = sum(len(r["areas"]) for r in out)
     print(c, "aires", n, "| autoroutes", len(out), "| sans nom", sum(not a["n"] for r in out for a in r["areas"]), "| sans sens", sum(not a["d"] for r in out for a in r["areas"]),
           "| écartées", dict(stats))
@@ -229,3 +272,6 @@ if __name__ == "__main__":
         f = HERE / "data" / f"{c}.json"
         give_ids(c, d, json.loads(f.read_text(encoding="utf-8")) if f.exists() else [])
         f.write_text(json.dumps(d, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        if c in ("jp", "kr"):
+            vus = {x[0] for r in d for a in r["areas"] for x in a["f"]}
+            (HERE / "data" / f"enseignes_{c}.json").write_text(json.dumps({k: v for k, v in sorted(ANGLAIS.items()) if k in vus}, ensure_ascii=False, indent=0) + "\n", encoding="utf-8")

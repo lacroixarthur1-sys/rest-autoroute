@@ -2,11 +2,12 @@
 // Un tableau par pays (aires + autoroutes + corrections), et un tableau « autoroutes » qui cumule tous les pays.
 const PTS_AIRE = 10, PTS_CORR = 30, PTS_AUTOROUTE = 10, TOP = 50;
 const MAX_DEBUT = 40, MAX_JOUR = 20; // aires plausibles à l'inscription, puis par jour (autoroutes : même limite)
-const PAYS = ["fr", "es", "pt", "it", "de", "uk", "at", "pl", "gr", "nl", "be", "lu", "dk", "se", "fi", "ie", "cz", "sk", "hu", "si", "hr", "ro", "bg", "lt"];
+const PAYS = ["fr", "es", "pt", "it", "de", "uk", "at", "pl", "gr", "nl", "be", "lu", "dk", "se", "fi", "ie", "cz", "sk", "hu", "si", "hr", "ro", "bg", "lt", "ch", "ma", "tr", "jp", "kr"];
+const HORS_EUROPE = ["tr", "jp", "kr"]; // comptés dans leur pays, pas dans le tableau « autoroutes »
 const PAYS_AUTOROUTES = [...PAYS, "cy", "lv"]; // sans aire connue : autoroutes seulement
 // Partout dans le pseudo ; puis, pour les mots qui en cachent d'innocents (technique, habite, dispute), au début d'un mot seulement.
 const INTERDITS = /connard|conard|connasse|salope|salaud|putain|encul|couille|merde|batard|bougnoul|youpin|tapette|gouine|hitler|fuck|bitch|nigger|nigga|violeur|kurwa|chuj|pierdol|jebac|cazzo|stronz|puttan|vaffancul|merda|mierda|cabron|gilipoll|maricon|caralho|foder|scheiss|arschloch|wichser|fotze|faggot|klootzak|godverdom|kutwijf|kaelling|jävl|javla|fitta|vittu|perkele|huora|kurva|kokot|zmrd|jebat|jebem|kurac|picka|faszf|picsa|geci|muie|bybis|pyder|путка|курва|педераст|лайно|μαλακ|γαμω|γαμησ|πουστ|πουταν/;
-const INTERDITS_DEBUT = /^(nique|pute|bite|chatte|pedes?$|negre|negro|nazi|porn|violer$|puta|hure|cunt|coño|cono$|cock$|dick$|pizda|troia$|zorra|hoer(en)?$|luder$|pica$|fasz|pula$|futui|curva$|peder$|ебан|пишка|кур$)/;
+const INTERDITS_DEBUT = /^(nique|pute|bite|chatte|pedes?$|negre|negro|nazi|porn|violer$|puta|hure|cunt|coño|cono$|cock$|dick$|pizda|troia$|zorra|hoer(en)?$|luder$|pica$|fasz|pula$|futui|curva$|peder$|ебан|пишка|кур$|orospu|sikti|amck|pezevenk|yarra[kg]|ibne$)/;
 
 const cle = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 
@@ -70,7 +71,8 @@ async function scores(env, aires, autoroutes, codes, niv, badges) {
     }
   });
   for (const k of roulees) tableau(k.slice(0, 2)).points += PTS_AUTOROUTE * fois(k);
-  if (roulees.size) t.autoroutes = { points: [...roulees].reduce((n, k) => n + PTS_AUTOROUTE * fois(k), 0), nombre: roulees.size };
+  const europe = [...roulees].filter((k) => !HORS_EUROPE.includes(k.slice(0, 2)));
+  if (europe.length) t.autoroutes = { points: europe.reduce((n, k) => n + PTS_AUTOROUTE * fois(k), 0), nombre: europe.length };
   const ok = new Set(corr.validees), vus = new Set();
   for (const p of PAYS) for (const c of codes[p] || []) {
     if (vus.has(c)) continue;
@@ -89,9 +91,9 @@ async function scores(env, aires, autoroutes, codes, niv, badges) {
       else if (Object.hasOwn(ANNONCES, b) && n >= ANNONCES[b][1] && (p === "fr" || !FR_SEUL.includes(b))) t[p].points += ANNONCES[b][0];
     }
   }
-  if (roulees.size) {
-    t.autoroutes.points += paliers("autos", roulees.size) + paliers("pays", new Set([...roulees].map((k) => k.slice(0, 2))).size)
-      + (roulees.size >= 5 && annonces("autoroutes").includes("jourAuto") ? 60 : 0);
+  if (europe.length) {
+    t.autoroutes.points += paliers("autos", europe.length) + paliers("pays", new Set(europe.map((k) => k.slice(0, 2))).size)
+      + (europe.length >= 5 && annonces("autoroutes").includes("jourAuto") ? 60 : 0);
   }
   return { t, declarees };
 }

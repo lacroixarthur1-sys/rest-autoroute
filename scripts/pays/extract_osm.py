@@ -44,7 +44,7 @@ for i, (t, l) in ways.items():
     if not pts:
         continue
     if t.get("highway") == "motorway":
-        out.append({"type": "way", "id": i, "tags": {k: t[k] for k in ("highway", "ref", "oneway") if k in t}, "geometry": [{"lat": a, "lon": b} for a, b in pts]})
+        out.append({"type": "way", "id": i, "tags": {k: t[k] for k in ("highway", "ref", "oneway", "name", "name:en") if k in t}, "geometry": [{"lat": a, "lon": b} for a, b in pts]})
     else:
         (out if is_service(t) else pois).append(shape("way", i, t, pts))
 for i, t, m in rels:
@@ -61,7 +61,7 @@ for e in out:
 for e in pois:
     c = e.get("center") or e
     if (round(c["lat"], 2), round(c["lon"], 2)) in cells:
-        e["tags"] = {k: e["tags"][k] for k in ("amenity", "leisure", "brand", "name", "cuisine") if k in e["tags"]}
+        e["tags"] = {k: e["tags"][k] for k in ("amenity", "leisure", "brand", "name", "cuisine", "name:en", "brand:en") if k in e["tags"]}
         out.append(e)
 json.dump({"elements": out}, open(dst, "w"), ensure_ascii=False)
 print(dst, len(out), "éléments en", round(time.time() - t0), "s", flush=True)

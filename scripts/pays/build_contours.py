@@ -6,6 +6,7 @@ import sys
 from pathlib import Path
 
 from build_autoroutes import ISO
+from langues import HORS_EUROPE
 
 HERE = Path(__file__).resolve().parent
 
@@ -36,7 +37,11 @@ def main(ne):
         g = f["geometry"]
         if not c: continue
         rings = [[(y, x) for x, y in p[0]] for p in (g["coordinates"] if g["type"] == "MultiPolygon" else [g["coordinates"]])]
-        rings = [r for r in rings if min(q[0] for q in r) > 34 and min(q[1] for q in r) > -12 and max(q[1] for q in r) < 40]  # l'Europe seulement
+        if c == "ma":  # le pays continue plus au sud, mais sans autoroute : la carte s'arrête sous Agadir
+            haut = lambda r: [x for a, b in zip(r, r[1:] + r[:1]) for x in ([a] if a[0] >= 29.2 else []) + ([(29.2, a[1] + (b[1] - a[1]) * (29.2 - a[0]) / (b[0] - a[0]))] if (a[0] < 29.2) != (b[0] < 29.2) else [])]
+            rings = [haut(r) for r in rings if max(q[0] for q in r) > 30]
+        elif c not in HORS_EUROPE:  # sans les îles lointaines (Canaries, Açores, outre-mer)
+            rings = [r for r in rings if min(q[0] for q in r) > 34 and min(q[1] for q in r) > -12 and max(q[1] for q in r) < 40]
         if not rings: continue
         assert c not in out, c
         rings.sort(key=area, reverse=True)

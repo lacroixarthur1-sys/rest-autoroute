@@ -1,0 +1,31 @@
+{
+ "name": "휴게소 게임",
+ "short_name": "Rest'Autoroute",
+ "description": "전국 고속도로 휴게소를 방문해 카드와 배지를 모으고 포인트를 쌓아 순위를 올려 보세요. 무료, 가입 없음.",
+ "start_url": "/kr/game/",
+ "scope": "/",
+ "display": "standalone",
+ "orientation": "portrait-primary",
+ "background_color": "#0d0e10",
+ "theme_color": "#0d0e10",
+ "lang": "ko",
+ "icons": [
+  {
+   "src": "/icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "/icons/maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "id": "/kr/game/"
+}

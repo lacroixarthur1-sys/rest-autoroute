@@ -1,0 +1,31 @@
+{
+ "name": "Dinlenme tesisleri oyunu",
+ "short_name": "Rest'Autoroute",
+ "description": "Türkiye'deki dinlenme tesislerini ziyaret edin, kart ve rozet toplayın, puan kazanın ve sıralamada yükselin. Ücretsiz, üyelik yok.",
+ "start_url": "/tr/game/",
+ "scope": "/",
+ "display": "standalone",
+ "orientation": "portrait-primary",
+ "background_color": "#0d0e10",
+ "theme_color": "#0d0e10",
+ "lang": "tr",
+ "icons": [
+  {
+   "src": "/icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "/icons/maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "id": "/tr/game/"
+}

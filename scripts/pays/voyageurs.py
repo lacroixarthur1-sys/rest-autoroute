@@ -34,16 +34,24 @@ CONSEILS = {
            "Sans panneau, la vitesse n'est pas limitée, mais 130 km/h est conseillé. Beaucoup de tronçons sont limités.",
            "Une « Raststätte » est au bord de l'autoroute. Un « Autohof » est à une sortie, accessible dans les deux sens.",
            "Sur les panneaux : Köln (Cologne), München (Munich), Aachen (Aix-la-Chapelle), Mainz (Mayence), Saarbrücken (Sarrebruck)."],
+    "ch": ["Vitesse maximale : 120 km/h, sauf panneau contraire.",
+           "La vignette est obligatoire sur les autoroutes, même pour un court passage. Elle s'achète en ligne ou à la frontière.",
+           "Les feux doivent être allumés, même en plein jour.",
+           "Sur les panneaux, le vert indique les autoroutes et le bleu les routes principales : l'inverse de la France."],
+    "ma": ["Vitesse maximale : 120 km/h, sauf panneau contraire.",
+           "Les autoroutes sont à péage : gardez des dirhams sur vous. Le pass Jawaz permet de passer sans s'arrêter.",
+           "Les panneaux sont en arabe et en français.",
+           "Ralentissez la nuit et près des villes : il peut y avoir des piétons au bord de la route."],
 }
 
 # autoroute française → suite de la route après la frontière : (pays, autoroute)
-SUITES = {"A9": [("es", "ap-7")], "A63": [("es", "ap-8")], "A8": [("it", "a10")], "A43": [("it", "a32")], "A40": [("it", "a5")],
-          "A4": [("de", "a6")], "A36": [("de", "a5")], "A35": [("de", "a5")], "A31": [("lu", "a3")], "A2": [("be", "e19")], "A22": [("be", "e17")],
+SUITES = {"A9": [("es", "ap-7")], "A63": [("es", "ap-8")], "A8": [("it", "a10")], "A43": [("it", "a32")], "A40": [("ch", "a1"), ("it", "a5")], "A41": [("ch", "a1")],
+          "A4": [("de", "a6")], "A36": [("de", "a5"), ("ch", "a2")], "A35": [("de", "a5"), ("ch", "a2")], "A31": [("lu", "a3")], "A2": [("be", "e19")], "A22": [("be", "e17")],
           "A27": [("be", "e42")], "A16": [("be", "e40")], "A1": [("be", "e17")]}
 
 
 def pays_en_francais():
-    return ("es", "it", "pt", "de", "be", "lu")
+    return ("es", "it", "pt", "de", "be", "lu", "ch", "ma")
 
 
 def adresse(c):

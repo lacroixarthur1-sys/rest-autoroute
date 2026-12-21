@@ -10,7 +10,7 @@ js = lambda d: json.dumps(d, ensure_ascii=False, separators=(",", ":")).replace(
 clean = lambda s: re.sub(r"[<>]", "", s)
 
 
-def route_data(c, lang, routes, axes, area_name, L):
+def route_data(c, lang, routes, axes, area_name, L, nom):
     """Même format que ROUTES dans index.html. axes : data/axes.json (rien pour la France, qui a déjà ses repères)."""
     out = []
     for r in routes:
@@ -27,7 +27,7 @@ def route_data(c, lang, routes, axes, area_name, L):
                           "direction": {1: "forward", -1: "reverse"}.get(side), "slug": r["slug"] + "/#" + a["id"].split("/")[-1]})
         if aires:
             aires.sort(key=lambda a: a["pk"])
-            e = {"id": r["ref"], "name": r["ref"], "from": x["from"].get(lang) or x["from"]["en"], "to": x["to"].get(lang) or x["to"]["en"], "len": max(x["len"], 1), "aires": aires}
+            e = {"id": r["ref"], "name": nom(r), "from": x["from"].get(lang) or x["from"]["en"], "to": x["to"].get(lang) or x["to"]["en"], "len": max(x["len"], 1), "aires": aires}
             if x.get("ring"): e["ring"] = True
             out.append(e)
     return out
@@ -135,7 +135,7 @@ def render(src, c, lang, L, routes, head, note, tabs, extra, footer, ad_label, g
     r('"Impossible de récupérer votre position (" + err.message + "). " + hint', q("loc_ko"))
     # --- cartes
     r('    return (km < 10 ? km.toFixed(1) : Math.round(km)) + "";\n  }', f'''    {"km /= 1.609;" if uk else ""}
-    return (km < 10 ? km.toFixed(1) : Math.round(km)).toString(){"" if lang == "en" else '.replace(".", ",")'};
+    return (km < 10 ? km.toFixed(1) : Math.round(km)).toString(){"" if lang in ("en", "ja", "ko") else '.replace(".", ",")'};
   }}
   function withUnit(km) {{ return formatKm(km) + " {"miles" if uk else L["km"]}"; }}''')
     r("'<small>km</small></span><span class=\"stat-num-label\">Distance<", f"'<small>{'mi' if uk else L['km']}</small></span><span class=\"stat-num-label\">{A['distance']}<")

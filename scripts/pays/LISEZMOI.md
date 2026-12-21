@@ -20,6 +20,7 @@ Refaire les données (exemple : Espagne) :
 4. avec les extraits de **tous** les pays dans `brut` (France comprise) :
    `python3 scripts/pays/build_autoroutes.py brut frontieres.geojson`
    puis `python3 scripts/pays/build_axes.py brut frontieres.geojson frontieres_50m.geojson cities5000.txt places.geojson`
+   et `python3 scripts/pays/build_contours.py frontieres.geojson` (contour du pays derrière la carte du jeu)
 5. `python3 scripts/generate_seo_pages.py && python3 scripts/pays/generate_pays.py`
 
 Frontières et villes : Natural Earth (`ne_10m_admin_0_countries`, `ne_50m_admin_0_countries`, `ne_10m_populated_places`), GeoNames (`cities5000`).
@@ -41,3 +42,11 @@ Deux jeux, une seule source, `../jeu.html` (parties `AIRES` et `EUROPE`), rempli
 - L'identifiant `id` de chaque aire dans `data/<pays>.json` sert à la progression des joueurs : ne pas le modifier.
 
 Partage : `../partage.py` ajoute le bouton « Partager » dans l'en-tête de chaque page écrite par les deux générateurs.
+
+## Hors d'Europe
+
+- Suisse et Maroc : comme les autres pays, autoroutes comprises dans le jeu « Autoroutes d'Europe ».
+- Turquie, Japon, Corée du Sud (`HORS_EUROPE` dans `langues.py`, même liste dans `serveur-classement/src/index.js`) : jeu des
+  aires seulement. Leurs autoroutes comptent dans leur propre pays, pas sur la carte ni dans le classement d'Europe.
+- Japon et Corée : les autoroutes ont un nom (`noms` dans `data/jp.json` et `data/kr.json`), et `data/enseignes_<pays>.json`
+  donne le nom anglais des enseignes pour les pages en anglais. Le Japon roule à gauche (`LEFT_DRIVING`).
