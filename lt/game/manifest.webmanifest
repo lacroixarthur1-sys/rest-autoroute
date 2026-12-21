@@ -1,0 +1,31 @@
+{
+ "name": "Aikštelių žaidimas",
+ "short_name": "Rest'Autoroute",
+ "description": "Lankykite aikšteles, gaukite taškų už kiekvieną automagistralę, rinkite ženklelius ir kilkite reitinge Lietuvoje. Nemokamai, be registracijos.",
+ "start_url": "/lt/game/",
+ "scope": "/",
+ "display": "standalone",
+ "orientation": "portrait-primary",
+ "background_color": "#0d0e10",
+ "theme_color": "#0d0e10",
+ "lang": "lt",
+ "icons": [
+  {
+   "src": "/icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "/icons/maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "id": "/lt/game/"
+}

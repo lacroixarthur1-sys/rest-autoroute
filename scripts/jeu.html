@@ -1,4 +1,4 @@
-<!-- Source du jeu : scripts/jeu.html. __AIRES__ et __ROUTES__ sont remplis par generate_seo_pages.py. -->
+<!-- Source des deux jeux : les aires (une page par pays) et les autoroutes d'Europe, remplie par scripts/jeu_page.py. Les parties AIRES et EUROPE ne vont que dans l'un des deux. Les textes entre {{…}} et t("…") sont traduits dans scripts/pays/langues_jeu.py. -->
 <style>
   .hero .tagline, .hero .theme-note { display: none; }
   .hero { padding-bottom: 6px; }
@@ -28,11 +28,84 @@
   .j-map circle.on { fill: var(--gold); }
   .j-map circle.new { animation: j-pop .9s ease-out; transform-box: fill-box; transform-origin: center; }
   @keyframes j-pop { from { transform: scale(5); opacity: .2; } to { transform: none; opacity: 1; } }
-  .j-badges { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .j-badge { padding: 11px 12px; border: 1px solid var(--line); border-radius: 12px; color: var(--text-dim); font-size: 13px; line-height: 1.4; }
-  .j-badge b { display: block; font-size: 14px; }
-  .j-badge.on { border-color: var(--gold-line); background: var(--gold-soft); color: var(--text); }
-  .j-badge.on b { color: var(--gold); }
+  .j-badges { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .j-badge { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; padding: 12px 4px 10px; border: 1px solid var(--line); border-radius: 14px; background: none; color: var(--text-dim); font: 400 12px/1.3 var(--font-body); text-align: center; cursor: pointer; touch-action: manipulation; }
+  .j-badge svg { width: 62px; height: 62px; }
+  .j-badge b { max-width: 100%; font-size: 13px; font-weight: 600; overflow-wrap: break-word; }
+  .j-badge.on { background: var(--surface-1); color: var(--text); }
+  @media (min-width: 560px) { .j-badges { grid-template-columns: repeat(4, 1fr); } }
+
+  /* médailles : bronze, argent, or ; éteintes tant que le badge n'est pas gagné */
+  .t-b { --m1: #f0c39c; --m2: #b87a4b; --m3: #70431f; }
+  .t-s { --m1: #f4f6f8; --m2: #aab2bc; --m3: #626a75; }
+  .t-g { --m1: #fbe6ae; --m2: #d8b25a; --m3: #87661f; }
+  .t-0 { --m1: #3a3d43; --m2: #2b2d32; --m3: #202226; }
+  .medal .ic { fill: none; stroke: var(--m1); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .medal .ic text { fill: var(--m1); stroke: none; font: 700 9px var(--font-body); }
+  .medal.t-0 .ic { stroke: #7b7e86; }
+  .medal.t-0 .ic text { fill: #7b7e86; }
+
+  /* fenêtre de récompense */
+  .rw { width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 0; border: 0; background: radial-gradient(circle at 50% 36%, #201c12, #0a0a0b 62%); color: var(--text); overflow: hidden; }
+  .rw::backdrop { background: #0a0a0b; }
+  .rw[open] { animation: rw-fade .25s ease-out; }
+  .rw-in { position: relative; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; max-width: 440px; height: 100%; margin: 0 auto; padding: max(20px, env(safe-area-inset-top)) 24px max(24px, env(safe-area-inset-bottom)); text-align: center; overflow-y: auto; }
+  .rw-dots { display: flex; gap: 6px; height: 6px; flex: none; }
+  .rw-dots i { width: 22px; height: 4px; border-radius: 4px; background: #37393f; }
+  .rw-dots i.on { background: var(--gold); }
+  .rw-body { flex: 1 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; padding: 12px 0; }
+  .rw-art { position: relative; display: grid; place-items: center; width: min(250px, 38vh); aspect-ratio: 1; margin-bottom: 22px; perspective: 900px; }
+  .rw-art > svg { position: relative; width: 100%; height: 100%; }
+  .rw-art .medal { width: 84%; height: 84%; filter: drop-shadow(0 18px 26px rgba(0, 0, 0, .6)); }
+  .rw-rays { position: absolute; inset: -34%; border-radius: 50%; opacity: .26; background: repeating-conic-gradient(var(--m2) 0 7deg, transparent 7deg 20deg); -webkit-mask: radial-gradient(circle, #000 28%, transparent 68%); mask: radial-gradient(circle, #000 28%, transparent 68%); }
+  .rw p.rw-kick { margin: 0 0 6px; color: var(--gold); font-size: 13px; font-weight: 600; letter-spacing: .06em; }
+  .rw h2.rw-title { margin: 0; color: var(--text); font-size: 27px; font-weight: 700; line-height: 1.2; letter-spacing: 0; text-transform: none; text-wrap: balance; }
+  .rw p.rw-text { margin: 8px 0 0; color: var(--text-dim); font-size: 15px; line-height: 1.5; text-wrap: balance; }
+  .rw p.rw-pts { margin: 18px 0 0; color: var(--gold); font-size: 38px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+  .rw-pts small { font-size: 16px; font-weight: 600; }
+  .rw-next { width: 100%; max-width: 300px; margin-top: 24px; color: var(--text-dim); font-size: 14px; }
+  .rw-next .j-bar { margin: 8px 0 0; }
+  .rw-next .j-bar i { transition: width .9s .7s cubic-bezier(.2, .8, .2, 1); }
+  .rw-act { width: 100%; flex: none; }
+  .rw-act .j-main { min-height: 56px; }
+  .rw-act .j-btn { margin: 0 0 10px; }
+  .rw-conf { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+  .rw-conf i { position: absolute; left: 50%; top: 34%; display: block; }
+
+  /* tampon de passeport */
+  .stamp { color: var(--gold); overflow: visible; }
+  .stamp circle, .stamp line { fill: none; stroke: currentColor; }
+  .stamp text { fill: currentColor; font-family: var(--font-body); text-anchor: middle; }
+  .stamp .hit { opacity: 0; }
+
+  /* autoroute terminée */
+  .sign { color: var(--gold); overflow: visible; }
+  .sign .lamp { fill: var(--gold); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .rw .stamp .ink { transform-origin: 50% 50%; animation: rw-stamp .5s .15s cubic-bezier(.5, 0, .9, .5) both; }
+    .rw .stamp .hit { transform-origin: 50% 50%; animation: rw-hit .7s .62s ease-out both; }
+    .rw .rw-art.shake { animation: rw-shake .28s .64s linear; }
+    .rw .medal { animation: rw-medal 1s cubic-bezier(.2, .9, .25, 1) both; }
+    .rw .medal .shine { animation: rw-shine 1s .85s ease-in-out both; }
+    .rw .rw-rays { animation: rw-turn 40s linear infinite, rw-rays .9s .3s ease-out both; }
+    .rw .sign { animation: rw-drop .7s cubic-bezier(.2, 1.2, .4, 1) both; }
+    .rw .sign .lamp { animation: rw-lamp .3s ease-out both; animation-delay: calc(.6s + var(--n) * 55ms); }
+    .rw .rise { animation: rw-rise .5s ease-out both; animation-delay: calc(.55s + var(--n) * 90ms); }
+  }
+  @keyframes rw-fade { from { opacity: 0; } }
+  @keyframes rw-stamp { 0% { transform: scale(2.6) rotate(8deg); opacity: 0; } 60% { opacity: 1; } 100% { transform: scale(1) rotate(-9deg); opacity: 1; } }
+  @keyframes rw-hit { 0% { transform: scale(.8); opacity: 0; } 1% { opacity: .8; } 100% { transform: scale(1.35); opacity: 0; } }
+  @keyframes rw-shake { 25% { transform: translate(4px, -3px); } 50% { transform: translate(-4px, 2px); } 75% { transform: translate(2px, 2px); } }
+  @keyframes rw-medal { from { transform: rotateY(-200deg) scale(.3); opacity: 0; } 40% { opacity: 1; } to { transform: none; } }
+  @keyframes rw-shine { from { transform: translateX(-90px); } to { transform: translateX(150px); } }
+  @keyframes rw-turn { to { rotate: 360deg; } }
+  @keyframes rw-rays { from { opacity: 0; } }
+  @keyframes rw-drop { from { transform: translateY(-120%); } }
+  @keyframes rw-lamp { from { transform: scale(0); opacity: 0; } }
+  @keyframes rw-rise { from { transform: translateY(14px); opacity: 0; } }
+  .stamp .ink { transform: rotate(-9deg); transform-origin: 50% 50%; }
+  .sign .lamp { transform-box: fill-box; transform-origin: center; }
   .j-route { border-bottom: 1px solid var(--line); }
   .j-route summary { display: flex; align-items: center; gap: 12px; min-height: 48px; cursor: pointer; list-style: none; }
   .j-route summary::-webkit-details-marker { display: none; }
@@ -62,92 +135,161 @@
   .j-rules li { margin-bottom: 6px; }
   .page > footer.legal { max-width: 620px; margin-left: auto; margin-right: auto; }
   @media (prefers-reduced-motion: reduce) { .j-map circle.new { animation: none; } .j-bar i { transition: none; } }
+  .j-badge b { hyphens: auto; -webkit-hyphens: auto; }
+  #jRoll[aria-pressed="true"] { background: transparent; border: 1px solid var(--gold); color: var(--gold); }
+  .j-trip { margin-top: 12px; padding: 16px; border: 1px solid var(--gold-line); border-radius: 16px; background: var(--surface-1); text-align: center; }
+  .j-trip b { display: block; font-size: 30px; color: var(--gold); }
+  .static-text .j-trip p { margin: 4px 0 0; font-size: 15px; }
+  .j-pays { width: 100%; min-height: 44px; margin: 0 0 14px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-1); color: var(--text); font: 600 14px var(--font-body); }
+  .j-done { margin: 0 0 12px; }
+  
+  .j-done span { display: inline-block; margin: 0 6px 6px 0; padding: 5px 9px; border: 1px solid var(--line); border-radius: 8px; color: var(--text-dim); font-size: 13px; }
+  .j-done span.on { border-color: var(--gold); background: var(--gold); color: #17130a; font-weight: 700; }
+  .j-land > summary b { width: 122px; font-size: 14px; }
+  .j-zoom { display: flex; align-items: center; gap: 12px; margin: 18px 0 0; font-size: 14px; font-weight: 600; }
+  .j-map.j-eu { max-height: min(74vh, 640px); margin: 10px auto 0; border-radius: 14px; background: #0b1115; cursor: pointer; }
+  .j-eu path { vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; }
+  .j-eu .land { fill: #17191d; stroke: #0b1115; stroke-width: 1; }
+  .j-eu .land.in { fill: #22252b; }
+  .j-eu .road { stroke: #6d727d; stroke-width: 1; }
+  .j-eu .road.on { stroke: var(--gold); stroke-width: 3; }
+  .j-eu .road.pick { stroke: #fff; stroke-width: 3; }
+  a.j-btn { box-sizing: border-box; text-decoration: none; }
 </style>
-<nav class="j-switch" aria-label="Version du site"><a href="../">Trouver une aire</a><span aria-current="page">Le jeu</span></nav>
+__ONGLETS__
+__PAYS__
 
-<div class="j-score"><div><b id="jPts">0</b> <span>points</span></div><span><strong id="jN">0</strong> / <span id="jTotal"></span> aires</span></div>
+<div class="j-score"><div><b id="jPts">0</b> <span>{{points}}</span></div><span><strong id="jN">0</strong> / <span id="jTotal"></span> <!--AIRES-->{{aires}}<!--fin AIRES--><!--EUROPE-->{{autoroutes}}<!--fin EUROPE--></span></div>
 <div class="j-bar"><i id="jBar" style="width:0"></i></div>
-<button class="j-main" id="jGo" type="button">J'y suis !</button>
-<p class="j-hint">Uniquement à l'arrêt, une fois garé sur l'aire. Votre position reste sur votre téléphone.</p>
+<!--AIRES--><button class="j-main" id="jGo" type="button">{{J'y suis !}}</button>
+<p class="j-hint">{{Uniquement à l'arrêt, une fois garé sur l'aire. Votre position reste sur votre téléphone.}}</p>
+<!--fin AIRES-->
+<!--EUROPE-->
+<button class="j-main" id="jRoll" type="button" aria-pressed="false">{{Je prends l'autoroute}}</button>
+<p class="j-hint" id="jRollHint">{{À lancer avant de partir, ou par un passager. Laissez cette page ouverte : chaque autoroute empruntée rapporte 10 points.}}</p>
+<div class="j-trip" id="jTrip" role="status" hidden><b id="jTripRef"></b><p id="jTripMsg"></p></div>
+<!--fin EUROPE-->
 <div id="jOut" role="status" aria-live="polite"></div>
-<nav class="j-links" aria-label="Sections du jeu"><a href="#classement" id="jRankLink">Classement</a><a href="#badges">Badges</a><a href="#autoroutes">Autoroutes</a><a href="#corriger">Corriger une aire</a></nav>
+<nav class="j-links" aria-label="{{Sections du jeu}}"><a href="#classement" id="jRankLink">{{Classement}}</a><a href="#badges">{{Badges}}</a><a href="#autoroutes">{{Autoroutes}}</a><!--AIRES--><a href="#corriger">{{Corriger une aire}}</a><!--fin AIRES--></nav>
 
-<svg class="j-map" id="jMap" role="img" aria-label="Carte de France des aires : celles que vous avez validées sont en doré"></svg>
+<!--AIRES--><svg class="j-map" id="jMap" role="img" aria-label="{{Carte des aires : celles que vous avez validées sont en doré}}"></svg>
+<!--fin AIRES-->
+<!--EUROPE-->
+<label class="j-zoom"><span>{{Carte}}</span><select class="j-select" id="jZoom"><option value="">{{Toute l'Europe}}</option></select></label>
+<svg class="j-map j-eu" id="jMap" role="img" aria-label="{{Carte des autoroutes d'Europe : celles que vous avez gagnées sont en doré}}"></svg>
+<p class="j-hint" id="jMapMsg" role="status">{{Touchez une autoroute pour voir son nom.}}</p>
+<!--fin EUROPE-->
 
 <div id="jInstall" hidden>
-  <button class="j-btn center" id="jInstallBtn" type="button">Installer sur mon téléphone<small>Gratuit, le jeu s'ouvre comme une application</small></button>
+  <button class="j-btn center" id="jInstallBtn" type="button">{{Installer sur mon téléphone}}<small>{{Gratuit, le jeu s'ouvre comme une application}}</small></button>
   <p class="j-hint" id="jInstallHelp" hidden></p>
 </div>
 
 <section id="classement">
-  <h2>Classement</h2>
+  <h2>{{Classement}}</h2>
   <ol class="j-rank" id="jRank"></ol>
   <p class="j-hint" id="jRankMsg" role="status"></p>
   <form class="j-form" id="jJoin">
-    <input id="jPseudo" type="text" minlength="3" maxlength="16" required autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Votre pseudo" aria-label="Votre pseudo">
-    <button type="submit" id="jJoinBtn">Participer</button>
+    <input id="jPseudo" type="text" minlength="3" maxlength="16" required autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="{{Votre pseudo}}" aria-label="{{Votre pseudo}}">
+    <button type="submit" id="jJoinBtn">{{Participer}}</button>
   </form>
-  <p class="j-hint" id="jJoinHint">Votre pseudo et votre score seront visibles par tous. N'utilisez pas votre vrai nom.</p>
-  <button class="j-text" id="jLeave" type="button" hidden>Quitter le classement et effacer mon pseudo</button>
+  <p class="j-hint" id="jJoinHint">{{Votre pseudo et votre score seront visibles par tous. N'utilisez pas votre vrai nom.}}</p>
+  <button class="j-text" id="jLeave" type="button" hidden>{{Quitter le classement et effacer mon pseudo}}</button>
 </section>
 
-<h2 id="badges">Badges</h2>
+<h2 id="badges">{{Badges}}</h2>
+<p>{{Touchez un badge pour voir comment le gagner.}} <strong id="jBadgeN"></strong></p>
 <div class="j-badges" id="jBadges"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <radialGradient id="mIn" cx=".4" cy=".3" r=".9"><stop offset="0" stop-color="#2b2d33"/><stop offset="1" stop-color="#0e0f11"/></radialGradient>
+  <linearGradient id="mAb" class="t-b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--m1)"/><stop offset=".45" stop-color="var(--m2)"/><stop offset="1" stop-color="var(--m3)"/></linearGradient><linearGradient id="mBb" class="t-b" x1="1" y1="1" x2="0" y2="0"><stop offset="0" stop-color="var(--m1)"/><stop offset=".4" stop-color="var(--m2)"/><stop offset="1" stop-color="var(--m3)"/></linearGradient>
+  <linearGradient id="mAs" class="t-s" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--m1)"/><stop offset=".45" stop-color="var(--m2)"/><stop offset="1" stop-color="var(--m3)"/></linearGradient><linearGradient id="mBs" class="t-s" x1="1" y1="1" x2="0" y2="0"><stop offset="0" stop-color="var(--m1)"/><stop offset=".4" stop-color="var(--m2)"/><stop offset="1" stop-color="var(--m3)"/></linearGradient>
+  <linearGradient id="mAg" class="t-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--m1)"/><stop offset=".45" stop-color="var(--m2)"/><stop offset="1" stop-color="var(--m3)"/></linearGradient><linearGradient id="mBg" class="t-g" x1="1" y1="1" x2="0" y2="0"><stop offset="0" stop-color="var(--m1)"/><stop offset=".4" stop-color="var(--m2)"/><stop offset="1" stop-color="var(--m3)"/></linearGradient>
+  <linearGradient id="mA0" class="t-0" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--m1)"/><stop offset=".45" stop-color="var(--m2)"/><stop offset="1" stop-color="var(--m3)"/></linearGradient><linearGradient id="mB0" class="t-0" x1="1" y1="1" x2="0" y2="0"><stop offset="0" stop-color="var(--m1)"/><stop offset=".4" stop-color="var(--m2)"/><stop offset="1" stop-color="var(--m3)"/></linearGradient>
+  <clipPath id="mClip"><circle cx="50" cy="50" r="46"/></clipPath>
+  <linearGradient id="mShine"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".65"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+</defs></svg>
+<dialog class="rw" id="jReward" aria-labelledby="rwTitle"></dialog>
 
-<div id="jCorrBox" hidden><h2>Mes corrections</h2><div id="jCorr"></div></div>
+<!--AIRES--><div id="jCorrBox" hidden><h2>{{Mes corrections}}</h2><div id="jCorr"></div></div>
+<!--fin AIRES-->
+<h2 id="autoroutes">{{Mes autoroutes}}</h2>
+<!--EUROPE--><div id="jDone"></div><!--fin EUROPE-->
+<!--AIRES--><div id="jRoutes"></div>
+<a class="j-btn center" href="__EUROPE__">{{Autoroutes d'Europe}}<small>{{L'autre jeu : les autoroutes de tous les pays, avec leur carte et leur classement}}</small></a><!--fin AIRES-->
 
-<h2 id="autoroutes">Mes autoroutes</h2>
-<div id="jRoutes"></div>
+<!--AIRES--><h2 id="corriger">{{Corriger une aire}}</h2>
+<p>{{Un restaurant a fermé, changé ou manque ? Dites-le-nous et gagnez 30 points après vérification.}}</p>
+<select class="j-select" id="jPick" aria-label="{{Aire à corriger}}"><option value="">{{Choisir une aire…}}</option></select>
+<button class="j-btn center" id="jPickBtn" type="button">{{Corriger cette aire}}</button>
+<!--fin AIRES-->
+<h2>{{Améliorer le jeu}}</h2>
+<p>{{Une idée, un badge à ajouter, un problème ? Écrivez-nous.}}</p>
+<button class="j-btn center" id="jIdea" type="button">{{Donner mon avis sur le jeu}}</button>
 
-<h2 id="corriger">Corriger une aire</h2>
-<p>Un restaurant a fermé, changé ou manque ? Dites-le-nous et gagnez <strong>30 points</strong> après vérification.</p>
-<select class="j-select" id="jPick" aria-label="Aire à corriger"><option value="">Choisir une aire…</option></select>
-<button class="j-btn center" id="jPickBtn" type="button">Corriger cette aire</button>
-
-<h2>Améliorer le jeu</h2>
-<p>Une idée, un badge à ajouter, un problème ? Écrivez-nous.</p>
-<button class="j-btn center" id="jIdea" type="button">Donner mon avis sur le jeu</button>
-
-<h2>Règles</h2>
+<h2>{{Règles}}</h2>
 <ul class="j-rules">
-  <li><strong>10 points</strong> par aire validée sur place.</li>
-  <li><strong>Points doublés</strong> sur une autoroute quand toutes ses aires sont validées.</li>
-  <li><strong>30 points</strong> par correction de restaurant, une fois que nous l'avons vérifiée.</li>
-  <li>Une seule aire par arrêt : celle d'en face, ce sera pour le retour.</li>
+<!--AIRES-->
+  <li>{{<strong>10 points</strong> par aire validée sur place.}}</li>
+  <li>{{<strong>10 points</strong> par autoroute différente du pays : en roulant dessus, ou en validant une de ses aires.}}</li>
+  <li>{{<strong>10 points de plus par aire</strong> quand toutes les aires d'une autoroute sont validées.}}</li>
+  <li>{{<strong>30 points</strong> par correction de restaurant, une fois que nous l'avons vérifiée.}}</li>
+  <li>{{Une seule aire par arrêt : celle d'en face, ce sera pour le retour.}}</li>
+<!--fin AIRES-->
+<!--EUROPE-->
+  <li>{{<strong>10 points</strong> par autoroute différente, dans tous les pays : en roulant dessus, ou en validant une de ses aires.}}</li>
+  <li>{{Ce classement compte seulement les autoroutes. Les aires ont leur propre jeu, pays par pays.}}</li>
+  <li>{{Il faut suivre l'autoroute sur un kilomètre pour qu'elle compte.}}</li>
+<!--fin EUROPE-->
 </ul>
 
-<h2>Garder ma progression</h2>
-<p>Il n'y a pas de compte : la progression est enregistrée sur ce téléphone uniquement. Pour changer de téléphone ou ne rien perdre,
-gardez votre code de sauvegarde (dans vos notes, par exemple). Ne le partagez pas : il donne accès à votre pseudo.</p>
-<button class="j-btn center" id="jSave" type="button">Copier mon code de sauvegarde</button>
-<button class="j-btn center" id="jLoad" type="button">J'ai déjà un code</button>
+<h2>{{Garder ma progression}}</h2>
+<p>{{Il n'y a pas de compte : la progression est enregistrée sur ce téléphone uniquement. Pour changer de téléphone ou ne rien perdre, gardez votre code de sauvegarde (dans vos notes, par exemple). Ne le partagez pas : il donne accès à votre pseudo.}}</p>
+<button class="j-btn center" id="jSave" type="button">{{Copier mon code de sauvegarde}}</button>
+<button class="j-btn center" id="jLoad" type="button">{{J'ai déjà un code}}</button>
 <p class="j-hint" id="jSaveMsg" role="status"></p>
 
 <script>
 (function () {
   "use strict";
+  // cc : pays de la page ; loc : langue des dates ; url : adresse du jeu ; aire : adresse d'une aire ; api : classement (vide = masqué)
+  var CFG = __CFG__, TXT = CFG.txt, EU = CFG.cc === "eu";
+  function t(s, v) {
+    s = TXT[s] || s;
+    for (var k in v) s = s.split("{" + k + "}").join(v[k]);
+    return s;
+  }
   // [id, autoroute, nom, lat, lng, direction, restaurants, pizza (0/1)]
   var AIRES = __AIRES__.map(function (a) {
     return { id: a[0], route: a[1], name: a[2], lat: a[3], lng: a[4], dir: a[5], restos: a[6], pizza: a[7] };
   });
-  var ROUTES = __ROUTES__;
-  var API = __API__; // serveur du classement ; vide = classement masqué
+  var ROUTES = AIRES.map(function (a) { return a.route; }).filter(function (r, i, l) { return l.indexOf(r) === i; });
+  var AUTO = __AUTO__; // toutes les autoroutes : { pays: { identifiant: nom } }
+  var API = CFG.api;
   var KEY = "restautoroute-jeu";
   var RADIUS_KM = 1, TWIN_KM = 1.5, TWIN_WAIT_MS = 3600000, MAX_SPEED = 4; // vitesse en m/s
-  var PTS_AIRE = 10, PTS_CORR = 30;
+  var PTS_AIRE = 10, PTS_CORR = 30, PTS_AUTO = 10;
   var byId = {};
   AIRES.forEach(function (a) { byId[a.id] = a; });
   var $ = function (id) { return document.getElementById(id); };
   var approved = {}, justAdded = null, installEvent = null, storageOk = true;
 
+  // Une aire française s'écrit a6/nom, une aire étrangère es/a-2/nom ; une autoroute, toujours fr/a6 ou es/a-2.
+  function known(k) { var p = k.split("/"); return p.length === 2 && !!AUTO[p[0]] && Object.prototype.hasOwnProperty.call(AUTO[p[0]], p[1]); }
+  function autoOf(id) { var p = id.split("/"); return p.length === 3 ? p[0] + "/" + p[1] : "fr/" + p[0]; }
+  function ccOf(id) { return autoOf(id).slice(0, 2); }
+  function refOf(k) { return AUTO[k.slice(0, 2)][k.slice(3)]; }
   function clean(s) {
-    var out = { v: 1, aires: {}, corr: [] };
+    var out = { v: 1, aires: {}, routes: {}, trajet: [], corr: [] };
     if (!s || typeof s !== "object") return out;
     Object.keys(s.aires || {}).forEach(function (k) {
-      if (/^[a-z0-9-]+\/[a-z0-9-]+$/.test(k)) out.aires[k] = Number(s.aires[k]) || 0;
+      if (/^([a-z]{2}\/)?[a-z0-9-]+\/[a-z0-9-]+$/.test(k)) out.aires[k] = Number(s.aires[k]) || 0;
     });
+    Object.keys(s.routes || {}).forEach(function (k) { if (known(k)) out.routes[k] = Number(s.routes[k]) || 0; });
+    // autoroutes gagnées pendant un trajet, dont la récompense n'a pas encore été montrée
+    if (Array.isArray(s.trajet)) out.trajet = s.trajet.filter(function (k) { return k in out.routes; });
     (Array.isArray(s.corr) ? s.corr : []).forEach(function (c) {
-      if (c && /^[A-Z0-9]{8}$/.test(c.code)) out.corr.push({ code: c.code, aire: String(c.aire) });
+      if (c && /^[A-Z0-9]{8}$/.test(c.code)) out.corr.push({ code: c.code, aire: String(c.aire), vu: !!c.vu });
     });
     var j = s.joueur;
     if (j && /^[0-9a-f]{32}$/.test(j.cle) && typeof j.pseudo === "string") out.joueur = { cle: j.cle, pseudo: j.pseudo.slice(0, 16) };
@@ -182,23 +324,33 @@ gardez votre code de sauvegarde (dans vos notes, par exemple). Ne le partagez pa
   }
   function has(a) { return Object.prototype.hasOwnProperty.call(state.aires, a.id); }
 
+  // Autoroutes gagnées, tous pays : celles où on a roulé, et celles dont on a validé une aire.
+  function autos() {
+    var out = {};
+    Object.keys(state.routes).forEach(function (k) { out[k] = 1; });
+    Object.keys(state.aires).forEach(function (id) { var k = autoOf(id); if (known(k)) out[k] = 1; });
+    return Object.keys(out);
+  }
+
   function stats() {
-    var s = { n: 0, routes: 0, full: 0, pts: 0, corr: 0 };
+    var s = { n: 0, routes: 0, full: 0, pts: 0, corr: 0 }, mine = autos();
+    s.autos = mine.length;
+    s.pays = mine.map(function (k) { return k.slice(0, 2); }).filter(function (c, i, l) { return l.indexOf(c) === i; }).length;
+    s.routes = mine.filter(function (k) { return k.slice(0, 2) === CFG.cc; }).length;
+    s.pts = (EU ? s.autos : s.routes) * PTS_AUTO;
+    var perDay = {};
+    Object.keys(state.routes).forEach(function (k) { var d = new Date(state.routes[k]).toDateString(); perDay[d] = (perDay[d] || 0) + 1; });
+    s.jourAuto = Object.keys(perDay).reduce(function (m, d) { return Math.max(m, perDay[d]); }, 0);
     ROUTES.forEach(function (r) {
       var list = AIRES.filter(function (a) { return a.route === r; });
       var n = list.filter(has).length;
       s.n += n;
-      if (n) s.routes++;
       s.pts += n * PTS_AIRE;
       if (n === list.length) { s.full++; s.pts += n * PTS_AIRE; }
     });
     var got = AIRES.filter(has), brands = {}, days = {};
     var count = function (f) { return got.filter(f).length; };
-    s.sud = count(function (a) { return a.lat < 44.3; });
-    s.nord = count(function (a) { return a.lat > 49.2; });
-    s.ouest = count(function (a) { return a.lng < 0.3 && a.lat > 45.8; });
-    s.est = count(function (a) { return a.lng > 4.8 && a.lat > 46.9; });
-    s.alpes = count(function (a) { return a.lng > 5.2 && a.lat > 44.3 && a.lat <= 46.9; });
+    Object.keys(ZONES).forEach(function (z) { s[z] = count(ZONES[z]); });
     s.mcdo = count(isMcdo);
     s.bk = count(isBk);
     s.pizza = count(isPizza);
@@ -207,14 +359,16 @@ gardez votre code de sauvegarde (dans vos notes, par exemple). Ne le partagez pa
     s.soleil = ["A6", "A7", "A9"].filter(function (r) { return got.some(function (a) { return a.route === r; }); }).length;
     s.retour = count(function (a) { return got.some(function (o) { return o.id < a.id && o.route === a.route && km(o, a.lat, a.lng) < TWIN_KM; }); });
     got.forEach(function (a) {
-      a.restos.forEach(function (r) { brands[r] = 1; });
+      a.restos.forEach(function (r) { if (CFG.generic.indexOf(r) < 0) brands[r] = 1; });
       var d = new Date(state.aires[a.id]).toDateString();
       days[d] = (days[d] || 0) + 1;
     });
     s.enseignes = Object.keys(brands).length;
     s.jour = Object.keys(days).reduce(function (m, d) { return Math.max(m, days[d]); }, 0);
-    s.corr = state.corr.filter(function (c) { return approved[c.code]; }).length;
-    s.pts += s.corr * PTS_CORR;
+    var ok = state.corr.filter(function (c) { return approved[c.code]; });
+    s.corr = ok.length;
+    if (EU) return s; // ici, seules les autoroutes comptent
+    s.pts += ok.filter(function (c) { return ccOf(c.aire) === CFG.cc; }).length * PTS_CORR;
     return s;
   }
 
@@ -223,36 +377,85 @@ gardez votre code de sauvegarde (dans vos notes, par exemple). Ne le partagez pa
   var isMcdo = function (a) { return serves(a, "McDonald's"); };
   var isBk = function (a) { return serves(a, "Burger King"); };
   var isPizza = function (a) { return !!a.pizza; };
+  // Régions : dessinées à la main pour la France ; ailleurs, le cinquième des aires le plus au nord, au sud, etc.
+  function edge(key, part) {
+    var l = AIRES.map(function (a) { return a[key]; }).sort(function (a, b) { return a - b; });
+    return l[Math.floor(part * (l.length - 1))];
+  }
+  var N = edge("lat", .8), S = edge("lat", .2), E = edge("lng", .8), O = edge("lng", .2);
+  var ZONES = CFG.cc === "fr" ? {
+    sud: function (a) { return a.lat < 44.3; },
+    nord: function (a) { return a.lat > 49.2; },
+    ouest: function (a) { return a.lng < 0.3 && a.lat > 45.8; },
+    est: function (a) { return a.lng > 4.8 && a.lat > 46.9; },
+    alpes: function (a) { return a.lng > 5.2 && a.lat > 44.3 && a.lat <= 46.9; }
+  } : {
+    sud: function (a) { return a.lat <= S; },
+    nord: function (a) { return a.lat >= N; },
+    ouest: function (a) { return a.lng <= O; },
+    est: function (a) { return a.lng >= E; }
+  };
+  var ALL = Object.keys(AUTO).reduce(function (n, c) { return n + Object.keys(AUTO[c]).length; }, 0);
+  // [nom, comment le gagner, compteur, objectif, métal, dessin]
+  var FR = CFG.cc === "fr";
   var BADGES = [
-    ["Premier arrêt", "Valider 1 aire", "n", 1],
-    ["Bonne pause", "Valider 5 aires", "n", 5],
-    ["Habitué", "Valider 15 aires", "n", 15],
-    ["Grand rouleur", "Valider 50 aires", "n", 50],
-    ["Centurion", "Valider 100 aires", "n", 100],
-    ["Légende", "Valider toutes les aires", "n", AIRES.length],
-    ["Explorateur", "5 autoroutes différentes", "routes", 5],
-    ["Tour de France", "15 autoroutes différentes", "routes", 15],
-    ["Sans-faute", "Terminer 1 autoroute", "full", 1],
-    ["Sudiste", "5 aires dans le Sud", "sud", 5],
-    ["Ch'ti", "5 aires dans le Nord", "nord", 5],
-    ["Vent d'Ouest", "5 aires dans l'Ouest", "ouest", 5],
-    ["Cap à l'Est", "5 aires dans l'Est", "est", 5],
-    ["Montagnard", "5 aires côté Alpes et Jura", "alpes", 5],
-    ["Grande traversée", "1 aire dans le Nord et 1 dans le Sud", "traversee", 2],
-    ["Route du soleil", "1 aire sur l'A6, l'A7 et l'A9", "soleil", 3],
-    ["Aller-retour", "Les deux côtés d'une même autoroute, au même endroit", "retour", 1],
-    ["Marathonien", "4 aires le même jour", "jour", 4],
-    ["Noctambule", "1 aire entre 22 h et 5 h", "nuit", 1],
-    ["Fine fourchette", "20 enseignes différentes", "enseignes", 20],
-    ["McDo Master", "Toutes les aires avec un McDonald's", "mcdo", total(isMcdo)],
-    ["Burger Royal", "Toutes les aires avec un Burger King", "bk", total(isBk)],
-    ["Pizzaiolo", "Toutes les aires avec une pizzeria", "pizza", total(isPizza)],
-    ["Inspecteur", "1 correction vérifiée", "corr", 1],
-    ["Inspecteur en chef", "5 corrections vérifiées", "corr", 5]
+    [t("Premier arrêt"), t("Valider 1 aire"), "n", 1, "b", '<path d="M12 20.5s-6-5.4-6-10.5a6 6 0 0 1 12 0c0 5.1-6 10.5-6 10.5z"/><circle cx="12" cy="10" r="2"/>'],
+    [t("Bonne pause"), t("Valider 5 aires"), "n", 5, "b", '<path d="M5 10h11v4.5a4.5 4.5 0 0 1-4.5 4.5h-2a4.5 4.5 0 0 1-4.5-4.5zM16 11h1.5a2.3 2.3 0 0 1 0 4.6H16M8.5 4.5c-1 1.2 1 1.8 0 3M12.5 4.5c-1 1.2 1 1.8 0 3"/>'],
+    [t("Habitué"), t("Valider 15 aires"), "n", 15, "s", '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/><path d="M4.2 11h5.9M13.9 11h5.9M12 14v6"/>'],
+    [t("Grand rouleur"), t("Valider 50 aires"), "n", 50, "g", '<path d="M8.5 4 4 20M15.5 4 20 20M12 5v2.5M12 10.5v3M12 16.5v3"/>'],
+    [t("Centurion"), t("Valider 100 aires"), "n", 100, "g", '<text x="12" y="14.5" text-anchor="middle">100</text><path d="M5 18.5h14M5 5.5h14"/>'],
+    [t("Légende"), t("Valider toutes les aires"), "n", AIRES.length, "g", '<path d="M4 8l3.8 4L12 5.5l4.2 6.5L20 8l-1.5 9.5h-13zM6 20h12"/>'],
+    [t("Explorateur"), t("5 autoroutes différentes"), "routes", 5, "b", '<circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>'],
+    [FR ? t("Tour de France") : t("Tour du pays"), t("15 autoroutes différentes"), "routes", 15, "g", '<path d="M12.5 3.5l6.5 4-1 5 1 5-5 2-2 1.5-6-2 1-5.5L4 9.5l4-.5 1-2.5z"/><path d="M12 9.5v5M12 9.5l3 1.2-3 1.3"/>'],
+    [t("Sans-faute"), t("Terminer 1 autoroute"), "full", 1, "s", '<path d="M6 21V4M6 5h11.5l-2.5 3.5 2.5 3.5H6"/>'],
+    [FR ? t("Sudiste") : t("Cap au sud"), FR ? t("5 aires dans le Sud") : t("5 aires dans le sud du pays"), "sud", 5, "s", '<circle cx="12" cy="12" r="3.8"/><path d="M12 3.5v2M12 18.5v2M3.5 12h2M18.5 12h2M6 6l1.4 1.4M16.6 16.6 18 18M18 6l-1.4 1.4M7.4 16.6 6 18"/>'],
+    [FR ? t("Ch'ti") : t("Cap au nord"), FR ? t("5 aires dans le Nord") : t("5 aires dans le nord du pays"), "nord", 5, "s", '<path d="M8.5 20.5V9.5L12 3.5l3.5 6v11M5.5 20.5h13M10.5 20.5v-3.5a1.5 1.5 0 0 1 3 0v3.5"/><circle cx="12" cy="11.5" r="1.3"/>'],
+    [FR ? t("Vent d'Ouest") : t("Cap à l'ouest"), FR ? t("5 aires dans l'Ouest") : t("5 aires dans l'ouest du pays"), "ouest", 5, "s", '<path d="M4 9h9.5a2.5 2.5 0 1 0-2.3-3.5M4 12.5h13a2.5 2.5 0 1 1-2.3 3.5M4 16h6.5a2 2 0 1 1-1.8 2.8"/>'],
+    [FR ? t("Cap à l'Est") : t("Cap à l'est"), FR ? t("5 aires dans l'Est") : t("5 aires dans l'est du pays"), "est", 5, "s", '<path d="M12 3.5l4 5.5h-2.2l3.7 5h-2.7l3.2 4H6l3.2-4H6.5l3.7-5H8zM12 18v3"/>'],
+    [t("Montagnard"), t("5 aires côté Alpes et Jura"), "alpes", 5, "s", '<path d="M3 18.5 9 7l3.5 6.5L15 9.5l6 9zM7.3 10.3l1.7 1.2 1.7-1.2"/>'],
+    [t("Grande traversée"), t("1 aire dans le Nord et 1 dans le Sud"), "traversee", 2, "s", '<path d="M12 3.5v17M8.5 7 12 3.5 15.5 7M8.5 17l3.5 3.5 3.5-3.5M6 12h12"/>'],
+    [t("Route du soleil"), t("1 aire sur l'A6, l'A7 et l'A9"), "soleil", 3, "b", '<path d="M7.5 12a4.5 4.5 0 0 1 9 0M12 3.5V5M4.5 7l1.3 1M19.5 7l-1.3 1M3.5 12h17M9 15l-3 5.5M15 15l3 5.5M12 15.5v1.5M12 19v1.5"/>'],
+    [t("Aller-retour"), t("Les deux côtés d'une même autoroute, au même endroit"), "retour", 1, "b", '<path d="M4 8.5h14.5M15 5l3.5 3.5L15 12M20 15.5H5.5M9 12l-3.5 3.5L9 19"/>'],
+    [t("Marathonien"), t("4 aires le même jour"), "jour", 4, "s", '<circle cx="12" cy="13.5" r="7"/><path d="M10 3.5h4M12 3.5v3M12 13.5l2.8-2.8M17.5 6.5 19 8"/>'],
+    [t("Noctambule"), t("1 aire entre 22 h et 5 h"), "nuit", 1, "b", '<path d="M18.5 14.5A7.5 7.5 0 0 1 9.5 5a7.8 7.8 0 1 0 9 9.5zM16 4.5v3M14.5 6h3"/>'],
+    [t("Fine fourchette"), t("20 enseignes différentes"), "enseignes", 20, "s", '<path d="M8 4v16.5M5.5 4v4a2.5 2.5 0 0 0 5 0V4M16 20.5V4c-2 1-3 3.5-3 6.5 0 1.7 1 2.5 3 2.5"/>'],
+    [t("McDo Master"), t("Toutes les aires avec un McDonald's"), "mcdo", total(isMcdo), "g", '<path d="M6 11h12l-1.5 9.5h-9zM8 11V5.5M10.7 11V3.5M13.3 11V5M16 11V4M6 11c1.5 2.5 10.5 2.5 12 0"/>'],
+    [t("Burger Royal"), t("Toutes les aires avec un Burger King"), "bk", total(isBk), "g", '<path d="M5 13a7 4.5 0 0 1 14 0zM4.5 15.5h15M5.5 18h13a2 2 0 0 1-2 2.5h-9a2 2 0 0 1-2-2.5zM9 6.5 8.5 3l2 1.5L12 2.5l1.5 2 2-1.5-.5 3.5z"/>'],
+    [t("Pizzaiolo"), t("Toutes les aires avec une pizzeria"), "pizza", total(isPizza), "g", '<path d="M4 7.5c5-3 11-3 16 0L12 20.5zM5.5 9.8c4-2.2 9-2.2 13 0"/><circle cx="10" cy="12" r="1"/><circle cx="13.5" cy="13" r="1"/><circle cx="12" cy="16.5" r=".7"/>'],
+    [t("Inspecteur"), t("1 correction vérifiée"), "corr", 1, "s", '<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5M8 10.5l1.8 1.8 3.2-3.5"/>'],
+    [t("Inspecteur en chef"), t("5 corrections vérifiées"), "corr", 5, "g", '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.3 15.3 20 20M10.5 7l1.1 2.3 2.4.3-1.8 1.7.5 2.4-2.2-1.2-2.2 1.2.5-2.4L7 9.6l2.4-.3z"/>'],
+    [t("En route"), t("Rouler sur 1 autoroute"), "autos", 1, "b", '<path d="M8.5 4 5 20M15.5 4 19 20M12 5v2M12 10v2.5M12 16v3M3.5 12h2M18.5 12h2"/>'],
+    [t("Avaleur de bitume"), t("10 autoroutes, tous pays"), "autos", 10, "s", '<path d="M4 15.5v-3l2.2-4.5h9.3l3 4.5 1.5.8v2.2zM4 12.5h14.5"/><circle cx="8" cy="16.5" r="2"/><circle cx="16.5" cy="16.5" r="2"/>'],
+    [t("Roi de l'asphalte"), t("30 autoroutes, tous pays"), "autos", 30, "g", '<path d="M7 8 5.5 3.5l3.6 2L12 3l2.9 2.5 3.6-2L17 8zM9 11 6 20.5M15 11l3 9.5M12 11v2M12 15.5V18"/>'],
+    [t("Passe-frontière"), t("Des autoroutes dans 2 pays"), "pays", 2, "s", '<path d="M5 20.5V9M4 9h2.5M6.5 8 20 5.5v3L6.5 11zM10.5 7.3v3M15 6.4v3M3.5 20.5h17"/>'],
+    [t("Européen"), t("Des autoroutes dans 5 pays"), "pays", 5, "g", '<circle cx="12" cy="12" r="8.5"/><path d="M12 6.2v1.6M12 16.2v1.6M6.2 12h1.6M16.2 12h1.6M7.9 7.9 9 9M15 15l1.1 1.1M16.1 7.9 15 9M9 15l-1.1 1.1"/>'],
+    [t("Cent bornes"), t("100 autoroutes, tous pays"), "autos", 100, "g", '<path d="M7 20.5V9a5 5 0 0 1 10 0v11.5zM4.5 20.5h15M7 11h10"/><text x="12" y="18" text-anchor="middle" style="font-size:5px">100</text>'],
+    [t("Grand voyageur"), t("Des autoroutes dans 8 pays"), "pays", 8, "g", '<path d="M4.5 8.5h15v11h-15zM9 8.5v-3a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 5.5v3M8 8.5v11M16 8.5v11"/>'],
+    [t("Longue journée"), t("5 autoroutes le même jour"), "jourAuto", 5, "s", '<circle cx="12" cy="10" r="4"/><path d="M12 2.5v1.5M4.5 10H6M18 10h1.5M6.7 4.7l1 1M17.3 4.7l-1 1M3.5 17h17M7 20.5h10"/>']
   ];
+  // On retire les badges impossibles dans ce pays (pas assez d'aires, enseigne presque absente).
+  var ROAD = { autos: 1, pays: 1, jourAuto: 1 };
+  BADGES = BADGES.filter(function (b) {
+    if (EU || ROAD[b[2]]) return EU && ROAD[b[2]] && b[3] <= (b[2] === "pays" ? Object.keys(AUTO).length : ALL);
+    var k = b[2], brand = { mcdo: isMcdo, bk: isBk, pizza: isPizza }[k];
+    if (brand) return FR || total(brand) >= 3;
+    if (k === "n") return b[3] <= AIRES.length && (b[3] < AIRES.length || b[0] === t("Légende"));
+    if (k === "routes") return b[3] <= Object.keys(AUTO[CFG.cc]).length;
+    if (ZONES[k]) return total(ZONES[k]) >= b[3];
+    if (k === "soleil" || k === "alpes") return FR;
+    if (k === "enseignes") {
+      var seen = {};
+      AIRES.forEach(function (a) { a.restos.forEach(function (r) { if (CFG.generic.indexOf(r) < 0) seen[r] = 1; }); });
+      return Object.keys(seen).length >= 30;
+    }
+    return true;
+  });
 
-  function renderMap() {
-    var k = 0.69, x = function (a) { return ((a.lng + 5) * k * 40).toFixed(1); }, y = function (a) { return ((51.3 - a.lat) * 40).toFixed(1); };
+/*AIRES*/  function renderMap() {
+    var lat = AIRES.map(function (a) { return a.lat; }), lng = AIRES.map(function (a) { return a.lng; });
+    var top = Math.max.apply(0, lat), low = Math.min.apply(0, lat), left = Math.min.apply(0, lng), k = Math.cos((top + low) / 2 * Math.PI / 180);
+    var wide = (Math.max.apply(0, lng) - left) * k, z = Math.min(361 / wide, 420 / (top - low)), pad = 12 + (361 - wide * z) / 2;
+    var x = function (a) { return ((a.lng - left) * k * z + pad).toFixed(1); }, y = function (a) { return ((top - a.lat) * z + 12).toFixed(1); };
     var paths = ROUTES.map(function (r) {
       return '<path d="' + AIRES.filter(function (a) { return a.route === r; }).map(function (a, i) {
         return (i ? "L" : "M") + x(a) + " " + y(a);
@@ -262,11 +465,96 @@ gardez votre code de sauvegarde (dans vos notes, par exemple). Ne le partagez pa
       var on = has(a);
       return '<circle cx="' + x(a) + '" cy="' + y(a) + '" r="' + (on ? 6 : 3) + '" class="' + (on ? "on" : "") + (a.id === justAdded ? " new" : "") + '"/>';
     }).join("");
-    $("jMap").setAttribute("viewBox", "0 0 385 365");
+    $("jMap").setAttribute("viewBox", "0 0 385 " + Math.ceil((top - low) * z + 24));
     $("jMap").innerHTML = paths + dots;
   }
+/*fin AIRES*/
+/*EUROPE*/
+  // Carte : tracé simplifié de toutes les autoroutes, chargé une fois. Coordonnées en différences successives.
+  var geo = null, lines = [], picked = null;
+  var px = function (o) { return (o + 12) * 9; }, py = function (a) { return 660 - Math.log(Math.tan(Math.PI / 4 + a * Math.PI / 360)) * 515.7; };
+  function points(l, div) {
+    var a = 0, o = 0, out = [];
+    for (var i = 0; i < l.length; i += 2) { a += l[i]; o += l[i + 1]; out.push([px(o / div), py(a / div)]); }
+    return out;
+  }
+  function path(pts) { return "M" + pts.map(function (p) { return p[0].toFixed(2) + " " + p[1].toFixed(2); }).join("L"); }
+  function loadMap() {
+    fetch("/jeu/europe.json").then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
+      geo = Object.keys(d.land).map(function (c) {
+        return '<path class="land' + (AUTO[c] ? " in" : "") + '" d="' + d.land[c].map(function (l) { return path(points(l, 100)) + "Z"; }).join("") + '"/>';
+      }).join("");
+      Object.keys(d.roads).forEach(function (c) {
+        Object.keys(d.roads[c]).forEach(function (r) {
+          if (known(c + "/" + r)) lines.push({ k: c + "/" + r, p: d.roads[c][r].map(function (l) { return points(l, 1000); }) });
+        });
+      });
+      renderMap();
+    }).catch(function () { $("jMapMsg").textContent = t("Carte indisponible pour le moment."); });
+  }
+  function renderMap() {
+    if (!geo) return;
+    var got = autos(), won = "", rest = "", pick = "", c = $("jZoom").value, xs = [], ys = [];
+    lines.forEach(function (l) {
+      var d = l.p.map(path).join("");
+      if (l.k === picked) pick = d;
+      if (got.indexOf(l.k) >= 0) won += d; else rest += d;
+      if (!c || l.k.slice(0, 2) === c) l.p.forEach(function (q) { q.forEach(function (v) { xs.push(v[0]); ys.push(v[1]); }); });
+    });
+    var lo = function (v) { return v.reduce(function (a, b) { return Math.min(a, b); }); }, hi = function (v) { return v.reduce(function (a, b) { return Math.max(a, b); }); };
+    var x = lo(xs), y = lo(ys), w = hi(xs) - x, h = hi(ys) - y, m = Math.max(w, h) * .04 + 1;
+    $("jMap").setAttribute("viewBox", [x - m, y - m, w + 2 * m, h + 2 * m].map(function (v) { return v.toFixed(2); }).join(" "));
+    $("jMap").innerHTML = geo + '<path class="road" d="' + rest + '"/><path class="road on" d="' + won + '"/>' + (pick ? '<path class="road pick" d="' + pick + '"/>' : "");
+  }
+  // Le doigt est plus large qu'un trait : on prend l'autoroute la plus proche.
+  $("jMap").addEventListener("click", function (e) {
+    if (!geo) return;
+    var f = this.getScreenCTM(), x = (e.clientX - f.e) / f.a, y = (e.clientY - f.f) / f.d, best = 22 / f.a, key = null;
+    lines.forEach(function (l) {
+      l.p.forEach(function (q) {
+        for (var i = 1; i < q.length; i++) {
+          var ax = q[i - 1][0] - x, ay = q[i - 1][1] - y, dx = q[i][0] - q[i - 1][0], dy = q[i][1] - q[i - 1][1], n = dx * dx + dy * dy;
+          var u = n ? Math.max(0, Math.min(1, -(ax * dx + ay * dy) / n)) : 0, m = Math.hypot(ax + u * dx, ay + u * dy);
+          if (m < best) { best = m; key = l.k; }
+        }
+      });
+    });
+    picked = key;
+    $("jMapMsg").textContent = key ? refOf(key) + " · " + CFG.noms[key.slice(0, 2)] + " · " + (autos().indexOf(key) >= 0 ? t("gagnée ✓") : t("pas encore gagnée")) : t("Touchez une autoroute pour voir son nom.");
+    renderMap();
+  });
+  Object.keys(AUTO).forEach(function (c) { var o = el("option", "", CFG.noms[c]); o.value = c; $("jZoom").appendChild(o); });
+  $("jZoom").addEventListener("change", function () { picked = null; renderMap(); });
+/*fin EUROPE*/
 
-  function renderRoutes() {
+  // Page du site où l'aire est décrite : la sienne en France, celle de son autoroute ailleurs.
+  function pageOf(a) { return CFG.aire + (CFG.cc === "fr" && CFG.lang === "fr" ? a.id : autoOf(a.id).slice(3)) + "/"; }
+/*EUROPE*/
+  // La collection : un volet par pays, les autoroutes gagnées en doré.
+  function renderDone() {
+    var box = $("jDone"), mine = autos(), open = {};
+    box.querySelectorAll("details[open]").forEach(function (d) { open[d.dataset.r] = true; });
+    box.textContent = "";
+    Object.keys(AUTO).map(function (c) {
+      var l = Object.keys(AUTO[c]);
+      return { c: c, l: l, n: l.filter(function (r) { return mine.indexOf(c + "/" + r) >= 0; }).length };
+    }).sort(function (a, b) { return (b.n > 0) - (a.n > 0); }).forEach(function (o) {
+      var d = el("details", "j-route j-land" + (o.n === o.l.length ? " full" : "")), s = el("summary"), bar = el("div", "j-bar"), fill = el("i"), chips = el("div", "j-done");
+      d.dataset.r = o.c;
+      d.open = !!open[o.c];
+      s.appendChild(el("b", "", CFG.noms[o.c]));
+      fill.style.width = (100 * o.n / o.l.length) + "%";
+      bar.appendChild(fill); s.appendChild(bar);
+      s.appendChild(el("span", "", o.n + " / " + o.l.length));
+      d.appendChild(s);
+      o.l.forEach(function (r) { chips.appendChild(el("span", mine.indexOf(o.c + "/" + r) >= 0 ? "on" : "", AUTO[o.c][r])); });
+      d.appendChild(chips);
+      box.appendChild(d);
+    });
+  }
+/*fin EUROPE*/
+
+/*AIRES*/  function renderRoutes() {
     var box = $("jRoutes"), open = {};
     box.querySelectorAll("details[open]").forEach(function (d) { open[d.dataset.r] = true; });
     var restOpen = !!box.querySelector(".j-rest[open]");
@@ -291,12 +579,12 @@ gardez votre code de sauvegarde (dans vos notes, par exemple). Ne le partagez pa
       d.appendChild(s);
       o.list.forEach(function (a) {
         var row = el("div", "j-aire" + (has(a) ? " on" : "")), link = el("a", "", a.name);
-        link.href = "../aires/" + a.id + "/";
+        link.href = pageOf(a);
         row.appendChild(link);
         if (has(a)) {
-          var b = el("button", "", "Corriger");
+          var b = el("button", "", t("Corriger"));
           b.type = "button";
-          b.setAttribute("aria-label", "Corriger les restaurants : " + a.name);
+          b.setAttribute("aria-label", t("Corriger les restaurants") + " : " + a.name);
           b.addEventListener("click", function () { correct(a); });
           row.appendChild(b);
         }
@@ -304,33 +592,193 @@ gardez votre code de sauvegarde (dans vos notes, par exemple). Ne le partagez pa
       });
       if (o.n) box.appendChild(d); else { rest.appendChild(d); nRest++; }
     });
-    rs.appendChild(el("b", "", "Voir les " + nRest + " autoroutes à découvrir"));
+    rs.appendChild(el("b", "", t("Voir les {n} autoroutes à découvrir", { n: nRest })));
     if (nRest) box.appendChild(rest);
   }
-
+/*fin AIRES*/
   function render() {
     var s = stats();
     $("jPts").textContent = s.pts;
-    $("jN").textContent = s.n;
-    $("jTotal").textContent = AIRES.length;
-    $("jBar").style.width = (100 * s.n / AIRES.length) + "%";
+    $("jN").textContent = EU ? s.autos : s.n;
+    $("jTotal").textContent = EU ? ALL : AIRES.length;
+    $("jBar").style.width = 100 * (EU ? s.autos / ALL : s.n / AIRES.length) + "%";
     $("jBadges").textContent = "";
+    var won = 0;
     BADGES.forEach(function (b) {
-      var on = s[b[2]] >= b[3], c = el("div", "j-badge" + (on ? " on" : ""));
+      var on = s[b[2]] >= b[3], c = el("button", "j-badge" + (on ? " on" : ""));
+      if (on) won++;
+      c.type = "button";
+      c.innerHTML = medal(b, on);
       c.appendChild(el("b", "", b[0]));
-      c.appendChild(document.createTextNode(b[1] + (on ? " ✓" : b[3] > 1 && s[b[2]] ? " (" + s[b[2]] + "\u00a0/\u00a0" + b[3] + ")" : "")));
+      c.appendChild(document.createTextNode(on ? t("Gagné") : Math.min(s[b[2]], b[3]) + "\u00a0/\u00a0" + b[3]));
+      c.addEventListener("click", function () { reward([badgeStep(b, on, s)]); });
       $("jBadges").appendChild(c);
     });
-    $("jCorrBox").hidden = !state.corr.length;
+    $("jBadgeN").textContent = t("{n} sur {t} gagnés.", { n: won, t: BADGES.length });
+/*AIRES*/    $("jCorrBox").hidden = !state.corr.length;
     $("jCorr").textContent = "";
     state.corr.forEach(function (c) {
       var a = byId[c.aire];
-      $("jCorr").appendChild(el("p", "", (a ? a.name : "Aire") + " · " + (approved[c.code] ? "vérifiée, +" + PTS_CORR + " points ✓" : "en cours de vérification")));
+      $("jCorr").appendChild(el("p", "", (a ? a.name : c.aire) + " · " + (approved[c.code] ? t("vérifiée, +{n} points ✓", { n: PTS_CORR }) : t("en cours de vérification"))));
     });
+/*fin AIRES*/
     renderMap();
+/*AIRES*/
     renderRoutes();
+/*fin AIRES*/
+/*EUROPE*/
+    renderDone();
+/*fin EUROPE*/
     return s;
   }
+
+  // ---------- Récompenses ----------
+  var TIERS = { b: t("Badge de bronze"), s: t("Badge d'argent"), g: t("Badge d'or") };
+  function medal(b, on) {
+    var edge = "";
+    for (var i = 0; i < 40; i++) edge += '<path d="M50 3v5" transform="rotate(' + i * 9 + ' 50 50)"/>';
+    var t = on ? b[4] : "0";
+    return '<svg class="medal t-' + t + '" viewBox="0 0 100 100" aria-hidden="true">'
+      + '<circle cx="50" cy="50" r="48" fill="url(#mB' + t + ')"/><g stroke="var(--m3)" stroke-width="1.6" opacity=".7">' + edge + "</g>"
+      + '<circle cx="50" cy="50" r="42" fill="url(#mA' + t + ')"/><circle cx="50" cy="50" r="36" fill="url(#mB' + t + ')"/>'
+      + '<circle cx="50" cy="50" r="34" fill="url(#mIn)"/><circle cx="50" cy="50" r="31" fill="none" stroke="var(--m2)" stroke-width=".7" stroke-dasharray="1.2 2.05" opacity=".9"/>'
+      + '<g class="ic" transform="translate(27.2 27.2) scale(1.9)">' + b[5] + "</g>"
+      + (on ? '<g clip-path="url(#mClip)"><rect class="shine" x="-40" y="-10" width="26" height="120" fill="url(#mShine)" transform="skewX(-18)"/></g>' : "") + "</svg>";
+  }
+  function stamp(a, when) {
+    var d = new Date(when).toLocaleDateString(CFG.loc, { day: "2-digit", month: "2-digit", year: "numeric" });
+    return '<svg class="stamp" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="stT" d="M27 100a73 73 0 0 1 146 0"/><path id="stB" d="M20 100a80 80 0 0 0 160 0"/></defs>'
+      + '<circle class="hit" cx="100" cy="100" r="94" stroke-width="3"/><g class="ink">'
+      + '<circle cx="100" cy="100" r="94" stroke-width="4"/><circle cx="100" cy="100" r="88" stroke-width="1.2"/><circle cx="100" cy="100" r="62" stroke-width="1.2"/>'
+      + '<text font-size="14" font-weight="700" letter-spacing="3"><textPath href="#stT" startOffset="50%">' + t("AIRE VALIDÉE") + '</textPath></text>'
+      + '<text font-size="10.5" font-weight="600" letter-spacing="2"><textPath href="#stB" startOffset="50%">REST\'AUTOROUTE</textPath></text>'
+      + '<text x="100" y="' + (a.route.length > 3 ? 110 : 113) + '" font-size="' + (a.route.length > 3 ? 38 : 48) + '" font-weight="800">' + a.route + "</text>"
+      + '<line x1="58" y1="124" x2="142" y2="124" stroke-width="1.2"/><text x="100" y="140" font-size="12" font-weight="600" letter-spacing="1">' + d + "</text></g></svg>";
+  }
+  function sign(route, n) {
+    var per = Math.min(n, 10), lamps = "";
+    for (var i = 0; i < n; i++) {
+      var row = Math.floor(i / per), inRow = Math.min(per, n - row * per);
+      lamps += '<circle class="lamp" style="--n:' + i + '" cx="' + (100 + (i % per - (inRow - 1) / 2) * 15) + '" cy="' + (146 + row * 14) + '" r="4.5"/>';
+    }
+    return '<svg class="sign" viewBox="0 0 200 ' + (n ? 200 : 140) + '" aria-hidden="true"><path d="M55 -500v544M145 -500v544" stroke="#4b4e55" stroke-width="5"/>'
+      + '<rect x="12" y="40" width="176" height="90" rx="14" fill="currentColor"/><rect x="18" y="46" width="164" height="78" rx="9" fill="none" stroke="#17130a" stroke-width="2.5"/>'
+      + '<text x="100" y="105" text-anchor="middle" font-size="' + (route.length > 3 ? 50 : 58) + '" font-weight="800" fill="#17130a" style="font-family:var(--font-body)">' + route + "</text>" + lamps + "</svg>";
+  }
+  function badgeStep(b, on, s) {
+    var n = Math.min(s[b[2]], b[3]);
+    return {
+      art: medal(b, on), tier: on ? b[4] : "0", rays: on, confetti: on, kick: on ? TIERS[b[4]] : t("Badge à gagner"), title: b[0], text: b[1],
+      bar: on ? null : { label: n + " / " + b[3], from: 0, to: n / b[3] },
+      share: on ? t(EU ? "J'ai gagné le badge « {b} » en collectionnant les autoroutes d'Europe !" : "J'ai gagné le badge « {b} » au jeu des aires d'autoroute !", { b: b[0] }) : null
+    };
+  }
+  // Le badge le plus proche d'être gagné, pour donner envie du prochain arrêt.
+  function nextGoal(before, after) {
+    var best = null;
+    BADGES.forEach(function (b) {
+      var left = b[3] - after[b[2]];
+      if (left > 0 && after[b[2]] > before[b[2]] && (!best || left < best[3] - after[best[2]])) best = b;
+    });
+    return best && { label: t("Prochain badge : {b}", { b: best[0] }) + ", " + after[best[2]] + " / " + best[3], from: before[best[2]] / best[3], to: after[best[2]] / best[3] };
+  }
+  function newBadges(before, after) {
+    return BADGES.filter(function (b) { return before[b[2]] < b[3] && after[b[2]] >= b[3]; }).map(function (b) { return badgeStep(b, true, after); });
+  }
+  var calm = matchMedia("(prefers-reduced-motion: reduce)");
+  function confetti(box, tier) {
+    if (calm.matches || !box.animate) return;
+    var tones = { b: ["#f0c39c", "#b87a4b"], s: ["#f4f6f8", "#aab2bc"], g: ["#fbe6ae", "#d8b25a"] }[tier].concat("#f2f2f0");
+    for (var i = 0; i < 46; i++) {
+      var p = el("i"), w = 5 + Math.random() * 6, a = Math.random() * Math.PI * 2, v = 90 + Math.random() * 170;
+      p.style.cssText = "width:" + w + "px;height:" + (i % 3 ? w * .5 : w) + "px;border-radius:" + (i % 3 ? 1 : 50) + "px;opacity:0;background:" + tones[i % 3];
+      box.appendChild(p);
+      var x = Math.cos(a) * v, y = Math.sin(a) * v - 60, turn = Math.random() * 900 - 450;
+      p.animate([
+        { transform: "translate(0,0) rotate(0deg)", opacity: 1 },
+        { transform: "translate(" + x + "px," + y + "px) rotate(" + turn / 2 + "deg)", opacity: 1, offset: .35, easing: "ease-in" },
+        { transform: "translate(" + x * 1.25 + "px," + (y + 380) + "px) rotate(" + turn + "deg)", opacity: 0 }
+      ], { duration: 1700 + Math.random() * 900, delay: 380, easing: "cubic-bezier(.1,.8,.3,1)" });
+    }
+  }
+  function countUp(node, to) {
+    var out = function (v) { node.firstChild.data = "+" + v; };
+    if (calm.matches) { out(to); return; }
+    var t0 = performance.now() + 700;
+    (function tick(t) {
+      var k = Math.min(1, Math.max(0, (t - t0) / 700));
+      out(Math.round(to * (1 - Math.pow(1 - k, 3))));
+      if (k < 1 && node.isConnected) requestAnimationFrame(tick);
+    })(performance.now());
+  }
+  function share(text, button) {
+    var url = location.origin + CFG.url;
+    if (navigator.share) { navigator.share({ title: EU ? t("Autoroutes d'Europe") : t("Le jeu des aires d'autoroute"), text: text, url: url }).catch(function () {}); return; }
+    var done = function () { button.textContent = t("Texte copié ✓"); };
+    if (navigator.clipboard) navigator.clipboard.writeText(text + " " + url).then(done, function () { window.prompt(t("Copiez ce texte :"), text + " " + url); });
+    else window.prompt(t("Copiez ce texte :"), text + " " + url);
+  }
+  var box = $("jReward"), steps = [], at = 0, shownAt = 0;
+  function reward(list) {
+    if (!list.length) return;
+    if (box.open) { steps = steps.concat(list); return; }
+    if (!box.showModal) return; // vieux navigateur : le résumé sous le bouton suffit
+    steps = list; at = 0;
+    box.showModal();
+    document.documentElement.style.overflow = "hidden";
+    show();
+  }
+  function show() {
+    var s = steps[at], wrap = el("div", "rw-in"), n = 0, pts = null;
+    var rise = function (node) { node.classList.add("rise"); node.style.setProperty("--n", n++); return node; };
+    shownAt = performance.now();
+    var dots = el("div", "rw-dots");
+    if (steps.length > 1) steps.forEach(function (_, i) { dots.appendChild(el("i", i <= at ? "on" : "")); });
+    wrap.appendChild(dots);
+    var body = el("div", "rw-body"), art = el("div", "rw-art t-" + (s.tier || "g") + (s.shake ? " shake" : ""));
+    if (s.flat) art.style.aspectRatio = "200 / 140";
+    art.innerHTML = (s.rays ? '<div class="rw-rays"></div>' : "") + s.art;
+    body.appendChild(art);
+    body.appendChild(rise(el("p", "rw-kick", s.kick)));
+    var title = rise(el("h2", "rw-title", s.title));
+    title.id = "rwTitle";
+    body.appendChild(title);
+    if (s.text) body.appendChild(rise(el("p", "rw-text", s.text)));
+    if (s.points) {
+      pts = rise(el("p", "rw-pts", "+" + s.points));
+      pts.appendChild(el("small", "", " " + t("points")));
+      body.appendChild(pts);
+    }
+    if (s.bar) {
+      var next = rise(el("div", "rw-next", s.bar.label)), bar = el("div", "j-bar"), fill = el("i");
+      fill.style.width = 100 * s.bar.from + "%";
+      bar.appendChild(fill); next.appendChild(bar); body.appendChild(next);
+      requestAnimationFrame(function () { requestAnimationFrame(function () { fill.style.width = 100 * s.bar.to + "%"; }); });
+    }
+    wrap.appendChild(body);
+    var act = el("div", "rw-act");
+    if (s.share) {
+      var sh = btn(t("Partager"), "", function () { share(s.share, sh); });
+      sh.classList.add("center");
+      act.appendChild(sh);
+    }
+    var ok = el("button", "j-main", at < steps.length - 1 ? t("Suivant") : t("Continuer"));
+    ok.type = "button";
+    ok.addEventListener("click", function () {
+      if (performance.now() - shownAt < 450) return; // un double appui ne doit pas sauter la récompense
+      if (++at < steps.length) show(); else box.close();
+    });
+    act.appendChild(ok);
+    wrap.appendChild(act);
+    box.textContent = "";
+    box.appendChild(wrap);
+    // Une fois la fenêtre en place seulement : ces animations ont besoin d'éléments affichés.
+    if (pts) countUp(pts, s.points);
+    if (s.confetti) { var c = el("div", "rw-conf"); box.appendChild(c); confetti(c, s.tier || "g"); }
+    ok.focus({ preventScroll: true });
+    if (navigator.vibrate && s.buzz) navigator.vibrate(s.buzz);
+  }
+  box.addEventListener("close", function () { steps = []; box.textContent = ""; document.documentElement.style.overflow = ""; });
 
   function panel(title, text) {
     var p = el("div", "j-panel");
@@ -341,15 +789,15 @@ gardez votre code de sauvegarde (dans vos notes, par exemple). Ne le partagez pa
     return p;
   }
 
-  function correct(a) {
+/*AIRES*/  function correct(a) {
     var code = "", abc = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", rnd = crypto.getRandomValues(new Uint8Array(8));
     rnd.forEach(function (v) { code += abc[v % abc.length]; });
     raAskText({
-      title: "Corriger les restaurants",
-      sub: a.name + " · affichés : " + (a.restos.join(", ") || "aucun"),
-      placeholder: "ex : le Paul a fermé, il y a maintenant un Burger King",
+      title: t("Corriger les restaurants"),
+      sub: a.name + " · " + t("affichés : {r}", { r: a.restos.join(", ") || "-" }),
+      placeholder: t("ex : le Paul a fermé, il y a maintenant un Burger King"),
       required: true,
-      payload: { type: "Jeu : correction", _subject: "Jeu Rest'Autoroute, correction " + code + " : " + a.name, code: code, aire: a.name, autoroute: a.route, page: location.origin + "/aires/" + a.id + "/" },
+      payload: { type: "Jeu : correction", pays: CFG.cc, _subject: "Jeu Rest'Autoroute, correction " + code + " : " + a.name, code: code, aire: a.name, autoroute: a.route, page: new URL(pageOf(a), location.href).href },
       onSent: function () { state.corr.push({ code: code, aire: a.id }); save(); render(); sync(); }
     });
   }
@@ -361,9 +809,9 @@ gardez votre code de sauvegarde (dans vos notes, par exemple). Ne le partagez pa
     })[0];
     var p;
     if (old) {
-      p = panel("Déjà validée", a.name + " est déjà dans votre collection.");
+      p = panel(t("Déjà validée"), t("{a} est déjà dans votre collection.", { a: a.name }));
     } else if (twin) {
-      panel("Une seule aire par arrêt", "Vous venez de valider " + twin.name + ". Celle d'en face, ce sera au retour !");
+      panel(t("Une seule aire par arrêt"), t("Vous venez de valider {a}. Celle d'en face, ce sera au retour !", { a: twin.name }));
       return;
     } else {
       state.aires[a.id] = now;
@@ -372,23 +820,154 @@ gardez votre code de sauvegarde (dans vos notes, par exemple). Ne le partagez pa
       var after = render();
       justAdded = null;
       sync();
-      if (navigator.vibrate) navigator.vibrate(60);
       if (window.gtag) gtag("event", "jeu_validation");
-      p = panel("Aire validée !", a.name + " (" + a.route + ") · +" + (after.pts - before.pts) + " points");
-      if (after.full > before.full) p.appendChild(el("p", "", "Autoroute " + a.route + " terminée : points doublés !"));
-      BADGES.forEach(function (b) {
-        if (before[b[2]] < b[3] && after[b[2]] >= b[3]) p.appendChild(el("p", "", "Nouveau badge : " + b[0]));
-      });
-      if (!storageOk) p.appendChild(el("p", "", "Attention : votre navigateur bloque l'enregistrement (navigation privée ?). La progression sera perdue en fermant la page."));
+      p = panel(t("Aire validée !"), a.name + " (" + a.route + ") · +" + (after.pts - before.pts) + " " + t("points"));
+      var list = [{ art: stamp(a, now), shake: true, kick: after.n > 1 ? t("Votre {n}e aire", { n: after.n }) : t("Votre première aire"), title: a.name, points: PTS_AIRE, buzz: [0, 0, 620, 70], bar: nextGoal(before, after) }];
+      if (after.autos > before.autos) list.push(roadStep(autoOf(a.id)));
+      if (after.full > before.full) {
+        var size = AIRES.filter(function (o) { return o.route === a.route; }).length;
+        list.push({
+          art: sign(a.route, size), confetti: true, kick: t("Autoroute terminée"), title: size > 1 ? t("Les {n} aires de l'{r}", { n: size, r: a.route }) : t("L'{r} est complète", { r: a.route }), text: t("Points doublés sur les aires de cette autoroute."),
+          points: size * PTS_AIRE, buzz: [60, 60, 60, 60, 160], share: t("J'ai terminé l'{r} au jeu des aires d'autoroute !", { r: a.route })
+        });
+      }
+      var fresh = newBadges(before, after);
+      fresh.forEach(function (f) { f.buzz = [40, 60, 120]; p.appendChild(el("p", "", t("Nouveau badge : {b}", { b: f.title }))); });
+      reward(list.concat(fresh));
+      if (!storageOk) p.appendChild(el("p", "", t("Attention : votre navigateur bloque l'enregistrement (navigation privée ?). La progression sera perdue en fermant la page.")));
     }
-    p.appendChild(el("p", "", "Restaurants affichés : " + (a.restos.join(", ") || "aucun") + "."));
-    p.appendChild(btn("Un restaurant est faux ou manque ?", "+" + PTS_CORR + " points après vérification", function () { correct(a); }));
-    if (!old) p.appendChild(btn("Ce n'est pas la bonne aire", "Annuler cette validation", function () {
+    p.appendChild(el("p", "", t("Restaurants affichés : {r}", { r: a.restos.join(", ") || "-" })));
+    p.appendChild(btn(t("Un restaurant est faux ou manque ?"), t("+{n} points après vérification", { n: PTS_CORR }), function () { correct(a); }));
+    if (!old) p.appendChild(btn(t("Ce n'est pas la bonne aire"), t("Annuler cette validation"), function () {
       delete state.aires[a.id]; save(); render(); sync(); $("jOut").textContent = "";
     }));
   }
 
-  function getPos() {
+  function far(d) {
+    if (CFG.cc === "uk") d /= 1.609;
+    return (d < 10 ? d.toLocaleString(CFG.loc, { maximumFractionDigits: 1 }) : Math.round(d)) + (CFG.cc === "uk" ? " miles" : " " + t("km"));
+  }
+/*fin AIRES*/
+  function roadStep(k) {
+    return { art: sign(refOf(k), 0), flat: true, confetti: true, kick: t("Nouvelle autoroute"), title: refOf(k), text: CFG.noms[k.slice(0, 2)], points: PTS_AUTO, buzz: [60, 60, 160],
+      share: t("J'ai roulé sur l'{r} : je collectionne les autoroutes d'Europe !", { r: refOf(k) }) };
+  }
+/*EUROPE*/
+  // ---------- Trajet : autoroutes empruntées ----------
+  // Le tracé des autoroutes est chargé par carrés d'un degré, seulement là où on se trouve ; la comparaison se fait sur le téléphone.
+  var ROLL_MIN = 14, ROLL_MAX = 75, ROLL_DIST = 1000, tiles = {}, trip = null;
+  function tile(lat, lng) {
+    var id = Math.floor(lat) + "_" + Math.floor(lng);
+    if (!tiles[id]) {
+      tiles[id] = fetch("/jeu/routes/" + id + ".json").then(function (r) {
+        if (r.status === 404) return {}; // pas d'autoroute dans ce carré
+        if (!r.ok) throw 0;
+        return r.json();
+      }).catch(function (e) { delete tiles[id]; throw e; });
+    }
+    return tiles[id];
+  }
+  // Autoroutes à moins de max mètres, dans le sens où on roule (écarte les ponts et les routes qui croisent).
+  function roadsAt(data, lat, lng, dirX, dirY, max) {
+    var kx = Math.cos(lat * Math.PI / 180) * 11.132, ky = 11.054, out = [], len = Math.hypot(dirX, dirY);
+    Object.keys(data).forEach(function (k) {
+      var best = max + 1;
+      data[k].forEach(function (l) {
+        var a = l[0], o = l[1], ax = (o - lng * 1e4) * kx, ay = (a - lat * 1e4) * ky;
+        for (var i = 2; i < l.length; i += 2) {
+          var dx = l[i + 1] * kx, dy = l[i] * ky, n = Math.hypot(dx, dy);
+          if (n && (dx * dirX + dy * dirY) / (n * len) > .88) {
+            var u = Math.max(0, Math.min(1, -(ax * dx + ay * dy) / (n * n)));
+            best = Math.min(best, Math.hypot(ax + u * dx, ay + u * dy));
+          }
+          ax += dx; ay += dy;
+        }
+      });
+      if (best <= max) out.push(k);
+    });
+    return out;
+  }
+  function tripSay(ref, msg) { $("jTripRef").textContent = ref; $("jTripMsg").textContent = msg; }
+  function onMove(p) {
+    var c = p.coords, last = trip && trip.last, T = trip;
+    if (!T || c.accuracy > 80) return;
+    var now = { lat: c.latitude, lng: c.longitude, at: p.timestamp };
+    if (!last || now.at - last.at > 60000) { T.last = now; return; }
+    var m = km(last, now.lat, now.lng) * 1000, sec = (now.at - last.at) / 1000;
+    if (sec < 2 || m < 40 && sec < 15) return; // trop court pour connaître la direction
+    T.last = now;
+    if (m / sec > ROLL_MAX) { T.on = {}; return; } // saut du GPS
+    if (m / sec < ROLL_MIN) { T.on = {}; tripSay("", t("Trajet en cours. J'attends que vous soyez sur l'autoroute.")); return; }
+    var x = (now.lng - last.lng) * Math.cos(now.lat * Math.PI / 180), y = now.lat - last.lat;
+    tile(now.lat, now.lng).then(function (data) {
+      if (trip !== T) return;
+      var here = roadsAt(data, now.lat, now.lng, x, y, 45 + Math.min(c.accuracy, 50) / 2), on = {};
+      // une même autoroute doit être suivie sur un kilomètre d'affilée
+      here.forEach(function (k) { on[k] = (T.on[k] || 0) + m; });
+      T.on = on;
+      var sure = here.filter(function (k) { return on[k] >= ROLL_DIST && known(k); });
+      if (!sure.length) { tripSay("", here.length ? t("Autoroute en vue, encore un instant…") : t("Trajet en cours. J'attends que vous soyez sur l'autoroute.")); return; }
+      var had = autos(), fresh = sure.filter(function (k) { return had.indexOf(k) < 0; });
+      sure.forEach(function (k) { if (!(k in state.routes)) state.routes[k] = Date.now(); });
+      if (fresh.length) {
+        state.trajet = state.trajet.concat(fresh);
+        save(); render(); sync();
+        if (navigator.vibrate) navigator.vibrate([60, 60, 160]);
+        if (window.gtag) gtag("event", "jeu_autoroute");
+      }
+      tripSay(sure.map(refOf).join(" · "), sure.some(function (k) { return state.trajet.indexOf(k) >= 0; }) ? t("Gagnée : +{n} points. Récompense à la fin du trajet.", { n: PTS_AUTO }) : t("Déjà dans votre collection."));
+    }).catch(function () { if (trip === T) tripSay("", t("Pas de réseau : je réessaie.")); });
+  }
+  function awake() {
+    if (trip && navigator.wakeLock && document.visibilityState === "visible") navigator.wakeLock.request("screen").then(function (w) { if (trip) trip.lock = w; else w.release(); }).catch(function () {});
+  }
+  document.addEventListener("visibilitychange", awake);
+  // Les récompenses attendent la fin du trajet, pour ne pas distraire le conducteur.
+  function celebrate() {
+    var keys = state.trajet;
+    if (!keys.length) return false;
+    var after = stats(), kept = state.routes, less = {};
+    Object.keys(kept).forEach(function (k) { if (keys.indexOf(k) < 0) less[k] = kept[k]; });
+    state.routes = less;
+    var before = stats();
+    state.routes = kept; state.trajet = [];
+    save();
+    var fresh = newBadges(before, after);
+    fresh.forEach(function (f) { f.buzz = [40, 60, 120]; });
+    var list = keys.map(roadStep);
+    list[list.length - 1].bar = nextGoal(before, after);
+    reward(list.concat(fresh));
+    return true;
+  }
+  function tripStop(why) {
+    if (!trip) return;
+    navigator.geolocation.clearWatch(trip.id);
+    if (trip.lock) trip.lock.release().catch(function () {});
+    trip = null;
+    $("jTrip").hidden = true;
+    $("jRoll").setAttribute("aria-pressed", "false");
+    $("jRoll").textContent = t("Je prends l'autoroute");
+    if (why) panel(why[0], why[1]);
+    else if (!celebrate()) panel(t("Trajet terminé"), t("Pas de nouvelle autoroute cette fois."));
+  }
+  $("jRoll").addEventListener("click", function () {
+    if (trip) { tripStop(); return; }
+    if (!navigator.geolocation) { panel(t("Position indisponible"), t("Ce navigateur ne permet pas la localisation.")); return; }
+    $("jOut").textContent = "";
+    trip = { on: {}, last: null };
+    trip.id = navigator.geolocation.watchPosition(onMove, function (e) {
+      if (e.code === 1) tripStop([t("Localisation refusée"), t("Autorisez la position pour ce site dans les réglages de votre navigateur, puis réessayez.")]);
+      else tripSay("", t("Le GPS ne répond pas. Réessayez dans un instant."));
+    }, { enableHighAccuracy: true, maximumAge: 0, timeout: 30000 });
+    $("jTrip").hidden = false;
+    $("jRoll").setAttribute("aria-pressed", "true");
+    $("jRoll").textContent = t("Terminer le trajet");
+    tripSay("", t("Trajet en cours. J'attends que vous soyez sur l'autoroute."));
+    awake();
+  });
+
+/*fin EUROPE*/
+/*AIRES*/  function getPos() {
     return new Promise(function (ok, ko) {
       navigator.geolocation.getCurrentPosition(ok, ko, { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 });
     });
@@ -408,40 +987,40 @@ gardez votre code de sauvegarde (dans vos notes, par exemple). Ne le partagez pa
 
   var go = $("jGo");
   go.addEventListener("click", function () {
-    if (!navigator.geolocation) { panel("Position indisponible", "Ce navigateur ne permet pas la localisation."); return; }
+    if (!navigator.geolocation) { panel(t("Position indisponible"), t("Ce navigateur ne permet pas la localisation.")); return; }
     go.disabled = true;
-    go.textContent = "Localisation…";
+    go.textContent = t("Localisation…");
     $("jOut").textContent = "";
     getPosAndSpeed().then(function (g) {
-      if (g.speed > MAX_SPEED) { panel("Vous roulez !", "Garez-vous d'abord sur l'aire, puis validez à l'arrêt."); return; }
-      if (g.c.accuracy > 1000) { panel("Position trop imprécise", "Activez la position exacte (GPS), sortez à l'air libre et réessayez."); return; }
+      if (g.speed > MAX_SPEED) { panel(t("Vous roulez !"), t("Garez-vous d'abord sur l'aire, puis validez à l'arrêt.")); return; }
+      if (g.c.accuracy > 1000) { panel(t("Position trop imprécise"), t("Activez la position exacte (GPS), sortez à l'air libre et réessayez.")); return; }
       var near = AIRES.map(function (a) { return { a: a, d: km(a, g.c.latitude, g.c.longitude) }; }).sort(function (x, y) { return x.d - y.d; });
       var here = near.filter(function (o) { return o.d <= RADIUS_KM; });
       if (!here.length) {
-        panel("Pas encore sur une aire", "La plus proche est " + near[0].a.name + " (" + near[0].a.route + "), à " + (near[0].d < 10 ? near[0].d.toFixed(1).replace(".", ",") : Math.round(near[0].d)) + " km à vol d'oiseau.");
+        panel(t("Pas encore sur une aire"), t("La plus proche est {a}, à {d} à vol d'oiseau.", { a: near[0].a.name + " (" + near[0].a.route + ")", d: far(near[0].d) }));
       } else if (here.length === 1) {
         validate(here[0].a);
       } else {
-        var p = panel("Vous êtes sur laquelle ?", "Le GPS ne distingue pas toujours les deux côtés de l'autoroute.");
+        var p = panel(t("Vous êtes sur laquelle ?"), t("Le GPS ne distingue pas toujours les deux côtés de l'autoroute."));
         here.forEach(function (o) {
-          p.appendChild(btn(o.a.name, o.a.route + (o.a.dir ? " · direction " + o.a.dir : "") + (has(o.a) ? " · déjà validée" : ""), function () { validate(o.a); }));
+          p.appendChild(btn(o.a.name, o.a.route + (o.a.dir ? " · " + o.a.dir : "") + (has(o.a) ? " · " + t("déjà validée") : ""), function () { validate(o.a); }));
         });
       }
     }).catch(function (e) {
-      if (e && e.code === 1) panel("Localisation refusée", "Autorisez la position pour ce site dans les réglages de votre navigateur, puis réessayez.");
-      else panel("Position introuvable", "Le GPS ne répond pas. Réessayez dans un instant.");
+      if (e && e.code === 1) panel(t("Localisation refusée"), t("Autorisez la position pour ce site dans les réglages de votre navigateur, puis réessayez."));
+      else panel(t("Position introuvable"), t("Le GPS ne répond pas. Réessayez dans un instant."));
     }).then(function () {
       go.disabled = false;
-      go.textContent = "J'y suis !";
+      go.textContent = t("J'y suis !");
     });
   });
-
+/*fin AIRES*/
   // Classement : le serveur recalcule le score à partir des aires et des codes de correction.
   var ERR = {
-    pseudo: "Pseudo refusé : 3 à 16 lettres ou chiffres, sans gros mot.",
-    pris: "Ce pseudo est déjà pris.",
-    rythme: "Trop d'aires d'un coup : le classement se mettra à jour dans quelques jours.",
-    trop: "Trop d'essais. Réessayez dans une minute."
+    pseudo: t("Pseudo refusé : 3 à 16 lettres ou chiffres, sans gros mot."),
+    pris: t("Ce pseudo est déjà pris."),
+    rythme: t("Trop d'aires d'un coup : le classement se mettra à jour dans quelques jours."),
+    trop: t("Trop d'essais. Réessayez dans une minute.")
   };
   function post(path, data) {
     // text/plain : évite une requête de vérification supplémentaire.
@@ -450,33 +1029,41 @@ gardez votre code de sauvegarde (dans vos notes, par exemple). Ne le partagez pa
     });
   }
   function sendScore(player) {
-    return post("/score", { cle: player.cle, pseudo: player.pseudo, aires: Object.keys(state.aires), codes: state.corr.map(function (c) { return c.code; }) });
+    var codes = {};
+    state.corr.forEach(function (c) { var p = ccOf(c.aire); (codes[p] = codes[p] || []).push(c.code); });
+    return post("/score", { cle: player.cle, pseudo: player.pseudo, pays: CFG.cc, aires: Object.keys(state.aires), autoroutes: Object.keys(state.routes), codes: codes });
   }
-  function rankMsg(e) { $("jRankMsg").textContent = (e && ERR[e.erreur]) || "Classement indisponible pour le moment. Votre progression est bien gardée."; }
+  function rankMsg(e) { $("jRankMsg").textContent = (e && ERR[e.erreur]) || t("Classement indisponible pour le moment. Votre progression est bien gardée."); }
+  var tab = EU ? "autoroutes" : CFG.cc, mine = null; // tableau de cette page ; mes deux rangs
   function showPlayer(me) {
+    if (me) mine = me;
+    var m = mine && (tab === "autoroutes" ? mine.autoroutes : mine);
     var j = state.joueur;
     $("jJoin").hidden = $("jJoinHint").hidden = !!j;
     $("jJoin").style.display = j ? "none" : "";
     $("jLeave").hidden = !j;
-    if (me) $("jRankMsg").textContent = me.pseudo + " : " + me.rang + (me.rang === 1 ? "er" : "e") + " avec " + me.points + " points";
+    if (j && m) {
+      $("jRankMsg").textContent = !m.points ? t("Pas encore de points dans ce classement.")
+        : t(m.rang === 1 ? "{p} : 1er avec {n} points" : "{p} : {r}e avec {n} points", { p: mine.pseudo, r: m.rang, n: m.points });
+    }
   }
   function loadTop() {
-    return fetch(API + "/top", { cache: "no-store" }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
+    return fetch(API + "/top?tableau=" + tab, { cache: "no-store" }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
       var ol = $("jRank");
       ol.textContent = "";
-      if (!d.top.length) ol.appendChild(el("li", "", "Personne pour l'instant : la première place est à prendre !"));
+      if (!d.top.length) ol.appendChild(el("li", "", t("Personne pour l'instant : la première place est à prendre !")));
       var rank = 0;
       d.top.forEach(function (p, i) {
         if (!i || p.points !== d.top[i - 1].points) rank = i + 1;
         var li = el("li", state.joueur && p.pseudo === state.joueur.pseudo ? "me" : "");
         li.appendChild(el("span", "", rank));
         li.appendChild(el("b", "", p.pseudo));
-        li.appendChild(el("em", "", p.points + " pts · " + p.aires + (p.aires > 1 ? " aires" : " aire")));
+        li.appendChild(el("em", "", p.points + " " + t("pts") + " · " + (tab === "autoroutes" ? t(p.aires > 1 ? "{n} autoroutes" : "{n} autoroute", { n: p.aires }) : t(p.aires > 1 ? "{n} aires" : "{n} aire", { n: p.aires }))));
         if (i >= 10 && !li.className) li.hidden = true;
         ol.appendChild(li);
       });
       if (ol.querySelector("li[hidden]")) {
-        var more = el("button", "j-text", "Voir plus de joueurs");
+        var more = el("button", "j-text", t("Voir plus de joueurs"));
         more.type = "button";
         more.addEventListener("click", function () { ol.querySelectorAll("li").forEach(function (l) { l.hidden = false; }); more.parentNode.remove(); });
         var wrap = el("li"); wrap.appendChild(more); ol.appendChild(wrap);
@@ -506,16 +1093,16 @@ gardez votre code de sauvegarde (dans vos notes, par exemple). Ne le partagez pa
     }).catch(rankMsg).then(function () { b.disabled = false; });
   });
   $("jLeave").addEventListener("click", function () {
-    if (!window.confirm("Effacer votre pseudo et votre score du classement ? Votre progression reste sur ce téléphone.")) return;
+    if (!window.confirm(t("Effacer votre pseudo et votre score du classement ? Votre progression reste sur ce téléphone."))) return;
     post("/quitter", { cle: state.joueur.cle }).then(function () {
-      delete state.joueur;
+      delete state.joueur; mine = null;
       save(); showPlayer();
-      $("jRankMsg").textContent = "Votre pseudo a été effacé du classement.";
+      $("jRankMsg").textContent = t("Votre pseudo a été effacé du classement.");
       return loadTop();
     }).catch(rankMsg);
   });
 
-  // Corriger n'importe quelle aire, même sans l'avoir validée.
+/*AIRES*/  // Corriger n'importe quelle aire, même sans l'avoir validée.
   ROUTES.forEach(function (r) {
     var g = el("optgroup");
     g.label = r;
@@ -526,38 +1113,40 @@ gardez votre code de sauvegarde (dans vos notes, par exemple). Ne le partagez pa
     var a = byId[$("jPick").value];
     if (a) correct(a); else $("jPick").focus();
   });
+/*fin AIRES*/
   $("jIdea").addEventListener("click", function () {
     raAskText({
-      title: "Votre avis sur le jeu",
-      sub: "N'indiquez pas de données personnelles.",
-      placeholder: "ex : ajoutez un badge pour les aires de Bretagne",
+      title: t("Votre avis sur le jeu"),
+      sub: t("N'indiquez pas de données personnelles."),
+      placeholder: EU ? "" : t("ex : ajoutez un badge pour les aires de Bretagne"),
       required: true,
-      payload: { type: "Jeu : avis", _subject: "Jeu Rest'Autoroute : avis d'un joueur", page: location.origin + "/jeu/" }
+      payload: { type: "Jeu : avis", _subject: "Jeu Rest'Autoroute : avis d'un joueur", pays: CFG.cc, page: location.origin + CFG.url }
     });
   });
 
   // Sauvegarde : un code texte à garder, sans compte.
   $("jSave").addEventListener("click", function () {
     var code = "RA1." + btoa(JSON.stringify(state)), msg = $("jSaveMsg");
-    var manual = function () { window.prompt("Copiez ce code :", code); };
+    var manual = function () { window.prompt(t("Copiez ce code :"), code); };
     if (!navigator.clipboard) { manual(); return; }
-    navigator.clipboard.writeText(code).then(function () { msg.textContent = "Code copié. Collez-le dans vos notes."; }, manual);
+    navigator.clipboard.writeText(code).then(function () { msg.textContent = t("Code copié. Collez-le dans vos notes."); }, manual);
   });
   $("jLoad").addEventListener("click", function () {
-    var t = window.prompt("Collez votre code de sauvegarde :"), msg = $("jSaveMsg");
-    if (!t) return;
+    var code = window.prompt(t("Collez votre code de sauvegarde :")), msg = $("jSaveMsg");
+    if (!code) return;
     try {
-      t = t.trim();
-      if (t.indexOf("RA1.") !== 0) throw 0;
-      var s = clean(JSON.parse(atob(t.slice(4)))), known = {};
+      code = code.trim();
+      if (code.indexOf("RA1.") !== 0) throw 0;
+      var s = clean(JSON.parse(atob(code.slice(4)))), seen = {};
       // On ajoute à la progression actuelle, sans rien effacer.
       Object.keys(s.aires).forEach(function (k) { if (!(k in state.aires)) state.aires[k] = s.aires[k]; });
-      state.corr.forEach(function (c) { known[c.code] = 1; });
-      s.corr.forEach(function (c) { if (!known[c.code]) state.corr.push(c); });
+      Object.keys(s.routes).forEach(function (k) { if (!(k in state.routes)) state.routes[k] = s.routes[k]; });
+      state.corr.forEach(function (c) { seen[c.code] = 1; });
+      s.corr.forEach(function (c) { if (!seen[c.code]) state.corr.push(c); });
       if (!state.joueur && s.joueur) state.joueur = s.joueur;
       save(); render(); showPlayer(); sync();
-      msg.textContent = "Progression récupérée ✓";
-    } catch (e) { msg.textContent = "Ce code n'est pas valide. Copiez-le en entier."; }
+      msg.textContent = t("Progression récupérée ✓");
+    } catch (e) { msg.textContent = t("Ce code n'est pas valide. Copiez-le en entier."); }
   });
 
   // Installation
@@ -570,24 +1159,42 @@ gardez votre code de sauvegarde (dans vos notes, par exemple). Ne le partagez pa
     if (installEvent) { installEvent.prompt(); installEvent = null; $("jInstall").hidden = true; return; }
     var h = $("jInstallHelp");
     h.hidden = false;
-    h.textContent = "Touchez le bouton Partager, puis « Sur l'écran d'accueil ». Déjà des aires validées ? Copiez d'abord votre code de sauvegarde (en bas de page) : l'application démarre à zéro.";
+    h.textContent = t("Touchez le bouton Partager, puis « Sur l'écran d'accueil ». Déjà des aires validées ? Copiez d'abord votre code de sauvegarde (en bas de page) : l'application démarre à zéro.");
   });
 
   render();
   showPlayer();
   sync();
-  fetch("corrections.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (d) {
+/*EUROPE*/
+  loadMap();
+  celebrate(); // trajet interrompu : la récompense est montrée à la visite suivante
+/*fin EUROPE*/
+/*AIRES*/
+  fetch("/jeu/corrections.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (d) {
     // Seule l'empreinte des codes validés est publiée.
     return Promise.all(state.corr.map(function (c) {
       return crypto.subtle.digest("SHA-256", new TextEncoder().encode(c.code)).then(function (h) {
         var hex = "";
         new Uint8Array(h).forEach(function (v) { hex += (v < 16 ? "0" : "") + v.toString(16); });
-        if (d.validees.indexOf(hex) !== -1) approved[c.code] = true;
+        return d.validees.indexOf(hex) !== -1 ? c : null;
       });
     }));
-  }).then(function () {
-    render();
+  }).then(function (list) {
+    var ok = list.filter(Boolean), fresh = ok.filter(function (c) { return !c.vu; });
+    ok.forEach(function (c) { if (c.vu) approved[c.code] = true; });
+    var before = stats();
+    fresh.forEach(function (c) { approved[c.code] = true; c.vu = true; });
+    var after = render();
+    if (!fresh.length) return;
+    save();
+    var one = byId[fresh[0].aire];
+    reward([{
+      art: medal(BADGES.filter(function (b) { return b[2] === "corr"; })[0], true), rays: true, confetti: true, tier: "s",
+      kick: t("Merci pour votre aide"), title: fresh.length > 1 ? t("{n} corrections vérifiées", { n: fresh.length }) : t("Correction vérifiée"),
+      text: fresh.length > 1 || !one ? t("Grâce à vous, les infos sont justes.") : one.name + " : " + t("grâce à vous, les infos sont justes."), points: fresh.length * PTS_CORR
+    }].concat(newBadges(before, after)));
   }).catch(function () {});
-  if ("serviceWorker" in navigator) navigator.serviceWorker.register("../sw.js").catch(function () {});
+/*fin AIRES*/
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(function () {});
 })();
 </script>

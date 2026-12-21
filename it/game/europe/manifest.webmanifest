@@ -1,0 +1,31 @@
+{
+ "name": "Autostrade d'Europa",
+ "short_name": "Autostrade d'Europa",
+ "description": "Autostrade d'Europa: la mappa e il gioco",
+ "start_url": "/it/game/europe/",
+ "scope": "/",
+ "display": "standalone",
+ "orientation": "portrait-primary",
+ "background_color": "#0d0e10",
+ "theme_color": "#0d0e10",
+ "lang": "it",
+ "icons": [
+  {
+   "src": "/icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "/icons/maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "id": "/it/game/europe/"
+}

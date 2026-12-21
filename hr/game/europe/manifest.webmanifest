@@ -1,0 +1,31 @@
+{
+ "name": "Autoceste Europe",
+ "short_name": "Autoceste Europe",
+ "description": "Autoceste Europe: karta i igra",
+ "start_url": "/hr/game/europe/",
+ "scope": "/",
+ "display": "standalone",
+ "orientation": "portrait-primary",
+ "background_color": "#0d0e10",
+ "theme_color": "#0d0e10",
+ "lang": "hr",
+ "icons": [
+  {
+   "src": "/icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "/icons/maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "id": "/hr/game/europe/"
+}

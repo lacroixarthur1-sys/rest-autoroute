@@ -1,0 +1,31 @@
+{
+ "name": "Das Raststätten-Spiel",
+ "short_name": "Rest'Autoroute",
+ "description": "Bestätige Raststätten, sammle Punkte für jede Autobahn, gewinne Abzeichen und steige in der Rangliste in Österreich auf. Kostenlos, ohne Anmeldung.",
+ "start_url": "/at/game/",
+ "scope": "/",
+ "display": "standalone",
+ "orientation": "portrait-primary",
+ "background_color": "#0d0e10",
+ "theme_color": "#0d0e10",
+ "lang": "de",
+ "icons": [
+  {
+   "src": "/icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "/icons/maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "id": "/at/game/"
+}

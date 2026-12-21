@@ -1,0 +1,31 @@
+{
+ "name": "Gra o MOP-ach",
+ "short_name": "Rest'Autoroute",
+ "description": "Zaliczaj MOP-y, na których się zatrzymujesz, zbieraj punkty za każdą autostradę, zdobywaj odznaki i pnij się w rankingu w Polsce. Za darmo, bez konta.",
+ "start_url": "/pl/game/",
+ "scope": "/",
+ "display": "standalone",
+ "orientation": "portrait-primary",
+ "background_color": "#0d0e10",
+ "theme_color": "#0d0e10",
+ "lang": "pl",
+ "icons": [
+  {
+   "src": "/icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "/icons/maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "id": "/pl/game/"
+}

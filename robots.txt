@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://restautoroute.fr/sitemap.xml
+Sitemap: https://restautoroute.fr/sitemap-pays.xml

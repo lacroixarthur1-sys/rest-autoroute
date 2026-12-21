@@ -1,3 +1,4 @@
+<html lang="fr">
 <title>Aire d'autoroute à proximité avec restaurant | Rest'Autoroute</title>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -16,6 +17,23 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="alternate" hreflang="fr" href="https://restautoroute.fr/">
+<link rel="alternate" hreflang="en" href="https://restautoroute.fr/en/">
+<script>
+/* PAYS : une personne qui ouvre l'accueil depuis l'Espagne arrive sur les autoroutes d'Espagne, etc.
+   On lit le fuseau horaire du téléphone, sur l'appareil : aucune adresse IP n'est envoyée ni enregistrée.
+   Pas de redirection si elle vient d'une page du site, d'un lien précis (?…), ou si elle a choisi la France. */
+(function () {
+  try {
+    var tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    var p = {"Europe/Madrid":["es","es"],"Africa/Ceuta":["es","es"],"Atlantic/Canary":["es","es"],"Europe/Lisbon":["pt","pt"],"Atlantic/Madeira":["pt","pt"],"Atlantic/Azores":["pt","pt"],"Europe/Rome":["it","it"],"Europe/San_Marino":["it","it"],"Europe/Vatican":["it","it"],"Europe/Berlin":["de","de"],"Europe/Busingen":["de","de"],"Europe/London":["uk","en"],"Europe/Belfast":["uk","en"],"Europe/Vienna":["at","de"],"Europe/Warsaw":["pl","pl"],"Poland":["pl","pl"],"Europe/Athens":["gr","el"],"Europe/Amsterdam":["nl","nl"],"Europe/Brussels":["be","nl","fr"],"Europe/Luxembourg":["lu","fr"],"Europe/Copenhagen":["dk","da"],"Europe/Stockholm":["se","sv"],"Europe/Helsinki":["fi","fi"],"Europe/Mariehamn":["fi","fi"],"Europe/Dublin":["ie","en"],"Eire":["ie","en"],"Europe/Prague":["cz","cs"],"Europe/Bratislava":["sk","sk"],"Europe/Budapest":["hu","hu"],"Europe/Ljubljana":["si","sl"],"Europe/Zagreb":["hr","hr"],"Europe/Bucharest":["ro","ro"],"Europe/Sofia":["bg","bg"],"Europe/Vilnius":["lt","lt"]}[tz];
+    if (!p || location.search || location.hash || document.referrer.indexOf(location.origin + "/") === 0) return;
+    if (localStorage.getItem("ra-france") === tz) return;
+    var lang = (navigator.language || "").slice(0, 2).toLowerCase();
+    location.replace("/" + p[0] + "/" + (lang === p[1] || p[1] === "en" ? "" : lang === p[2] ? lang + "/" : "en/"));
+  } catch (e) {}
+})();
+</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -1036,7 +1054,8 @@ a.chip:hover, button.chip:hover { border-color: #aab2ba; }
   <div class="theme-note">
     <a href="aires/" style="color:var(--sign-blue); text-decoration:none; font-weight:600;">Voir les 48 autoroutes couvertes →</a><br>
     <a href="aire-de-repos-sur-mon-trajet/" style="color:var(--sign-blue); text-decoration:none; font-weight:600; font-size:13px;">Les aires de repos sur mon trajet →</a><br>
-    <a href="restaurants/" style="color:var(--sign-blue); text-decoration:none; font-weight:600; font-size:13px;">Chercher par enseigne (McDonald's, Starbucks...) →</a>
+    <a href="restaurants/" style="color:var(--sign-blue); text-decoration:none; font-weight:600; font-size:13px;">Chercher par enseigne (McDonald's, Starbucks...) →</a><br>
+    <a href="/en/" hreflang="en" lang="en" style="text-decoration:none; font-weight:600; font-size:13px;">English version →</a>
   </div>
 </div>
 
@@ -1046,9 +1065,13 @@ a.chip:hover, button.chip:hover { border-color: #aab2ba; }
   <style>
     .version-switch { display: flex; gap: 6px; margin: 0 0 12px; padding: 4px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface-1); }
     .version-switch > * { flex: 1; text-align: center; padding: 9px 6px; border-radius: 10px; font-size: 14px; font-weight: 600; text-decoration: none; color: var(--text-dim); }
+    .mode-tab { min-width: 0; }
+    @media (max-width: 400px) { .mode-tab { padding-left: 6px; padding-right: 6px; letter-spacing: 0.04em; } }
+    .ruler-caption { gap: 6px; letter-spacing: 0.04em; }
+    .ruler-caption > :nth-child(2) { text-align: center; } .ruler-caption > :last-child { text-align: right; }
     .version-switch > [aria-current] { background: var(--surface-3); color: var(--text); }
   </style>
-  <nav class="version-switch" aria-label="Version du site"><span aria-current="page">Trouver une aire</span><a href="jeu/">Le jeu</a></nav>
+  <nav class="version-switch" aria-label="Version du site"><span aria-current="page">Trouver une aire</span><a href="jeu/">Le jeu</a><a href="jeu/europe/">Autoroutes d'Europe</a></nav>
 
   <div class="mode-tabs" role="tablist">
     <button class="mode-tab active" id="modeRouteBtn" type="button" role="tab" aria-selected="true">Par autoroute</button>
@@ -1136,6 +1159,7 @@ a.chip:hover, button.chip:hover { border-color: #aab2ba; }
   <footer class="legal">
     Rest'Autoroute. Distances et temps de trajet calculés à vol d'oiseau à partir de repères kilométriques approximatifs, à titre indicatif uniquement. Ne remplace pas la signalisation routière ni les applis officielles des sociétés d'autoroutes. Ne consultez pas cette application en conduisant.
     <p><a href="aire-de-repos/">Aire de repos ou de service : quelle différence ?</a></p>
+    <p><!--PAYS-->Autres pays : <a href="/de/" hreflang="de">Allemagne</a> · <a href="/at/" hreflang="de">Autriche</a> · <a href="/be/" hreflang="nl">Belgique</a> · <a href="/bg/" hreflang="bg">Bulgarie</a> · <a href="/hr/" hreflang="hr">Croatie</a> · <a href="/dk/" hreflang="da">Danemark</a> · <a href="/es/" hreflang="es">Espagne</a> · <a href="/fi/" hreflang="fi">Finlande</a> · <a href="/gr/" hreflang="el">Grèce</a> · <a href="/hu/" hreflang="hu">Hongrie</a> · <a href="/ie/" hreflang="en">Irlande</a> · <a href="/it/" hreflang="it">Italie</a> · <a href="/lt/" hreflang="lt">Lituanie</a> · <a href="/lu/" hreflang="fr">Luxembourg</a> · <a href="/nl/" hreflang="nl">Pays-Bas</a> · <a href="/pl/" hreflang="pl">Pologne</a> · <a href="/pt/" hreflang="pt">Portugal</a> · <a href="/ro/" hreflang="ro">Roumanie</a> · <a href="/uk/" hreflang="en">Royaume-Uni</a> · <a href="/sk/" hreflang="sk">Slovaquie</a> · <a href="/si/" hreflang="sl">Slovénie</a> · <a href="/se/" hreflang="sv">Suède</a> · <a href="/cz/" hreflang="cs">Tchéquie</a><!--/PAYS--></p>
     <p>Données des aires : © les contributeurs d'<a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a>, sites des sociétés d'autoroutes et signalements des utilisateurs.</p>
     <p class="legal-links"><a href="/mentions-legales/">Mentions légales</a> · <a href="/confidentialite/">Confidentialité</a> · <a href="#" onclick="window.googlefc=window.googlefc||{};googlefc.callbackQueue=googlefc.callbackQueue||[];googlefc.callbackQueue.push(function(){googlefc.showRevocationMessage();});return false;">Gérer les cookies</a></p>
   </footer>
@@ -8177,7 +8201,7 @@ a.chip:hover, button.chip:hover { border-color: #aab2ba; }
   var OSRM_URL = "https://router.project-osrm.org/route/v1/driving/";
 
   function normalizeRef(ref) {
-    return (ref || "").toUpperCase().replace(/\s+/g, "");
+    return (ref || "").toUpperCase().replace(/\s+/g, "").replace(/\u0391/g, "A"); // A grec -> A latin
   }
 
   function geocode(query) {
@@ -8255,13 +8279,14 @@ a.chip:hover, button.chip:hover { border-color: #aab2ba; }
       var points = buildRoutePoints(leg);
 
       var usedRefs = {};
-      points.forEach(function (p) { if (p.ref) usedRefs[p.ref] = true; });
+      // Un tronçon commun à deux autoroutes porte les deux numéros : "A1;A2".
+      points.forEach(function (p) { p.ref.split(";").forEach(function (x) { if (x) usedRefs[x] = true; }); });
       var coveredRoutes = ROUTES.filter(function (r) { return usedRefs[normalizeRef(r.id)]; });
 
       var matches = [];
       coveredRoutes.forEach(function (route) {
         var routeRef = normalizeRef(route.id);
-        var samePoints = points.filter(function (p) { return p.ref === routeRef; });
+        var samePoints = points.filter(function (p) { return p.ref.split(";").indexOf(routeRef) !== -1; });
         if (!samePoints.length) return;
         route.aires.forEach(function (aire) {
           var best = null;

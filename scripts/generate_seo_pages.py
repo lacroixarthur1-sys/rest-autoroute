@@ -20,6 +20,8 @@ import urllib.request
 from collections import Counter, defaultdict
 from pathlib import Path
 
+import jeu_page  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 INDEX_HTML = ROOT / "index.html"
 DOMAIN = "https://restautoroute.fr"
@@ -96,7 +98,7 @@ LEGAL_LINKS_HTML = (
     '<a href="#" onclick="window.googlefc=window.googlefc||{};'
     'googlefc.callbackQueue=googlefc.callbackQueue||[];'
     'googlefc.callbackQueue.push(function(){googlefc.showRevocationMessage();});return false;">'
-    'Gérer les cookies</a></p>'
+    'Gérer les cookies</a> · <a href="/en/" hreflang="en" lang="en">English</a></p>'
 )
 
 # Adresse du serveur du classement (voir serveur-classement/LISEZMOI.md). Vide : classement masqué dans le jeu.
@@ -1122,6 +1124,8 @@ def render_route_page(route, all_routes):
 <meta property="og:type" content="website">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{description}">
+<link rel="alternate" hreflang="fr" href="{DOMAIN}/aires/{slug}/">
+<link rel="alternate" hreflang="en" href="{DOMAIN}/en/{slug}/">
 <meta property="og:url" content="{DOMAIN}/aires/{slug}/">
 <meta property="og:image" content="{DOMAIN}/icons/icon-512.png">
 <link rel="icon" href="../../icons/favicon-32.png" sizes="32x32">
@@ -1755,23 +1759,22 @@ def render_game_page(all_routes):
             sens = a.get("direction")
             city = direction_of(route, sens) if sens and a["name"] not in DIRECTION_A_VERIFIER else None
             aires.append([f"{route['id'].lower()}/{a['_slug']}", route["id"], a["name"], round(a["lat"], 5), round(a["lng"], 5),
-                          city or "", list(dict.fromkeys(r["n"] for r in a["restaurants"])),
+                          f"direction {city}" if city else "", list(dict.fromkeys(r["n"] for r in a["restaurants"])),
                           int(any(r["t"] == "pizza" for r in a["restaurants"]))])
 
-    def js(data):
-        return json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-
-    body = (ROOT / "scripts" / "jeu.html").read_text(encoding="utf-8").replace("__AIRES__.map", js(aires) + ".map").replace(
-        "ROUTES = __ROUTES__", "ROUTES = " + js(route_ids)).replace("API = __API__", "API = " + js(CLASSEMENT_URL))
+    options = "".join(f'<option value="{jeu_page.game_url(c, jeu_page.PAYS[c][0])}">{jeu_page.country_name(c, "fr")}</option>' for c in jeu_page.PAYS)
+    selector = f'<select class="j-pays" aria-label="Pays du jeu" onchange="location.href=this.value">{options}</select>'
+    body = jeu_page.body("fr", "fr", aires, CLASSEMENT_URL, selector=selector)
     page = render_static_page(
         "jeu",
         f"Jeu des aires d'autoroute : {len(aires)} aires à collectionner",
-        f"Validez les aires d'autoroute où vous vous arrêtez, gagnez des points et des badges, et complétez la carte des {len(aires)} aires. Gratuit, sans compte.",
+        "Validez les aires où vous vous arrêtez, gagnez des points pour chaque autoroute empruntée, des badges et une place au classement. Gratuit, sans compte.",
         "Le jeu des aires d'autoroute",
         body,
     )
     page = page.replace(THEME_CSS, GAME_THEME_CSS, 1)
-    return page.replace("</head>", '<link rel="manifest" href="../manifest.webmanifest">\n'
+    return page.replace("</head>", f'<link rel="alternate" hreflang="fr" href="{DOMAIN}/jeu/">\n<link rel="alternate" hreflang="en" href="{DOMAIN}/en/game/">\n'
+                        '<link rel="manifest" href="../manifest.webmanifest">\n'
                         '<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">\n'
                         '<meta name="theme-color" content="#0d0e10">\n'
                         f"<script>{WIDGETS_JS}</script>\n</head>", 1)
@@ -1830,6 +1833,10 @@ def render_confidentialite(ed):
     d'accepter, de refuser ou de personnaliser ces cookies. Vous pouvez changer d'avis à tout moment avec le lien
     « Gérer les cookies » en bas de chaque page.</p>
 
+    <h2>Choix du pays</h2>
+    <p>Sur l'accueil, le fuseau horaire de votre appareil est lu dans votre navigateur pour ouvrir la version du pays où vous
+    vous trouvez. Il ne nous est pas envoyé. Si vous choisissez vous-même la France, ce choix est gardé dans votre navigateur.</p>
+
     <h2>Recherche d'itinéraire et géolocalisation</h2>
     <p>Si vous tapez une adresse, elle est envoyée à Nominatim (OpenStreetMap Foundation) pour obtenir ses coordonnées.
     Si vous utilisez « Me localiser », votre navigateur vous demande l'autorisation ; votre position n'est pas enregistrée
@@ -1837,13 +1844,15 @@ def render_confidentialite(ed):
     (router.project-osrm.org) pour calculer le trajet.</p>
 
     <h2>Jeu des aires</h2>
-    <p>Dans le jeu, votre position sert uniquement à vérifier, sur votre appareil, que vous êtes sur une aire : elle ne nous
-    est pas envoyée. Les aires validées, leur date et vos corrections sont enregistrées dans le stockage local de votre
+    <p>Dans le jeu, votre position sert uniquement à vérifier, sur votre appareil, que vous êtes sur une aire ou que vous
+    roulez sur une autoroute : elle ne nous est pas envoyée. Pendant un trajet, votre téléphone télécharge le tracé des
+    autoroutes du secteur (un carré d'environ 100 km de côté) et fait la comparaison lui-même ; votre itinéraire n'est pas
+    enregistré. Les aires validées, les autoroutes empruntées, leur date et vos corrections sont enregistrées dans le stockage local de votre
     navigateur, sans compte ; effacer les données du site les supprime. Une correction envoyée depuis le jeu contient aussi un
     code aléatoire, qui permet d'attribuer les points une fois la correction vérifiée. Si vous avez accepté la mesure
     d'audience, Google Analytics compte les validations, sans le nom de l'aire.</p>
-    <p>Le classement est facultatif. Si vous y participez, votre pseudo, votre score et votre nombre d'aires sont publiés. Pour
-    calculer le score, la liste de vos aires validées et vos codes de correction sont envoyés à notre serveur, hébergé par
+    <p>Le classement est facultatif. Si vous y participez, votre pseudo, votre score, votre nombre d'aires et votre nombre
+    d'autoroutes sont publiés. Pour calculer le score, la liste de vos aires, de vos autoroutes et vos codes de correction sont envoyés à notre serveur, hébergé par
     Cloudflare (Cloudflare, Inc., États-Unis ; base de données dans l'Union européenne), sans être conservés. Votre adresse IP
     y sert à limiter les abus et n'est pas enregistrée par nous. « Quitter le classement », dans le jeu, efface votre pseudo
     et votre score immédiatement.</p>
@@ -1890,7 +1899,7 @@ def build_sitemap(all_routes, brands):
 
 
 def build_robots():
-    return f"User-agent: *\nAllow: /\n\nSitemap: {DOMAIN}/sitemap.xml\n"
+    return f"User-agent: *\nAllow: /\n\nSitemap: {DOMAIN}/sitemap.xml\nSitemap: {DOMAIN}/sitemap-pays.xml\n"
 
 
 def cleanup_stale(dir_path, keep_names):

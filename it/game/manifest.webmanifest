@@ -1,0 +1,31 @@
+{
+ "name": "Il gioco delle aree di servizio",
+ "short_name": "Rest'Autoroute",
+ "description": "Convalida le aree di servizio dove ti fermi, guadagna punti per ogni autostrada, vinci medaglie e scala la classifica in Italia. Gratis, senza registrazione.",
+ "start_url": "/it/game/",
+ "scope": "/",
+ "display": "standalone",
+ "orientation": "portrait-primary",
+ "background_color": "#0d0e10",
+ "theme_color": "#0d0e10",
+ "lang": "it",
+ "icons": [
+  {
+   "src": "/icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "/icons/maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "id": "/it/game/"
+}

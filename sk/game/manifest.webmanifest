@@ -1,0 +1,31 @@
+{
+ "name": "Hra o odpočívadlách",
+ "short_name": "Rest'Autoroute",
+ "description": "Navštevujte odpočívadlá, zbierajte body za každú diaľnicu, získavajte odznaky a stúpajte v rebríčku na Slovensku. Zadarmo, bez registrácie.",
+ "start_url": "/sk/game/",
+ "scope": "/",
+ "display": "standalone",
+ "orientation": "portrait-primary",
+ "background_color": "#0d0e10",
+ "theme_color": "#0d0e10",
+ "lang": "sk",
+ "icons": [
+  {
+   "src": "/icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "/icons/maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "id": "/sk/game/"
+}

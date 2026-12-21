@@ -1,0 +1,31 @@
+{
+ "name": "Igra počivališč",
+ "short_name": "Rest'Autoroute",
+ "description": "Obiskujte počivališča, zbirajte točke za vsako avtocesto, osvajajte značke in se vzpenjajte po lestvici v Sloveniji. Brezplačno, brez registracije.",
+ "start_url": "/si/game/",
+ "scope": "/",
+ "display": "standalone",
+ "orientation": "portrait-primary",
+ "background_color": "#0d0e10",
+ "theme_color": "#0d0e10",
+ "lang": "sl",
+ "icons": [
+  {
+   "src": "/icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "/icons/maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "id": "/si/game/"
+}

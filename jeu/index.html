@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jeu des aires d'autoroute : 238 aires à collectionner</title>
-<meta name="description" content="Validez les aires d'autoroute où vous vous arrêtez, gagnez des points et des badges, et complétez la carte des 238 aires. Gratuit, sans compte.">
+<meta name="description" content="Validez les aires où vous vous arrêtez, gagnez des points pour chaque autoroute empruntée, des badges et une place au classement. Gratuit, sans compte.">
 <link rel="canonical" href="https://restautoroute.fr/jeu/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Jeu des aires d'autoroute : 238 aires à collectionner">
-<meta property="og:description" content="Validez les aires d'autoroute où vous vous arrêtez, gagnez des points et des badges, et complétez la carte des 238 aires. Gratuit, sans compte.">
+<meta property="og:description" content="Validez les aires où vous vous arrêtez, gagnez des points pour chaque autoroute empruntée, des badges et une place au classement. Gratuit, sans compte.">
 <meta property="og:url" content="https://restautoroute.fr/jeu/">
 <meta property="og:image" content="https://restautoroute.fr/icons/icon-512.png">
 <link rel="icon" href="../icons/favicon-32.png" sizes="32x32">
@@ -441,6 +441,8 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
 }
 /* DA-GOLD:end */
 </style>
+<link rel="alternate" hreflang="fr" href="https://restautoroute.fr/jeu/">
+<link rel="alternate" hreflang="en" href="https://restautoroute.fr/en/game/">
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
 <meta name="theme-color" content="#0d0e10">
@@ -598,7 +600,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
 <div class="page">
   <h1 class="route-h1" style="font-size:19px; margin-bottom:14px;">Le jeu des aires d'autoroute</h1>
   <div class="static-text">
-<!-- Source du jeu : scripts/jeu.html. __AIRES__ et __ROUTES__ sont remplis par generate_seo_pages.py. -->
+<!-- Source des deux jeux : les aires (une page par pays) et les autoroutes d'Europe, remplie par scripts/jeu_page.py. Les parties AIRES et EUROPE ne vont que dans l'un des deux. Les textes entre {{…}} et t("…") sont traduits dans scripts/pays/langues_jeu.py. -->
 <style>
   .hero .tagline, .hero .theme-note { display: none; }
   .hero { padding-bottom: 6px; }
@@ -628,11 +630,84 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
   .j-map circle.on { fill: var(--gold); }
   .j-map circle.new { animation: j-pop .9s ease-out; transform-box: fill-box; transform-origin: center; }
   @keyframes j-pop { from { transform: scale(5); opacity: .2; } to { transform: none; opacity: 1; } }
-  .j-badges { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .j-badge { padding: 11px 12px; border: 1px solid var(--line); border-radius: 12px; color: var(--text-dim); font-size: 13px; line-height: 1.4; }
-  .j-badge b { display: block; font-size: 14px; }
-  .j-badge.on { border-color: var(--gold-line); background: var(--gold-soft); color: var(--text); }
-  .j-badge.on b { color: var(--gold); }
+  .j-badges { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .j-badge { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; padding: 12px 4px 10px; border: 1px solid var(--line); border-radius: 14px; background: none; color: var(--text-dim); font: 400 12px/1.3 var(--font-body); text-align: center; cursor: pointer; touch-action: manipulation; }
+  .j-badge svg { width: 62px; height: 62px; }
+  .j-badge b { max-width: 100%; font-size: 13px; font-weight: 600; overflow-wrap: break-word; }
+  .j-badge.on { background: var(--surface-1); color: var(--text); }
+  @media (min-width: 560px) { .j-badges { grid-template-columns: repeat(4, 1fr); } }
+
+  /* médailles : bronze, argent, or ; éteintes tant que le badge n'est pas gagné */
+  .t-b { --m1: #f0c39c; --m2: #b87a4b; --m3: #70431f; }
+  .t-s { --m1: #f4f6f8; --m2: #aab2bc; --m3: #626a75; }
+  .t-g { --m1: #fbe6ae; --m2: #d8b25a; --m3: #87661f; }
+  .t-0 { --m1: #3a3d43; --m2: #2b2d32; --m3: #202226; }
+  .medal .ic { fill: none; stroke: var(--m1); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .medal .ic text { fill: var(--m1); stroke: none; font: 700 9px var(--font-body); }
+  .medal.t-0 .ic { stroke: #7b7e86; }
+  .medal.t-0 .ic text { fill: #7b7e86; }
+
+  /* fenêtre de récompense */
+  .rw { width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 0; border: 0; background: radial-gradient(circle at 50% 36%, #201c12, #0a0a0b 62%); color: var(--text); overflow: hidden; }
+  .rw::backdrop { background: #0a0a0b; }
+  .rw[open] { animation: rw-fade .25s ease-out; }
+  .rw-in { position: relative; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; max-width: 440px; height: 100%; margin: 0 auto; padding: max(20px, env(safe-area-inset-top)) 24px max(24px, env(safe-area-inset-bottom)); text-align: center; overflow-y: auto; }
+  .rw-dots { display: flex; gap: 6px; height: 6px; flex: none; }
+  .rw-dots i { width: 22px; height: 4px; border-radius: 4px; background: #37393f; }
+  .rw-dots i.on { background: var(--gold); }
+  .rw-body { flex: 1 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; padding: 12px 0; }
+  .rw-art { position: relative; display: grid; place-items: center; width: min(250px, 38vh); aspect-ratio: 1; margin-bottom: 22px; perspective: 900px; }
+  .rw-art > svg { position: relative; width: 100%; height: 100%; }
+  .rw-art .medal { width: 84%; height: 84%; filter: drop-shadow(0 18px 26px rgba(0, 0, 0, .6)); }
+  .rw-rays { position: absolute; inset: -34%; border-radius: 50%; opacity: .26; background: repeating-conic-gradient(var(--m2) 0 7deg, transparent 7deg 20deg); -webkit-mask: radial-gradient(circle, #000 28%, transparent 68%); mask: radial-gradient(circle, #000 28%, transparent 68%); }
+  .rw p.rw-kick { margin: 0 0 6px; color: var(--gold); font-size: 13px; font-weight: 600; letter-spacing: .06em; }
+  .rw h2.rw-title { margin: 0; color: var(--text); font-size: 27px; font-weight: 700; line-height: 1.2; letter-spacing: 0; text-transform: none; text-wrap: balance; }
+  .rw p.rw-text { margin: 8px 0 0; color: var(--text-dim); font-size: 15px; line-height: 1.5; text-wrap: balance; }
+  .rw p.rw-pts { margin: 18px 0 0; color: var(--gold); font-size: 38px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+  .rw-pts small { font-size: 16px; font-weight: 600; }
+  .rw-next { width: 100%; max-width: 300px; margin-top: 24px; color: var(--text-dim); font-size: 14px; }
+  .rw-next .j-bar { margin: 8px 0 0; }
+  .rw-next .j-bar i { transition: width .9s .7s cubic-bezier(.2, .8, .2, 1); }
+  .rw-act { width: 100%; flex: none; }
+  .rw-act .j-main { min-height: 56px; }
+  .rw-act .j-btn { margin: 0 0 10px; }
+  .rw-conf { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+  .rw-conf i { position: absolute; left: 50%; top: 34%; display: block; }
+
+  /* tampon de passeport */
+  .stamp { color: var(--gold); overflow: visible; }
+  .stamp circle, .stamp line { fill: none; stroke: currentColor; }
+  .stamp text { fill: currentColor; font-family: var(--font-body); text-anchor: middle; }
+  .stamp .hit { opacity: 0; }
+
+  /* autoroute terminée */
+  .sign { color: var(--gold); overflow: visible; }
+  .sign .lamp { fill: var(--gold); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .rw .stamp .ink { transform-origin: 50% 50%; animation: rw-stamp .5s .15s cubic-bezier(.5, 0, .9, .5) both; }
+    .rw .stamp .hit { transform-origin: 50% 50%; animation: rw-hit .7s .62s ease-out both; }
+    .rw .rw-art.shake { animation: rw-shake .28s .64s linear; }
+    .rw .medal { animation: rw-medal 1s cubic-bezier(.2, .9, .25, 1) both; }
+    .rw .medal .shine { animation: rw-shine 1s .85s ease-in-out both; }
+    .rw .rw-rays { animation: rw-turn 40s linear infinite, rw-rays .9s .3s ease-out both; }
+    .rw .sign { animation: rw-drop .7s cubic-bezier(.2, 1.2, .4, 1) both; }
+    .rw .sign .lamp { animation: rw-lamp .3s ease-out both; animation-delay: calc(.6s + var(--n) * 55ms); }
+    .rw .rise { animation: rw-rise .5s ease-out both; animation-delay: calc(.55s + var(--n) * 90ms); }
+  }
+  @keyframes rw-fade { from { opacity: 0; } }
+  @keyframes rw-stamp { 0% { transform: scale(2.6) rotate(8deg); opacity: 0; } 60% { opacity: 1; } 100% { transform: scale(1) rotate(-9deg); opacity: 1; } }
+  @keyframes rw-hit { 0% { transform: scale(.8); opacity: 0; } 1% { opacity: .8; } 100% { transform: scale(1.35); opacity: 0; } }
+  @keyframes rw-shake { 25% { transform: translate(4px, -3px); } 50% { transform: translate(-4px, 2px); } 75% { transform: translate(2px, 2px); } }
+  @keyframes rw-medal { from { transform: rotateY(-200deg) scale(.3); opacity: 0; } 40% { opacity: 1; } to { transform: none; } }
+  @keyframes rw-shine { from { transform: translateX(-90px); } to { transform: translateX(150px); } }
+  @keyframes rw-turn { to { rotate: 360deg; } }
+  @keyframes rw-rays { from { opacity: 0; } }
+  @keyframes rw-drop { from { transform: translateY(-120%); } }
+  @keyframes rw-lamp { from { transform: scale(0); opacity: 0; } }
+  @keyframes rw-rise { from { transform: translateY(14px); opacity: 0; } }
+  .stamp .ink { transform: rotate(-9deg); transform-origin: 50% 50%; }
+  .sign .lamp { transform-box: fill-box; transform-origin: center; }
   .j-route { border-bottom: 1px solid var(--line); }
   .j-route summary { display: flex; align-items: center; gap: 12px; min-height: 48px; cursor: pointer; list-style: none; }
   .j-route summary::-webkit-details-marker { display: none; }
@@ -662,17 +737,40 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
   .j-rules li { margin-bottom: 6px; }
   .page > footer.legal { max-width: 620px; margin-left: auto; margin-right: auto; }
   @media (prefers-reduced-motion: reduce) { .j-map circle.new { animation: none; } .j-bar i { transition: none; } }
+  .j-badge b { hyphens: auto; -webkit-hyphens: auto; }
+  #jRoll[aria-pressed="true"] { background: transparent; border: 1px solid var(--gold); color: var(--gold); }
+  .j-trip { margin-top: 12px; padding: 16px; border: 1px solid var(--gold-line); border-radius: 16px; background: var(--surface-1); text-align: center; }
+  .j-trip b { display: block; font-size: 30px; color: var(--gold); }
+  .static-text .j-trip p { margin: 4px 0 0; font-size: 15px; }
+  .j-pays { width: 100%; min-height: 44px; margin: 0 0 14px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-1); color: var(--text); font: 600 14px var(--font-body); }
+  .j-done { margin: 0 0 12px; }
+  
+  .j-done span { display: inline-block; margin: 0 6px 6px 0; padding: 5px 9px; border: 1px solid var(--line); border-radius: 8px; color: var(--text-dim); font-size: 13px; }
+  .j-done span.on { border-color: var(--gold); background: var(--gold); color: #17130a; font-weight: 700; }
+  .j-land > summary b { width: 122px; font-size: 14px; }
+  .j-zoom { display: flex; align-items: center; gap: 12px; margin: 18px 0 0; font-size: 14px; font-weight: 600; }
+  .j-map.j-eu { max-height: min(74vh, 640px); margin: 10px auto 0; border-radius: 14px; background: #0b1115; cursor: pointer; }
+  .j-eu path { vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; }
+  .j-eu .land { fill: #17191d; stroke: #0b1115; stroke-width: 1; }
+  .j-eu .land.in { fill: #22252b; }
+  .j-eu .road { stroke: #6d727d; stroke-width: 1; }
+  .j-eu .road.on { stroke: var(--gold); stroke-width: 3; }
+  .j-eu .road.pick { stroke: #fff; stroke-width: 3; }
+  a.j-btn { box-sizing: border-box; text-decoration: none; }
 </style>
-<nav class="j-switch" aria-label="Version du site"><a href="../">Trouver une aire</a><span aria-current="page">Le jeu</span></nav>
+<nav class="j-switch" aria-label="Version du site"><a href="../">Trouver une aire</a><span aria-current="page">Le jeu</span><a href="/jeu/europe/">Autoroutes d'Europe</a></nav>
+<select class="j-pays" aria-label="Pays du jeu" onchange="location.href=this.value"><option value="/jeu/">France</option><option value="/es/game/">Espagne</option><option value="/pt/game/">Portugal</option><option value="/it/game/">Italie</option><option value="/de/game/">Allemagne</option><option value="/uk/game/">Royaume-Uni</option><option value="/at/game/">Autriche</option><option value="/pl/game/">Pologne</option><option value="/gr/game/">Grèce</option><option value="/nl/game/">Pays-Bas</option><option value="/be/game/">Belgique</option><option value="/lu/game/">Luxembourg</option><option value="/dk/game/">Danemark</option><option value="/se/game/">Suède</option><option value="/fi/game/">Finlande</option><option value="/ie/game/">Irlande</option><option value="/cz/game/">Tchéquie</option><option value="/sk/game/">Slovaquie</option><option value="/hu/game/">Hongrie</option><option value="/si/game/">Slovénie</option><option value="/hr/game/">Croatie</option><option value="/ro/game/">Roumanie</option><option value="/bg/game/">Bulgarie</option><option value="/lt/game/">Lituanie</option></select>
 
 <div class="j-score"><div><b id="jPts">0</b> <span>points</span></div><span><strong id="jN">0</strong> / <span id="jTotal"></span> aires</span></div>
 <div class="j-bar"><i id="jBar" style="width:0"></i></div>
 <button class="j-main" id="jGo" type="button">J'y suis !</button>
 <p class="j-hint">Uniquement à l'arrêt, une fois garé sur l'aire. Votre position reste sur votre téléphone.</p>
+
 <div id="jOut" role="status" aria-live="polite"></div>
 <nav class="j-links" aria-label="Sections du jeu"><a href="#classement" id="jRankLink">Classement</a><a href="#badges">Badges</a><a href="#autoroutes">Autoroutes</a><a href="#corriger">Corriger une aire</a></nav>
 
-<svg class="j-map" id="jMap" role="img" aria-label="Carte de France des aires : celles que vous avez validées sont en doré"></svg>
+<svg class="j-map" id="jMap" role="img" aria-label="Carte des aires : celles que vous avez validées sont en doré"></svg>
+
 
 <div id="jInstall" hidden>
   <button class="j-btn center" id="jInstallBtn" type="button">Installer sur mon téléphone<small>Gratuit, le jeu s'ouvre comme une application</small></button>
@@ -692,15 +790,27 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
 </section>
 
 <h2 id="badges">Badges</h2>
+<p>Touchez un badge pour voir comment le gagner. <strong id="jBadgeN"></strong></p>
 <div class="j-badges" id="jBadges"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <radialGradient id="mIn" cx=".4" cy=".3" r=".9"><stop offset="0" stop-color="#2b2d33"/><stop offset="1" stop-color="#0e0f11"/></radialGradient>
+  <linearGradient id="mAb" class="t-b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--m1)"/><stop offset=".45" stop-color="var(--m2)"/><stop offset="1" stop-color="var(--m3)"/></linearGradient><linearGradient id="mBb" class="t-b" x1="1" y1="1" x2="0" y2="0"><stop offset="0" stop-color="var(--m1)"/><stop offset=".4" stop-color="var(--m2)"/><stop offset="1" stop-color="var(--m3)"/></linearGradient>
+  <linearGradient id="mAs" class="t-s" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--m1)"/><stop offset=".45" stop-color="var(--m2)"/><stop offset="1" stop-color="var(--m3)"/></linearGradient><linearGradient id="mBs" class="t-s" x1="1" y1="1" x2="0" y2="0"><stop offset="0" stop-color="var(--m1)"/><stop offset=".4" stop-color="var(--m2)"/><stop offset="1" stop-color="var(--m3)"/></linearGradient>
+  <linearGradient id="mAg" class="t-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--m1)"/><stop offset=".45" stop-color="var(--m2)"/><stop offset="1" stop-color="var(--m3)"/></linearGradient><linearGradient id="mBg" class="t-g" x1="1" y1="1" x2="0" y2="0"><stop offset="0" stop-color="var(--m1)"/><stop offset=".4" stop-color="var(--m2)"/><stop offset="1" stop-color="var(--m3)"/></linearGradient>
+  <linearGradient id="mA0" class="t-0" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--m1)"/><stop offset=".45" stop-color="var(--m2)"/><stop offset="1" stop-color="var(--m3)"/></linearGradient><linearGradient id="mB0" class="t-0" x1="1" y1="1" x2="0" y2="0"><stop offset="0" stop-color="var(--m1)"/><stop offset=".4" stop-color="var(--m2)"/><stop offset="1" stop-color="var(--m3)"/></linearGradient>
+  <clipPath id="mClip"><circle cx="50" cy="50" r="46"/></clipPath>
+  <linearGradient id="mShine"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".65"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+</defs></svg>
+<dialog class="rw" id="jReward" aria-labelledby="rwTitle"></dialog>
 
 <div id="jCorrBox" hidden><h2>Mes corrections</h2><div id="jCorr"></div></div>
 
 <h2 id="autoroutes">Mes autoroutes</h2>
 <div id="jRoutes"></div>
+<a class="j-btn center" href="/jeu/europe/">Autoroutes d'Europe<small>L'autre jeu : les autoroutes de tous les pays, avec leur carte et leur classement</small></a>
 
 <h2 id="corriger">Corriger une aire</h2>
-<p>Un restaurant a fermé, changé ou manque ? Dites-le-nous et gagnez <strong>30 points</strong> après vérification.</p>
+<p>Un restaurant a fermé, changé ou manque ? Dites-le-nous et gagnez 30 points après vérification.</p>
 <select class="j-select" id="jPick" aria-label="Aire à corriger"><option value="">Choisir une aire…</option></select>
 <button class="j-btn center" id="jPickBtn" type="button">Corriger cette aire</button>
 
@@ -710,15 +820,17 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
 
 <h2>Règles</h2>
 <ul class="j-rules">
+
   <li><strong>10 points</strong> par aire validée sur place.</li>
-  <li><strong>Points doublés</strong> sur une autoroute quand toutes ses aires sont validées.</li>
+  <li><strong>10 points</strong> par autoroute différente du pays : en roulant dessus, ou en validant une de ses aires.</li>
+  <li><strong>10 points de plus par aire</strong> quand toutes les aires d'une autoroute sont validées.</li>
   <li><strong>30 points</strong> par correction de restaurant, une fois que nous l'avons vérifiée.</li>
   <li>Une seule aire par arrêt : celle d'en face, ce sera pour le retour.</li>
+
 </ul>
 
 <h2>Garder ma progression</h2>
-<p>Il n'y a pas de compte : la progression est enregistrée sur ce téléphone uniquement. Pour changer de téléphone ou ne rien perdre,
-gardez votre code de sauvegarde (dans vos notes, par exemple). Ne le partagez pas : il donne accès à votre pseudo.</p>
+<p>Il n'y a pas de compte : la progression est enregistrée sur ce téléphone uniquement. Pour changer de téléphone ou ne rien perdre, gardez votre code de sauvegarde (dans vos notes, par exemple). Ne le partagez pas : il donne accès à votre pseudo.</p>
 <button class="j-btn center" id="jSave" type="button">Copier mon code de sauvegarde</button>
 <button class="j-btn center" id="jLoad" type="button">J'ai déjà un code</button>
 <p class="j-hint" id="jSaveMsg" role="status"></p>
@@ -726,28 +838,44 @@ gardez votre code de sauvegarde (dans vos notes, par exemple). Ne le partagez pa
 <script>
 (function () {
   "use strict";
+  // cc : pays de la page ; loc : langue des dates ; url : adresse du jeu ; aire : adresse d'une aire ; api : classement (vide = masqué)
+  var CFG = {"cc":"fr","lang":"fr","loc":"fr-FR","url":"/jeu/","aire":"../aires/","api":"https://restautoroute-classement.restautoroute.workers.dev","noms":{"fr":"France","es":"Espagne","pt":"Portugal","it":"Italie","de":"Allemagne","uk":"Royaume-Uni","at":"Autriche","pl":"Pologne","gr":"Grèce","nl":"Pays-Bas","be":"Belgique","lu":"Luxembourg","dk":"Danemark","se":"Suède","fi":"Finlande","ie":"Irlande","cz":"Tchéquie","sk":"Slovaquie","hu":"Hongrie","si":"Slovénie","hr":"Croatie","ro":"Roumanie","bg":"Bulgarie","lt":"Lituanie","lv":"Lettonie","cy":"Chypre"},"generic":[],"txt":{}}, TXT = CFG.txt, EU = CFG.cc === "eu";
+  function t(s, v) {
+    s = TXT[s] || s;
+    for (var k in v) s = s.split("{" + k + "}").join(v[k]);
+    return s;
+  }
   // [id, autoroute, nom, lat, lng, direction, restaurants, pizza (0/1)]
-  var AIRES = [["a1/aire-de-la-courneuve-est","A1","Aire de La Courneuve Est",48.93378,2.39178,"Lille",["La belle époque","La Croissanterie","Corner Café"],0],["a1/aire-de-la-courneuve-ouest","A1","Aire de La Courneuve Ouest",48.9346,2.39397,"Paris",["La belle époque","La Croissanterie","Corner Café"],0],["a1/aire-de-vemars-ouest","A1","Aire de Vémars-Ouest",49.07232,2.5506,"Paris",["McDonald's","La Croissanterie"],0],["a1/aire-de-vemars-est","A1","Aire de Vémars-Est",49.07228,2.55328,"Lille",["Roberta Café","B Chef","Deli by Shell","La Croissanterie","Chaud Devant"],0],["a1/aire-de-ressons-ouest","A1","Aire de Ressons Ouest",49.51893,2.71901,"Paris",["Flunch"],0],["a1/aire-de-ressons-est","A1","Aire de Ressons Est",49.52512,2.7246,"Lille",["McDonald's","Starbucks","Territoires de France"],0],["a1/aire-coeur-des-hauts-de-france-ouest","A1","Aire Cœur des Hauts-de-France Ouest",49.88678,2.83646,"Paris",["à Table!","McDonald's","Paul"],0],["a1/aire-coeur-des-hauts-de-france-est","A1","Aire Cœur des Hauts-de-France Est",49.88842,2.84133,"Lille",["à Table!","McDonald's","Paul"],0],["a1/aire-de-wancourt-est","A1","Aire de Wancourt Est",50.26351,2.86648,"Lille",["Starbucks","Ciao"],0],["a1/aire-de-phalempin-est","A1","Aire de Phalempin-Est",50.53027,3.04629,"Lille",["Stratto","Autogrill"],0],["a4/aire-de-ferrieres","A4","Aire de Ferrières",48.82861,2.74218,"Strasbourg",["Brioche Dorée","Charal L'Atelier","Paul Le Café"],0],["a4/aire-de-bussy-saint-georges","A4","Aire de Bussy Saint-Georges",48.83039,2.74527,"Paris",["Brioche Dorée","Charal L'Atelier","Paul Le Café"],0],["a4/aire-de-tardenois-sud","A4","Aire de Tardenois Sud",49.12587,3.53736,"Strasbourg",["La Croissanterie","Comptoir Café","Lunch Grill"],0],["a4/aire-de-reims-champagne-sud","A4","Aire de Reims Champagne-Sud",49.11958,4.24386,"Strasbourg",["Autogrill","Buffalo Grill","Burger King","Brioche Dorée"],0],["a4/aire-de-valmy-orbeval","A4","Aire de Valmy Orbeval",49.07241,4.78821,"Strasbourg",["La Croissanterie"],0],["a4/aire-de-valmy-le-moulin","A4","Aire de Valmy le Moulin",49.07397,4.79047,"Paris",["La Croissanterie"],0],["a4/aire-de-verdun-saint-nicolas-sud","A4","Aire de Verdun Saint-Nicolas-Sud",49.1183,5.50916,"Strasbourg",["Starbucks","Pomme de Pain"],0],["a4/aire-de-verdun-saint-nicolas-nord","A4","Aire de Verdun Saint-Nicolas-Nord",49.12002,5.50886,"Paris",["Starbucks","KFC","Pomme de Pain"],0],["a4/aire-de-metz-saint-privat","A4","Aire de Metz Saint-Privat",49.17965,6.05428,"Strasbourg",["McDonald's","Grandbar"],0],["a4/aire-de-longeville-sud","A4","Aire de Longeville-Sud",49.13268,6.65928,"Strasbourg",["KFC","Starbucks"],0],["a4/aire-de-keskastel-est","A4","Aire de Keskastel-Est",48.97224,7.06867,"Paris",["La Croissanterie"],0],["a4/aire-de-saverne-eckartswiller","A4","Aire de Saverne - Eckartswiller",48.7617,7.36416,"Paris",["Lunch Grill","La Croissanterie","Leo Resto"],0],["a5/aire-des-jonchets-la-grande-paroisse","A5","Aire des Jonchets -La Grande Paroisse",48.42689,2.92914,"Troyes",["Atelier Café"],0],["a5/aire-de-villeneuve-vauluisant","A5","Aire de Villeneuve Vauluisant",48.24657,3.55465,"Paris",["Maison Pradier"],0],["a5/aire-de-troyes-fresnoy","A5","Aire de Troyes-Fresnoy",48.21213,4.24083,"Troyes",["Bistrot","Burger King"],0],["a6/aire-des-bruyeres-paisy","A6","Aire des Bruyères - Paisy",45.80898,4.76952,"Paris",["Bonjour","Brioche Dorée"],0],["a6/aire-de-taponas","A6","Aire de Taponas",46.13595,4.76758,"Paris",["Burger King","La Croissanterie","Ciao Restaurant"],0],["a6/aire-de-drace","A6","Aire de Dracé",46.14238,4.76711,"Lyon",["Burger King","O'Tacos"],0],["a6/aire-de-macon-la-salle","A6","Aire de Mâcon-La Salle",46.41964,4.86639,"Paris",["À Table","Paul","Starbucks"],0],["a6/aire-de-macon-saint-albain","A6","Aire de Mâcon-Saint-Albain",46.41993,4.86426,"Lyon",["McDonald's","Paul","Starbucks","À Table!"],0],["a6/aire-de-la-ferte","A6","Aire de La Ferté",46.69176,4.84274,"Lyon",["L'Arche","La Croissanterie"],0],["a6/aire-de-saint-ambreuil","A6","Aire de Saint-Ambreuil",46.69244,4.84469,"Paris",["Paul","Hippopotamus","Franprix","Atelier Café"],0],["a6/aire-de-beaune-tailly","A6","Aire de Beaune-Tailly",46.96226,4.83584,"Lyon",["Bistrot","Starbucks"],0],["a6/aire-de-beaune-merceuil","A6","Aire de Beaune-Merceuil",46.96343,4.83838,"Paris",["Burger King","Brioche Dorée","Exki"],0],["a6/aire-de-la-foret","A6","Aire de la Forêt",47.10504,4.71366,"Lyon",["Philéas"],0],["a6/aire-du-creux-moreau","A6","Aire du Creux Moreau",47.11308,4.71185,"Paris",["L'Atelier Charal","Tasty"],0],["a6/aire-des-locheres","A6","Aire des Lochères",47.31141,4.50055,"Paris",["Ciao","La Croissanterie"],0],["a6/aire-du-chien-blanc","A6","Aire du Chien Blanc",47.31503,4.49602,"Lyon",["Brioche Dorée","Stratto","Crep'Eat"],0],["a6/aire-de-la-chaponne","A6","Aire de la Chaponne",47.50278,4.03608,"Lyon",["Columbus Café & Co","Hippopotamus","L'Arche"],0],["a6/aire-de-maison-dieu","A6","Aire de Maison-Dieu",47.5045,4.03571,"Paris",["McDonald's","Paul"],0],["a6/aire-de-venoy-soleil-levant","A6","Aire de Venoy-Soleil Levant",47.78931,3.67153,"Paris",["Columbus Café & Co","À Table"],0],["a7/aire-de-vitrolles","A7","Aire de Vitrolles",43.44674,5.24248,"Lyon",["Via Italia"],0],["a7/aire-de-lancon-de-provence-ouest","A7","Aire de Lançon de Provence Ouest",43.58843,5.18986,"Marseille",["Paul","Burger King"],0],["a7/aire-de-lancon-de-provence-est","A7","Aire de Lançon de Provence Est",43.58992,5.19151,"Lyon",["Paul"],0],["a7/aire-de-morieres","A7","Aire de Morières",43.92313,4.91235,"Lyon",["La Croissanterie"],0],["a7/aire-de-sorgues","A7","Aire de Sorgues",44.02341,4.88991,"Lyon",["KFC","Marie Blachère"],0],["a7/aire-de-mornas-village","A7","Aire de Mornas Village",44.19557,4.732,"Marseille",["Paul","Pizza Hut Express","À Table!","Go Johnny Go","Comptoir du Vaucluse"],1],["a7/aire-de-mornas-les-adrets","A7","Aire de Mornas-Les Adrets",44.21512,4.72324,"Lyon",["Subway","L'atelier Papilles","Origin’R","Louise"],0],["a7/aire-de-montelimar-est","A7","Aire de Montélimar Est",44.51447,4.78262,"Lyon",["Territoires de France","McDonald's","Brioche Dorée"],0],["a7/aire-de-montelimar-ouest","A7","Aire de Montélimar Ouest",44.51567,4.78082,"Marseille",["Brioche Dorée","Starbucks"],0],["a7/aire-de-saulce","A7","Aire de Saulce",44.72171,4.78719,"Lyon",["Brioche Dorée","La Mie Câline","Cook Mie Grill"],0],["a7/aire-de-portes-les-valence-ouest","A7","Aire de Portes-lès-Valence Ouest",44.86577,4.86507,"Marseille",["Bistronome","Café Marie Blachère","Café de Marie"],0],["a7/aire-de-portes-les-valence-est","A7","Aire de Portes-lès-Valence Est",44.86615,4.86665,"Lyon",["Mezzo Di Pasta","Bistro Régent","La Croissanterie","Bonjour"],0],["a7/aire-de-pont-de-l-isere-les-vinays","A7","Aire de Pont-de-l'Isère-Les Vinays",45.01688,4.87472,"Marseille",["McDonald's","McCafé","Bonjour"],0],["a7/aire-de-la-latitude-45","A7","Aire de la Latitude 45",45.02182,4.87631,"Lyon",["McDonald's","McCafé"],0],["a7/aire-de-saint-rambert-d-albon-ouest","A7","Aire de Saint-Rambert-d'Albon Ouest",45.27623,4.826,"Marseille",["Boulangerie, Patisserie","Paul","Subway","Hippopotamus","L'arche Comptoir"],0],["a7/aire-de-saint-rambert-d-albon-est","A7","Aire de Saint-Rambert-d'Albon Est",45.27649,4.82814,"Lyon",["La Boîte à Pizza","Columbus Café & Co","Go Johny go","PAUL"],1],["a8/aire-de-vidauban-sud","A8","Aire de Vidauban Sud",43.41442,6.45334,"Nice",["Tasty & Co","Courtepaille"],0],["a8/aire-de-provence-verdon","A8","Aire de Provence Verdon",43.41567,6.45226,"Aix-en-Provence",["Pomme de Pain","Stratto","Mezzoday","Simone Burger"],0],["a8/aire-du-canaver","A8","Aire du Canaver",43.46707,6.67227,"Aix-en-Provence",["McDonald's"],0],["a8/aire-de-l-esterel","A8","Aire de l'Estérel",43.54223,6.78638,"Nice",["Marie Blachère"],0],["a8/aire-de-cambarette","A8","Aire de Cambarette",43.42371,5.9914,"Aix-en-Provence",["Brioche Dorée"],0],["a8/aire-des-terrasses-de-provence-centre-vl","A8","Aire des Terrasses de Provence Centre VL",43.42236,5.99188,"Nice",["La Croissanterie"],0],["a8/aire-de-la-cote-d-azur","A8","Aire de la Cote d'Azur",43.58913,7.0348,"Nice",["Maison Pradier","L'atelier Charal","Bonjour"],0],["a8/aire-de-mougins","A8","Aire de Mougins",43.59142,7.03495,"Aix-en-Provence",["Starbucks","Pizza Hut","Deli by Shell"],1],["a8/aire-de-la-sainte-victoire","A8","Aire de la Sainte Victoire",43.46872,5.65459,"Nice",["Roberta Café","BChef"],0],["a8/aire-de-rousset","A8","Aire de Rousset",43.47162,5.64423,"Aix-en-Provence",["L'Atelier Charal","Tasty&Co'Cotte"],0],["a8/aire-de-la-via-julia-augusta","A8","Aire de la Via Julia Augusta",43.75493,7.39778,"Aix-en-Provence",["Columbus Café & Co"],0],["a8/aire-de-la-riviera-francaise","A8","Aire de la Riviera Française",43.75331,7.41928,"Nice",["La Croissanterie"],0],["a9/aire-du-village-catalan","A9","Aire du Village Catalan",42.57993,2.84613,"Perpignan",["Les Comptoirs Casino","Coeur de Blé"],0],["a9/aire-de-la-palme-ouest","A9","Aire de la Palme Ouest",42.95013,2.96831,"Perpignan",["Pizza Hut","Go Johnny Go"],1],["a9/aire-de-la-palme-est","A9","Aire de la Palme Est",42.95051,2.97225,"Nîmes",["La Croissanterie","Lunch Grill","Les Tables"],0],["a9/aire-de-narbonne-vinassan-nord","A9","Aire de Narbonne-Vinassan Nord",43.2146,3.08907,"Perpignan",["Burger King","La Croissanterie","Lunch Grill"],0],["a9/aire-de-narbonne-vinassan-sud","A9","Aire de Narbonne-Vinassan Sud",43.21557,3.09308,"Nîmes",["Brioche Dorée","Caffé Del Arte","Bonjour"],0],["a9/aire-de-beziers-montblanc-sud","A9","Aire de Béziers-Montblanc Sud",43.35908,3.34635,"Nîmes",["Pizza Hut"],1],["a9/aire-de-beziers-montblanc-nord-boby-lapointe","A9","Aire de Béziers-Montblanc Nord Boby Lapointe",43.36031,3.3446,"Perpignan",["La Croissanterie","Buffalo Grill","Ciao"],0],["a9/aire-de-montpellier-fabregues-nord","A9","Aire de Montpellier-Fabrègues Nord",43.54766,3.79564,"Perpignan",["Léo O Resto","La Mie Câline","Steak 'n Shake","Origin'R","Bonjour","Paul"],0],["a9/aire-d-ambrussum-sud","A9","Aire d'Ambrussum Sud",43.71243,4.1319,"Nîmes",["McDonald's","Ciao","CIAO Café","Bonjour"],0],["a9/aire-d-ambrussum-nord","A9","Aire d'Ambrussum Nord",43.715,4.13286,"Perpignan",["Stratto","Starbucks","Burger King","Pomme de Pain"],0],["a9/aire-de-marguerittes-sud","A9","Aire de Marguerittes Sud",43.86909,4.44016,"Nîmes",["La Paline","Tasty","L'Olivado","Le Chaudron","L'atelier Charal"],0],["a9/aire-de-marguerittes-nord","A9","Aire de Marguerittes Nord",43.87564,4.44967,"Perpignan",["Brioche Dorée","Bonjour"],0],["a9/aire-de-tavel-sud","A9","Aire de Tavel-Sud",44.00056,4.70143,"Nîmes",["Leo Resto","Via Italia","Origin'R"],0],["a9/aire-de-tavel-nord","A9","Aire de Tavel-Nord",44.00316,4.70204,"Perpignan",["Lunch Grill","La Croissanterie"],0],["a10/aire-de-l-estalot","A10","Aire de l'Estalot",44.97851,-0.43242,"Bordeaux",["Lunch Grill","La Croissanterie"],0],["a10/aire-des-terres-de-l-estuaire","A10","Aire des Terres de l'Estuaire",45.18859,-0.4904,"Paris",["Nature Gourmande","L'Authentique","O'Tacos"],0],["a10/aire-de-saugon-ouest","A10","Aire de Saugon Ouest",45.18914,-0.49388,"Bordeaux",["Flunch","Brioche Dorée"],0],["a10/aire-de-saint-leger-est","A10","Aire de Saint-Léger Est",45.6117,-0.60021,"Paris",["Burger King","Paul","Stratto"],0],["a10/aire-de-fenioux","A10","Aire de Fenioux",45.89341,-0.60335,"Paris",["Brioche Dorée","Mezzoday","Leo Resto"],0],["a10/aire-du-poitou-charentes-nord","A10","Aire du Poitou-Charentes Nord",46.29638,-0.37684,"Bordeaux",["Cafétéria L'Arche","Paul","Les Ruralies","L'Arche Comptoir"],0],["a10/aire-du-poitou-charentes-sud","A10","Aire du Poitou-Charentes Sud",46.2977,-0.37103,"Paris",["La Croissanterie","Mezzo Di Pasta"],0],["a10/aire-de-rouille-pamproux-sud","A10","Aire de Rouillé - Pamproux Sud",46.45213,-0.01636,"Paris",["La Mie Câline"],0],["a10/aire-de-rouille-pamproux-nord","A10","Aire de Rouillé - Pamproux Nord",46.45337,-0.0166,"Bordeaux",["Brioche Dorée"],0],["a10/aire-de-poitiers-jaunay-clan","A10","Aire de Poitiers Jaunay-Clan",46.70153,0.36665,"Bordeaux",["La Croissanterie","Un Jour de Marché"],0],["a10/aire-de-poitiers-chince","A10","Aire de Poitiers-Chincé",46.70213,0.37155,"Paris",["Paul","Courtepaille Comptoir"],0],["a10/aire-de-chatellerault-usseau","A10","Aire de Châtellerault-Usseau",46.90587,0.52392,"Paris",["Brioche Dorée","Un Jour de Marché"],0],["a10/aire-de-chatellerault-antran","A10","Aire de Châtellerault-Antran",46.90691,0.52204,"Bordeaux",["Columbus Café & Co","Go Johnny Go"],0],["a10/aire-de-la-fontaine-colette","A10","Aire de La Fontaine Colette",47.16563,0.63191,"Paris",["Stratto"],0],["a10/aire-de-sainte-maure-de-touraine","A10","Aire de Sainte-Maure de Touraine",47.16689,0.63074,"Bordeaux",["La Croissanterie","Lunch Grill"],0],["a10/aire-de-tours-val-de-loire","A10","Aire de Tours-Val de Loire",47.47379,0.7766,"Paris",["Les Comptoirs Casino","Brioche Dorée"],0],["a10/aire-de-tours-la-longue-vue","A10","Aire de Tours-La Longue Vue",47.4754,0.7756,"Bordeaux",["Léo","Courtepaille"],0],["a10/aire-de-blois-villerbon","A10","Aire de Blois-Villerbon",47.66489,1.38675,"Bordeaux",["Burger King","Territoires de France"],0],["a10/aire-de-blois-menars","A10","Aire de Blois-Ménars",47.66376,1.38806,"Paris",["Costa","La Croissanterie"],0],["a11/aire-de-varades-pays-d-ancenis","A11","Aire de Varades - Pays d'Ancenis",47.41817,-1.01761,"Paris",["Brioche Dorée"],0],["a11/aire-des-portes-d-angers-sud","A11","Aire des Portes d'Angers Sud",47.49991,-0.4901,"Paris",["McDonald's","Starbucks","Stratto"],0],["a13/aire-nord-de-giberville","A13","Aire Nord de Giberville",49.16804,-0.27505,"Caen",["Pomme de Pain","Starbucks","Buffalo Grill"],0],["a13/aire-de-beuzeville-nord","A13","Aire de Beuzeville Nord",49.32439,0.32792,"Caen",["Brioche Dorée"],0],["a13/aire-de-bosgouet-sud","A13","Aire de Bosgouet Sud",49.36049,0.86112,"Paris",["McDonald's","Paul le Café"],0],["a13/aire-de-bosgouet-nord","A13","Aire de Bosgouet Nord",49.36157,0.86267,"Caen",["Stratto Cafeteria","Columbus Café & Co","KFC"],0],["a13/aire-sud-de-vironvay","A13","Aire Sud de Vironvay",49.21127,1.21845,"Paris",["La Mie Câline"],0],["a13/aire-sud-de-rosny-sur-seine","A13","Aire Sud de Rosny-sur-Seine",48.99216,1.63302,"Paris",["Starbucks","Pomme de Pain"],0],["a13/aire-sud-de-morainvilliers","A13","Aire Sud de Morainvilliers",48.94178,1.95122,"Paris",["McDonald's","Spizzico"],1],["a13/aire-nord-de-morainvilliers","A13","Aire Nord de Morainvilliers",48.9417,1.95367,"Caen",["McDonald's","Spizzico"],1],["a16/aire-d-attainville","A16","Aire d'Attainville",49.06012,2.34808,"Paris",["Subway"],0],["a16/aire-dhardivillers","A16","Aire d’Hardivillers",49.60904,2.20412,"Paris",["La Croissanterie"],0],["a16/aire-de-la-baie-de-somme","A16","Aire de la Baie de Somme",50.16862,1.7547,"Paris",["Stratto","Starbucks"],0],["a19/aire-du-loiret","A19","Aire du Loiret",48.08408,2.47129,"Orléans",["Leo Resto"],0],["a19/aire-de-villeroy","A19","Aire de Villeroy",48.16716,3.1725,"Orléans",["Autogrill"],0],["a20/aire-jardin-des-causses-du-lot","A20","Aire-Jardin des Causses du Lot",44.65795,1.56828,"Toulouse",["Pains à la Ligne","Steak 'n Shake"],0],["a20/aire-de-pech-montat","A20","Aire de Pech-Montat",45.03252,1.52598,"Paris",["Leo Resto","Origin'R"],0],["a20/aire-porte-de-correze","A20","Aire Porte de Corrèze",45.54106,1.50961,"Toulouse",["Bonjour"],0],["a20/aire-de-limoges-est","A20","Aire de Limoges-Est",45.90849,1.2928,"Paris",["Le garge","L'Épi Gourmand","Don bernado","Donner Kebab","Subway","Au cœur du café","Les tendres à cuire"],0],["a20/aire-de-limoges-ouest","A20","Aire de Limoges-Ouest",45.91346,1.29253,"Toulouse",["Philéas Grill"],0],["a20/aire-de-boismande","A20","Aire de Boismandé",46.31397,1.41989,"Paris",["Paul"],0],["a20/aire-des-champs-d-amour","A20","Aire des Champs d'Amour",47.08991,1.84514,"Toulouse",["Phileas"],0],["a26/aire-de-sommesous","A26","Aire de Sommesous",48.72977,4.22686,"Calais",["McDonald's","Deli by Shell","Maison Pradier"],0],["a26/aire-du-mont-de-nizy","A26","Aire du Mont de Nizy",49.44939,3.92525,"Troyes",["KM Café"],0],["a26/aire-durvillers","A26","Aire d’Urvillers",49.78569,3.33445,"Calais",["Paul","À Table!"],0],["a26/aire-de-souchez","A26","Aire de Souchez",50.40386,2.74411,"Troyes",["Autogrill"],0],["a26/aire-de-saint-hilaire-cottes","A26","Aire de Saint-Hilaire-Cottes",50.5724,2.37995,"Calais",["Honiby","philéas"],0],["a28/aire-de-la-dentelle-d-alencon","A28","Aire de la Dentelle d'Alençon",48.45668,0.12579,"",["Paul","L'Arche Cafétéria"],0],["a29/aire-de-bolleville","A29","Aire de Bolleville",49.61379,0.54551,"Amiens",["Paul"],0],["a29/aire-de-croixrault","A29","Aire de Croixrault",49.80752,1.97051,"Amiens",["Pomme de Pain"],0],["a29/aire-de-villers-bretonneux","A29","Aire de Villers-Bretonneux",49.8547,2.52088,"Le Havre",["Honiby"],0],["a31/aire-de-gevrey-chambertin-ouest","A31","Aire de Gevrey-Chambertin Ouest",47.21717,5.00232,"Beaune",["Leo Resto","Marie Blachère"],0],["a31/aire-de-gevrey-chambertin-est","A31","Aire de Gevrey-Chambertin Est",47.22291,5.01026,"Nancy",["Paul"],0],["a31/aire-de-dijon-brognon","A31","Aire de Dijon-Brognon",47.42249,5.17045,"Beaune",["Sorebo","La Croissanterie","Burger King"],0],["a34/aire-des-ardennes-woinic","A34","Aire des Ardennes Woinic",49.59313,4.50438,"",["La Croissanterie"],0],["a35/aire-de-battenheim","A35","Aire de Battenheim",47.83653,7.39506,"",["Cœur de Blé"],0],["a36/aire-de-glanon","A36","Aire de Glanon",47.03219,5.10917,"Beaune",["Les Comptoirs Casino"],0],["a36/aire-de-dole-audelange","A36","Aire de Dole Audelange",47.14739,5.58209,"Mulhouse",["Pomme de Pain"],0],["a36/aire-de-dole-romange","A36","Aire de Dole Romange",47.14899,5.58332,"Beaune",["Pomme de Pain"],0],["a36/aire-de-besancon-marchaux","A36","Aire de Besançon Marchaux",47.32741,6.12475,"Mulhouse",["McDonald's Original","Super Wild Coffee"],0],["a36/aire-de-besancon-champoux","A36","Aire de Besançon Champoux",47.32853,6.12665,"Beaune",["Roberta Caffe","deli By Shell","Philéas"],0],["a39/aire-de-pont-chene-dargent","A39","Aire de Pont Chêne d’Argent",47.18033,5.33377,"Dijon",["La Croissanterie","Lunch Grill"],0],["a39/aire-de-pont-val-de-saone","A39","Aire de Pont Val de Saône",47.18463,5.33262,"Bourg-en-Bresse",["Go Fresh"],0],["a40/aire-de-valleiry-sud","A40","Aire de Valleiry Sud",46.09614,5.96299,"Genève",["Brioche Dorée"],0],["a40/aire-de-valleiry-nord","A40","Aire de Valleiry Nord",46.0973,5.96277,"Mâcon",["Flunch"],0],["a40/aire-de-ceignes-cerdon","A40","Aire de Ceignes-Cerdon",46.11662,5.49182,"Genève",["Brioche Dorée"],0],["a40/aire-de-ceignes-haut-bugey","A40","Aire de Ceignes Haut-Bugey",46.11808,5.49032,"Mâcon",["Stratto"],0],["a40/aire-de-bourg-jasseron","A40","Aire de Bourg Jasseron",46.20448,5.29663,"Mâcon",["Columbus Café & Co","Autogrill","Courtepaille"],0],["a40/aire-de-bourg-teyssonge","A40","Aire de Bourg Teyssonge",46.204,5.2943,"Genève",["Pomme de Pain","Starbucks","14 Bis"],0],["a41/aire-de-saint-nazaire-les-eymes","A41","Aire de Saint-Nazaire-les-Eymes",45.2442,5.8619,"",["Brioche Dorée"],0],["a42/aire-de-lyon-dagneux","A42","Aire de Lyon-Dagneux",45.84329,5.07031,"Genève",["La Croissanterie","Pomme de Pain"],0],["a42/aire-de-lyon-montluel","A42","Aire de Lyon-Montluel",45.84521,5.07002,"Lyon",["La Croissanterie","Corner Café"],0],["a43/aire-de-saint-julien-mont-denis","A43","Aire de Saint-Julien-Mont-Denis",45.24629,6.42362,"Lyon",["Brioche Dorée"],0],["a43/aire-du-val-gelon","A43","Aire du Val Gelon",45.54768,6.15671,"Chambéry",["La Mie Câline"],0],["a43/aire-du-granier","A43","Aire du Granier",45.5264,5.97424,"Chambéry",["La Croissanterie","Territoires de France"],0],["a43/aire-de-romagnieu","A43","Aire de Romagnieu",45.57811,5.63347,"Chambéry",["Courtepaille","Philéas"],0],["a43/aire-du-guiers","A43","Aire du Guiers",45.57811,5.63347,"Lyon",["Ciao"],0],["a43/aire-de-l-isle-d-abeau-sud","A43","Aire de l'Isle d'Abeau Sud",45.61209,5.20982,"Chambéry",["Bistrot","Autogrill","McDonald's","Brioche Dorée"],0],["a43/aire-de-manissieux-saint-priest","A43","Aire de Manissieux (Saint-Priest)",45.69835,4.97667,"Lyon",["Pomme de Pain","L'Adresse"],0],["a46/aire-de-communay-nord","A46","Aire de Communay-Nord",45.59096,4.82673,"",["Cafétéria La Rocade"],0],["a46/aire-de-mionnay","A46","Aire de Mionnay",45.88802,4.89442,"",["À table !"],0],["a48/aire-de-l-ile-rose","A48","Aire de l'Île Rose",45.2764,5.62329,"Lyon",["Leo Resto"],0],["a48/aire-de-voreppe","A48","Aire de Voreppe",45.27837,5.62398,"Grenoble",["Speed Rabbit Pizza","Brioche Dorée"],1],["a49/aire-de-royans-vercors","A49","Aire de Royans-Vercors",45.07226,5.21128,"Grenoble",["Brioche Dorée"],0],["a49/aire-porte-de-la-drome","A49","Aire Porte de la Drôme",45.07414,5.20989,"Valence",["Ciao","Starbucks"],0],["a50/aire-des-freres-lumiere","A50","Aire des Frères Lumière",43.19248,5.66791,"Toulon",["Stratto"],0],["a50/aire-de-la-baie-de-la-ciotat","A50","Aire de la Baie de La Ciotat",43.19381,5.66864,"Marseille",["Pasta Bella","Pomme de Pain"],0],["a50/aire-de-la-pomme","A50","Aire de la Pomme",43.29201,5.45389,"Marseille",["Street Pizz'","Master Café"],0],["a51/aire-des-chabauds","A51","Aire des Chabauds",43.43348,5.39523,"Gap",["Philéas","La Terrasse","C'zen","Columbus Café & Co"],0],["a51/aire-de-la-champouse","A51","Aire de la Champouse",43.441,5.39539,"Marseille",["Restaurant des Muriers"],0],["a51/aire-de-meyrargues-fontbelle","A51","Aire de Meyrargues-Fontbelle",43.63265,5.49322,"Marseille",["Km Café"],0],["a57/aire-de-la-bigue","A57","Aire de la Bigue",43.14274,6.01101,"",["Philéas","Restaurant IKEA Toulon"],0],["a61/aire-de-service-des-corbieres-nord","A61","Aire de service des Corbières (Nord)",43.17872,2.54269,"Toulouse",["McDonald's","Baguettes & Friends","Storie Di Caffé","Territoires de France"],0],["a61/aire-de-service-de-carcassonne-arzens-sud","A61","Aire de service de Carcassonne-Arzens (Sud)",43.21662,2.22105,"Narbonne",["Stratto","KFC"],0],["a61/aire-de-service-de-carcassonne-arzens-nord","A61","Aire de service de Carcassonne-Arzens (Nord)",43.22005,2.2172,"Toulouse",["Stratto"],0],["a61/aire-de-service-de-port-lauragais-sud","A61","Aire de service de Port-Lauragais (Sud)",43.3525,1.80452,"Narbonne",["Bonjour","La Dinée","Midi Pile","Sur le Pouce","Comptoir du Lauragais"],0],["a61/aire-de-service-de-toulouse-sud-sud","A61","Aire de service de Toulouse Sud (Sud)",43.48341,1.54953,"Narbonne",["Brioche Dorée","Brioche Dorée Grill","Crep'Eat","Mezzoday"],0],["a61/aire-de-service-de-toulouse-sud-nord","A61","Aire de service de Toulouse Sud (Nord)",43.48585,1.54914,"Toulouse",["Brioche Dorée","Brioche Dorée Grill","Mezzoday"],0],["a62/aire-du-frontonnais-nord","A62","Aire du Frontonnais Nord",43.812,1.36225,"Bordeaux",["McDonald's","Les Cantines","Café Bacquie","Croque Croque"],0],["a62/aire-de-garonne","A62","Aire de Garonne",44.04114,1.004,"Toulouse",["Subway","L'Authentique","Nature Gourmande"],0],["a62/aire-du-mas-d-agenais","A62","Aire du Mas d'Agenais",44.405,0.1868,"Bordeaux",["Origin'R","La Croissanterie","Comptoir Café"],0],["a63/aire-de-service-de-bidart-est","A63","Aire de service de Bidart (Est)",43.42235,-1.59736,"Bordeaux",["Bonjour","La Croissanterie"],0],["a63/aire-de-service-de-bidart-ouest","A63","Aire de service de Bidart (Ouest)",43.42302,-1.59844,"Espagne",["Bonjour","La Croissanterie"],0],["a63/aire-de-labenne-ouest","A63","Aire de Labenne Ouest",43.58587,-1.42034,"",["Franprix"],0],["a63/aire-de-la-porte-des-landes-ouest","A63","Aire de la Porte des Landes-Ouest",44.36186,-0.85233,"Espagne",["Flunch"],0],["a63/aire-de-la-porte-des-landes-est","A63","Aire de la Porte des Landes-Est",44.3609,-0.85004,"Bordeaux",["Brioche Dorée","Un Jour de Marché"],0],["a64/aire-de-service-du-comminges","A64","Aire de service du Comminges",43.11022,0.61555,"Bayonne",["L'Arche Comptoir","Philéas"],0],["a64/aire-de-service-des-pyrenees","A64","Aire de service des Pyrénées",43.22954,-0.07889,"Bayonne",["Mezzo Di Pasta","La Croissanterie","Lunch Grill"],0],["a64/aire-de-service-de-lacq-audejos-sud","A64","Aire de service de Lacq-Audéjos (Sud)",43.42154,-0.59876,"",["Brioche Dorée"],0],["a64/aire-de-service-d-hastingues","A64","Aire de service d'Hastingues",43.52923,-1.15157,"Bayonne",["Lunch Grill","La Croissanterie"],0],["a68/aire-de-repos-du-peage-de-toulouse-est","A68","Aire de repos du péage de Toulouse Est",43.64769,1.51,"Albi",["l'Aparté"],0],["a68/aire-de-service-des-portes-du-tarn","A68","Aire de service des Portes du Tarn",43.75211,1.6563,"Albi",["Courtepaille","Léo Bistrot"],0],["a71/aire-des-volcans-d-auvergne","A71","Aire des Volcans d'Auvergne",46.05736,3.11346,"Clermont-Ferrand",["Autogrill","Le Grill","La Croissanterie","Paul Le Café","Burger King"],0],["a71/aire-de-l-allier-doyet-saulzet","A71","Aire de l'Allier (Doyet-Saulzet)",46.35474,2.80308,"Clermont-Ferrand",["Tasty","L'Atelier Charal","Bistronome"],0],["a71/aire-de-bourges-sainte-thorette","A71","Aire de Bourges-Sainte-Thorette",47.09481,2.2412,"Clermont-Ferrand",["Courtepaille","Columbus Café & Co"],0],["a71/aire-de-bourges-marmagne","A71","Aire de Bourges-Marmagne",47.09548,2.2419,"Paris",["Paul"],0],["a71/aire-de-salbris-la-loge","A71","Aire de Salbris La Loge",47.34869,2.05037,"Paris",["Del Arte","Les Comptoirs Casino","L'Arche Cafétéria"],1],["a71/aire-de-salbris-theillay","A71","Aire de Salbris-Theillay",47.34834,2.04827,"Clermont-Ferrand",["Brioche Dorée"],0],["a71/aire-de-la-ferte-saint-aubin","A71","Aire de La Ferté-Saint-Aubin",47.6635,1.9291,"Paris",["Columbus Café & Co"],0],["a71/aire-de-coeur-de-sologne","A71","Aire de Cœur de Sologne",47.66538,1.92596,"Clermont-Ferrand",["Maison Pradier","La Table de Sologne","Leo Resto"],0],["a72/aire-de-la-plaine-du-forez-est","A72","Aire de la Plaine du Forez Est",45.68038,4.15659,"Saint-Étienne",["Tasty"],0],["a72/aire-de-la-plaine-du-forez-ouest","A72","Aire de la Plaine du Forez Ouest",45.682,4.15453,"Clermont-Ferrand",["Deli2go"],0],["a75/aire-du-caylar","A75","Aire du Caylar",43.86376,3.31263,"Clermont-Ferrand",["Les Délices du Caylar","Café de la Place","Le Rockastel","Les Comptoirs Casino","Berger & Burger","La Terrasse du Larzac","O'Resto","La Casa d'Italia","Freshfood"],0],["a75/aire-de-l-aveyron","A75","Aire de l'Aveyron",44.33086,3.07976,"Montpellier",["Léo Resto"],0],["a75/aire-de-la-lozere-la-garde","A75","Aire de la Lozère (La Garde)",44.86998,3.24822,"Montpellier",["McDonald's","Subway"],0],["a75/aire-de-la-fayette-lorlanges","A75","Aire de La Fayette-Lorlanges",45.33648,3.27299,"Montpellier",["Autogrill"],0],["a75/aire-d-authezat","A75","Aire d'Authezat",45.64236,3.1842,"Clermont-Ferrand",["Philéas"],0],["a75/aire-de-veyre","A75","Aire de Veyre",45.66016,3.15292,"Montpellier",["La Croissanterie"],0],["a77/aire-de-pouilly","A77","Aire de Pouilly",47.257,2.98766,"Paris",["Relais de Pouilly"],0],["a77/aire-des-vignobles","A77","Aire des Vignobles",47.33808,2.92806,"Nevers",["Cœur de Blé"],0],["a77/aire-du-jardin-des-arbres","A77","Aire du Jardin des Arbres",47.85152,2.68539,"Nevers",["Autogrill"],0],["a81/aire-de-saint-denis-d-orques","A81","Aire de Saint-Denis-d'Orques",48.02348,-0.32549,"Rennes",["Paul"],0],["a81/aire-de-la-vallee-de-l-erve","A81","Aire de la Vallée de l'Erve",48.02686,-0.34204,"Le Mans",["Brioche Dorée","Brioche Dorée Grill"],0],["a81/aire-de-la-mayenne","A81","Aire de la Mayenne",48.0957,-0.69679,"Le Mans",["Les Comptoirs Casino","Stratto"],0],["a83/aire-de-vendee","A83","Aire de Vendée",46.57237,-1.11479,"Nantes",["Rest'O 85"],0],["a83/aire-des-brouzils","A83","Aire des Brouzils",46.88694,-1.32132,"Niort",["La Mie Câline","Manhattan Hot Dog"],0],["a83/aire-des-deux-sevres","A83","Aire des Deux-Sèvres",46.40766,-0.53699,"Niort",["Crep'Eat","Sicard"],0],["a84/aire-du-mont-saint-michel","A84","Aire du Mont-Saint-Michel",48.58568,-1.3267,"Caen",["Les Comptoirs Casino"],0],["a84/aire-de-la-vallee-de-la-vire-gouvets","A84","Aire de la Vallée de la Vire Gouvets",48.90753,-1.10492,"Caen",["Les Bruyères"],0],["a85/aire-du-val-de-cher","A85","Aire du Val de Cher",47.30163,0.88877,"Tours",["Leo Resto"],0],["a85/aire-des-jardins-de-villandry","A85","Aire des Jardins de Villandry",47.31088,0.51017,"Vierzon",["Jour de Marché","Brioche Dorée"],0],["a85/aire-de-romorantin","A85","Aire de Romorantin",47.33835,1.66647,"Tours",["La Croissanterie","Mezzo Di Pasta"],0],["a87/aire-de-trementines","A87","Aire de Trémentines",47.13533,-0.82647,"Angers",["Eni Café","Casino Everyday"],0],["a87/aire-des-herbiers","A87","Aire des Herbiers",46.90459,-1.04818,"La Roche-sur-Yon",["La Croissanterie"],0],["a88/aire-du-pays-d-argentan","A88","Aire du Pays d'Argentan",48.72206,-0.05707,"",["Flunch"],0],["a89/aire-des-palombieres","A89","Aire des Palombières",45.00192,0.03474,"Bordeaux",["Bonjour","Stratto","Ottolina Café"],0],["a89/aire-du-manoire","A89","Aire du Manoire",45.14949,0.79966,"Bordeaux",["Philéas","L'Arche Cafétéria"],0],["a89/aire-du-pays-de-brive","A89","Aire du Pays de Brive",45.16134,1.44068,"Lyon",["Léo"],0],["a89/aire-de-la-correze","A89","Aire de la Corrèze",45.35941,1.93745,"Bordeaux",["Maison Pradier","La Table de Corrèze","Starbucks"],0],["a89/aire-du-chavanon","A89","Aire du Chavanon",45.62224,2.45706,"Bordeaux",["Jour de Marché"],0],["a89/aire-de-manzat","A89","Aire de Manzat",45.95637,2.9878,"Bordeaux",["Leo"],0],["a89/aire-de-limagne","A89","Aire de Limagne",45.85086,3.40565,"Bordeaux",["La Croissanterie"],0],["a89/aire-du-haut-forez-sud","A89","Aire du Haut-Forez Sud",45.85444,3.81102,"Lyon",["McDonald's","Roberta Café","La Table du Forez"],0],["a89/aire-du-haut-forez-nord","A89","Aire du Haut-Forez Nord",45.85611,3.81231,"Bordeaux",["Deli by Shell","McDonald's","Roberta Caffe","La Table du Forez"],0],["a620/aire-de-service-de-purpan-exterieur","A620","Aire de service de Purpan (Extérieur)",43.59421,1.39721,"",["Les 4 petits cochons"],0],["a620/aire-de-service-de-purpan-interieur","A620","Aire de service de Purpan (Intérieur)",43.60059,1.39853,"",["Biergarten Purpan"],0]].map(function (a) {
+  var AIRES = [["a1/aire-de-la-courneuve-est","A1","Aire de La Courneuve Est",48.93378,2.39178,"direction Lille",["La belle époque","La Croissanterie","Corner Café"],0],["a1/aire-de-la-courneuve-ouest","A1","Aire de La Courneuve Ouest",48.9346,2.39397,"direction Paris",["La belle époque","La Croissanterie","Corner Café"],0],["a1/aire-de-vemars-ouest","A1","Aire de Vémars-Ouest",49.07232,2.5506,"direction Paris",["McDonald's","La Croissanterie"],0],["a1/aire-de-vemars-est","A1","Aire de Vémars-Est",49.07228,2.55328,"direction Lille",["Roberta Café","B Chef","Deli by Shell","La Croissanterie","Chaud Devant"],0],["a1/aire-de-ressons-ouest","A1","Aire de Ressons Ouest",49.51893,2.71901,"direction Paris",["Flunch"],0],["a1/aire-de-ressons-est","A1","Aire de Ressons Est",49.52512,2.7246,"direction Lille",["McDonald's","Starbucks","Territoires de France"],0],["a1/aire-coeur-des-hauts-de-france-ouest","A1","Aire Cœur des Hauts-de-France Ouest",49.88678,2.83646,"direction Paris",["à Table!","McDonald's","Paul"],0],["a1/aire-coeur-des-hauts-de-france-est","A1","Aire Cœur des Hauts-de-France Est",49.88842,2.84133,"direction Lille",["à Table!","McDonald's","Paul"],0],["a1/aire-de-wancourt-est","A1","Aire de Wancourt Est",50.26351,2.86648,"direction Lille",["Starbucks","Ciao"],0],["a1/aire-de-phalempin-est","A1","Aire de Phalempin-Est",50.53027,3.04629,"direction Lille",["Stratto","Autogrill"],0],["a4/aire-de-ferrieres","A4","Aire de Ferrières",48.82861,2.74218,"direction Strasbourg",["Brioche Dorée","Charal L'Atelier","Paul Le Café"],0],["a4/aire-de-bussy-saint-georges","A4","Aire de Bussy Saint-Georges",48.83039,2.74527,"direction Paris",["Brioche Dorée","Charal L'Atelier","Paul Le Café"],0],["a4/aire-de-tardenois-sud","A4","Aire de Tardenois Sud",49.12587,3.53736,"direction Strasbourg",["La Croissanterie","Comptoir Café","Lunch Grill"],0],["a4/aire-de-reims-champagne-sud","A4","Aire de Reims Champagne-Sud",49.11958,4.24386,"direction Strasbourg",["Autogrill","Buffalo Grill","Burger King","Brioche Dorée"],0],["a4/aire-de-valmy-orbeval","A4","Aire de Valmy Orbeval",49.07241,4.78821,"direction Strasbourg",["La Croissanterie"],0],["a4/aire-de-valmy-le-moulin","A4","Aire de Valmy le Moulin",49.07397,4.79047,"direction Paris",["La Croissanterie"],0],["a4/aire-de-verdun-saint-nicolas-sud","A4","Aire de Verdun Saint-Nicolas-Sud",49.1183,5.50916,"direction Strasbourg",["Starbucks","Pomme de Pain"],0],["a4/aire-de-verdun-saint-nicolas-nord","A4","Aire de Verdun Saint-Nicolas-Nord",49.12002,5.50886,"direction Paris",["Starbucks","KFC","Pomme de Pain"],0],["a4/aire-de-metz-saint-privat","A4","Aire de Metz Saint-Privat",49.17965,6.05428,"direction Strasbourg",["McDonald's","Grandbar"],0],["a4/aire-de-longeville-sud","A4","Aire de Longeville-Sud",49.13268,6.65928,"direction Strasbourg",["KFC","Starbucks"],0],["a4/aire-de-keskastel-est","A4","Aire de Keskastel-Est",48.97224,7.06867,"direction Paris",["La Croissanterie"],0],["a4/aire-de-saverne-eckartswiller","A4","Aire de Saverne - Eckartswiller",48.7617,7.36416,"direction Paris",["Lunch Grill","La Croissanterie","Leo Resto"],0],["a5/aire-des-jonchets-la-grande-paroisse","A5","Aire des Jonchets -La Grande Paroisse",48.42689,2.92914,"direction Troyes",["Atelier Café"],0],["a5/aire-de-villeneuve-vauluisant","A5","Aire de Villeneuve Vauluisant",48.24657,3.55465,"direction Paris",["Maison Pradier"],0],["a5/aire-de-troyes-fresnoy","A5","Aire de Troyes-Fresnoy",48.21213,4.24083,"direction Troyes",["Bistrot","Burger King"],0],["a6/aire-des-bruyeres-paisy","A6","Aire des Bruyères - Paisy",45.80898,4.76952,"direction Paris",["Bonjour","Brioche Dorée"],0],["a6/aire-de-taponas","A6","Aire de Taponas",46.13595,4.76758,"direction Paris",["Burger King","La Croissanterie","Ciao Restaurant"],0],["a6/aire-de-drace","A6","Aire de Dracé",46.14238,4.76711,"direction Lyon",["Burger King","O'Tacos"],0],["a6/aire-de-macon-la-salle","A6","Aire de Mâcon-La Salle",46.41964,4.86639,"direction Paris",["À Table","Paul","Starbucks"],0],["a6/aire-de-macon-saint-albain","A6","Aire de Mâcon-Saint-Albain",46.41993,4.86426,"direction Lyon",["McDonald's","Paul","Starbucks","À Table!"],0],["a6/aire-de-la-ferte","A6","Aire de La Ferté",46.69176,4.84274,"direction Lyon",["L'Arche","La Croissanterie"],0],["a6/aire-de-saint-ambreuil","A6","Aire de Saint-Ambreuil",46.69244,4.84469,"direction Paris",["Paul","Hippopotamus","Franprix","Atelier Café"],0],["a6/aire-de-beaune-tailly","A6","Aire de Beaune-Tailly",46.96226,4.83584,"direction Lyon",["Bistrot","Starbucks"],0],["a6/aire-de-beaune-merceuil","A6","Aire de Beaune-Merceuil",46.96343,4.83838,"direction Paris",["Burger King","Brioche Dorée","Exki"],0],["a6/aire-de-la-foret","A6","Aire de la Forêt",47.10504,4.71366,"direction Lyon",["Philéas"],0],["a6/aire-du-creux-moreau","A6","Aire du Creux Moreau",47.11308,4.71185,"direction Paris",["L'Atelier Charal","Tasty"],0],["a6/aire-des-locheres","A6","Aire des Lochères",47.31141,4.50055,"direction Paris",["Ciao","La Croissanterie"],0],["a6/aire-du-chien-blanc","A6","Aire du Chien Blanc",47.31503,4.49602,"direction Lyon",["Brioche Dorée","Stratto","Crep'Eat"],0],["a6/aire-de-la-chaponne","A6","Aire de la Chaponne",47.50278,4.03608,"direction Lyon",["Columbus Café & Co","Hippopotamus","L'Arche"],0],["a6/aire-de-maison-dieu","A6","Aire de Maison-Dieu",47.5045,4.03571,"direction Paris",["McDonald's","Paul"],0],["a6/aire-de-venoy-soleil-levant","A6","Aire de Venoy-Soleil Levant",47.78931,3.67153,"direction Paris",["Columbus Café & Co","À Table"],0],["a7/aire-de-vitrolles","A7","Aire de Vitrolles",43.44674,5.24248,"direction Lyon",["Via Italia"],0],["a7/aire-de-lancon-de-provence-ouest","A7","Aire de Lançon de Provence Ouest",43.58843,5.18986,"direction Marseille",["Paul","Burger King"],0],["a7/aire-de-lancon-de-provence-est","A7","Aire de Lançon de Provence Est",43.58992,5.19151,"direction Lyon",["Paul"],0],["a7/aire-de-morieres","A7","Aire de Morières",43.92313,4.91235,"direction Lyon",["La Croissanterie"],0],["a7/aire-de-sorgues","A7","Aire de Sorgues",44.02341,4.88991,"direction Lyon",["KFC","Marie Blachère"],0],["a7/aire-de-mornas-village","A7","Aire de Mornas Village",44.19557,4.732,"direction Marseille",["Paul","Pizza Hut Express","À Table!","Go Johnny Go","Comptoir du Vaucluse"],1],["a7/aire-de-mornas-les-adrets","A7","Aire de Mornas-Les Adrets",44.21512,4.72324,"direction Lyon",["Subway","L'atelier Papilles","Origin’R","Louise"],0],["a7/aire-de-montelimar-est","A7","Aire de Montélimar Est",44.51447,4.78262,"direction Lyon",["Territoires de France","McDonald's","Brioche Dorée"],0],["a7/aire-de-montelimar-ouest","A7","Aire de Montélimar Ouest",44.51567,4.78082,"direction Marseille",["Brioche Dorée","Starbucks"],0],["a7/aire-de-saulce","A7","Aire de Saulce",44.72171,4.78719,"direction Lyon",["Brioche Dorée","La Mie Câline","Cook Mie Grill"],0],["a7/aire-de-portes-les-valence-ouest","A7","Aire de Portes-lès-Valence Ouest",44.86577,4.86507,"direction Marseille",["Bistronome","Café Marie Blachère","Café de Marie"],0],["a7/aire-de-portes-les-valence-est","A7","Aire de Portes-lès-Valence Est",44.86615,4.86665,"direction Lyon",["Mezzo Di Pasta","Bistro Régent","La Croissanterie","Bonjour"],0],["a7/aire-de-pont-de-l-isere-les-vinays","A7","Aire de Pont-de-l'Isère-Les Vinays",45.01688,4.87472,"direction Marseille",["McDonald's","McCafé","Bonjour"],0],["a7/aire-de-la-latitude-45","A7","Aire de la Latitude 45",45.02182,4.87631,"direction Lyon",["McDonald's","McCafé"],0],["a7/aire-de-saint-rambert-d-albon-ouest","A7","Aire de Saint-Rambert-d'Albon Ouest",45.27623,4.826,"direction Marseille",["Boulangerie, Patisserie","Paul","Subway","Hippopotamus","L'arche Comptoir"],0],["a7/aire-de-saint-rambert-d-albon-est","A7","Aire de Saint-Rambert-d'Albon Est",45.27649,4.82814,"direction Lyon",["La Boîte à Pizza","Columbus Café & Co","Go Johny go","PAUL"],1],["a8/aire-de-vidauban-sud","A8","Aire de Vidauban Sud",43.41442,6.45334,"direction Nice",["Tasty & Co","Courtepaille"],0],["a8/aire-de-provence-verdon","A8","Aire de Provence Verdon",43.41567,6.45226,"direction Aix-en-Provence",["Pomme de Pain","Stratto","Mezzoday","Simone Burger"],0],["a8/aire-du-canaver","A8","Aire du Canaver",43.46707,6.67227,"direction Aix-en-Provence",["McDonald's"],0],["a8/aire-de-l-esterel","A8","Aire de l'Estérel",43.54223,6.78638,"direction Nice",["Marie Blachère"],0],["a8/aire-de-cambarette","A8","Aire de Cambarette",43.42371,5.9914,"direction Aix-en-Provence",["Brioche Dorée"],0],["a8/aire-des-terrasses-de-provence-centre-vl","A8","Aire des Terrasses de Provence Centre VL",43.42236,5.99188,"direction Nice",["La Croissanterie"],0],["a8/aire-de-la-cote-d-azur","A8","Aire de la Cote d'Azur",43.58913,7.0348,"direction Nice",["Maison Pradier","L'atelier Charal","Bonjour"],0],["a8/aire-de-mougins","A8","Aire de Mougins",43.59142,7.03495,"direction Aix-en-Provence",["Starbucks","Pizza Hut","Deli by Shell"],1],["a8/aire-de-la-sainte-victoire","A8","Aire de la Sainte Victoire",43.46872,5.65459,"direction Nice",["Roberta Café","BChef"],0],["a8/aire-de-rousset","A8","Aire de Rousset",43.47162,5.64423,"direction Aix-en-Provence",["L'Atelier Charal","Tasty&Co'Cotte"],0],["a8/aire-de-la-via-julia-augusta","A8","Aire de la Via Julia Augusta",43.75493,7.39778,"direction Aix-en-Provence",["Columbus Café & Co"],0],["a8/aire-de-la-riviera-francaise","A8","Aire de la Riviera Française",43.75331,7.41928,"direction Nice",["La Croissanterie"],0],["a9/aire-du-village-catalan","A9","Aire du Village Catalan",42.57993,2.84613,"direction Perpignan",["Les Comptoirs Casino","Coeur de Blé"],0],["a9/aire-de-la-palme-ouest","A9","Aire de la Palme Ouest",42.95013,2.96831,"direction Perpignan",["Pizza Hut","Go Johnny Go"],1],["a9/aire-de-la-palme-est","A9","Aire de la Palme Est",42.95051,2.97225,"direction Nîmes",["La Croissanterie","Lunch Grill","Les Tables"],0],["a9/aire-de-narbonne-vinassan-nord","A9","Aire de Narbonne-Vinassan Nord",43.2146,3.08907,"direction Perpignan",["Burger King","La Croissanterie","Lunch Grill"],0],["a9/aire-de-narbonne-vinassan-sud","A9","Aire de Narbonne-Vinassan Sud",43.21557,3.09308,"direction Nîmes",["Brioche Dorée","Caffé Del Arte","Bonjour"],0],["a9/aire-de-beziers-montblanc-sud","A9","Aire de Béziers-Montblanc Sud",43.35908,3.34635,"direction Nîmes",["Pizza Hut"],1],["a9/aire-de-beziers-montblanc-nord-boby-lapointe","A9","Aire de Béziers-Montblanc Nord Boby Lapointe",43.36031,3.3446,"direction Perpignan",["La Croissanterie","Buffalo Grill","Ciao"],0],["a9/aire-de-montpellier-fabregues-nord","A9","Aire de Montpellier-Fabrègues Nord",43.54766,3.79564,"direction Perpignan",["Léo O Resto","La Mie Câline","Steak 'n Shake","Origin'R","Bonjour","Paul"],0],["a9/aire-d-ambrussum-sud","A9","Aire d'Ambrussum Sud",43.71243,4.1319,"direction Nîmes",["McDonald's","Ciao","CIAO Café","Bonjour"],0],["a9/aire-d-ambrussum-nord","A9","Aire d'Ambrussum Nord",43.715,4.13286,"direction Perpignan",["Stratto","Starbucks","Burger King","Pomme de Pain"],0],["a9/aire-de-marguerittes-sud","A9","Aire de Marguerittes Sud",43.86909,4.44016,"direction Nîmes",["La Paline","Tasty","L'Olivado","Le Chaudron","L'atelier Charal"],0],["a9/aire-de-marguerittes-nord","A9","Aire de Marguerittes Nord",43.87564,4.44967,"direction Perpignan",["Brioche Dorée","Bonjour"],0],["a9/aire-de-tavel-sud","A9","Aire de Tavel-Sud",44.00056,4.70143,"direction Nîmes",["Leo Resto","Via Italia","Origin'R"],0],["a9/aire-de-tavel-nord","A9","Aire de Tavel-Nord",44.00316,4.70204,"direction Perpignan",["Lunch Grill","La Croissanterie"],0],["a10/aire-de-l-estalot","A10","Aire de l'Estalot",44.97851,-0.43242,"direction Bordeaux",["Lunch Grill","La Croissanterie"],0],["a10/aire-des-terres-de-l-estuaire","A10","Aire des Terres de l'Estuaire",45.18859,-0.4904,"direction Paris",["Nature Gourmande","L'Authentique","O'Tacos"],0],["a10/aire-de-saugon-ouest","A10","Aire de Saugon Ouest",45.18914,-0.49388,"direction Bordeaux",["Flunch","Brioche Dorée"],0],["a10/aire-de-saint-leger-est","A10","Aire de Saint-Léger Est",45.6117,-0.60021,"direction Paris",["Burger King","Paul","Stratto"],0],["a10/aire-de-fenioux","A10","Aire de Fenioux",45.89341,-0.60335,"direction Paris",["Brioche Dorée","Mezzoday","Leo Resto"],0],["a10/aire-du-poitou-charentes-nord","A10","Aire du Poitou-Charentes Nord",46.29638,-0.37684,"direction Bordeaux",["Cafétéria L'Arche","Paul","Les Ruralies","L'Arche Comptoir"],0],["a10/aire-du-poitou-charentes-sud","A10","Aire du Poitou-Charentes Sud",46.2977,-0.37103,"direction Paris",["La Croissanterie","Mezzo Di Pasta"],0],["a10/aire-de-rouille-pamproux-sud","A10","Aire de Rouillé - Pamproux Sud",46.45213,-0.01636,"direction Paris",["La Mie Câline"],0],["a10/aire-de-rouille-pamproux-nord","A10","Aire de Rouillé - Pamproux Nord",46.45337,-0.0166,"direction Bordeaux",["Brioche Dorée"],0],["a10/aire-de-poitiers-jaunay-clan","A10","Aire de Poitiers Jaunay-Clan",46.70153,0.36665,"direction Bordeaux",["La Croissanterie","Un Jour de Marché"],0],["a10/aire-de-poitiers-chince","A10","Aire de Poitiers-Chincé",46.70213,0.37155,"direction Paris",["Paul","Courtepaille Comptoir"],0],["a10/aire-de-chatellerault-usseau","A10","Aire de Châtellerault-Usseau",46.90587,0.52392,"direction Paris",["Brioche Dorée","Un Jour de Marché"],0],["a10/aire-de-chatellerault-antran","A10","Aire de Châtellerault-Antran",46.90691,0.52204,"direction Bordeaux",["Columbus Café & Co","Go Johnny Go"],0],["a10/aire-de-la-fontaine-colette","A10","Aire de La Fontaine Colette",47.16563,0.63191,"direction Paris",["Stratto"],0],["a10/aire-de-sainte-maure-de-touraine","A10","Aire de Sainte-Maure de Touraine",47.16689,0.63074,"direction Bordeaux",["La Croissanterie","Lunch Grill"],0],["a10/aire-de-tours-val-de-loire","A10","Aire de Tours-Val de Loire",47.47379,0.7766,"direction Paris",["Les Comptoirs Casino","Brioche Dorée"],0],["a10/aire-de-tours-la-longue-vue","A10","Aire de Tours-La Longue Vue",47.4754,0.7756,"direction Bordeaux",["Léo","Courtepaille"],0],["a10/aire-de-blois-villerbon","A10","Aire de Blois-Villerbon",47.66489,1.38675,"direction Bordeaux",["Burger King","Territoires de France"],0],["a10/aire-de-blois-menars","A10","Aire de Blois-Ménars",47.66376,1.38806,"direction Paris",["Costa","La Croissanterie"],0],["a11/aire-de-varades-pays-d-ancenis","A11","Aire de Varades - Pays d'Ancenis",47.41817,-1.01761,"direction Paris",["Brioche Dorée"],0],["a11/aire-des-portes-d-angers-sud","A11","Aire des Portes d'Angers Sud",47.49991,-0.4901,"direction Paris",["McDonald's","Starbucks","Stratto"],0],["a13/aire-nord-de-giberville","A13","Aire Nord de Giberville",49.16804,-0.27505,"direction Caen",["Pomme de Pain","Starbucks","Buffalo Grill"],0],["a13/aire-de-beuzeville-nord","A13","Aire de Beuzeville Nord",49.32439,0.32792,"direction Caen",["Brioche Dorée"],0],["a13/aire-de-bosgouet-sud","A13","Aire de Bosgouet Sud",49.36049,0.86112,"direction Paris",["McDonald's","Paul le Café"],0],["a13/aire-de-bosgouet-nord","A13","Aire de Bosgouet Nord",49.36157,0.86267,"direction Caen",["Stratto Cafeteria","Columbus Café & Co","KFC"],0],["a13/aire-sud-de-vironvay","A13","Aire Sud de Vironvay",49.21127,1.21845,"direction Paris",["La Mie Câline"],0],["a13/aire-sud-de-rosny-sur-seine","A13","Aire Sud de Rosny-sur-Seine",48.99216,1.63302,"direction Paris",["Starbucks","Pomme de Pain"],0],["a13/aire-sud-de-morainvilliers","A13","Aire Sud de Morainvilliers",48.94178,1.95122,"direction Paris",["McDonald's","Spizzico"],1],["a13/aire-nord-de-morainvilliers","A13","Aire Nord de Morainvilliers",48.9417,1.95367,"direction Caen",["McDonald's","Spizzico"],1],["a16/aire-d-attainville","A16","Aire d'Attainville",49.06012,2.34808,"direction Paris",["Subway"],0],["a16/aire-dhardivillers","A16","Aire d’Hardivillers",49.60904,2.20412,"direction Paris",["La Croissanterie"],0],["a16/aire-de-la-baie-de-somme","A16","Aire de la Baie de Somme",50.16862,1.7547,"direction Paris",["Stratto","Starbucks"],0],["a19/aire-du-loiret","A19","Aire du Loiret",48.08408,2.47129,"direction Orléans",["Leo Resto"],0],["a19/aire-de-villeroy","A19","Aire de Villeroy",48.16716,3.1725,"direction Orléans",["Autogrill"],0],["a20/aire-jardin-des-causses-du-lot","A20","Aire-Jardin des Causses du Lot",44.65795,1.56828,"direction Toulouse",["Pains à la Ligne","Steak 'n Shake"],0],["a20/aire-de-pech-montat","A20","Aire de Pech-Montat",45.03252,1.52598,"direction Paris",["Leo Resto","Origin'R"],0],["a20/aire-porte-de-correze","A20","Aire Porte de Corrèze",45.54106,1.50961,"direction Toulouse",["Bonjour"],0],["a20/aire-de-limoges-est","A20","Aire de Limoges-Est",45.90849,1.2928,"direction Paris",["Le garge","L'Épi Gourmand","Don bernado","Donner Kebab","Subway","Au cœur du café","Les tendres à cuire"],0],["a20/aire-de-limoges-ouest","A20","Aire de Limoges-Ouest",45.91346,1.29253,"direction Toulouse",["Philéas Grill"],0],["a20/aire-de-boismande","A20","Aire de Boismandé",46.31397,1.41989,"direction Paris",["Paul"],0],["a20/aire-des-champs-d-amour","A20","Aire des Champs d'Amour",47.08991,1.84514,"direction Toulouse",["Phileas"],0],["a26/aire-de-sommesous","A26","Aire de Sommesous",48.72977,4.22686,"direction Calais",["McDonald's","Deli by Shell","Maison Pradier"],0],["a26/aire-du-mont-de-nizy","A26","Aire du Mont de Nizy",49.44939,3.92525,"direction Troyes",["KM Café"],0],["a26/aire-durvillers","A26","Aire d’Urvillers",49.78569,3.33445,"direction Calais",["Paul","À Table!"],0],["a26/aire-de-souchez","A26","Aire de Souchez",50.40386,2.74411,"direction Troyes",["Autogrill"],0],["a26/aire-de-saint-hilaire-cottes","A26","Aire de Saint-Hilaire-Cottes",50.5724,2.37995,"direction Calais",["Honiby","philéas"],0],["a28/aire-de-la-dentelle-d-alencon","A28","Aire de la Dentelle d'Alençon",48.45668,0.12579,"",["Paul","L'Arche Cafétéria"],0],["a29/aire-de-bolleville","A29","Aire de Bolleville",49.61379,0.54551,"direction Amiens",["Paul"],0],["a29/aire-de-croixrault","A29","Aire de Croixrault",49.80752,1.97051,"direction Amiens",["Pomme de Pain"],0],["a29/aire-de-villers-bretonneux","A29","Aire de Villers-Bretonneux",49.8547,2.52088,"direction Le Havre",["Honiby"],0],["a31/aire-de-gevrey-chambertin-ouest","A31","Aire de Gevrey-Chambertin Ouest",47.21717,5.00232,"direction Beaune",["Leo Resto","Marie Blachère"],0],["a31/aire-de-gevrey-chambertin-est","A31","Aire de Gevrey-Chambertin Est",47.22291,5.01026,"direction Nancy",["Paul"],0],["a31/aire-de-dijon-brognon","A31","Aire de Dijon-Brognon",47.42249,5.17045,"direction Beaune",["Sorebo","La Croissanterie","Burger King"],0],["a34/aire-des-ardennes-woinic","A34","Aire des Ardennes Woinic",49.59313,4.50438,"",["La Croissanterie"],0],["a35/aire-de-battenheim","A35","Aire de Battenheim",47.83653,7.39506,"",["Cœur de Blé"],0],["a36/aire-de-glanon","A36","Aire de Glanon",47.03219,5.10917,"direction Beaune",["Les Comptoirs Casino"],0],["a36/aire-de-dole-audelange","A36","Aire de Dole Audelange",47.14739,5.58209,"direction Mulhouse",["Pomme de Pain"],0],["a36/aire-de-dole-romange","A36","Aire de Dole Romange",47.14899,5.58332,"direction Beaune",["Pomme de Pain"],0],["a36/aire-de-besancon-marchaux","A36","Aire de Besançon Marchaux",47.32741,6.12475,"direction Mulhouse",["McDonald's Original","Super Wild Coffee"],0],["a36/aire-de-besancon-champoux","A36","Aire de Besançon Champoux",47.32853,6.12665,"direction Beaune",["Roberta Caffe","deli By Shell","Philéas"],0],["a39/aire-de-pont-chene-dargent","A39","Aire de Pont Chêne d’Argent",47.18033,5.33377,"direction Dijon",["La Croissanterie","Lunch Grill"],0],["a39/aire-de-pont-val-de-saone","A39","Aire de Pont Val de Saône",47.18463,5.33262,"direction Bourg-en-Bresse",["Go Fresh"],0],["a40/aire-de-valleiry-sud","A40","Aire de Valleiry Sud",46.09614,5.96299,"direction Genève",["Brioche Dorée"],0],["a40/aire-de-valleiry-nord","A40","Aire de Valleiry Nord",46.0973,5.96277,"direction Mâcon",["Flunch"],0],["a40/aire-de-ceignes-cerdon","A40","Aire de Ceignes-Cerdon",46.11662,5.49182,"direction Genève",["Brioche Dorée"],0],["a40/aire-de-ceignes-haut-bugey","A40","Aire de Ceignes Haut-Bugey",46.11808,5.49032,"direction Mâcon",["Stratto"],0],["a40/aire-de-bourg-jasseron","A40","Aire de Bourg Jasseron",46.20448,5.29663,"direction Mâcon",["Columbus Café & Co","Autogrill","Courtepaille"],0],["a40/aire-de-bourg-teyssonge","A40","Aire de Bourg Teyssonge",46.204,5.2943,"direction Genève",["Pomme de Pain","Starbucks","14 Bis"],0],["a41/aire-de-saint-nazaire-les-eymes","A41","Aire de Saint-Nazaire-les-Eymes",45.2442,5.8619,"",["Brioche Dorée"],0],["a42/aire-de-lyon-dagneux","A42","Aire de Lyon-Dagneux",45.84329,5.07031,"direction Genève",["La Croissanterie","Pomme de Pain"],0],["a42/aire-de-lyon-montluel","A42","Aire de Lyon-Montluel",45.84521,5.07002,"direction Lyon",["La Croissanterie","Corner Café"],0],["a43/aire-de-saint-julien-mont-denis","A43","Aire de Saint-Julien-Mont-Denis",45.24629,6.42362,"direction Lyon",["Brioche Dorée"],0],["a43/aire-du-val-gelon","A43","Aire du Val Gelon",45.54768,6.15671,"direction Chambéry",["La Mie Câline"],0],["a43/aire-du-granier","A43","Aire du Granier",45.5264,5.97424,"direction Chambéry",["La Croissanterie","Territoires de France"],0],["a43/aire-de-romagnieu","A43","Aire de Romagnieu",45.57811,5.63347,"direction Chambéry",["Courtepaille","Philéas"],0],["a43/aire-du-guiers","A43","Aire du Guiers",45.57811,5.63347,"direction Lyon",["Ciao"],0],["a43/aire-de-l-isle-d-abeau-sud","A43","Aire de l'Isle d'Abeau Sud",45.61209,5.20982,"direction Chambéry",["Bistrot","Autogrill","McDonald's","Brioche Dorée"],0],["a43/aire-de-manissieux-saint-priest","A43","Aire de Manissieux (Saint-Priest)",45.69835,4.97667,"direction Lyon",["Pomme de Pain","L'Adresse"],0],["a46/aire-de-communay-nord","A46","Aire de Communay-Nord",45.59096,4.82673,"",["Cafétéria La Rocade"],0],["a46/aire-de-mionnay","A46","Aire de Mionnay",45.88802,4.89442,"",["À table !"],0],["a48/aire-de-l-ile-rose","A48","Aire de l'Île Rose",45.2764,5.62329,"direction Lyon",["Leo Resto"],0],["a48/aire-de-voreppe","A48","Aire de Voreppe",45.27837,5.62398,"direction Grenoble",["Speed Rabbit Pizza","Brioche Dorée"],1],["a49/aire-de-royans-vercors","A49","Aire de Royans-Vercors",45.07226,5.21128,"direction Grenoble",["Brioche Dorée"],0],["a49/aire-porte-de-la-drome","A49","Aire Porte de la Drôme",45.07414,5.20989,"direction Valence",["Ciao","Starbucks"],0],["a50/aire-des-freres-lumiere","A50","Aire des Frères Lumière",43.19248,5.66791,"direction Toulon",["Stratto"],0],["a50/aire-de-la-baie-de-la-ciotat","A50","Aire de la Baie de La Ciotat",43.19381,5.66864,"direction Marseille",["Pasta Bella","Pomme de Pain"],0],["a50/aire-de-la-pomme","A50","Aire de la Pomme",43.29201,5.45389,"direction Marseille",["Street Pizz'","Master Café"],0],["a51/aire-des-chabauds","A51","Aire des Chabauds",43.43348,5.39523,"direction Gap",["Philéas","La Terrasse","C'zen","Columbus Café & Co"],0],["a51/aire-de-la-champouse","A51","Aire de la Champouse",43.441,5.39539,"direction Marseille",["Restaurant des Muriers"],0],["a51/aire-de-meyrargues-fontbelle","A51","Aire de Meyrargues-Fontbelle",43.63265,5.49322,"direction Marseille",["Km Café"],0],["a57/aire-de-la-bigue","A57","Aire de la Bigue",43.14274,6.01101,"",["Philéas","Restaurant IKEA Toulon"],0],["a61/aire-de-service-des-corbieres-nord","A61","Aire de service des Corbières (Nord)",43.17872,2.54269,"direction Toulouse",["McDonald's","Baguettes & Friends","Storie Di Caffé","Territoires de France"],0],["a61/aire-de-service-de-carcassonne-arzens-sud","A61","Aire de service de Carcassonne-Arzens (Sud)",43.21662,2.22105,"direction Narbonne",["Stratto","KFC"],0],["a61/aire-de-service-de-carcassonne-arzens-nord","A61","Aire de service de Carcassonne-Arzens (Nord)",43.22005,2.2172,"direction Toulouse",["Stratto"],0],["a61/aire-de-service-de-port-lauragais-sud","A61","Aire de service de Port-Lauragais (Sud)",43.3525,1.80452,"direction Narbonne",["Bonjour","La Dinée","Midi Pile","Sur le Pouce","Comptoir du Lauragais"],0],["a61/aire-de-service-de-toulouse-sud-sud","A61","Aire de service de Toulouse Sud (Sud)",43.48341,1.54953,"direction Narbonne",["Brioche Dorée","Brioche Dorée Grill","Crep'Eat","Mezzoday"],0],["a61/aire-de-service-de-toulouse-sud-nord","A61","Aire de service de Toulouse Sud (Nord)",43.48585,1.54914,"direction Toulouse",["Brioche Dorée","Brioche Dorée Grill","Mezzoday"],0],["a62/aire-du-frontonnais-nord","A62","Aire du Frontonnais Nord",43.812,1.36225,"direction Bordeaux",["McDonald's","Les Cantines","Café Bacquie","Croque Croque"],0],["a62/aire-de-garonne","A62","Aire de Garonne",44.04114,1.004,"direction Toulouse",["Subway","L'Authentique","Nature Gourmande"],0],["a62/aire-du-mas-d-agenais","A62","Aire du Mas d'Agenais",44.405,0.1868,"direction Bordeaux",["Origin'R","La Croissanterie","Comptoir Café"],0],["a63/aire-de-service-de-bidart-est","A63","Aire de service de Bidart (Est)",43.42235,-1.59736,"direction Bordeaux",["Bonjour","La Croissanterie"],0],["a63/aire-de-service-de-bidart-ouest","A63","Aire de service de Bidart (Ouest)",43.42302,-1.59844,"direction Espagne",["Bonjour","La Croissanterie"],0],["a63/aire-de-labenne-ouest","A63","Aire de Labenne Ouest",43.58587,-1.42034,"",["Franprix"],0],["a63/aire-de-la-porte-des-landes-ouest","A63","Aire de la Porte des Landes-Ouest",44.36186,-0.85233,"direction Espagne",["Flunch"],0],["a63/aire-de-la-porte-des-landes-est","A63","Aire de la Porte des Landes-Est",44.3609,-0.85004,"direction Bordeaux",["Brioche Dorée","Un Jour de Marché"],0],["a64/aire-de-service-du-comminges","A64","Aire de service du Comminges",43.11022,0.61555,"direction Bayonne",["L'Arche Comptoir","Philéas"],0],["a64/aire-de-service-des-pyrenees","A64","Aire de service des Pyrénées",43.22954,-0.07889,"direction Bayonne",["Mezzo Di Pasta","La Croissanterie","Lunch Grill"],0],["a64/aire-de-service-de-lacq-audejos-sud","A64","Aire de service de Lacq-Audéjos (Sud)",43.42154,-0.59876,"",["Brioche Dorée"],0],["a64/aire-de-service-d-hastingues","A64","Aire de service d'Hastingues",43.52923,-1.15157,"direction Bayonne",["Lunch Grill","La Croissanterie"],0],["a68/aire-de-repos-du-peage-de-toulouse-est","A68","Aire de repos du péage de Toulouse Est",43.64769,1.51,"direction Albi",["l'Aparté"],0],["a68/aire-de-service-des-portes-du-tarn","A68","Aire de service des Portes du Tarn",43.75211,1.6563,"direction Albi",["Courtepaille","Léo Bistrot"],0],["a71/aire-des-volcans-d-auvergne","A71","Aire des Volcans d'Auvergne",46.05736,3.11346,"direction Clermont-Ferrand",["Autogrill","Le Grill","La Croissanterie","Paul Le Café","Burger King"],0],["a71/aire-de-l-allier-doyet-saulzet","A71","Aire de l'Allier (Doyet-Saulzet)",46.35474,2.80308,"direction Clermont-Ferrand",["Tasty","L'Atelier Charal","Bistronome"],0],["a71/aire-de-bourges-sainte-thorette","A71","Aire de Bourges-Sainte-Thorette",47.09481,2.2412,"direction Clermont-Ferrand",["Courtepaille","Columbus Café & Co"],0],["a71/aire-de-bourges-marmagne","A71","Aire de Bourges-Marmagne",47.09548,2.2419,"direction Paris",["Paul"],0],["a71/aire-de-salbris-la-loge","A71","Aire de Salbris La Loge",47.34869,2.05037,"direction Paris",["Del Arte","Les Comptoirs Casino","L'Arche Cafétéria"],1],["a71/aire-de-salbris-theillay","A71","Aire de Salbris-Theillay",47.34834,2.04827,"direction Clermont-Ferrand",["Brioche Dorée"],0],["a71/aire-de-la-ferte-saint-aubin","A71","Aire de La Ferté-Saint-Aubin",47.6635,1.9291,"direction Paris",["Columbus Café & Co"],0],["a71/aire-de-coeur-de-sologne","A71","Aire de Cœur de Sologne",47.66538,1.92596,"direction Clermont-Ferrand",["Maison Pradier","La Table de Sologne","Leo Resto"],0],["a72/aire-de-la-plaine-du-forez-est","A72","Aire de la Plaine du Forez Est",45.68038,4.15659,"direction Saint-Étienne",["Tasty"],0],["a72/aire-de-la-plaine-du-forez-ouest","A72","Aire de la Plaine du Forez Ouest",45.682,4.15453,"direction Clermont-Ferrand",["Deli2go"],0],["a75/aire-du-caylar","A75","Aire du Caylar",43.86376,3.31263,"direction Clermont-Ferrand",["Les Délices du Caylar","Café de la Place","Le Rockastel","Les Comptoirs Casino","Berger & Burger","La Terrasse du Larzac","O'Resto","La Casa d'Italia","Freshfood"],0],["a75/aire-de-l-aveyron","A75","Aire de l'Aveyron",44.33086,3.07976,"direction Montpellier",["Léo Resto"],0],["a75/aire-de-la-lozere-la-garde","A75","Aire de la Lozère (La Garde)",44.86998,3.24822,"direction Montpellier",["McDonald's","Subway"],0],["a75/aire-de-la-fayette-lorlanges","A75","Aire de La Fayette-Lorlanges",45.33648,3.27299,"direction Montpellier",["Autogrill"],0],["a75/aire-d-authezat","A75","Aire d'Authezat",45.64236,3.1842,"direction Clermont-Ferrand",["Philéas"],0],["a75/aire-de-veyre","A75","Aire de Veyre",45.66016,3.15292,"direction Montpellier",["La Croissanterie"],0],["a77/aire-de-pouilly","A77","Aire de Pouilly",47.257,2.98766,"direction Paris",["Relais de Pouilly"],0],["a77/aire-des-vignobles","A77","Aire des Vignobles",47.33808,2.92806,"direction Nevers",["Cœur de Blé"],0],["a77/aire-du-jardin-des-arbres","A77","Aire du Jardin des Arbres",47.85152,2.68539,"direction Nevers",["Autogrill"],0],["a81/aire-de-saint-denis-d-orques","A81","Aire de Saint-Denis-d'Orques",48.02348,-0.32549,"direction Rennes",["Paul"],0],["a81/aire-de-la-vallee-de-l-erve","A81","Aire de la Vallée de l'Erve",48.02686,-0.34204,"direction Le Mans",["Brioche Dorée","Brioche Dorée Grill"],0],["a81/aire-de-la-mayenne","A81","Aire de la Mayenne",48.0957,-0.69679,"direction Le Mans",["Les Comptoirs Casino","Stratto"],0],["a83/aire-de-vendee","A83","Aire de Vendée",46.57237,-1.11479,"direction Nantes",["Rest'O 85"],0],["a83/aire-des-brouzils","A83","Aire des Brouzils",46.88694,-1.32132,"direction Niort",["La Mie Câline","Manhattan Hot Dog"],0],["a83/aire-des-deux-sevres","A83","Aire des Deux-Sèvres",46.40766,-0.53699,"direction Niort",["Crep'Eat","Sicard"],0],["a84/aire-du-mont-saint-michel","A84","Aire du Mont-Saint-Michel",48.58568,-1.3267,"direction Caen",["Les Comptoirs Casino"],0],["a84/aire-de-la-vallee-de-la-vire-gouvets","A84","Aire de la Vallée de la Vire Gouvets",48.90753,-1.10492,"direction Caen",["Les Bruyères"],0],["a85/aire-du-val-de-cher","A85","Aire du Val de Cher",47.30163,0.88877,"direction Tours",["Leo Resto"],0],["a85/aire-des-jardins-de-villandry","A85","Aire des Jardins de Villandry",47.31088,0.51017,"direction Vierzon",["Jour de Marché","Brioche Dorée"],0],["a85/aire-de-romorantin","A85","Aire de Romorantin",47.33835,1.66647,"direction Tours",["La Croissanterie","Mezzo Di Pasta"],0],["a87/aire-de-trementines","A87","Aire de Trémentines",47.13533,-0.82647,"direction Angers",["Eni Café","Casino Everyday"],0],["a87/aire-des-herbiers","A87","Aire des Herbiers",46.90459,-1.04818,"direction La Roche-sur-Yon",["La Croissanterie"],0],["a88/aire-du-pays-d-argentan","A88","Aire du Pays d'Argentan",48.72206,-0.05707,"",["Flunch"],0],["a89/aire-des-palombieres","A89","Aire des Palombières",45.00192,0.03474,"direction Bordeaux",["Bonjour","Stratto","Ottolina Café"],0],["a89/aire-du-manoire","A89","Aire du Manoire",45.14949,0.79966,"direction Bordeaux",["Philéas","L'Arche Cafétéria"],0],["a89/aire-du-pays-de-brive","A89","Aire du Pays de Brive",45.16134,1.44068,"direction Lyon",["Léo"],0],["a89/aire-de-la-correze","A89","Aire de la Corrèze",45.35941,1.93745,"direction Bordeaux",["Maison Pradier","La Table de Corrèze","Starbucks"],0],["a89/aire-du-chavanon","A89","Aire du Chavanon",45.62224,2.45706,"direction Bordeaux",["Jour de Marché"],0],["a89/aire-de-manzat","A89","Aire de Manzat",45.95637,2.9878,"direction Bordeaux",["Leo"],0],["a89/aire-de-limagne","A89","Aire de Limagne",45.85086,3.40565,"direction Bordeaux",["La Croissanterie"],0],["a89/aire-du-haut-forez-sud","A89","Aire du Haut-Forez Sud",45.85444,3.81102,"direction Lyon",["McDonald's","Roberta Café","La Table du Forez"],0],["a89/aire-du-haut-forez-nord","A89","Aire du Haut-Forez Nord",45.85611,3.81231,"direction Bordeaux",["Deli by Shell","McDonald's","Roberta Caffe","La Table du Forez"],0],["a620/aire-de-service-de-purpan-exterieur","A620","Aire de service de Purpan (Extérieur)",43.59421,1.39721,"",["Les 4 petits cochons"],0],["a620/aire-de-service-de-purpan-interieur","A620","Aire de service de Purpan (Intérieur)",43.60059,1.39853,"",["Biergarten Purpan"],0]].map(function (a) {
     return { id: a[0], route: a[1], name: a[2], lat: a[3], lng: a[4], dir: a[5], restos: a[6], pizza: a[7] };
   });
-  var ROUTES = ["A1","A4","A5","A6","A7","A8","A9","A10","A11","A13","A16","A19","A20","A26","A28","A29","A31","A34","A35","A36","A39","A40","A41","A42","A43","A46","A48","A49","A50","A51","A57","A61","A62","A63","A64","A68","A71","A72","A75","A77","A81","A83","A84","A85","A87","A88","A89","A620"];
-  var API = "https://restautoroute-classement.restautoroute.workers.dev"; // serveur du classement ; vide = classement masqué
+  var ROUTES = AIRES.map(function (a) { return a.route; }).filter(function (r, i, l) { return l.indexOf(r) === i; });
+  var AUTO = {"fr":{"a1":"A1","a2":"A2","a3":"A3","a4":"A4","a5":"A5","a5a":"A5A","a5b":"A5B","a6":"A6","a6a":"A6A","a6b":"A6B","a7":"A7","a8":"A8","a9":"A9","a10":"A10","a11":"A11","a12":"A12","a13":"A13","a14":"A14","a15":"A15","a16":"A16","a19":"A19","a20":"A20","a21":"A21","a22":"A22","a23":"A23","a25":"A25","a26":"A26","a27":"A27","a28":"A28","a29":"A29","a30":"A30","a31":"A31","a33":"A33","a34":"A34","a35":"A35","a36":"A36","a38":"A38","a39":"A39","a40":"A40","a41":"A41","a42":"A42","a43":"A43","a46":"A46","a47":"A47","a48":"A48","a49":"A49","a50":"A50","a51":"A51","a52":"A52","a54":"A54","a55":"A55","a57":"A57","a61":"A61","a62":"A62","a63":"A63","a64":"A64","a65":"A65","a66":"A66","a68":"A68","a69":"A69","a71":"A71","a72":"A72","a75":"A75","a77":"A77","a79":"A79","a81":"A81","a83":"A83","a84":"A84","a85":"A85","a86":"A86","a87":"A87","a87n":"A87N","a88":"A88","a89":"A89","a104":"A104","a106":"A106","a115":"A115","a126":"A126","a131":"A131","a132":"A132","a140":"A140","a150":"A150","a151":"A151","a154":"A154","a304":"A304","a311":"A311","a314":"A314","a320":"A320","a330":"A330","a344":"A344","a352":"A352","a355":"A355","a391":"A391","a404":"A404","a406":"A406","a410":"A410","a430":"A430","a432":"A432","a450":"A450","a466":"A466","a480":"A480","a501":"A501","a507":"A507","a520":"A520","a552":"A552","a570":"A570","a620":"A620","a621":"A621","a624":"A624","a630":"A630","a641":"A641","a645":"A645","a660":"A660","a709":"A709","a711":"A711","a714":"A714","a719":"A719","a750":"A750","a811":"A811","a813":"A813","a837":"A837"},"es":{"a-1":"A-1","a-2":"A-2","a-3":"A-3","a-4":"A-4","a-4r":"A-4R","a-5":"A-5","a-6":"A-6","a-7":"A-7","a-8":"A-8","a-10":"A-10","a-11":"A-11","a-12":"A-12","a-13":"A-13","a-14":"A-14","a-15":"A-15","a-21":"A-21","a-22":"A-22","a-23":"A-23","a-26":"A-26","a-27":"A-27","a-30":"A-30","a-31":"A-31","a-32":"A-32","a-33":"A-33","a-35":"A-35","a-38":"A-38","a-40":"A-40","a-41":"A-41","a-42":"A-42","a-43":"A-43","a-44":"A-44","a-45":"A-45","a-48":"A-48","a-49":"A-49","a-50":"A-50","a-52":"A-52","a-54":"A-54","a-55":"A-55","a-56":"A-56","a-57":"A-57","a-58":"A-58","a-60":"A-60","a-62":"A-62","a-63":"A-63","a-64":"A-64","a-65":"A-65","a-66":"A-66","a-67":"A-67","a-68":"A-68","a-70":"A-70","a-73":"A-73","a-75":"A-75","a-77":"A-77","a-91":"A-91","a-92":"A-92","a-92m":"A-92M","a-92n":"A-92N","a-231":"A-231","a-316":"A-316","a-318":"A-318","a-334":"A-334","a-357":"A-357","a-376":"A-376","a-381":"A-381","a-382":"A-382","a-383":"A-383","a-395":"A-395","a-480":"A-480","a-483":"A-483","a-491":"A-491","a-497":"A-497","a-601":"A-601","a-610":"A-610","a-1051":"A-1051","a-8009":"A-8009","ac-14":"AC-14","ac-15":"AC-15","ag-11":"AG-11","ag-22":"AG-22","ag-31":"AG-31","ag-41":"AG-41","ag-46":"AG-46","ag-51":"AG-51","ag-53":"AG-53","ag-54":"AG-54","ag-55":"AG-55","ag-56":"AG-56","ag-57":"AG-57","ag-59":"AG-59","ag-64":"AG-64","al-12":"AL-12","ap-1":"AP-1","ap-2":"AP-2","ap-4":"AP-4","ap-6":"AP-6","ap-7":"AP-7","ap-8":"AP-8","ap-9":"AP-9","ap-9f":"AP-9F","ap-9v":"AP-9V","ap-15":"AP-15","ap-36":"AP-36","ap-41":"AP-41","ap-46":"AP-46","ap-51":"AP-51","ap-53":"AP-53","ap-61":"AP-61","ap-66":"AP-66","ap-68":"AP-68","ap-71":"AP-71","ap-636":"AP-636","as-17":"AS-17","as-117":"AS-117","as-i":"AS-I","as-ii":"AS-II","av-20":"AV-20","b-20":"B-20","b-23":"B-23","b-24":"B-24","b-25":"B-25","b-40":"B-40","bi-10":"BI-10","bi-30":"BI-30","bi-631":"BI-631","bi-636":"BI-636","bu-11":"BU-11","bu-30":"BU-30","c-13":"C-13","c-13b":"C-13B","c-14":"C-14","c-15":"C-15","c-16":"C-16","c-17":"C-17","c-25":"C-25","c-31":"C-31","c-32":"C-32","c-33":"C-33","c-35":"C-35","c-58":"C-58","c-58c":"C-58C","c-60":"C-60","c-65":"C-65","ca-33":"CA-33","ca-35":"CA-35","cl-631":"CL-631","cm-10":"CM-10","cm-40":"CM-40","cm-41":"CM-41","cm-42":"CM-42","cm-43":"CM-43","cm-45":"CM-45","co-32":"CO-32","cs-22":"CS-22","ct-32":"CT-32","ct-34":"CT-34","cv-10":"CV-10","cv-35":"CV-35","cv-36":"CV-36","cv-50":"CV-50","cv-60":"CV-60","cv-80":"CV-80","el-20":"EL-20","ex-a1":"EX-A1","ex-a2":"EX-A2","ex-c1":"EX-C1","gi-20":"GI-20","gr-30":"GR-30","gr-43":"GR-43","h-30":"H-30","h-31":"H-31","le-11":"LE-11","le-30":"LE-30","ll-12":"LL-12","lo-20":"LO-20","m-11":"M-11","m-12":"M-12","m-14":"M-14","m-21":"M-21","m-23":"M-23","m-30":"M-30","m-31":"M-31","m-40":"M-40","m-45":"M-45","m-50":"M-50","m-100":"M-100","m-111":"M-111","m-203":"M-203","m-407":"M-407","m-423":"M-423","m-501":"M-501","m-506":"M-506","m-607":"M-607","ma-1":"MA-1","ma-13":"MA-13","ma-19":"MA-19","ma-20":"MA-20","ma-21":"MA-21","ma-23":"MA-23","mu-30":"MU-30","mu-32":"MU-32","mu-33":"MU-33","n-i":"N-I","p-11":"P-11","pa-30":"PA-30","r-2":"R-2","r-3":"R-3","r-4":"R-4","r-5":"R-5","rm-1":"RM-1","rm-2":"RM-2","rm-3":"RM-3","rm-15":"RM-15","rm-16":"RM-16","rm-23":"RM-23","s-10":"S-10","s-20":"S-20","s-30":"S-30","se-30":"SE-30","se-40":"SE-40","sg-20":"SG-20","so-20":"SO-20","t-11":"T-11","to-21":"TO-21","to-22":"TO-22","v-21":"V-21","v-23":"V-23","v-30":"V-30","v-31":"V-31","va-30":"VA-30","vg-20":"VG-20","z-32":"Z-32","z-40":"Z-40"},"pt":{"a1":"A1","a2":"A2","a3":"A3","a4":"A4","a5":"A5","a6":"A6","a7":"A7","a8":"A8","a8-1":"A8-1","a9":"A9","a10":"A10","a11":"A11","a12":"A12","a13":"A13","a13-1":"A13-1","a14":"A14","a15":"A15","a16":"A16","a17":"A17","a19":"A19","a20":"A20","a21":"A21","a22":"A22","a23":"A23","a24":"A24","a25":"A25","a26":"A26","a26-1":"A26-1","a27":"A27","a28":"A28","a29":"A29","a32":"A32","a33":"A33","a35":"A35","a41":"A41","a42":"A42","a43":"A43","a44":"A44","pvg":"PVG"},"it":{"a1":"A1","a1dir":"A1DIR","a1var":"A1VAR","a2":"A2","a2dirna":"A2DIRNA","a2dirrc":"A2DIRRC","a3":"A3","a4":"A4","a5":"A5","a6":"A6","a7":"A7","a8":"A8","a9":"A9","a10":"A10","a11":"A11","a12":"A12","a13":"A13","a14":"A14","a14dir":"A14DIR","a15":"A15","a16":"A16","a18":"A18","a18dir":"A18DIR","a19":"A19","a19dir":"A19DIR","a20":"A20","a21":"A21","a21dir":"A21DIR","a21racc":"A21RACC","a22":"A22","a23":"A23","a24":"A24","a25":"A25","a26":"A26","a27":"A27","a28":"A28","a29":"A29","a29dir":"A29DIR","a29racc":"A29RACC","a30":"A30","a31":"A31","a32":"A32","a33":"A33","a34":"A34","a35":"A35","a36":"A36","a50":"A50","a51":"A51","a52":"A52","a53":"A53","a54":"A54","a55":"A55","a56":"A56","a57":"A57","a58":"A58","a60":"A60","a90":"A90","a91":"A91","ra1":"RA1","ra2":"RA2","ra3":"RA3","ra4":"RA4","ra5":"RA5","ra6":"RA6","ra8":"RA8","ra9":"RA9","ra10":"RA10","ra11":"RA11","ra12":"RA12","ra13":"RA13","ra15":"RA15","spv":"SPV"},"de":{"a1":"A1","a2":"A2","a3":"A3","a4":"A4","a5":"A5","a6":"A6","a7":"A7","a8":"A8","a9":"A9","a10":"A10","a11":"A11","a12":"A12","a13":"A13","a14":"A14","a15":"A15","a17":"A17","a19":"A19","a20":"A20","a21":"A21","a23":"A23","a24":"A24","a25":"A25","a26":"A26","a27":"A27","a28":"A28","a29":"A29","a30":"A30","a31":"A31","a33":"A33","a36":"A36","a37":"A37","a38":"A38","a39":"A39","a40":"A40","a42":"A42","a43":"A43","a44":"A44","a45":"A45","a46":"A46","a48":"A48","a49":"A49","a52":"A52","a57":"A57","a59":"A59","a60":"A60","a61":"A61","a62":"A62","a63":"A63","a64":"A64","a64a":"A64A","a65":"A65","a66":"A66","a67":"A67","a70":"A70","a71":"A71","a72":"A72","a73":"A73","a81":"A81","a92":"A92","a93":"A93","a94":"A94","a95":"A95","a96":"A96","a98":"A98","a99":"A99","a100":"A100","a103":"A103","a111":"A111","a113":"A113","a114":"A114","a115":"A115","a117":"A117","a143":"A143","a210":"A210","a215":"A215","a226":"A226","a255":"A255","a261":"A261","a270":"A270","a280":"A280","a281":"A281","a293":"A293","a352":"A352","a369":"A369","a391":"A391","a392":"A392","a445":"A445","a448":"A448","a480":"A480","a485":"A485","a516":"A516","a524":"A524","a535":"A535","a542":"A542","a544":"A544","a553":"A553","a555":"A555","a559":"A559","a560":"A560","a562":"A562","a565":"A565","a573":"A573","a602":"A602","a620":"A620","a623":"A623","a643":"A643","a648":"A648","a650":"A650","a656":"A656","a659":"A659","a661":"A661","a671":"A671","a861":"A861","a864":"A864","a952":"A952","a980":"A980","a995":"A995"},"uk":{"a1-m":"A1(M)","a3-m":"A3(M)","a38-m":"A38(M)","a48-m":"A48(M)","a64-m":"A64(M)","a66-m":"A66(M)","a74-m":"A74(M)","a194-m":"A194(M)","a329-m":"A329(M)","a404-m":"A404(M)","a627-m":"A627(M)","m1":"M1","m2":"M2","m3":"M3","m4":"M4","m5":"M5","m6":"M6","m6toll":"M6TOLL","m8":"M8","m9":"M9","m11":"M11","m18":"M18","m20":"M20","m23":"M23","m25":"M25","m26":"M26","m27":"M27","m32":"M32","m40":"M40","m42":"M42","m45":"M45","m48":"M48","m49":"M49","m50":"M50","m53":"M53","m54":"M54","m55":"M55","m56":"M56","m57":"M57","m58":"M58","m60":"M60","m61":"M61","m62":"M62","m65":"M65","m66":"M66","m67":"M67","m69":"M69","m73":"M73","m74":"M74","m77":"M77","m80":"M80","m90":"M90","m180":"M180","m271":"M271","m275":"M275","m602":"M602","m606":"M606","m621":"M621","m876":"M876"},"at":{"a1":"A1","a2":"A2","a3":"A3","a4":"A4","a5":"A5","a6":"A6","a7":"A7","a8":"A8","a9":"A9","a10":"A10","a11":"A11","a12":"A12","a13":"A13","a14":"A14","a21":"A21","a22":"A22","a23":"A23","a25":"A25","s1":"S1","s2":"S2","s5":"S5","s6":"S6","s7":"S7","s10":"S10","s31":"S31","s33":"S33","s35":"S35","s36":"S36"},"pl":{"a1":"A1","a2":"A2","a4":"A4","a6":"A6","a8":"A8","a18":"A18","s1":"S1","s2":"S2","s3":"S3","s5":"S5","s6":"S6","s7":"S7","s8":"S8","s10":"S10","s11":"S11","s12":"S12","s14":"S14","s16":"S16","s17":"S17","s19":"S19","s22":"S22","s51":"S51","s52":"S52","s61":"S61","s74":"S74","s79":"S79","s86":"S86"},"gr":{"a1":"A1","a2":"A2","a3":"A3","a5":"A5","a6":"A6","a7":"A7","a8":"A8","a11":"A11","a24":"A24","a25":"A25","a27":"A27","a29":"A29","a52":"A52","a62":"A62","a64":"A64","a65":"A65","a71":"A71","a90":"A90","a621":"A621"},"nl":{"a1":"A1","a2":"A2","a3":"A3","a4":"A4","a5":"A5","a6":"A6","a7":"A7","a8":"A8","a9":"A9","a10":"A10","a12":"A12","a13":"A13","a15":"A15","a16":"A16","a17":"A17","a18":"A18","a20":"A20","a22":"A22","a24":"A24","a27":"A27","a28":"A28","a29":"A29","a30":"A30","a31":"A31","a32":"A32","a35":"A35","a37":"A37","a44":"A44","a50":"A50","a58":"A58","a59":"A59","a65":"A65","a67":"A67","a73":"A73","a76":"A76","a77":"A77","a79":"A79","a200":"A200","a270":"A270","a325":"A325","a326":"A326","a348":"A348"},"be":{"a10":"A10","a11":"A11","a12":"A12","a19":"A19","a25":"A25","a54":"A54","a112":"A112","a501":"A501","a503":"A503","a604":"A604","bypassr1":"BYPASSR1","e17":"E17","e19":"E19","e25":"E25","e34":"E34","e40":"E40","e42":"E42","e313":"E313","e314":"E314","e403":"E403","e411":"E411","e429":"E429","r0":"R0","r1":"R1","r2":"R2","r3":"R3","r4":"R4","r5":"R5","r5a":"R5A","r8":"R8"},"lu":{"a1":"A1","a3":"A3","a4":"A4","a6":"A6","a7":"A7","a13":"A13"},"dk":{"8":"8","9":"9","12":"12","13":"13","15":"15","16":"16","17":"17","18":"18","19":"19","21":"21","23":"23","30":"30","201":"201","411":"411","501":"501","502":"502","e20":"E20","e39":"E39","e45":"E45","e47":"E47","e55":"E55","o4":"O4"},"se":{"11":"11","19":"19","25":"25","27":"27","34":"34","40":"40","44":"44","47":"47","49":"49","50":"50","53":"53","55":"55","56":"56","68":"68","73":"73","75":"75","77":"77","222":"222","229":"229","265":"265","277":"277","e4":"E4","e6":"E6","e16":"E16","e18":"E18","e20":"E20","e22":"E22","e45":"E45","e65":"E65"},"fi":{"1":"1","3":"3","4":"4","5":"5","6":"6","7":"7","8":"8","9":"9","12":"12","13":"13","15":"15","18":"18","23":"23","25":"25","29":"29","45":"45","51":"51"},"ie":{"m1":"M1","m2":"M2","m3":"M3","m4":"M4","m6":"M6","m7":"M7","m8":"M8","m9":"M9","m11":"M11","m17":"M17","m18":"M18","m20":"M20","m50":"M50"},"cz":{"16":"16","21":"21","23":"23","38":"38","50":"50","606":"606","d0":"D0","d1":"D1","d2":"D2","d3":"D3","d4":"D4","d5":"D5","d6":"D6","d7":"D7","d8":"D8","d10":"D10","d11":"D11","d35":"D35","d46":"D46","d48":"D48","d49":"D49","d52":"D52","d55":"D55","d56":"D56"},"sk":{"d1":"D1","d2":"D2","d3":"D3","d4":"D4","r1":"R1","r1a":"R1A","r2":"R2","r4":"R4","r7":"R7"},"hu":{"m1":"M1","m3":"M3","m4":"M4","m5":"M5","m6":"M6","m7":"M7","m8":"M8","m15":"M15","m30":"M30","m31":"M31","m35":"M35","m43":"M43","m60":"M60","m70":"M70"},"si":{"a1":"A1","a2":"A2","a3":"A3","a4":"A4","a5":"A5"},"hr":{"a1":"A1","a2":"A2","a3":"A3","a4":"A4","a5":"A5","a6":"A6","a7":"A7","a8":"A8","a9":"A9","a11":"A11"},"ro":{"a0":"A0","a1":"A1","a2":"A2","a3":"A3","a4":"A4","a6":"A6","a7":"A7","a10":"A10","a11":"A11"},"bg":{"a1":"A1","a2":"A2","a3":"A3","a4":"A4","a5":"A5","a6":"A6"},"lt":{"a1":"A1","a2":"A2","a5":"A5"},"lv":{"a7":"A7"},"cy":{"a1":"A1","a2":"A2","a3":"A3","a5":"A5","a6":"A6","a8":"A8","a9":"A9","a22":"A22"}}; // toutes les autoroutes : { pays: { identifiant: nom } }
+  var API = CFG.api;
   var KEY = "restautoroute-jeu";
   var RADIUS_KM = 1, TWIN_KM = 1.5, TWIN_WAIT_MS = 3600000, MAX_SPEED = 4; // vitesse en m/s
-  var PTS_AIRE = 10, PTS_CORR = 30;
+  var PTS_AIRE = 10, PTS_CORR = 30, PTS_AUTO = 10;
   var byId = {};
   AIRES.forEach(function (a) { byId[a.id] = a; });
   var $ = function (id) { return document.getElementById(id); };
   var approved = {}, justAdded = null, installEvent = null, storageOk = true;
 
+  // Une aire française s'écrit a6/nom, une aire étrangère es/a-2/nom ; une autoroute, toujours fr/a6 ou es/a-2.
+  function known(k) { var p = k.split("/"); return p.length === 2 && !!AUTO[p[0]] && Object.prototype.hasOwnProperty.call(AUTO[p[0]], p[1]); }
+  function autoOf(id) { var p = id.split("/"); return p.length === 3 ? p[0] + "/" + p[1] : "fr/" + p[0]; }
+  function ccOf(id) { return autoOf(id).slice(0, 2); }
+  function refOf(k) { return AUTO[k.slice(0, 2)][k.slice(3)]; }
   function clean(s) {
-    var out = { v: 1, aires: {}, corr: [] };
+    var out = { v: 1, aires: {}, routes: {}, trajet: [], corr: [] };
     if (!s || typeof s !== "object") return out;
     Object.keys(s.aires || {}).forEach(function (k) {
-      if (/^[a-z0-9-]+\/[a-z0-9-]+$/.test(k)) out.aires[k] = Number(s.aires[k]) || 0;
+      if (/^([a-z]{2}\/)?[a-z0-9-]+\/[a-z0-9-]+$/.test(k)) out.aires[k] = Number(s.aires[k]) || 0;
     });
+    Object.keys(s.routes || {}).forEach(function (k) { if (known(k)) out.routes[k] = Number(s.routes[k]) || 0; });
+    // autoroutes gagnées pendant un trajet, dont la récompense n'a pas encore été montrée
+    if (Array.isArray(s.trajet)) out.trajet = s.trajet.filter(function (k) { return k in out.routes; });
     (Array.isArray(s.corr) ? s.corr : []).forEach(function (c) {
-      if (c && /^[A-Z0-9]{8}$/.test(c.code)) out.corr.push({ code: c.code, aire: String(c.aire) });
+      if (c && /^[A-Z0-9]{8}$/.test(c.code)) out.corr.push({ code: c.code, aire: String(c.aire), vu: !!c.vu });
     });
     var j = s.joueur;
     if (j && /^[0-9a-f]{32}$/.test(j.cle) && typeof j.pseudo === "string") out.joueur = { cle: j.cle, pseudo: j.pseudo.slice(0, 16) };
@@ -782,23 +910,33 @@ gardez votre code de sauvegarde (dans vos notes, par exemple). Ne le partagez pa
   }
   function has(a) { return Object.prototype.hasOwnProperty.call(state.aires, a.id); }
 
+  // Autoroutes gagnées, tous pays : celles où on a roulé, et celles dont on a validé une aire.
+  function autos() {
+    var out = {};
+    Object.keys(state.routes).forEach(function (k) { out[k] = 1; });
+    Object.keys(state.aires).forEach(function (id) { var k = autoOf(id); if (known(k)) out[k] = 1; });
+    return Object.keys(out);
+  }
+
   function stats() {
-    var s = { n: 0, routes: 0, full: 0, pts: 0, corr: 0 };
+    var s = { n: 0, routes: 0, full: 0, pts: 0, corr: 0 }, mine = autos();
+    s.autos = mine.length;
+    s.pays = mine.map(function (k) { return k.slice(0, 2); }).filter(function (c, i, l) { return l.indexOf(c) === i; }).length;
+    s.routes = mine.filter(function (k) { return k.slice(0, 2) === CFG.cc; }).length;
+    s.pts = (EU ? s.autos : s.routes) * PTS_AUTO;
+    var perDay = {};
+    Object.keys(state.routes).forEach(function (k) { var d = new Date(state.routes[k]).toDateString(); perDay[d] = (perDay[d] || 0) + 1; });
+    s.jourAuto = Object.keys(perDay).reduce(function (m, d) { return Math.max(m, perDay[d]); }, 0);
     ROUTES.forEach(function (r) {
       var list = AIRES.filter(function (a) { return a.route === r; });
       var n = list.filter(has).length;
       s.n += n;
-      if (n) s.routes++;
       s.pts += n * PTS_AIRE;
       if (n === list.length) { s.full++; s.pts += n * PTS_AIRE; }
     });
     var got = AIRES.filter(has), brands = {}, days = {};
     var count = function (f) { return got.filter(f).length; };
-    s.sud = count(function (a) { return a.lat < 44.3; });
-    s.nord = count(function (a) { return a.lat > 49.2; });
-    s.ouest = count(function (a) { return a.lng < 0.3 && a.lat > 45.8; });
-    s.est = count(function (a) { return a.lng > 4.8 && a.lat > 46.9; });
-    s.alpes = count(function (a) { return a.lng > 5.2 && a.lat > 44.3 && a.lat <= 46.9; });
+    Object.keys(ZONES).forEach(function (z) { s[z] = count(ZONES[z]); });
     s.mcdo = count(isMcdo);
     s.bk = count(isBk);
     s.pizza = count(isPizza);
@@ -807,14 +945,16 @@ gardez votre code de sauvegarde (dans vos notes, par exemple). Ne le partagez pa
     s.soleil = ["A6", "A7", "A9"].filter(function (r) { return got.some(function (a) { return a.route === r; }); }).length;
     s.retour = count(function (a) { return got.some(function (o) { return o.id < a.id && o.route === a.route && km(o, a.lat, a.lng) < TWIN_KM; }); });
     got.forEach(function (a) {
-      a.restos.forEach(function (r) { brands[r] = 1; });
+      a.restos.forEach(function (r) { if (CFG.generic.indexOf(r) < 0) brands[r] = 1; });
       var d = new Date(state.aires[a.id]).toDateString();
       days[d] = (days[d] || 0) + 1;
     });
     s.enseignes = Object.keys(brands).length;
     s.jour = Object.keys(days).reduce(function (m, d) { return Math.max(m, days[d]); }, 0);
-    s.corr = state.corr.filter(function (c) { return approved[c.code]; }).length;
-    s.pts += s.corr * PTS_CORR;
+    var ok = state.corr.filter(function (c) { return approved[c.code]; });
+    s.corr = ok.length;
+    if (EU) return s; // ici, seules les autoroutes comptent
+    s.pts += ok.filter(function (c) { return ccOf(c.aire) === CFG.cc; }).length * PTS_CORR;
     return s;
   }
 
@@ -823,36 +963,85 @@ gardez votre code de sauvegarde (dans vos notes, par exemple). Ne le partagez pa
   var isMcdo = function (a) { return serves(a, "McDonald's"); };
   var isBk = function (a) { return serves(a, "Burger King"); };
   var isPizza = function (a) { return !!a.pizza; };
+  // Régions : dessinées à la main pour la France ; ailleurs, le cinquième des aires le plus au nord, au sud, etc.
+  function edge(key, part) {
+    var l = AIRES.map(function (a) { return a[key]; }).sort(function (a, b) { return a - b; });
+    return l[Math.floor(part * (l.length - 1))];
+  }
+  var N = edge("lat", .8), S = edge("lat", .2), E = edge("lng", .8), O = edge("lng", .2);
+  var ZONES = CFG.cc === "fr" ? {
+    sud: function (a) { return a.lat < 44.3; },
+    nord: function (a) { return a.lat > 49.2; },
+    ouest: function (a) { return a.lng < 0.3 && a.lat > 45.8; },
+    est: function (a) { return a.lng > 4.8 && a.lat > 46.9; },
+    alpes: function (a) { return a.lng > 5.2 && a.lat > 44.3 && a.lat <= 46.9; }
+  } : {
+    sud: function (a) { return a.lat <= S; },
+    nord: function (a) { return a.lat >= N; },
+    ouest: function (a) { return a.lng <= O; },
+    est: function (a) { return a.lng >= E; }
+  };
+  var ALL = Object.keys(AUTO).reduce(function (n, c) { return n + Object.keys(AUTO[c]).length; }, 0);
+  // [nom, comment le gagner, compteur, objectif, métal, dessin]
+  var FR = CFG.cc === "fr";
   var BADGES = [
-    ["Premier arrêt", "Valider 1 aire", "n", 1],
-    ["Bonne pause", "Valider 5 aires", "n", 5],
-    ["Habitué", "Valider 15 aires", "n", 15],
-    ["Grand rouleur", "Valider 50 aires", "n", 50],
-    ["Centurion", "Valider 100 aires", "n", 100],
-    ["Légende", "Valider toutes les aires", "n", AIRES.length],
-    ["Explorateur", "5 autoroutes différentes", "routes", 5],
-    ["Tour de France", "15 autoroutes différentes", "routes", 15],
-    ["Sans-faute", "Terminer 1 autoroute", "full", 1],
-    ["Sudiste", "5 aires dans le Sud", "sud", 5],
-    ["Ch'ti", "5 aires dans le Nord", "nord", 5],
-    ["Vent d'Ouest", "5 aires dans l'Ouest", "ouest", 5],
-    ["Cap à l'Est", "5 aires dans l'Est", "est", 5],
-    ["Montagnard", "5 aires côté Alpes et Jura", "alpes", 5],
-    ["Grande traversée", "1 aire dans le Nord et 1 dans le Sud", "traversee", 2],
-    ["Route du soleil", "1 aire sur l'A6, l'A7 et l'A9", "soleil", 3],
-    ["Aller-retour", "Les deux côtés d'une même autoroute, au même endroit", "retour", 1],
-    ["Marathonien", "4 aires le même jour", "jour", 4],
-    ["Noctambule", "1 aire entre 22 h et 5 h", "nuit", 1],
-    ["Fine fourchette", "20 enseignes différentes", "enseignes", 20],
-    ["McDo Master", "Toutes les aires avec un McDonald's", "mcdo", total(isMcdo)],
-    ["Burger Royal", "Toutes les aires avec un Burger King", "bk", total(isBk)],
-    ["Pizzaiolo", "Toutes les aires avec une pizzeria", "pizza", total(isPizza)],
-    ["Inspecteur", "1 correction vérifiée", "corr", 1],
-    ["Inspecteur en chef", "5 corrections vérifiées", "corr", 5]
+    [t("Premier arrêt"), t("Valider 1 aire"), "n", 1, "b", '<path d="M12 20.5s-6-5.4-6-10.5a6 6 0 0 1 12 0c0 5.1-6 10.5-6 10.5z"/><circle cx="12" cy="10" r="2"/>'],
+    [t("Bonne pause"), t("Valider 5 aires"), "n", 5, "b", '<path d="M5 10h11v4.5a4.5 4.5 0 0 1-4.5 4.5h-2a4.5 4.5 0 0 1-4.5-4.5zM16 11h1.5a2.3 2.3 0 0 1 0 4.6H16M8.5 4.5c-1 1.2 1 1.8 0 3M12.5 4.5c-1 1.2 1 1.8 0 3"/>'],
+    [t("Habitué"), t("Valider 15 aires"), "n", 15, "s", '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/><path d="M4.2 11h5.9M13.9 11h5.9M12 14v6"/>'],
+    [t("Grand rouleur"), t("Valider 50 aires"), "n", 50, "g", '<path d="M8.5 4 4 20M15.5 4 20 20M12 5v2.5M12 10.5v3M12 16.5v3"/>'],
+    [t("Centurion"), t("Valider 100 aires"), "n", 100, "g", '<text x="12" y="14.5" text-anchor="middle">100</text><path d="M5 18.5h14M5 5.5h14"/>'],
+    [t("Légende"), t("Valider toutes les aires"), "n", AIRES.length, "g", '<path d="M4 8l3.8 4L12 5.5l4.2 6.5L20 8l-1.5 9.5h-13zM6 20h12"/>'],
+    [t("Explorateur"), t("5 autoroutes différentes"), "routes", 5, "b", '<circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>'],
+    [FR ? t("Tour de France") : t("Tour du pays"), t("15 autoroutes différentes"), "routes", 15, "g", '<path d="M12.5 3.5l6.5 4-1 5 1 5-5 2-2 1.5-6-2 1-5.5L4 9.5l4-.5 1-2.5z"/><path d="M12 9.5v5M12 9.5l3 1.2-3 1.3"/>'],
+    [t("Sans-faute"), t("Terminer 1 autoroute"), "full", 1, "s", '<path d="M6 21V4M6 5h11.5l-2.5 3.5 2.5 3.5H6"/>'],
+    [FR ? t("Sudiste") : t("Cap au sud"), FR ? t("5 aires dans le Sud") : t("5 aires dans le sud du pays"), "sud", 5, "s", '<circle cx="12" cy="12" r="3.8"/><path d="M12 3.5v2M12 18.5v2M3.5 12h2M18.5 12h2M6 6l1.4 1.4M16.6 16.6 18 18M18 6l-1.4 1.4M7.4 16.6 6 18"/>'],
+    [FR ? t("Ch'ti") : t("Cap au nord"), FR ? t("5 aires dans le Nord") : t("5 aires dans le nord du pays"), "nord", 5, "s", '<path d="M8.5 20.5V9.5L12 3.5l3.5 6v11M5.5 20.5h13M10.5 20.5v-3.5a1.5 1.5 0 0 1 3 0v3.5"/><circle cx="12" cy="11.5" r="1.3"/>'],
+    [FR ? t("Vent d'Ouest") : t("Cap à l'ouest"), FR ? t("5 aires dans l'Ouest") : t("5 aires dans l'ouest du pays"), "ouest", 5, "s", '<path d="M4 9h9.5a2.5 2.5 0 1 0-2.3-3.5M4 12.5h13a2.5 2.5 0 1 1-2.3 3.5M4 16h6.5a2 2 0 1 1-1.8 2.8"/>'],
+    [FR ? t("Cap à l'Est") : t("Cap à l'est"), FR ? t("5 aires dans l'Est") : t("5 aires dans l'est du pays"), "est", 5, "s", '<path d="M12 3.5l4 5.5h-2.2l3.7 5h-2.7l3.2 4H6l3.2-4H6.5l3.7-5H8zM12 18v3"/>'],
+    [t("Montagnard"), t("5 aires côté Alpes et Jura"), "alpes", 5, "s", '<path d="M3 18.5 9 7l3.5 6.5L15 9.5l6 9zM7.3 10.3l1.7 1.2 1.7-1.2"/>'],
+    [t("Grande traversée"), t("1 aire dans le Nord et 1 dans le Sud"), "traversee", 2, "s", '<path d="M12 3.5v17M8.5 7 12 3.5 15.5 7M8.5 17l3.5 3.5 3.5-3.5M6 12h12"/>'],
+    [t("Route du soleil"), t("1 aire sur l'A6, l'A7 et l'A9"), "soleil", 3, "b", '<path d="M7.5 12a4.5 4.5 0 0 1 9 0M12 3.5V5M4.5 7l1.3 1M19.5 7l-1.3 1M3.5 12h17M9 15l-3 5.5M15 15l3 5.5M12 15.5v1.5M12 19v1.5"/>'],
+    [t("Aller-retour"), t("Les deux côtés d'une même autoroute, au même endroit"), "retour", 1, "b", '<path d="M4 8.5h14.5M15 5l3.5 3.5L15 12M20 15.5H5.5M9 12l-3.5 3.5L9 19"/>'],
+    [t("Marathonien"), t("4 aires le même jour"), "jour", 4, "s", '<circle cx="12" cy="13.5" r="7"/><path d="M10 3.5h4M12 3.5v3M12 13.5l2.8-2.8M17.5 6.5 19 8"/>'],
+    [t("Noctambule"), t("1 aire entre 22 h et 5 h"), "nuit", 1, "b", '<path d="M18.5 14.5A7.5 7.5 0 0 1 9.5 5a7.8 7.8 0 1 0 9 9.5zM16 4.5v3M14.5 6h3"/>'],
+    [t("Fine fourchette"), t("20 enseignes différentes"), "enseignes", 20, "s", '<path d="M8 4v16.5M5.5 4v4a2.5 2.5 0 0 0 5 0V4M16 20.5V4c-2 1-3 3.5-3 6.5 0 1.7 1 2.5 3 2.5"/>'],
+    [t("McDo Master"), t("Toutes les aires avec un McDonald's"), "mcdo", total(isMcdo), "g", '<path d="M6 11h12l-1.5 9.5h-9zM8 11V5.5M10.7 11V3.5M13.3 11V5M16 11V4M6 11c1.5 2.5 10.5 2.5 12 0"/>'],
+    [t("Burger Royal"), t("Toutes les aires avec un Burger King"), "bk", total(isBk), "g", '<path d="M5 13a7 4.5 0 0 1 14 0zM4.5 15.5h15M5.5 18h13a2 2 0 0 1-2 2.5h-9a2 2 0 0 1-2-2.5zM9 6.5 8.5 3l2 1.5L12 2.5l1.5 2 2-1.5-.5 3.5z"/>'],
+    [t("Pizzaiolo"), t("Toutes les aires avec une pizzeria"), "pizza", total(isPizza), "g", '<path d="M4 7.5c5-3 11-3 16 0L12 20.5zM5.5 9.8c4-2.2 9-2.2 13 0"/><circle cx="10" cy="12" r="1"/><circle cx="13.5" cy="13" r="1"/><circle cx="12" cy="16.5" r=".7"/>'],
+    [t("Inspecteur"), t("1 correction vérifiée"), "corr", 1, "s", '<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5M8 10.5l1.8 1.8 3.2-3.5"/>'],
+    [t("Inspecteur en chef"), t("5 corrections vérifiées"), "corr", 5, "g", '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.3 15.3 20 20M10.5 7l1.1 2.3 2.4.3-1.8 1.7.5 2.4-2.2-1.2-2.2 1.2.5-2.4L7 9.6l2.4-.3z"/>'],
+    [t("En route"), t("Rouler sur 1 autoroute"), "autos", 1, "b", '<path d="M8.5 4 5 20M15.5 4 19 20M12 5v2M12 10v2.5M12 16v3M3.5 12h2M18.5 12h2"/>'],
+    [t("Avaleur de bitume"), t("10 autoroutes, tous pays"), "autos", 10, "s", '<path d="M4 15.5v-3l2.2-4.5h9.3l3 4.5 1.5.8v2.2zM4 12.5h14.5"/><circle cx="8" cy="16.5" r="2"/><circle cx="16.5" cy="16.5" r="2"/>'],
+    [t("Roi de l'asphalte"), t("30 autoroutes, tous pays"), "autos", 30, "g", '<path d="M7 8 5.5 3.5l3.6 2L12 3l2.9 2.5 3.6-2L17 8zM9 11 6 20.5M15 11l3 9.5M12 11v2M12 15.5V18"/>'],
+    [t("Passe-frontière"), t("Des autoroutes dans 2 pays"), "pays", 2, "s", '<path d="M5 20.5V9M4 9h2.5M6.5 8 20 5.5v3L6.5 11zM10.5 7.3v3M15 6.4v3M3.5 20.5h17"/>'],
+    [t("Européen"), t("Des autoroutes dans 5 pays"), "pays", 5, "g", '<circle cx="12" cy="12" r="8.5"/><path d="M12 6.2v1.6M12 16.2v1.6M6.2 12h1.6M16.2 12h1.6M7.9 7.9 9 9M15 15l1.1 1.1M16.1 7.9 15 9M9 15l-1.1 1.1"/>'],
+    [t("Cent bornes"), t("100 autoroutes, tous pays"), "autos", 100, "g", '<path d="M7 20.5V9a5 5 0 0 1 10 0v11.5zM4.5 20.5h15M7 11h10"/><text x="12" y="18" text-anchor="middle" style="font-size:5px">100</text>'],
+    [t("Grand voyageur"), t("Des autoroutes dans 8 pays"), "pays", 8, "g", '<path d="M4.5 8.5h15v11h-15zM9 8.5v-3a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 5.5v3M8 8.5v11M16 8.5v11"/>'],
+    [t("Longue journée"), t("5 autoroutes le même jour"), "jourAuto", 5, "s", '<circle cx="12" cy="10" r="4"/><path d="M12 2.5v1.5M4.5 10H6M18 10h1.5M6.7 4.7l1 1M17.3 4.7l-1 1M3.5 17h17M7 20.5h10"/>']
   ];
+  // On retire les badges impossibles dans ce pays (pas assez d'aires, enseigne presque absente).
+  var ROAD = { autos: 1, pays: 1, jourAuto: 1 };
+  BADGES = BADGES.filter(function (b) {
+    if (EU || ROAD[b[2]]) return EU && ROAD[b[2]] && b[3] <= (b[2] === "pays" ? Object.keys(AUTO).length : ALL);
+    var k = b[2], brand = { mcdo: isMcdo, bk: isBk, pizza: isPizza }[k];
+    if (brand) return FR || total(brand) >= 3;
+    if (k === "n") return b[3] <= AIRES.length && (b[3] < AIRES.length || b[0] === t("Légende"));
+    if (k === "routes") return b[3] <= Object.keys(AUTO[CFG.cc]).length;
+    if (ZONES[k]) return total(ZONES[k]) >= b[3];
+    if (k === "soleil" || k === "alpes") return FR;
+    if (k === "enseignes") {
+      var seen = {};
+      AIRES.forEach(function (a) { a.restos.forEach(function (r) { if (CFG.generic.indexOf(r) < 0) seen[r] = 1; }); });
+      return Object.keys(seen).length >= 30;
+    }
+    return true;
+  });
 
   function renderMap() {
-    var k = 0.69, x = function (a) { return ((a.lng + 5) * k * 40).toFixed(1); }, y = function (a) { return ((51.3 - a.lat) * 40).toFixed(1); };
+    var lat = AIRES.map(function (a) { return a.lat; }), lng = AIRES.map(function (a) { return a.lng; });
+    var top = Math.max.apply(0, lat), low = Math.min.apply(0, lat), left = Math.min.apply(0, lng), k = Math.cos((top + low) / 2 * Math.PI / 180);
+    var wide = (Math.max.apply(0, lng) - left) * k, z = Math.min(361 / wide, 420 / (top - low)), pad = 12 + (361 - wide * z) / 2;
+    var x = function (a) { return ((a.lng - left) * k * z + pad).toFixed(1); }, y = function (a) { return ((top - a.lat) * z + 12).toFixed(1); };
     var paths = ROUTES.map(function (r) {
       return '<path d="' + AIRES.filter(function (a) { return a.route === r; }).map(function (a, i) {
         return (i ? "L" : "M") + x(a) + " " + y(a);
@@ -862,9 +1051,13 @@ gardez votre code de sauvegarde (dans vos notes, par exemple). Ne le partagez pa
       var on = has(a);
       return '<circle cx="' + x(a) + '" cy="' + y(a) + '" r="' + (on ? 6 : 3) + '" class="' + (on ? "on" : "") + (a.id === justAdded ? " new" : "") + '"/>';
     }).join("");
-    $("jMap").setAttribute("viewBox", "0 0 385 365");
+    $("jMap").setAttribute("viewBox", "0 0 385 " + Math.ceil((top - low) * z + 24));
     $("jMap").innerHTML = paths + dots;
   }
+
+
+  // Page du site où l'aire est décrite : la sienne en France, celle de son autoroute ailleurs.
+  function pageOf(a) { return CFG.aire + (CFG.cc === "fr" && CFG.lang === "fr" ? a.id : autoOf(a.id).slice(3)) + "/"; }
 
   function renderRoutes() {
     var box = $("jRoutes"), open = {};
@@ -891,12 +1084,12 @@ gardez votre code de sauvegarde (dans vos notes, par exemple). Ne le partagez pa
       d.appendChild(s);
       o.list.forEach(function (a) {
         var row = el("div", "j-aire" + (has(a) ? " on" : "")), link = el("a", "", a.name);
-        link.href = "../aires/" + a.id + "/";
+        link.href = pageOf(a);
         row.appendChild(link);
         if (has(a)) {
-          var b = el("button", "", "Corriger");
+          var b = el("button", "", t("Corriger"));
           b.type = "button";
-          b.setAttribute("aria-label", "Corriger les restaurants : " + a.name);
+          b.setAttribute("aria-label", t("Corriger les restaurants") + " : " + a.name);
           b.addEventListener("click", function () { correct(a); });
           row.appendChild(b);
         }
@@ -904,33 +1097,190 @@ gardez votre code de sauvegarde (dans vos notes, par exemple). Ne le partagez pa
       });
       if (o.n) box.appendChild(d); else { rest.appendChild(d); nRest++; }
     });
-    rs.appendChild(el("b", "", "Voir les " + nRest + " autoroutes à découvrir"));
+    rs.appendChild(el("b", "", t("Voir les {n} autoroutes à découvrir", { n: nRest })));
     if (nRest) box.appendChild(rest);
   }
 
   function render() {
     var s = stats();
     $("jPts").textContent = s.pts;
-    $("jN").textContent = s.n;
-    $("jTotal").textContent = AIRES.length;
-    $("jBar").style.width = (100 * s.n / AIRES.length) + "%";
+    $("jN").textContent = EU ? s.autos : s.n;
+    $("jTotal").textContent = EU ? ALL : AIRES.length;
+    $("jBar").style.width = 100 * (EU ? s.autos / ALL : s.n / AIRES.length) + "%";
     $("jBadges").textContent = "";
+    var won = 0;
     BADGES.forEach(function (b) {
-      var on = s[b[2]] >= b[3], c = el("div", "j-badge" + (on ? " on" : ""));
+      var on = s[b[2]] >= b[3], c = el("button", "j-badge" + (on ? " on" : ""));
+      if (on) won++;
+      c.type = "button";
+      c.innerHTML = medal(b, on);
       c.appendChild(el("b", "", b[0]));
-      c.appendChild(document.createTextNode(b[1] + (on ? " ✓" : b[3] > 1 && s[b[2]] ? " (" + s[b[2]] + "\u00a0/\u00a0" + b[3] + ")" : "")));
+      c.appendChild(document.createTextNode(on ? t("Gagné") : Math.min(s[b[2]], b[3]) + "\u00a0/\u00a0" + b[3]));
+      c.addEventListener("click", function () { reward([badgeStep(b, on, s)]); });
       $("jBadges").appendChild(c);
     });
+    $("jBadgeN").textContent = t("{n} sur {t} gagnés.", { n: won, t: BADGES.length });
     $("jCorrBox").hidden = !state.corr.length;
     $("jCorr").textContent = "";
     state.corr.forEach(function (c) {
       var a = byId[c.aire];
-      $("jCorr").appendChild(el("p", "", (a ? a.name : "Aire") + " · " + (approved[c.code] ? "vérifiée, +" + PTS_CORR + " points ✓" : "en cours de vérification")));
+      $("jCorr").appendChild(el("p", "", (a ? a.name : c.aire) + " · " + (approved[c.code] ? t("vérifiée, +{n} points ✓", { n: PTS_CORR }) : t("en cours de vérification"))));
     });
+
     renderMap();
+
     renderRoutes();
+
     return s;
   }
+
+  // ---------- Récompenses ----------
+  var TIERS = { b: t("Badge de bronze"), s: t("Badge d'argent"), g: t("Badge d'or") };
+  function medal(b, on) {
+    var edge = "";
+    for (var i = 0; i < 40; i++) edge += '<path d="M50 3v5" transform="rotate(' + i * 9 + ' 50 50)"/>';
+    var t = on ? b[4] : "0";
+    return '<svg class="medal t-' + t + '" viewBox="0 0 100 100" aria-hidden="true">'
+      + '<circle cx="50" cy="50" r="48" fill="url(#mB' + t + ')"/><g stroke="var(--m3)" stroke-width="1.6" opacity=".7">' + edge + "</g>"
+      + '<circle cx="50" cy="50" r="42" fill="url(#mA' + t + ')"/><circle cx="50" cy="50" r="36" fill="url(#mB' + t + ')"/>'
+      + '<circle cx="50" cy="50" r="34" fill="url(#mIn)"/><circle cx="50" cy="50" r="31" fill="none" stroke="var(--m2)" stroke-width=".7" stroke-dasharray="1.2 2.05" opacity=".9"/>'
+      + '<g class="ic" transform="translate(27.2 27.2) scale(1.9)">' + b[5] + "</g>"
+      + (on ? '<g clip-path="url(#mClip)"><rect class="shine" x="-40" y="-10" width="26" height="120" fill="url(#mShine)" transform="skewX(-18)"/></g>' : "") + "</svg>";
+  }
+  function stamp(a, when) {
+    var d = new Date(when).toLocaleDateString(CFG.loc, { day: "2-digit", month: "2-digit", year: "numeric" });
+    return '<svg class="stamp" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="stT" d="M27 100a73 73 0 0 1 146 0"/><path id="stB" d="M20 100a80 80 0 0 0 160 0"/></defs>'
+      + '<circle class="hit" cx="100" cy="100" r="94" stroke-width="3"/><g class="ink">'
+      + '<circle cx="100" cy="100" r="94" stroke-width="4"/><circle cx="100" cy="100" r="88" stroke-width="1.2"/><circle cx="100" cy="100" r="62" stroke-width="1.2"/>'
+      + '<text font-size="14" font-weight="700" letter-spacing="3"><textPath href="#stT" startOffset="50%">' + t("AIRE VALIDÉE") + '</textPath></text>'
+      + '<text font-size="10.5" font-weight="600" letter-spacing="2"><textPath href="#stB" startOffset="50%">REST\'AUTOROUTE</textPath></text>'
+      + '<text x="100" y="' + (a.route.length > 3 ? 110 : 113) + '" font-size="' + (a.route.length > 3 ? 38 : 48) + '" font-weight="800">' + a.route + "</text>"
+      + '<line x1="58" y1="124" x2="142" y2="124" stroke-width="1.2"/><text x="100" y="140" font-size="12" font-weight="600" letter-spacing="1">' + d + "</text></g></svg>";
+  }
+  function sign(route, n) {
+    var per = Math.min(n, 10), lamps = "";
+    for (var i = 0; i < n; i++) {
+      var row = Math.floor(i / per), inRow = Math.min(per, n - row * per);
+      lamps += '<circle class="lamp" style="--n:' + i + '" cx="' + (100 + (i % per - (inRow - 1) / 2) * 15) + '" cy="' + (146 + row * 14) + '" r="4.5"/>';
+    }
+    return '<svg class="sign" viewBox="0 0 200 ' + (n ? 200 : 140) + '" aria-hidden="true"><path d="M55 -500v544M145 -500v544" stroke="#4b4e55" stroke-width="5"/>'
+      + '<rect x="12" y="40" width="176" height="90" rx="14" fill="currentColor"/><rect x="18" y="46" width="164" height="78" rx="9" fill="none" stroke="#17130a" stroke-width="2.5"/>'
+      + '<text x="100" y="105" text-anchor="middle" font-size="' + (route.length > 3 ? 50 : 58) + '" font-weight="800" fill="#17130a" style="font-family:var(--font-body)">' + route + "</text>" + lamps + "</svg>";
+  }
+  function badgeStep(b, on, s) {
+    var n = Math.min(s[b[2]], b[3]);
+    return {
+      art: medal(b, on), tier: on ? b[4] : "0", rays: on, confetti: on, kick: on ? TIERS[b[4]] : t("Badge à gagner"), title: b[0], text: b[1],
+      bar: on ? null : { label: n + " / " + b[3], from: 0, to: n / b[3] },
+      share: on ? t(EU ? "J'ai gagné le badge « {b} » en collectionnant les autoroutes d'Europe !" : "J'ai gagné le badge « {b} » au jeu des aires d'autoroute !", { b: b[0] }) : null
+    };
+  }
+  // Le badge le plus proche d'être gagné, pour donner envie du prochain arrêt.
+  function nextGoal(before, after) {
+    var best = null;
+    BADGES.forEach(function (b) {
+      var left = b[3] - after[b[2]];
+      if (left > 0 && after[b[2]] > before[b[2]] && (!best || left < best[3] - after[best[2]])) best = b;
+    });
+    return best && { label: t("Prochain badge : {b}", { b: best[0] }) + ", " + after[best[2]] + " / " + best[3], from: before[best[2]] / best[3], to: after[best[2]] / best[3] };
+  }
+  function newBadges(before, after) {
+    return BADGES.filter(function (b) { return before[b[2]] < b[3] && after[b[2]] >= b[3]; }).map(function (b) { return badgeStep(b, true, after); });
+  }
+  var calm = matchMedia("(prefers-reduced-motion: reduce)");
+  function confetti(box, tier) {
+    if (calm.matches || !box.animate) return;
+    var tones = { b: ["#f0c39c", "#b87a4b"], s: ["#f4f6f8", "#aab2bc"], g: ["#fbe6ae", "#d8b25a"] }[tier].concat("#f2f2f0");
+    for (var i = 0; i < 46; i++) {
+      var p = el("i"), w = 5 + Math.random() * 6, a = Math.random() * Math.PI * 2, v = 90 + Math.random() * 170;
+      p.style.cssText = "width:" + w + "px;height:" + (i % 3 ? w * .5 : w) + "px;border-radius:" + (i % 3 ? 1 : 50) + "px;opacity:0;background:" + tones[i % 3];
+      box.appendChild(p);
+      var x = Math.cos(a) * v, y = Math.sin(a) * v - 60, turn = Math.random() * 900 - 450;
+      p.animate([
+        { transform: "translate(0,0) rotate(0deg)", opacity: 1 },
+        { transform: "translate(" + x + "px," + y + "px) rotate(" + turn / 2 + "deg)", opacity: 1, offset: .35, easing: "ease-in" },
+        { transform: "translate(" + x * 1.25 + "px," + (y + 380) + "px) rotate(" + turn + "deg)", opacity: 0 }
+      ], { duration: 1700 + Math.random() * 900, delay: 380, easing: "cubic-bezier(.1,.8,.3,1)" });
+    }
+  }
+  function countUp(node, to) {
+    var out = function (v) { node.firstChild.data = "+" + v; };
+    if (calm.matches) { out(to); return; }
+    var t0 = performance.now() + 700;
+    (function tick(t) {
+      var k = Math.min(1, Math.max(0, (t - t0) / 700));
+      out(Math.round(to * (1 - Math.pow(1 - k, 3))));
+      if (k < 1 && node.isConnected) requestAnimationFrame(tick);
+    })(performance.now());
+  }
+  function share(text, button) {
+    var url = location.origin + CFG.url;
+    if (navigator.share) { navigator.share({ title: EU ? t("Autoroutes d'Europe") : t("Le jeu des aires d'autoroute"), text: text, url: url }).catch(function () {}); return; }
+    var done = function () { button.textContent = t("Texte copié ✓"); };
+    if (navigator.clipboard) navigator.clipboard.writeText(text + " " + url).then(done, function () { window.prompt(t("Copiez ce texte :"), text + " " + url); });
+    else window.prompt(t("Copiez ce texte :"), text + " " + url);
+  }
+  var box = $("jReward"), steps = [], at = 0, shownAt = 0;
+  function reward(list) {
+    if (!list.length) return;
+    if (box.open) { steps = steps.concat(list); return; }
+    if (!box.showModal) return; // vieux navigateur : le résumé sous le bouton suffit
+    steps = list; at = 0;
+    box.showModal();
+    document.documentElement.style.overflow = "hidden";
+    show();
+  }
+  function show() {
+    var s = steps[at], wrap = el("div", "rw-in"), n = 0, pts = null;
+    var rise = function (node) { node.classList.add("rise"); node.style.setProperty("--n", n++); return node; };
+    shownAt = performance.now();
+    var dots = el("div", "rw-dots");
+    if (steps.length > 1) steps.forEach(function (_, i) { dots.appendChild(el("i", i <= at ? "on" : "")); });
+    wrap.appendChild(dots);
+    var body = el("div", "rw-body"), art = el("div", "rw-art t-" + (s.tier || "g") + (s.shake ? " shake" : ""));
+    if (s.flat) art.style.aspectRatio = "200 / 140";
+    art.innerHTML = (s.rays ? '<div class="rw-rays"></div>' : "") + s.art;
+    body.appendChild(art);
+    body.appendChild(rise(el("p", "rw-kick", s.kick)));
+    var title = rise(el("h2", "rw-title", s.title));
+    title.id = "rwTitle";
+    body.appendChild(title);
+    if (s.text) body.appendChild(rise(el("p", "rw-text", s.text)));
+    if (s.points) {
+      pts = rise(el("p", "rw-pts", "+" + s.points));
+      pts.appendChild(el("small", "", " " + t("points")));
+      body.appendChild(pts);
+    }
+    if (s.bar) {
+      var next = rise(el("div", "rw-next", s.bar.label)), bar = el("div", "j-bar"), fill = el("i");
+      fill.style.width = 100 * s.bar.from + "%";
+      bar.appendChild(fill); next.appendChild(bar); body.appendChild(next);
+      requestAnimationFrame(function () { requestAnimationFrame(function () { fill.style.width = 100 * s.bar.to + "%"; }); });
+    }
+    wrap.appendChild(body);
+    var act = el("div", "rw-act");
+    if (s.share) {
+      var sh = btn(t("Partager"), "", function () { share(s.share, sh); });
+      sh.classList.add("center");
+      act.appendChild(sh);
+    }
+    var ok = el("button", "j-main", at < steps.length - 1 ? t("Suivant") : t("Continuer"));
+    ok.type = "button";
+    ok.addEventListener("click", function () {
+      if (performance.now() - shownAt < 450) return; // un double appui ne doit pas sauter la récompense
+      if (++at < steps.length) show(); else box.close();
+    });
+    act.appendChild(ok);
+    wrap.appendChild(act);
+    box.textContent = "";
+    box.appendChild(wrap);
+    // Une fois la fenêtre en place seulement : ces animations ont besoin d'éléments affichés.
+    if (pts) countUp(pts, s.points);
+    if (s.confetti) { var c = el("div", "rw-conf"); box.appendChild(c); confetti(c, s.tier || "g"); }
+    ok.focus({ preventScroll: true });
+    if (navigator.vibrate && s.buzz) navigator.vibrate(s.buzz);
+  }
+  box.addEventListener("close", function () { steps = []; box.textContent = ""; document.documentElement.style.overflow = ""; });
 
   function panel(title, text) {
     var p = el("div", "j-panel");
@@ -945,11 +1295,11 @@ gardez votre code de sauvegarde (dans vos notes, par exemple). Ne le partagez pa
     var code = "", abc = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", rnd = crypto.getRandomValues(new Uint8Array(8));
     rnd.forEach(function (v) { code += abc[v % abc.length]; });
     raAskText({
-      title: "Corriger les restaurants",
-      sub: a.name + " · affichés : " + (a.restos.join(", ") || "aucun"),
-      placeholder: "ex : le Paul a fermé, il y a maintenant un Burger King",
+      title: t("Corriger les restaurants"),
+      sub: a.name + " · " + t("affichés : {r}", { r: a.restos.join(", ") || "-" }),
+      placeholder: t("ex : le Paul a fermé, il y a maintenant un Burger King"),
       required: true,
-      payload: { type: "Jeu : correction", _subject: "Jeu Rest'Autoroute, correction " + code + " : " + a.name, code: code, aire: a.name, autoroute: a.route, page: location.origin + "/aires/" + a.id + "/" },
+      payload: { type: "Jeu : correction", pays: CFG.cc, _subject: "Jeu Rest'Autoroute, correction " + code + " : " + a.name, code: code, aire: a.name, autoroute: a.route, page: new URL(pageOf(a), location.href).href },
       onSent: function () { state.corr.push({ code: code, aire: a.id }); save(); render(); sync(); }
     });
   }
@@ -961,9 +1311,9 @@ gardez votre code de sauvegarde (dans vos notes, par exemple). Ne le partagez pa
     })[0];
     var p;
     if (old) {
-      p = panel("Déjà validée", a.name + " est déjà dans votre collection.");
+      p = panel(t("Déjà validée"), t("{a} est déjà dans votre collection.", { a: a.name }));
     } else if (twin) {
-      panel("Une seule aire par arrêt", "Vous venez de valider " + twin.name + ". Celle d'en face, ce sera au retour !");
+      panel(t("Une seule aire par arrêt"), t("Vous venez de valider {a}. Celle d'en face, ce sera au retour !", { a: twin.name }));
       return;
     } else {
       state.aires[a.id] = now;
@@ -972,22 +1322,38 @@ gardez votre code de sauvegarde (dans vos notes, par exemple). Ne le partagez pa
       var after = render();
       justAdded = null;
       sync();
-      if (navigator.vibrate) navigator.vibrate(60);
       if (window.gtag) gtag("event", "jeu_validation");
-      p = panel("Aire validée !", a.name + " (" + a.route + ") · +" + (after.pts - before.pts) + " points");
-      if (after.full > before.full) p.appendChild(el("p", "", "Autoroute " + a.route + " terminée : points doublés !"));
-      BADGES.forEach(function (b) {
-        if (before[b[2]] < b[3] && after[b[2]] >= b[3]) p.appendChild(el("p", "", "Nouveau badge : " + b[0]));
-      });
-      if (!storageOk) p.appendChild(el("p", "", "Attention : votre navigateur bloque l'enregistrement (navigation privée ?). La progression sera perdue en fermant la page."));
+      p = panel(t("Aire validée !"), a.name + " (" + a.route + ") · +" + (after.pts - before.pts) + " " + t("points"));
+      var list = [{ art: stamp(a, now), shake: true, kick: after.n > 1 ? t("Votre {n}e aire", { n: after.n }) : t("Votre première aire"), title: a.name, points: PTS_AIRE, buzz: [0, 0, 620, 70], bar: nextGoal(before, after) }];
+      if (after.autos > before.autos) list.push(roadStep(autoOf(a.id)));
+      if (after.full > before.full) {
+        var size = AIRES.filter(function (o) { return o.route === a.route; }).length;
+        list.push({
+          art: sign(a.route, size), confetti: true, kick: t("Autoroute terminée"), title: size > 1 ? t("Les {n} aires de l'{r}", { n: size, r: a.route }) : t("L'{r} est complète", { r: a.route }), text: t("Points doublés sur les aires de cette autoroute."),
+          points: size * PTS_AIRE, buzz: [60, 60, 60, 60, 160], share: t("J'ai terminé l'{r} au jeu des aires d'autoroute !", { r: a.route })
+        });
+      }
+      var fresh = newBadges(before, after);
+      fresh.forEach(function (f) { f.buzz = [40, 60, 120]; p.appendChild(el("p", "", t("Nouveau badge : {b}", { b: f.title }))); });
+      reward(list.concat(fresh));
+      if (!storageOk) p.appendChild(el("p", "", t("Attention : votre navigateur bloque l'enregistrement (navigation privée ?). La progression sera perdue en fermant la page.")));
     }
-    p.appendChild(el("p", "", "Restaurants affichés : " + (a.restos.join(", ") || "aucun") + "."));
-    p.appendChild(btn("Un restaurant est faux ou manque ?", "+" + PTS_CORR + " points après vérification", function () { correct(a); }));
-    if (!old) p.appendChild(btn("Ce n'est pas la bonne aire", "Annuler cette validation", function () {
+    p.appendChild(el("p", "", t("Restaurants affichés : {r}", { r: a.restos.join(", ") || "-" })));
+    p.appendChild(btn(t("Un restaurant est faux ou manque ?"), t("+{n} points après vérification", { n: PTS_CORR }), function () { correct(a); }));
+    if (!old) p.appendChild(btn(t("Ce n'est pas la bonne aire"), t("Annuler cette validation"), function () {
       delete state.aires[a.id]; save(); render(); sync(); $("jOut").textContent = "";
     }));
   }
 
+  function far(d) {
+    if (CFG.cc === "uk") d /= 1.609;
+    return (d < 10 ? d.toLocaleString(CFG.loc, { maximumFractionDigits: 1 }) : Math.round(d)) + (CFG.cc === "uk" ? " miles" : " " + t("km"));
+  }
+
+  function roadStep(k) {
+    return { art: sign(refOf(k), 0), flat: true, confetti: true, kick: t("Nouvelle autoroute"), title: refOf(k), text: CFG.noms[k.slice(0, 2)], points: PTS_AUTO, buzz: [60, 60, 160],
+      share: t("J'ai roulé sur l'{r} : je collectionne les autoroutes d'Europe !", { r: refOf(k) }) };
+  }
   function getPos() {
     return new Promise(function (ok, ko) {
       navigator.geolocation.getCurrentPosition(ok, ko, { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 });
@@ -1008,40 +1374,40 @@ gardez votre code de sauvegarde (dans vos notes, par exemple). Ne le partagez pa
 
   var go = $("jGo");
   go.addEventListener("click", function () {
-    if (!navigator.geolocation) { panel("Position indisponible", "Ce navigateur ne permet pas la localisation."); return; }
+    if (!navigator.geolocation) { panel(t("Position indisponible"), t("Ce navigateur ne permet pas la localisation.")); return; }
     go.disabled = true;
-    go.textContent = "Localisation…";
+    go.textContent = t("Localisation…");
     $("jOut").textContent = "";
     getPosAndSpeed().then(function (g) {
-      if (g.speed > MAX_SPEED) { panel("Vous roulez !", "Garez-vous d'abord sur l'aire, puis validez à l'arrêt."); return; }
-      if (g.c.accuracy > 1000) { panel("Position trop imprécise", "Activez la position exacte (GPS), sortez à l'air libre et réessayez."); return; }
+      if (g.speed > MAX_SPEED) { panel(t("Vous roulez !"), t("Garez-vous d'abord sur l'aire, puis validez à l'arrêt.")); return; }
+      if (g.c.accuracy > 1000) { panel(t("Position trop imprécise"), t("Activez la position exacte (GPS), sortez à l'air libre et réessayez.")); return; }
       var near = AIRES.map(function (a) { return { a: a, d: km(a, g.c.latitude, g.c.longitude) }; }).sort(function (x, y) { return x.d - y.d; });
       var here = near.filter(function (o) { return o.d <= RADIUS_KM; });
       if (!here.length) {
-        panel("Pas encore sur une aire", "La plus proche est " + near[0].a.name + " (" + near[0].a.route + "), à " + (near[0].d < 10 ? near[0].d.toFixed(1).replace(".", ",") : Math.round(near[0].d)) + " km à vol d'oiseau.");
+        panel(t("Pas encore sur une aire"), t("La plus proche est {a}, à {d} à vol d'oiseau.", { a: near[0].a.name + " (" + near[0].a.route + ")", d: far(near[0].d) }));
       } else if (here.length === 1) {
         validate(here[0].a);
       } else {
-        var p = panel("Vous êtes sur laquelle ?", "Le GPS ne distingue pas toujours les deux côtés de l'autoroute.");
+        var p = panel(t("Vous êtes sur laquelle ?"), t("Le GPS ne distingue pas toujours les deux côtés de l'autoroute."));
         here.forEach(function (o) {
-          p.appendChild(btn(o.a.name, o.a.route + (o.a.dir ? " · direction " + o.a.dir : "") + (has(o.a) ? " · déjà validée" : ""), function () { validate(o.a); }));
+          p.appendChild(btn(o.a.name, o.a.route + (o.a.dir ? " · " + o.a.dir : "") + (has(o.a) ? " · " + t("déjà validée") : ""), function () { validate(o.a); }));
         });
       }
     }).catch(function (e) {
-      if (e && e.code === 1) panel("Localisation refusée", "Autorisez la position pour ce site dans les réglages de votre navigateur, puis réessayez.");
-      else panel("Position introuvable", "Le GPS ne répond pas. Réessayez dans un instant.");
+      if (e && e.code === 1) panel(t("Localisation refusée"), t("Autorisez la position pour ce site dans les réglages de votre navigateur, puis réessayez."));
+      else panel(t("Position introuvable"), t("Le GPS ne répond pas. Réessayez dans un instant."));
     }).then(function () {
       go.disabled = false;
-      go.textContent = "J'y suis !";
+      go.textContent = t("J'y suis !");
     });
   });
 
   // Classement : le serveur recalcule le score à partir des aires et des codes de correction.
   var ERR = {
-    pseudo: "Pseudo refusé : 3 à 16 lettres ou chiffres, sans gros mot.",
-    pris: "Ce pseudo est déjà pris.",
-    rythme: "Trop d'aires d'un coup : le classement se mettra à jour dans quelques jours.",
-    trop: "Trop d'essais. Réessayez dans une minute."
+    pseudo: t("Pseudo refusé : 3 à 16 lettres ou chiffres, sans gros mot."),
+    pris: t("Ce pseudo est déjà pris."),
+    rythme: t("Trop d'aires d'un coup : le classement se mettra à jour dans quelques jours."),
+    trop: t("Trop d'essais. Réessayez dans une minute.")
   };
   function post(path, data) {
     // text/plain : évite une requête de vérification supplémentaire.
@@ -1050,33 +1416,41 @@ gardez votre code de sauvegarde (dans vos notes, par exemple). Ne le partagez pa
     });
   }
   function sendScore(player) {
-    return post("/score", { cle: player.cle, pseudo: player.pseudo, aires: Object.keys(state.aires), codes: state.corr.map(function (c) { return c.code; }) });
+    var codes = {};
+    state.corr.forEach(function (c) { var p = ccOf(c.aire); (codes[p] = codes[p] || []).push(c.code); });
+    return post("/score", { cle: player.cle, pseudo: player.pseudo, pays: CFG.cc, aires: Object.keys(state.aires), autoroutes: Object.keys(state.routes), codes: codes });
   }
-  function rankMsg(e) { $("jRankMsg").textContent = (e && ERR[e.erreur]) || "Classement indisponible pour le moment. Votre progression est bien gardée."; }
+  function rankMsg(e) { $("jRankMsg").textContent = (e && ERR[e.erreur]) || t("Classement indisponible pour le moment. Votre progression est bien gardée."); }
+  var tab = EU ? "autoroutes" : CFG.cc, mine = null; // tableau de cette page ; mes deux rangs
   function showPlayer(me) {
+    if (me) mine = me;
+    var m = mine && (tab === "autoroutes" ? mine.autoroutes : mine);
     var j = state.joueur;
     $("jJoin").hidden = $("jJoinHint").hidden = !!j;
     $("jJoin").style.display = j ? "none" : "";
     $("jLeave").hidden = !j;
-    if (me) $("jRankMsg").textContent = me.pseudo + " : " + me.rang + (me.rang === 1 ? "er" : "e") + " avec " + me.points + " points";
+    if (j && m) {
+      $("jRankMsg").textContent = !m.points ? t("Pas encore de points dans ce classement.")
+        : t(m.rang === 1 ? "{p} : 1er avec {n} points" : "{p} : {r}e avec {n} points", { p: mine.pseudo, r: m.rang, n: m.points });
+    }
   }
   function loadTop() {
-    return fetch(API + "/top", { cache: "no-store" }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
+    return fetch(API + "/top?tableau=" + tab, { cache: "no-store" }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
       var ol = $("jRank");
       ol.textContent = "";
-      if (!d.top.length) ol.appendChild(el("li", "", "Personne pour l'instant : la première place est à prendre !"));
+      if (!d.top.length) ol.appendChild(el("li", "", t("Personne pour l'instant : la première place est à prendre !")));
       var rank = 0;
       d.top.forEach(function (p, i) {
         if (!i || p.points !== d.top[i - 1].points) rank = i + 1;
         var li = el("li", state.joueur && p.pseudo === state.joueur.pseudo ? "me" : "");
         li.appendChild(el("span", "", rank));
         li.appendChild(el("b", "", p.pseudo));
-        li.appendChild(el("em", "", p.points + " pts · " + p.aires + (p.aires > 1 ? " aires" : " aire")));
+        li.appendChild(el("em", "", p.points + " " + t("pts") + " · " + (tab === "autoroutes" ? t(p.aires > 1 ? "{n} autoroutes" : "{n} autoroute", { n: p.aires }) : t(p.aires > 1 ? "{n} aires" : "{n} aire", { n: p.aires }))));
         if (i >= 10 && !li.className) li.hidden = true;
         ol.appendChild(li);
       });
       if (ol.querySelector("li[hidden]")) {
-        var more = el("button", "j-text", "Voir plus de joueurs");
+        var more = el("button", "j-text", t("Voir plus de joueurs"));
         more.type = "button";
         more.addEventListener("click", function () { ol.querySelectorAll("li").forEach(function (l) { l.hidden = false; }); more.parentNode.remove(); });
         var wrap = el("li"); wrap.appendChild(more); ol.appendChild(wrap);
@@ -1106,11 +1480,11 @@ gardez votre code de sauvegarde (dans vos notes, par exemple). Ne le partagez pa
     }).catch(rankMsg).then(function () { b.disabled = false; });
   });
   $("jLeave").addEventListener("click", function () {
-    if (!window.confirm("Effacer votre pseudo et votre score du classement ? Votre progression reste sur ce téléphone.")) return;
+    if (!window.confirm(t("Effacer votre pseudo et votre score du classement ? Votre progression reste sur ce téléphone."))) return;
     post("/quitter", { cle: state.joueur.cle }).then(function () {
-      delete state.joueur;
+      delete state.joueur; mine = null;
       save(); showPlayer();
-      $("jRankMsg").textContent = "Votre pseudo a été effacé du classement.";
+      $("jRankMsg").textContent = t("Votre pseudo a été effacé du classement.");
       return loadTop();
     }).catch(rankMsg);
   });
@@ -1126,38 +1500,40 @@ gardez votre code de sauvegarde (dans vos notes, par exemple). Ne le partagez pa
     var a = byId[$("jPick").value];
     if (a) correct(a); else $("jPick").focus();
   });
+
   $("jIdea").addEventListener("click", function () {
     raAskText({
-      title: "Votre avis sur le jeu",
-      sub: "N'indiquez pas de données personnelles.",
-      placeholder: "ex : ajoutez un badge pour les aires de Bretagne",
+      title: t("Votre avis sur le jeu"),
+      sub: t("N'indiquez pas de données personnelles."),
+      placeholder: EU ? "" : t("ex : ajoutez un badge pour les aires de Bretagne"),
       required: true,
-      payload: { type: "Jeu : avis", _subject: "Jeu Rest'Autoroute : avis d'un joueur", page: location.origin + "/jeu/" }
+      payload: { type: "Jeu : avis", _subject: "Jeu Rest'Autoroute : avis d'un joueur", pays: CFG.cc, page: location.origin + CFG.url }
     });
   });
 
   // Sauvegarde : un code texte à garder, sans compte.
   $("jSave").addEventListener("click", function () {
     var code = "RA1." + btoa(JSON.stringify(state)), msg = $("jSaveMsg");
-    var manual = function () { window.prompt("Copiez ce code :", code); };
+    var manual = function () { window.prompt(t("Copiez ce code :"), code); };
     if (!navigator.clipboard) { manual(); return; }
-    navigator.clipboard.writeText(code).then(function () { msg.textContent = "Code copié. Collez-le dans vos notes."; }, manual);
+    navigator.clipboard.writeText(code).then(function () { msg.textContent = t("Code copié. Collez-le dans vos notes."); }, manual);
   });
   $("jLoad").addEventListener("click", function () {
-    var t = window.prompt("Collez votre code de sauvegarde :"), msg = $("jSaveMsg");
-    if (!t) return;
+    var code = window.prompt(t("Collez votre code de sauvegarde :")), msg = $("jSaveMsg");
+    if (!code) return;
     try {
-      t = t.trim();
-      if (t.indexOf("RA1.") !== 0) throw 0;
-      var s = clean(JSON.parse(atob(t.slice(4)))), known = {};
+      code = code.trim();
+      if (code.indexOf("RA1.") !== 0) throw 0;
+      var s = clean(JSON.parse(atob(code.slice(4)))), seen = {};
       // On ajoute à la progression actuelle, sans rien effacer.
       Object.keys(s.aires).forEach(function (k) { if (!(k in state.aires)) state.aires[k] = s.aires[k]; });
-      state.corr.forEach(function (c) { known[c.code] = 1; });
-      s.corr.forEach(function (c) { if (!known[c.code]) state.corr.push(c); });
+      Object.keys(s.routes).forEach(function (k) { if (!(k in state.routes)) state.routes[k] = s.routes[k]; });
+      state.corr.forEach(function (c) { seen[c.code] = 1; });
+      s.corr.forEach(function (c) { if (!seen[c.code]) state.corr.push(c); });
       if (!state.joueur && s.joueur) state.joueur = s.joueur;
       save(); render(); showPlayer(); sync();
-      msg.textContent = "Progression récupérée ✓";
-    } catch (e) { msg.textContent = "Ce code n'est pas valide. Copiez-le en entier."; }
+      msg.textContent = t("Progression récupérée ✓");
+    } catch (e) { msg.textContent = t("Ce code n'est pas valide. Copiez-le en entier."); }
   });
 
   // Installation
@@ -1170,30 +1546,44 @@ gardez votre code de sauvegarde (dans vos notes, par exemple). Ne le partagez pa
     if (installEvent) { installEvent.prompt(); installEvent = null; $("jInstall").hidden = true; return; }
     var h = $("jInstallHelp");
     h.hidden = false;
-    h.textContent = "Touchez le bouton Partager, puis « Sur l'écran d'accueil ». Déjà des aires validées ? Copiez d'abord votre code de sauvegarde (en bas de page) : l'application démarre à zéro.";
+    h.textContent = t("Touchez le bouton Partager, puis « Sur l'écran d'accueil ». Déjà des aires validées ? Copiez d'abord votre code de sauvegarde (en bas de page) : l'application démarre à zéro.");
   });
 
   render();
   showPlayer();
   sync();
-  fetch("corrections.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (d) {
+
+  fetch("/jeu/corrections.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (d) {
     // Seule l'empreinte des codes validés est publiée.
     return Promise.all(state.corr.map(function (c) {
       return crypto.subtle.digest("SHA-256", new TextEncoder().encode(c.code)).then(function (h) {
         var hex = "";
         new Uint8Array(h).forEach(function (v) { hex += (v < 16 ? "0" : "") + v.toString(16); });
-        if (d.validees.indexOf(hex) !== -1) approved[c.code] = true;
+        return d.validees.indexOf(hex) !== -1 ? c : null;
       });
     }));
-  }).then(function () {
-    render();
+  }).then(function (list) {
+    var ok = list.filter(Boolean), fresh = ok.filter(function (c) { return !c.vu; });
+    ok.forEach(function (c) { if (c.vu) approved[c.code] = true; });
+    var before = stats();
+    fresh.forEach(function (c) { approved[c.code] = true; c.vu = true; });
+    var after = render();
+    if (!fresh.length) return;
+    save();
+    var one = byId[fresh[0].aire];
+    reward([{
+      art: medal(BADGES.filter(function (b) { return b[2] === "corr"; })[0], true), rays: true, confetti: true, tier: "s",
+      kick: t("Merci pour votre aide"), title: fresh.length > 1 ? t("{n} corrections vérifiées", { n: fresh.length }) : t("Correction vérifiée"),
+      text: fresh.length > 1 || !one ? t("Grâce à vous, les infos sont justes.") : one.name + " : " + t("grâce à vous, les infos sont justes."), points: fresh.length * PTS_CORR
+    }].concat(newBadges(before, after)));
   }).catch(function () {});
-  if ("serviceWorker" in navigator) navigator.serviceWorker.register("../sw.js").catch(function () {});
+
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(function () {});
 })();
 </script>
 
   </div>
-  <footer class="legal"><a href="../">← Retour à Rest'Autoroute</a><p class="legal-links"><a href="/mentions-legales/">Mentions légales</a> · <a href="/confidentialite/">Confidentialité</a> · <a href="#" onclick="window.googlefc=window.googlefc||{};googlefc.callbackQueue=googlefc.callbackQueue||[];googlefc.callbackQueue.push(function(){googlefc.showRevocationMessage();});return false;">Gérer les cookies</a></p></footer>
+  <footer class="legal"><a href="../">← Retour à Rest'Autoroute</a><p class="legal-links"><a href="/mentions-legales/">Mentions légales</a> · <a href="/confidentialite/">Confidentialité</a> · <a href="#" onclick="window.googlefc=window.googlefc||{};googlefc.callbackQueue=googlefc.callbackQueue||[];googlefc.callbackQueue.push(function(){googlefc.showRevocationMessage();});return false;">Gérer les cookies</a> · <a href="/en/" hreflang="en" lang="en">English</a></p></footer>
 </div>
 </body>
 </html>

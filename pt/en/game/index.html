@@ -1,0 +1,1638 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motorway services game in Portugal: 97 to collect</title>
+<meta name="description" content="Check in at motorway services, earn points for every motorway you drive on, collect badges and climb the leaderboard in Portugal. Free, no sign-up.">
+<link rel="canonical" href="https://restautoroute.fr/pt/en/game/">
+<link rel="alternate" hreflang="pt" href="https://restautoroute.fr/pt/game/">
+<link rel="alternate" hreflang="en" href="https://restautoroute.fr/pt/en/game/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Motorway services game in Portugal: 97 to collect">
+<meta property="og:description" content="Check in at motorway services, earn points for every motorway you drive on, collect badges and climb the leaderboard in Portugal. Free, no sign-up.">
+<meta property="og:url" content="https://restautoroute.fr/pt/en/game/">
+<meta property="og:image" content="https://restautoroute.fr/icons/icon-512.png">
+<meta name="theme-color" content="#0d0e10">
+<link rel="icon" href="/icons/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8743184001828384" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HBTCYGW0FW"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', wait_for_update: 500});
+  gtag('js', new Date());
+  gtag('config', 'G-HBTCYGW0FW');
+</script>
+<script>window.RA_L={"report":"Report a mistake","report_ph":"Closed or missing restaurant, wrong direction…","cancel":"Cancel","send":"Send","sending":"Sending…","thanks":"Thank you, message received ✓","err":"Sending failed, please try again.","pays":"Portugal"};
+function raReport(btn){
+  var L=window.RA_L,d=document.createElement('dialog');d.className='ra-dialog';
+  d.innerHTML='<form class="ra-dialog-box"><p class="ra-dialog-title"></p><p class="ra-dialog-sub"></p><textarea rows="4" maxlength="2000" required></textarea><p class="ra-dialog-status" role="status"></p><div class="ra-dialog-actions"><button type="button" class="ra-btn ra-cancel"></button><button type="submit" class="ra-btn ra-send"></button></div></form>';
+  var q=function(s){return d.querySelector(s)},name=btn.dataset.aire,ta=q('textarea'),go=q('.ra-send');
+  q('.ra-dialog-title').textContent=L.report;q('.ra-dialog-sub').textContent=name;ta.placeholder=L.report_ph;ta.setAttribute('aria-label',L.report);
+  q('.ra-cancel').textContent=L.cancel;go.textContent=L.send;q('.ra-cancel').onclick=function(){d.close()};
+  d.addEventListener('close',function(){d.remove()});
+  q('form').addEventListener('submit',function(e){e.preventDefault();if(!ta.value.trim())return;go.disabled=true;go.textContent=L.sending;
+    fetch('https://formspree.io/f/xdenkryr',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({type:"Signalement d'erreur",_subject:"Signalement Rest'Autoroute ("+L.pays+") : "+name,pays:L.pays,aire:name,message:ta.value.trim(),page:location.href})})
+    .then(function(r){return r.ok},function(){return false}).then(function(ok){q('.ra-dialog-status').textContent=ok?L.thanks:L.err;if(ok){setTimeout(function(){d.close()},1400)}else{go.disabled=false;go.textContent=L.send}})});
+  document.body.appendChild(d);d.showModal();ta.focus();
+}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-aire]');if(b)raReport(b)});
+function raCountry(sel){
+  // Choisir la France à la main l'emporte sur le fuseau horaire du téléphone, tant qu'on n'en change pas.
+  try{if(/^\/(en\/|jeu\/|en\/game\/)?$/.test(sel.value))localStorage.setItem('ra-france',Intl.DateTimeFormat().resolvedOptions().timeZone);else localStorage.removeItem('ra-france')}catch(e){}
+  location.href=sel.value;
+}
+</script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+  :root {
+    --ink: #12151a; --surface-1: #ffffff; --surface-2: #eef0f4; --surface-3: #e2e6ec;
+    --sign-blue: #1d4e89; --sign-blue-deep: #123a68; --sign-blue-pale: #e7eef7;
+    --amber: #e08a1e; --amber-deep: #a8630f; --amber-pale: #fdf1de;
+    --paper: #f5f2ea; --line: #ccd1da; --text: #1b2028; --text-dim: #5b6675;
+    --radius: 12px; --shadow: 0 6px 18px rgba(18,21,26,0.09);
+    --font-display: 'Arial Narrow', 'Roboto Condensed', 'Helvetica Neue Condensed', sans-serif;
+    --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, 'SF Mono', Consolas, 'Roboto Mono', monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ink: #eef1f5; --surface-1: #1a1f27; --surface-2: #20262f; --surface-3: #262d38;
+      --sign-blue: #4a86c9; --sign-blue-deep: #2c5d95; --sign-blue-pale: #1c2c40;
+      --amber: #f0a63f; --amber-deep: #f5b25c; --amber-pale: #35291a;
+      --paper: #0f1216; --line: #333b46; --text: #eef1f5; --text-dim: #99a3b1;
+      --shadow: 0 6px 20px rgba(0,0,0,0.4);
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { background: var(--paper); color: var(--text); font-family: var(--font-body); line-height: 1.45; }
+  a { color: inherit; }
+  h1, h2, .chip, .aire-name, .stat-num-label { font-family: var(--font-display); text-transform: uppercase; }
+  svg { display: block; }
+
+  .page { max-width: 1180px; margin: 0 auto; padding: 0 20px 64px; }
+  .hero { padding: 30px 20px 22px; max-width: 1180px; margin: 0 auto; display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 14px; }
+  .brand-mark { width: 46px; height: 46px; border-radius: 8px; background: linear-gradient(155deg, var(--sign-blue), var(--sign-blue-deep)); display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow); flex: none; }
+  .brand-mark svg { width: 26px; height: 26px; stroke: #fff; fill: none; }
+  .brand-name { margin: 0; font-size: 30px; font-weight: 800; letter-spacing: 0.01em; line-height: 1; text-transform: none; font-family: var(--font-body); }
+  .brand-name span { color: var(--amber); }
+  .route-h1 { color: #fff; font-size: 17px; margin: 0 0 2px; font-weight: 700; letter-spacing: 0.02em; }
+  .tagline { margin: 4px 0 0; font-size: 14.5px; color: var(--text-dim); max-width: 46ch; }
+  .theme-note { font-size: 13px; }
+  .theme-note a { color: var(--sign-blue); text-decoration: none; font-weight: 600; }
+
+  .console { background: linear-gradient(160deg, var(--sign-blue-deep), var(--sign-blue)); border-radius: var(--radius); padding: 20px 22px; box-shadow: var(--shadow); color: #fff; margin-bottom: 22px; }
+  .route-sign-row { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin-bottom: 16px; }
+  .route-badge { font-family: var(--font-display); font-size: 34px; font-weight: 800; background: #fff; color: var(--sign-blue-deep); padding: 6px 16px; border-radius: 8px; letter-spacing: 0.02em; line-height: 1; flex: none; }
+  .route-sign-cities { font-size: 14px; text-transform: uppercase; letter-spacing: 0.06em; opacity: 0.85; font-family: var(--font-display); }
+  .route-sign-stats { font-size: 22px; font-weight: 800; margin-top: 2px; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
+  .locate-cta, .cta-link {
+    flex: 1 1 200px;
+    display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+    padding: 14px 20px; border-radius: 12px; font-family: var(--font-body);
+    font-weight: 700; font-size: 14px; text-decoration: none; text-align: center;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+  }
+  .locate-cta {
+    background: linear-gradient(135deg, var(--amber), var(--amber-deep));
+    color: #241703; border: 2px solid rgba(255,255,255,0.55);
+    box-shadow: 0 10px 26px rgba(224,138,30,0.5), 0 0 0 1px rgba(0,0,0,0.05);
+  }
+  .locate-cta:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(224,138,30,0.6), 0 0 0 1px rgba(0,0,0,0.05); }
+  .locate-cta:active { transform: translateY(0); }
+  .locate-cta svg { width: 19px; height: 19px; stroke: #241703; fill: none; flex: none; }
+  .cta-link {
+    background: rgba(255,255,255,0.1); color: #fff; border: 2px solid rgba(255,255,255,0.5);
+  }
+  .cta-link:hover { background: rgba(255,255,255,0.2); border-color: rgba(255,255,255,0.75); transform: translateY(-2px); }
+  .cta-link:active { transform: translateY(0); }
+  .cta-link svg { width: 17px; height: 17px; stroke: currentColor; fill: none; flex: none; }
+
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 4px 0 20px; }
+  .filters .filters-label { font-size: 11.5px; color: var(--text-dim); letter-spacing: 0.06em; margin-right: 4px; text-transform: uppercase; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface-1); color: var(--text-dim); font-size: 12px; letter-spacing: 0.03em; text-decoration: none; }
+  .chip svg { width: 14px; height: 14px; stroke: currentColor; fill: none; }
+
+  .lead { color: var(--text-dim); font-size: 14px; margin: 0 0 16px; }
+  .practical { font-size: 13.5px; color: var(--text-dim); margin: 22px 0 0; line-height: 1.6; }
+  .practical a { color: var(--sign-blue); font-weight: 600; text-decoration: none; }
+  .practical a:hover { text-decoration: underline; }
+  .context { font-size: 13.5px; color: var(--text-dim); margin: 10px 0 0; line-height: 1.6; }
+
+  .ev-box { background: var(--surface-1); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; margin-top: 16px; }
+  .ev-box.ev-none { opacity: 0.75; }
+  .ev-title { font-weight: 700; font-size: 13.5px; margin: 0 0 10px; color: var(--sign-blue-deep); }
+  .ev-detail { font-size: 13px; color: var(--text-dim); margin: 0; line-height: 1.5; }
+  .ev-source { font-size: 11px; color: var(--text-dim); margin: 10px 0 0; opacity: 0.8; }
+  .ev-specs { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px 18px; }
+  .ev-spec { display: flex; flex-direction: column; gap: 2px; }
+  .ev-spec-k { font-size: 10.5px; color: var(--text-dim); letter-spacing: 0.04em; text-transform: uppercase; }
+  .ev-spec-v { font-size: 13.5px; font-weight: 600; }
+
+
+  .faq { margin-top: 28px; }
+  .faq-title { font-size: 15px; letter-spacing: 0.04em; color: var(--sign-blue); margin: 0 0 10px; }
+  .faq-item { background: var(--surface-1); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; margin-bottom: 8px; }
+  .faq-item summary { cursor: pointer; font-weight: 600; font-size: 13.5px; list-style: none; }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::before { content: "+ "; color: var(--sign-blue); font-weight: 800; }
+  .faq-item[open] summary::before { content: "– "; }
+  .faq-item p { font-size: 13px; color: var(--text-dim); margin: 8px 0 0; line-height: 1.55; }
+
+  .results-meta { display: flex; justify-content: space-between; align-items: baseline; margin: 28px 0 12px; flex-wrap: wrap; gap: 8px; }
+  .results-meta h2 { font-size: 15px; margin: 0; letter-spacing: 0.04em; color: var(--sign-blue); }
+  .results-meta h2.dim { color: var(--text-dim); font-weight: 500; text-transform: none; font-family: var(--font-body); font-size: 13px; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+  .card { background: var(--surface-1); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column; }
+  .card-head { background: var(--sign-blue-pale); padding: 12px 16px; border-bottom: 1px solid var(--line); }
+  .aire-name { font-size: 16px; font-weight: 700; color: var(--sign-blue-deep); line-height: 1.15; margin: 0; text-transform: none; }
+  .aire-link { text-decoration: none; }
+  .aire-link:hover { text-decoration: underline; }
+  .aire-route { font-size: 11px; color: var(--text-dim); margin: 2px 0 0; }
+  .restaurants { padding: 12px 16px 4px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .r-chip { display: inline-flex; align-items: center; gap: 6px; background: var(--surface-2); border-radius: 8px; padding: 5px 9px 5px 6px; font-size: 12.5px; }
+  .r-chip .icon-badge { width: 20px; height: 20px; border-radius: 5px; background: var(--sign-blue); display: flex; align-items: center; justify-content: center; flex: none; }
+  .r-chip .icon-badge svg { width: 12px; height: 12px; stroke: #fff; fill: none; }
+  .services { padding: 10px 16px 14px; display: flex; gap: 14px; flex-wrap: wrap; margin-top: auto; border-top: 1px dashed var(--line); }
+  .service { display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--text-dim); text-decoration: none; }
+  .service svg { width: 15px; height: 15px; stroke: var(--text-dim); fill: none; }
+  .maps-link { margin-left: auto; color: var(--sign-blue); }
+
+  .stat-row { display: flex; gap: 18px; padding: 12px 16px 16px; }
+  .stat { display: flex; flex-direction: column; }
+  .stat-num { font-family: var(--font-mono); font-size: 22px; font-weight: 700; line-height: 1; }
+  .stat-num-label { font-size: 10px; color: var(--text-dim); letter-spacing: 0.06em; margin-top: 3px; }
+
+  footer.legal { max-width: 1180px; margin: 34px auto 0; padding: 16px 20px 0; border-top: 1px solid var(--line); font-size: 12px; color: var(--text-dim); }
+  footer.legal a { color: var(--sign-blue); }
+
+  @media (max-width: 640px) {
+    h1 { font-size: 24px; }
+    .route-badge { font-size: 26px; }
+  }
+
+  .report-btn {
+    -webkit-appearance: none; appearance: none; background: none; border: none;
+    font-family: inherit; font-size: 11px; color: var(--text-dim); cursor: pointer;
+    display: flex; align-items: center; gap: 5px; text-align: left;
+    padding: 0 16px 12px; margin: -4px 0 0;
+  }
+  .report-btn:hover:not(:disabled) { color: var(--sign-blue); }
+  .report-btn:disabled { cursor: default; opacity: 0.75; }
+
+  .feedback-widget {
+    max-width: 1180px; margin: 28px auto 0; padding: 16px 20px; border-top: 1px solid var(--line);
+    display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 13px; color: var(--text-dim);
+  }
+  .feedback-btn {
+    -webkit-appearance: none; appearance: none; cursor: pointer; font-family: inherit; font-size: 13px;
+    padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface-1); color: var(--text);
+  }
+  .feedback-btn:hover:not(:disabled) { border-color: var(--sign-blue); color: var(--sign-blue); }
+  .feedback-btn:disabled { opacity: 0.6; cursor: default; }
+  .feedback-thanks { font-weight: 600; color: var(--sign-blue); }
+
+/* DA-GOLD:start — DA « noir neutre + doré » (même direction que Leakpok).
+   Couche posée après les styles d'origine : elle redéfinit les variables
+   et restyle les composants. Source unique : scripts/theme_gold.css
+   (injectée dans index.html et dans les pages générées). */
+:root, :root[data-theme] {
+  color-scheme: dark;
+  --ink: #f2f2f0;
+  --paper: #0d0e10;
+  --surface-1: #141518;
+  --surface-2: #1c1d21;
+  --surface-3: #24262a;
+  --line: #2a2c30;
+  --text: #f2f2f0;
+  --text-dim: #a9abb0;
+  --sign-blue: #d8b25a;
+  --sign-blue-deep: #f2f2f0;
+  --sign-blue-pale: #141518;
+  --amber: #d8b25a;
+  --amber-deep: #e7c97f;
+  --amber-pale: rgba(216, 178, 90, 0.1);
+  --good: #a3c99d;
+  --good-pale: rgba(163, 201, 157, 0.1);
+  --gold: #d8b25a;
+  --gold-soft: rgba(216, 178, 90, 0.14);
+  --gold-line: rgba(216, 178, 90, 0.5);
+  --radius: 16px;
+  --shadow: 0 24px 48px -30px rgba(0, 0, 0, 0.9);
+  --font-display: Inter, -apple-system, system-ui, 'Segoe UI', Roboto, sans-serif;
+  --font-body: Inter, -apple-system, system-ui, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: Inter, -apple-system, system-ui, 'Segoe UI', Roboto, sans-serif;
+}
+body {
+  background: var(--paper);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: 'tnum' 1, 'cv11' 1;
+}
+::selection { background: rgba(216, 178, 90, 0.35); }
+
+/* ---------- titres : capitales espacées, doré ---------- */
+h1, .brand-name {
+  font-family: var(--font-display);
+  font-weight: 300;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--gold);
+  font-size: 30px;
+}
+h1 span, .brand-name span { color: var(--gold); font-weight: 500; }
+.route-h1 {
+  color: var(--gold) !important;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 14px !important;
+  line-height: 1.4;
+}
+h2, .results-meta h2, .faq-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 13px;
+  color: var(--gold);
+}
+.results-meta h2.dim, #routeSummary { letter-spacing: 0; color: var(--text-dim); }
+.services { flex-wrap: wrap; gap: 8px 14px; }
+.service { white-space: nowrap; }
+.results-meta .count { color: var(--text); }
+.tagline, .lead, .context, .practical { color: var(--text-dim); }
+.theme-note a, .practical a, footer.legal a { color: var(--gold) !important; }
+
+/* ---------- logo ---------- */
+.brand-mark {
+  background: var(--surface-1);
+  border: 1px solid var(--gold-line);
+  border-radius: 12px;
+  box-shadow: none;
+}
+.brand-mark svg { stroke: var(--gold); }
+
+/* ---------- panneaux de commande ---------- */
+.console, .trip-panel {
+  background: linear-gradient(160deg, #17181c, #111215);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  color: var(--text);
+  box-shadow: var(--shadow);
+}
+.console-label, .ruler-caption, .filters .filters-label, .stat-num-label, .ev-spec-k {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--text-dim);
+  text-transform: uppercase;
+}
+.console select, .console input[type="number"], .console input[type="text"],
+.trip-panel input[type="text"], .trip-panel input[type="time"] {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  color: var(--text);
+  border-radius: 10px;
+}
+.console select:focus, .console input:focus, .trip-panel input:focus { border-color: var(--gold-line); outline: none; }
+.console select option { background: var(--surface-1); color: var(--text); }
+.console input[type="text"]::placeholder, .trip-panel input[type="text"]::placeholder { color: #6c6e73; }
+.route-select { font-weight: 600 !important; letter-spacing: 0.02em; }
+.trip-summary { border-top-color: var(--line); color: var(--text-dim); }
+.trip-summary b { color: var(--gold); }
+.locate-status { color: var(--text-dim); }
+
+/* sens de circulation : contrôle segmenté */
+.direction-toggle { background: var(--surface-3); border: 0; border-radius: 10px; padding: 3px; gap: 3px; }
+.direction-toggle button { color: var(--text-dim); border-radius: 8px; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+.direction-toggle button.active { background: var(--gold-soft); color: var(--gold); box-shadow: inset 0 0 0 1px var(--gold-line); }
+
+/* ---------- boutons ---------- */
+.locate-btn, .locate-cta {
+  background: var(--gold);
+  color: #17130a;
+  border: 0;
+  border-radius: 12px;
+  font-weight: 600;
+  box-shadow: none;
+}
+.locate-btn:hover, .locate-cta:hover { background: #e7c97f; box-shadow: 0 10px 28px -12px rgba(216, 178, 90, 0.6); }
+.locate-cta svg { stroke: #17130a; }
+.cta-link {
+  background: transparent;
+  color: var(--gold);
+  border: 1px solid var(--gold-line);
+  border-radius: 12px;
+  font-weight: 600;
+}
+.cta-link:hover { background: var(--gold-soft); border-color: var(--gold); }
+
+#modeRouteBtn, #modeTripBtn {
+  background: var(--surface-1);
+  border: 1px solid var(--line);
+  color: var(--text-dim);
+  border-radius: 14px;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  box-shadow: none;
+}
+#modeRouteBtn:hover, #modeTripBtn:hover { color: var(--text); }
+#modeRouteBtn.active, #modeTripBtn.active { background: var(--gold-soft); border-color: var(--gold-line); color: var(--gold); }
+
+/* ---------- puces ---------- */
+.chip {
+  font-family: var(--font-display);
+  background: var(--surface-1);
+  border-color: var(--line);
+  color: var(--text-dim);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+}
+a.chip:hover, button.chip:hover { color: var(--text); border-color: #3a3c41; }
+.chip.active { background: var(--gold); border-color: var(--gold); color: #17130a; font-weight: 600; }
+.chip.reset { color: var(--gold); border-color: var(--gold-line); }
+
+/* ---------- cartes ---------- */
+.card {
+  background: var(--surface-1);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+a.card:hover, .hub-tile:hover { border-color: var(--gold-line); box-shadow: var(--shadow); }
+.card.next { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold-line), var(--shadow); }
+.card-head { background: transparent; border-bottom: 1px solid var(--line); padding-top: 14px; }
+.aire-name {
+  font-family: var(--font-display);
+  color: var(--text);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  font-size: 14px;
+}
+.hub-tile .aire-name { letter-spacing: 0.1em; color: var(--gold); }
+.next-badge { font-family: var(--font-display); background: var(--gold); color: #17130a; border-radius: 6px; letter-spacing: 0.1em; }
+.stat-num { font-family: var(--font-display); font-weight: 400; font-size: 26px; letter-spacing: -0.02em; color: var(--text); }
+.stat:first-child .stat-num { color: var(--good); }
+.r-chip { background: var(--surface-2); color: var(--text); border-radius: 8px; }
+.r-chip .icon-badge { background: var(--gold-soft); }
+.r-chip .icon-badge svg { stroke: var(--gold); }
+.services { border-top: 1px solid var(--line); }
+.maps-link { color: var(--gold); }
+.route-badge {
+  font-family: var(--font-display);
+  background: transparent;
+  color: var(--gold);
+  border: 1.5px solid var(--gold-line);
+  border-radius: 12px;
+  font-weight: 300;
+  letter-spacing: 0.08em;
+}
+.route-sign-cities { font-family: var(--font-display); letter-spacing: 0.16em; color: var(--text-dim); opacity: 1; font-weight: 600; font-size: 12px; }
+.route-sign-stats { font-weight: 300; letter-spacing: -0.01em; }
+
+/* ---------- blocs de contenu ---------- */
+.faq-item, .ev-box { background: var(--surface-1); border-color: var(--line); border-radius: 14px; }
+.faq-item summary::before { color: var(--gold); }
+.ev-title { color: var(--gold); text-transform: uppercase; letter-spacing: 0.14em; font-size: 12px; }
+.empty-state { border-color: var(--line); }
+.search-results { background: var(--surface-1); border-color: var(--line); }
+.search-result-item { border-bottom-color: var(--line); }
+.search-result-item .route-tag { color: var(--gold); font-family: var(--font-display); letter-spacing: 0.1em; }
+.feedback-btn { background: var(--surface-1); border-color: var(--line); color: var(--text); }
+.feedback-btn:hover:not(:disabled) { border-color: var(--gold-line); color: var(--gold); }
+.feedback-thanks { color: var(--gold); }
+.report-btn:hover:not(:disabled) { color: var(--gold); }
+footer.legal { border-top-color: var(--line); }
+
+/* ---------- fenêtre « signaler une erreur » / « pourquoi non ? » ---------- */
+.ra-dialog {
+  width: min(460px, calc(100vw - 32px));
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface-1);
+  color: var(--text);
+  box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.9);
+}
+.ra-dialog::backdrop { background: rgba(5, 5, 6, 0.7); backdrop-filter: blur(2px); }
+.ra-dialog-box { padding: 22px 22px 18px; display: flex; flex-direction: column; gap: 10px; margin: 0; }
+.ra-dialog-title {
+  margin: 0; color: var(--gold); font-family: var(--font-display);
+  font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.16em;
+}
+.ra-dialog-sub { margin: -4px 0 2px; color: var(--text-dim); font-size: 13px; }
+.ra-dialog textarea {
+  width: 100%; resize: vertical; min-height: 96px;
+  background: var(--paper); color: var(--text);
+  border: 1px solid var(--line); border-radius: 12px;
+  padding: 11px 12px; font: 400 14px/1.45 var(--font-body);
+}
+.ra-dialog textarea:focus { outline: none; border-color: var(--gold-line); }
+.ra-dialog textarea::placeholder { color: #6c6e73; }
+.ra-dialog-status { margin: 0; font-size: 13px; font-weight: 600; color: var(--gold); }
+.ra-dialog-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 4px; }
+.ra-btn {
+  -webkit-appearance: none; appearance: none; cursor: pointer;
+  font: 600 13.5px var(--font-body); padding: 10px 18px; border-radius: 12px;
+}
+.ra-cancel { background: transparent; color: var(--text-dim); border: 1px solid var(--line); }
+.ra-cancel:hover { color: var(--text); }
+.ra-send { background: var(--gold); color: #17130a; border: 0; }
+.ra-send:hover:not(:disabled) { background: #e7c97f; }
+.ra-send:disabled { opacity: 0.6; cursor: default; }
+
+button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible, .chip:focus-visible {
+  outline: 2px solid var(--gold); outline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+  h1, .brand-name { font-size: 22px; letter-spacing: 0.12em; }
+}
+/* DA-GOLD:end */
+
+.w-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.w-tools select, .w-tools a { box-sizing: border-box; min-height: 44px; padding: 10px 12px; border: 1px solid rgba(255,255,255,.45); border-radius: 10px; background: rgba(255,255,255,.12); color: #fff !important; font: 600 14px var(--font-body); text-decoration: none; }
+.w-tools a { display: inline-flex; align-items: center; }
+.w-tools option { color: #1c2a31; background: #fff; }
+.w-main { display: flex; width: 100%; min-height: 58px; align-items: center; justify-content: center; gap: 10px; padding: 12px; border: 0; border-radius: 14px; background: var(--bouton); color: #fff; font: 700 17px var(--font-body); cursor: pointer; }
+.w-main svg { width: 20px; height: 20px; stroke: currentColor; fill: none; }
+.w-main:disabled { opacity: .7; }
+.w-search { box-sizing: border-box; width: 100%; min-height: 50px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-1); color: var(--text); font: 400 16px var(--font-body); }
+.w-label { display: block; margin: 20px 0 6px; font-size: 14px; font-weight: 600; }
+.w-note { margin: 10px 0 14px; color: var(--text-dim); font-size: 14px; line-height: 1.5; }
+.page h1.route-h1 { margin: 6px 0 16px; }
+.page h2 { margin: 30px 0 12px; }
+.version-switch { display: flex; gap: 6px; margin: 0 0 16px; padding: 4px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface-1); }
+.version-switch > * { flex: 1; padding: 10px 6px; border-radius: 10px; text-align: center; font-size: 14px; font-weight: 600; text-decoration: none; color: var(--text-dim); }
+.version-switch > [aria-current] { background: var(--gold-soft); color: var(--gold); }
+.w-routes { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; }
+.w-routes a { display: flex; flex-direction: column; justify-content: center; min-height: 58px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-1); color: var(--text); text-decoration: none; }
+.w-routes a:hover { border-color: var(--gold); }
+.w-routes b { color: var(--gold); font-size: 17px; }
+.w-routes small { color: var(--text-dim); font-size: 13px; }
+.w-dirs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+.w-dirs button { min-height: 44px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface-1); color: var(--text-dim); font: 600 14px var(--font-body); cursor: pointer; }
+.w-dirs button[aria-pressed="true"] { background: var(--bouton); border-color: var(--bouton); color: #fff; }
+.w-card { display: flex; flex-direction: column; }
+.w-card[hidden] { display: none; }
+.w-card .aire-name { margin: 0; text-transform: none; letter-spacing: 0; font-size: 16px; }
+.w-card .w-sub { margin: 4px 0 0; color: var(--text-dim); font-size: 14px; }
+.w-card .w-sub b { color: var(--gold); }
+.w-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 0 16px 10px; }
+.w-foot a, .w-foot button { display: inline-flex; align-items: center; min-height: 40px; padding: 0; border: 0; background: none; color: var(--gold); font: 600 13px var(--font-body); text-decoration: none; cursor: pointer; }
+.w-foot button { color: var(--text-dim); font-weight: 400; text-decoration: underline; }
+.w-text { max-width: 760px; line-height: 1.65; }
+footer.legal .w-links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 10px 0 0; }
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<script>/* RA-WIDGETS — signalement d'erreur + sondage « site utile ? ».
+   Source unique : scripts/widgets.js (injecté par generate_seo_pages.py et
+   par apply_theme.py). https://formspree.io/f/xdenkryr est remplacé à l'injection. */
+  function raPost(data) {
+    return fetch("https://formspree.io/f/xdenkryr", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify(data)
+    }).then(function (r) { return r.ok; }).catch(function () { return false; });
+  }
+
+  /* Petite fenêtre avec un champ texte, puis envoi à Formspree. */
+  function raAskText(o) {
+    var d = document.createElement("dialog");
+    d.className = "ra-dialog";
+    d.innerHTML = '<form class="ra-dialog-box">'
+      + '<p class="ra-dialog-title"></p><p class="ra-dialog-sub"></p>'
+      + '<textarea rows="4" maxlength="2000"></textarea>'
+      + '<p class="ra-dialog-status" hidden></p>'
+      + '<div class="ra-dialog-actions">'
+      + '<button type="button" class="ra-btn ra-cancel">Cancel</button>'
+      + '<button type="submit" class="ra-btn ra-send">Send</button>'
+      + '</div></form>';
+    d.querySelector(".ra-dialog-title").textContent = o.title;
+    var sub = d.querySelector(".ra-dialog-sub");
+    if (o.sub) sub.textContent = o.sub; else sub.remove();
+    var ta = d.querySelector("textarea");
+    ta.placeholder = o.placeholder || "";
+    ta.required = !!o.required;
+    var st = d.querySelector(".ra-dialog-status");
+    var send = d.querySelector(".ra-send");
+    var sent = false;
+    function close() { if (d.open) d.close(); }
+    d.addEventListener("close", function () {
+      if (!sent && o.onCancel) o.onCancel();
+      d.remove();
+    });
+    d.querySelector(".ra-cancel").addEventListener("click", close);
+    d.addEventListener("click", function (e) { if (e.target === d) close(); });
+    d.querySelector("form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var msg = ta.value.trim();
+      if (o.required && !msg) { ta.focus(); return; }
+      send.disabled = true;
+      send.textContent = "Sending…";
+      var data = { message: msg };
+      for (var k in o.payload) data[k] = o.payload[k];
+      raPost(data).then(function (ok) {
+        st.hidden = false;
+        if (ok) {
+          sent = true;
+          st.textContent = "Thank you, message received ✓";
+          if (o.onSent) o.onSent();
+          setTimeout(close, 1200);
+        } else {
+          st.textContent = "Sending failed, please try again.";
+          send.disabled = false;
+          send.textContent = "Send";
+        }
+      });
+    });
+    document.body.appendChild(d);
+    d.showModal();
+    ta.focus();
+  }
+
+  function reportAireError(btn, ev, aireName, routeId, pageUrl) {
+    if (ev) { ev.preventDefault(); ev.stopPropagation(); }
+    if (btn.disabled) return;
+    raAskText({
+      title: "Signaler une erreur",
+      sub: aireName + (routeId ? " · " + routeId : ""),
+      placeholder: "Décrivez l'erreur : restaurant fermé ou manquant, mauvais sens de circulation, service absent…",
+      required: true,
+      payload: {
+        type: "Signalement d'erreur",
+        _subject: "Signalement Rest'Autoroute : " + aireName,
+        aire: aireName,
+        autoroute: routeId || "",
+        page: pageUrl || location.href
+      },
+      onSent: function () {
+        btn.textContent = "Signalé, merci ✓";
+        btn.disabled = true;
+      }
+    });
+  }
+
+  function sendFeedback(btn) {
+    var wrap = btn.closest(".feedback-widget");
+    var val = btn.dataset.val;
+    var payload = {
+      type: "Sondage : site utile ?",
+      _subject: "Rest'Autoroute — sondage : " + val,
+      reponse: val,
+      page: location.href
+    };
+    function finish(ok) {
+      wrap.querySelector(".feedback-q").style.display = "none";
+      wrap.querySelectorAll(".feedback-btn").forEach(function (b) { b.style.display = "none"; });
+      var t = wrap.querySelector(".feedback-thanks");
+      t.textContent = ok ? "Merci pour votre retour !" : "Erreur d'envoi, réessayez plus tard.";
+      t.hidden = false;
+    }
+    wrap.querySelectorAll(".feedback-btn").forEach(function (b) { b.disabled = true; });
+    if (val === "Non") {
+      /* Le « Non » est envoyé dans tous les cas, avec ou sans explication. */
+      raAskText({
+        title: "Dommage ! Qu'est-ce qui n'allait pas ?",
+        sub: "Facultatif, mais ça nous aide à améliorer le site.",
+        placeholder: "ex : il manque une aire, un restaurant a fermé, je n'ai pas trouvé ce que je cherchais…",
+        payload: payload,
+        onSent: function () { finish(true); },
+        onCancel: function () { raPost(payload).then(finish); }
+      });
+      return;
+    }
+    raPost(payload).then(finish);
+  }
+/* RA-WIDGETS:end */
+</script>
+</head>
+<body>
+<svg style="position:absolute; width:0; height:0; overflow:hidden;" aria-hidden="true">
+  <defs>
+    <symbol id="i-road" viewBox="0 0 24 24"><path d="M4 20 L9 4 M20 20 L15 4" stroke-width="2" stroke-linecap="round"/><path d="M12 6 L12 9 M12 12.5 L12 15.5" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-burger" viewBox="0 0 24 24"><path d="M4 9 h16 M4 12 h16 M4 15 h16" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-bakery" viewBox="0 0 24 24"><path d="M4 15c0-5 4-9 9-9-1 3-1 6 1 9-3 2-7 2-10 0z" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-pizza" viewBox="0 0 24 24"><path d="M12 4 L21 19 H3 Z" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="10" cy="15.5" r="1.2" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-coffee" viewBox="0 0 24 24"><path d="M5 9h11v5a5 5 0 0 1-5 5H10a5 5 0 0 1-5-5V9z" stroke-width="2"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16" stroke-width="2"/><path d="M8 5c0 1-1 1-1 2 M12 5c0 1-1 1-1 2" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-self" viewBox="0 0 24 24"><path d="M6 3v8M6 3c-1.5 0-2 1.2-2 2.5S4.5 8 6 8" stroke-width="2" stroke-linecap="round"/><path d="M6 11v10" stroke-width="2" stroke-linecap="round"/><path d="M17 3c-2 0-3 2-3 5s1 3 3 3v9" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-veggie" viewBox="0 0 24 24"><path d="M12 20c-6-1-8-7-6-13 6 0 10 3 10 8" stroke-width="2" stroke-linejoin="round"/><path d="M6 7c3 2 5 6 6 13" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-fuel" viewBox="0 0 24 24"><rect x="4" y="4" width="10" height="16" rx="1" stroke-width="2"/><path d="M6 8h6" stroke-width="2"/><path d="M14 10h2l3 3v5a1.5 1.5 0 0 1-3 0v-1a1 1 0 0 0-1-1h-1" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-wc" viewBox="0 0 24 24"><circle cx="9" cy="5" r="2" stroke-width="2"/><path d="M9 8v6M6 10l3-2 3 2M7 14l-1 6M11 14l1 6" stroke-width="2" stroke-linecap="round"/><circle cx="18" cy="5" r="2" stroke-width="2"/><path d="M15 20l1.5-7h3L21 20M15.5 13h5" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M12 3v18M6 7l6-4 6 4M6 17l6 4 6-4M4 12h16" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-ev" viewBox="0 0 24 24"><path d="M13 2 5 13h5l-1 9 8-13h-5l1-7z" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-shop" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8z" stroke-width="2" stroke-linejoin="round"/><path d="M9 8V6a3 3 0 0 1 6 0v2" stroke-width="2"/></symbol>
+    <symbol id="i-locate" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" stroke-width="2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke-width="2"/><path d="M12 11v5M12 8v.01" stroke-width="2" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<div class="hero">
+  <div class="brand">
+    <a href="/pt/en/" aria-label="Rest'Autoroute" style="text-decoration:none;"><div class="brand-mark"><svg viewBox="0 0 24 24"><use href="#i-road"/></svg></div></a>
+    <div><p class="brand-name">Rest'<span>Autoroute</span></p><p class="tagline">Motorway services with restaurants in Portugal</p></div>
+  </div>
+  <div class="w-tools"><select aria-label="Country" onchange="raCountry(this)"><option value="/at/en/game/">Austria</option><option value="/be/en/game/">Belgium</option><option value="/bg/en/game/">Bulgaria</option><option value="/hr/en/game/">Croatia</option><option value="/cz/en/game/">Czechia</option><option value="/dk/en/game/">Denmark</option><option value="/fi/en/game/">Finland</option><option value="/en/game/">France</option><option value="/de/en/game/">Germany</option><option value="/gr/en/game/">Greece</option><option value="/hu/en/game/">Hungary</option><option value="/ie/game/">Ireland</option><option value="/it/en/game/">Italy</option><option value="/lt/en/game/">Lithuania</option><option value="/lu/en/game/">Luxembourg</option><option value="/nl/en/game/">Netherlands</option><option value="/pl/en/game/">Poland</option><option value="/pt/en/game/" selected>Portugal</option><option value="/ro/en/game/">Romania</option><option value="/sk/en/game/">Slovakia</option><option value="/si/en/game/">Slovenia</option><option value="/es/en/game/">Spain</option><option value="/se/en/game/">Sweden</option><option value="/uk/game/">United Kingdom</option></select><a href="/pt/game/" hreflang="pt" lang="pt">Português</a></div>
+</div>
+<div class="page">
+  <h1 class="route-h1" style="font-size:20px !important;letter-spacing:.02em;text-transform:none;">The motorway services game</h1>
+  <div class="static-text">
+<!-- Source des deux jeux : les aires (une page par pays) et les autoroutes d'Europe, remplie par scripts/jeu_page.py. Les parties AIRES et EUROPE ne vont que dans l'un des deux. Les textes entre {{…}} et t("…") sont traduits dans scripts/pays/langues_jeu.py. -->
+<style>
+  .hero .tagline, .hero .theme-note { display: none; }
+  .hero { padding-bottom: 6px; }
+  .page > .route-h1 { margin: 4px 0 10px !important; }
+  .static-text { max-width: 620px; margin: 0 auto; }
+  .page > .route-h1 { max-width: 620px; margin-left: auto !important; margin-right: auto !important; }
+  .j-switch { display: flex; gap: 6px; margin: 0 0 14px; padding: 4px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface-1); }
+  .j-switch > * { flex: 1; text-align: center; padding: 9px 6px; border-radius: 10px; font-size: 14px; font-weight: 600; text-decoration: none; color: var(--text-dim); }
+  .j-switch > [aria-current] { background: var(--gold-soft); color: var(--gold); }
+  .j-score { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .j-score b { font-size: 34px; font-weight: 600; line-height: 1.1; color: var(--text); }
+  .j-score span { color: var(--text-dim); font-size: 14px; }
+  .j-bar { height: 6px; border-radius: 6px; background: var(--surface-3); overflow: hidden; margin: 8px 0 14px; }
+  .j-bar i { display: block; height: 100%; min-width: 0; background: var(--gold); border-radius: 6px; transition: width .5s ease-out; }
+  .j-main { width: 100%; min-height: 60px; border: 0; border-radius: 16px; background: var(--gold); color: #17130a; font: 700 18px var(--font-body); cursor: pointer; touch-action: manipulation; }
+  .j-main:disabled { opacity: .65; }
+  .static-text .j-hint { margin: 8px 0 0; font-size: 13px; color: var(--text-dim); text-align: center; }
+  .j-panel { margin-top: 14px; padding: 16px; border: 1px solid var(--gold-line); border-radius: 16px; background: var(--surface-1); }
+  .j-panel p:last-child { margin-bottom: 0; }
+  .j-panel h2 { margin-top: 0; }
+  .j-btn { display: block; width: 100%; min-height: 48px; margin-top: 10px; padding: 11px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2); color: var(--text); font: 600 15px/1.35 var(--font-body); text-align: left; cursor: pointer; touch-action: manipulation; }
+  .j-btn small { display: block; font-weight: 400; font-size: 13px; color: var(--text-dim); }
+  .j-btn.center { text-align: center; }
+  .j-map { display: block; width: 100%; max-height: 420px; margin: 18px auto 4px; }
+  .j-map path { fill: none; stroke: #2e3035; stroke-width: 1; }
+  .j-map circle { fill: #60636b; }
+  .j-map circle.on { fill: var(--gold); }
+  .j-map circle.new { animation: j-pop .9s ease-out; transform-box: fill-box; transform-origin: center; }
+  @keyframes j-pop { from { transform: scale(5); opacity: .2; } to { transform: none; opacity: 1; } }
+  .j-badges { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .j-badge { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; padding: 12px 4px 10px; border: 1px solid var(--line); border-radius: 14px; background: none; color: var(--text-dim); font: 400 12px/1.3 var(--font-body); text-align: center; cursor: pointer; touch-action: manipulation; }
+  .j-badge svg { width: 62px; height: 62px; }
+  .j-badge b { max-width: 100%; font-size: 13px; font-weight: 600; overflow-wrap: break-word; }
+  .j-badge.on { background: var(--surface-1); color: var(--text); }
+  @media (min-width: 560px) { .j-badges { grid-template-columns: repeat(4, 1fr); } }
+
+  /* médailles : bronze, argent, or ; éteintes tant que le badge n'est pas gagné */
+  .t-b { --m1: #f0c39c; --m2: #b87a4b; --m3: #70431f; }
+  .t-s { --m1: #f4f6f8; --m2: #aab2bc; --m3: #626a75; }
+  .t-g { --m1: #fbe6ae; --m2: #d8b25a; --m3: #87661f; }
+  .t-0 { --m1: #3a3d43; --m2: #2b2d32; --m3: #202226; }
+  .medal .ic { fill: none; stroke: var(--m1); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .medal .ic text { fill: var(--m1); stroke: none; font: 700 9px var(--font-body); }
+  .medal.t-0 .ic { stroke: #7b7e86; }
+  .medal.t-0 .ic text { fill: #7b7e86; }
+
+  /* fenêtre de récompense */
+  .rw { width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 0; border: 0; background: radial-gradient(circle at 50% 36%, #201c12, #0a0a0b 62%); color: var(--text); overflow: hidden; }
+  .rw::backdrop { background: #0a0a0b; }
+  .rw[open] { animation: rw-fade .25s ease-out; }
+  .rw-in { position: relative; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; max-width: 440px; height: 100%; margin: 0 auto; padding: max(20px, env(safe-area-inset-top)) 24px max(24px, env(safe-area-inset-bottom)); text-align: center; overflow-y: auto; }
+  .rw-dots { display: flex; gap: 6px; height: 6px; flex: none; }
+  .rw-dots i { width: 22px; height: 4px; border-radius: 4px; background: #37393f; }
+  .rw-dots i.on { background: var(--gold); }
+  .rw-body { flex: 1 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; padding: 12px 0; }
+  .rw-art { position: relative; display: grid; place-items: center; width: min(250px, 38vh); aspect-ratio: 1; margin-bottom: 22px; perspective: 900px; }
+  .rw-art > svg { position: relative; width: 100%; height: 100%; }
+  .rw-art .medal { width: 84%; height: 84%; filter: drop-shadow(0 18px 26px rgba(0, 0, 0, .6)); }
+  .rw-rays { position: absolute; inset: -34%; border-radius: 50%; opacity: .26; background: repeating-conic-gradient(var(--m2) 0 7deg, transparent 7deg 20deg); -webkit-mask: radial-gradient(circle, #000 28%, transparent 68%); mask: radial-gradient(circle, #000 28%, transparent 68%); }
+  .rw p.rw-kick { margin: 0 0 6px; color: var(--gold); font-size: 13px; font-weight: 600; letter-spacing: .06em; }
+  .rw h2.rw-title { margin: 0; color: var(--text); font-size: 27px; font-weight: 700; line-height: 1.2; letter-spacing: 0; text-transform: none; text-wrap: balance; }
+  .rw p.rw-text { margin: 8px 0 0; color: var(--text-dim); font-size: 15px; line-height: 1.5; text-wrap: balance; }
+  .rw p.rw-pts { margin: 18px 0 0; color: var(--gold); font-size: 38px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+  .rw-pts small { font-size: 16px; font-weight: 600; }
+  .rw-next { width: 100%; max-width: 300px; margin-top: 24px; color: var(--text-dim); font-size: 14px; }
+  .rw-next .j-bar { margin: 8px 0 0; }
+  .rw-next .j-bar i { transition: width .9s .7s cubic-bezier(.2, .8, .2, 1); }
+  .rw-act { width: 100%; flex: none; }
+  .rw-act .j-main { min-height: 56px; }
+  .rw-act .j-btn { margin: 0 0 10px; }
+  .rw-conf { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+  .rw-conf i { position: absolute; left: 50%; top: 34%; display: block; }
+
+  /* tampon de passeport */
+  .stamp { color: var(--gold); overflow: visible; }
+  .stamp circle, .stamp line { fill: none; stroke: currentColor; }
+  .stamp text { fill: currentColor; font-family: var(--font-body); text-anchor: middle; }
+  .stamp .hit { opacity: 0; }
+
+  /* autoroute terminée */
+  .sign { color: var(--gold); overflow: visible; }
+  .sign .lamp { fill: var(--gold); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .rw .stamp .ink { transform-origin: 50% 50%; animation: rw-stamp .5s .15s cubic-bezier(.5, 0, .9, .5) both; }
+    .rw .stamp .hit { transform-origin: 50% 50%; animation: rw-hit .7s .62s ease-out both; }
+    .rw .rw-art.shake { animation: rw-shake .28s .64s linear; }
+    .rw .medal { animation: rw-medal 1s cubic-bezier(.2, .9, .25, 1) both; }
+    .rw .medal .shine { animation: rw-shine 1s .85s ease-in-out both; }
+    .rw .rw-rays { animation: rw-turn 40s linear infinite, rw-rays .9s .3s ease-out both; }
+    .rw .sign { animation: rw-drop .7s cubic-bezier(.2, 1.2, .4, 1) both; }
+    .rw .sign .lamp { animation: rw-lamp .3s ease-out both; animation-delay: calc(.6s + var(--n) * 55ms); }
+    .rw .rise { animation: rw-rise .5s ease-out both; animation-delay: calc(.55s + var(--n) * 90ms); }
+  }
+  @keyframes rw-fade { from { opacity: 0; } }
+  @keyframes rw-stamp { 0% { transform: scale(2.6) rotate(8deg); opacity: 0; } 60% { opacity: 1; } 100% { transform: scale(1) rotate(-9deg); opacity: 1; } }
+  @keyframes rw-hit { 0% { transform: scale(.8); opacity: 0; } 1% { opacity: .8; } 100% { transform: scale(1.35); opacity: 0; } }
+  @keyframes rw-shake { 25% { transform: translate(4px, -3px); } 50% { transform: translate(-4px, 2px); } 75% { transform: translate(2px, 2px); } }
+  @keyframes rw-medal { from { transform: rotateY(-200deg) scale(.3); opacity: 0; } 40% { opacity: 1; } to { transform: none; } }
+  @keyframes rw-shine { from { transform: translateX(-90px); } to { transform: translateX(150px); } }
+  @keyframes rw-turn { to { rotate: 360deg; } }
+  @keyframes rw-rays { from { opacity: 0; } }
+  @keyframes rw-drop { from { transform: translateY(-120%); } }
+  @keyframes rw-lamp { from { transform: scale(0); opacity: 0; } }
+  @keyframes rw-rise { from { transform: translateY(14px); opacity: 0; } }
+  .stamp .ink { transform: rotate(-9deg); transform-origin: 50% 50%; }
+  .sign .lamp { transform-box: fill-box; transform-origin: center; }
+  .j-route { border-bottom: 1px solid var(--line); }
+  .j-route summary { display: flex; align-items: center; gap: 12px; min-height: 48px; cursor: pointer; list-style: none; }
+  .j-route summary::-webkit-details-marker { display: none; }
+  .j-route summary b { width: 52px; }
+  .j-route summary .j-bar { flex: 1; margin: 0; }
+  .j-route summary span { min-width: 58px; text-align: right; font-size: 13px; color: var(--text-dim); }
+  .j-route.j-rest > summary b { width: auto; color: var(--gold); font-size: 14px; }
+  .j-route.full > summary b, .j-route.full > summary span { color: var(--gold); }
+  .j-aire { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 4px 0 4px 2px; min-height: 44px; }
+  .j-aire a { color: var(--text-dim); text-decoration: none; padding: 8px 0; }
+  .j-aire.on a { color: var(--text); font-weight: 600; }
+  .j-aire.on a::before { content: "✓ "; color: var(--gold); }
+  .j-aire button { flex: none; min-height: 40px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 10px; background: none; color: var(--gold); font: 600 13px var(--font-body); cursor: pointer; }
+  .j-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; margin-top: 12px; }
+  .j-links a { padding: 10px 2px; color: var(--gold); font-size: 14px; font-weight: 600; text-decoration: none; }
+  .j-rank { list-style: none; margin: 0; padding: 0; }
+  .static-text .j-rank li { display: flex; gap: 12px; align-items: baseline; margin: 0; padding: 10px 8px; border-bottom: 1px solid var(--line); }
+  .j-rank li span { width: 26px; color: var(--text-dim); }
+  .j-rank li b { flex: 1; min-width: 0; overflow-wrap: anywhere; font-weight: 600; }
+  .j-rank li em { font-style: normal; color: var(--text-dim); font-size: 13px; white-space: nowrap; }
+  .j-rank li.me { background: var(--gold-soft); border-radius: 10px; }
+  .j-rank li.me b { color: var(--gold); }
+  .j-form { display: flex; gap: 8px; margin-top: 12px; }
+  .j-form input, .j-select { min-width: 0; flex: 1; width: 100%; min-height: 48px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); color: var(--text); font: 400 16px var(--font-body); }
+  .j-form button { min-height: 48px; padding: 0 18px; border: 0; border-radius: 12px; background: var(--gold); color: #17130a; font: 700 15px var(--font-body); cursor: pointer; }
+  .j-text { padding: 10px 0; border: 0; background: none; color: var(--text-dim); font: 400 13px var(--font-body); text-decoration: underline; cursor: pointer; }
+  .j-rules li { margin-bottom: 6px; }
+  .page > footer.legal { max-width: 620px; margin-left: auto; margin-right: auto; }
+  @media (prefers-reduced-motion: reduce) { .j-map circle.new { animation: none; } .j-bar i { transition: none; } }
+  .j-badge b { hyphens: auto; -webkit-hyphens: auto; }
+  #jRoll[aria-pressed="true"] { background: transparent; border: 1px solid var(--gold); color: var(--gold); }
+  .j-trip { margin-top: 12px; padding: 16px; border: 1px solid var(--gold-line); border-radius: 16px; background: var(--surface-1); text-align: center; }
+  .j-trip b { display: block; font-size: 30px; color: var(--gold); }
+  .static-text .j-trip p { margin: 4px 0 0; font-size: 15px; }
+  .j-pays { width: 100%; min-height: 44px; margin: 0 0 14px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-1); color: var(--text); font: 600 14px var(--font-body); }
+  .j-done { margin: 0 0 12px; }
+  
+  .j-done span { display: inline-block; margin: 0 6px 6px 0; padding: 5px 9px; border: 1px solid var(--line); border-radius: 8px; color: var(--text-dim); font-size: 13px; }
+  .j-done span.on { border-color: var(--gold); background: var(--gold); color: #17130a; font-weight: 700; }
+  .j-land > summary b { width: 122px; font-size: 14px; }
+  .j-zoom { display: flex; align-items: center; gap: 12px; margin: 18px 0 0; font-size: 14px; font-weight: 600; }
+  .j-map.j-eu { max-height: min(74vh, 640px); margin: 10px auto 0; border-radius: 14px; background: #0b1115; cursor: pointer; }
+  .j-eu path { vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; }
+  .j-eu .land { fill: #17191d; stroke: #0b1115; stroke-width: 1; }
+  .j-eu .land.in { fill: #22252b; }
+  .j-eu .road { stroke: #6d727d; stroke-width: 1; }
+  .j-eu .road.on { stroke: var(--gold); stroke-width: 3; }
+  .j-eu .road.pick { stroke: #fff; stroke-width: 3; }
+  a.j-btn { box-sizing: border-box; text-decoration: none; }
+</style>
+<nav class="j-switch" aria-label="Site version"><a href="/pt/en/">Find services</a><span aria-current="page">The game</span><a href="/en/game/europe/">Motorways of Europe</a></nav>
+
+
+<div class="j-score"><div><b id="jPts">0</b> <span>points</span></div><span><strong id="jN">0</strong> / <span id="jTotal"></span> service areas</span></div>
+<div class="j-bar"><i id="jBar" style="width:0"></i></div>
+<button class="j-main" id="jGo" type="button">I'm here!</button>
+<p class="j-hint">Only once you are parked at the services. Your location stays on your phone.</p>
+
+<div id="jOut" role="status" aria-live="polite"></div>
+<nav class="j-links" aria-label="Game sections"><a href="#classement" id="jRankLink">Leaderboard</a><a href="#badges">Badges</a><a href="#autoroutes">Motorways</a><a href="#corriger">Correct a service area</a></nav>
+
+<svg class="j-map" id="jMap" role="img" aria-label="Map of service areas: the ones you have checked in at are gold"></svg>
+
+
+<div id="jInstall" hidden>
+  <button class="j-btn center" id="jInstallBtn" type="button">Install on my phone<small>Free, the game opens like an app</small></button>
+  <p class="j-hint" id="jInstallHelp" hidden></p>
+</div>
+
+<section id="classement">
+  <h2>Leaderboard</h2>
+  <ol class="j-rank" id="jRank"></ol>
+  <p class="j-hint" id="jRankMsg" role="status"></p>
+  <form class="j-form" id="jJoin">
+    <input id="jPseudo" type="text" minlength="3" maxlength="16" required autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Your nickname" aria-label="Your nickname">
+    <button type="submit" id="jJoinBtn">Join</button>
+  </form>
+  <p class="j-hint" id="jJoinHint">Your nickname and score will be visible to everyone. Do not use your real name.</p>
+  <button class="j-text" id="jLeave" type="button" hidden>Leave the leaderboard and delete my nickname</button>
+</section>
+
+<h2 id="badges">Badges</h2>
+<p>Tap a badge to see how to earn it. <strong id="jBadgeN"></strong></p>
+<div class="j-badges" id="jBadges"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <radialGradient id="mIn" cx=".4" cy=".3" r=".9"><stop offset="0" stop-color="#2b2d33"/><stop offset="1" stop-color="#0e0f11"/></radialGradient>
+  <linearGradient id="mAb" class="t-b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--m1)"/><stop offset=".45" stop-color="var(--m2)"/><stop offset="1" stop-color="var(--m3)"/></linearGradient><linearGradient id="mBb" class="t-b" x1="1" y1="1" x2="0" y2="0"><stop offset="0" stop-color="var(--m1)"/><stop offset=".4" stop-color="var(--m2)"/><stop offset="1" stop-color="var(--m3)"/></linearGradient>
+  <linearGradient id="mAs" class="t-s" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--m1)"/><stop offset=".45" stop-color="var(--m2)"/><stop offset="1" stop-color="var(--m3)"/></linearGradient><linearGradient id="mBs" class="t-s" x1="1" y1="1" x2="0" y2="0"><stop offset="0" stop-color="var(--m1)"/><stop offset=".4" stop-color="var(--m2)"/><stop offset="1" stop-color="var(--m3)"/></linearGradient>
+  <linearGradient id="mAg" class="t-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--m1)"/><stop offset=".45" stop-color="var(--m2)"/><stop offset="1" stop-color="var(--m3)"/></linearGradient><linearGradient id="mBg" class="t-g" x1="1" y1="1" x2="0" y2="0"><stop offset="0" stop-color="var(--m1)"/><stop offset=".4" stop-color="var(--m2)"/><stop offset="1" stop-color="var(--m3)"/></linearGradient>
+  <linearGradient id="mA0" class="t-0" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--m1)"/><stop offset=".45" stop-color="var(--m2)"/><stop offset="1" stop-color="var(--m3)"/></linearGradient><linearGradient id="mB0" class="t-0" x1="1" y1="1" x2="0" y2="0"><stop offset="0" stop-color="var(--m1)"/><stop offset=".4" stop-color="var(--m2)"/><stop offset="1" stop-color="var(--m3)"/></linearGradient>
+  <clipPath id="mClip"><circle cx="50" cy="50" r="46"/></clipPath>
+  <linearGradient id="mShine"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".65"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+</defs></svg>
+<dialog class="rw" id="jReward" aria-labelledby="rwTitle"></dialog>
+
+<div id="jCorrBox" hidden><h2>My corrections</h2><div id="jCorr"></div></div>
+
+<h2 id="autoroutes">My motorways</h2>
+<div id="jRoutes"></div>
+<a class="j-btn center" href="/en/game/europe/">Motorways of Europe<small>The other game: motorways in every country, with their own map and leaderboard</small></a>
+
+<h2 id="corriger">Correct a service area</h2>
+<p>Has a restaurant closed, changed or gone missing from the list? Tell us and earn 30 points once checked.</p>
+<select class="j-select" id="jPick" aria-label="Service area to correct"><option value="">Choose a service area…</option></select>
+<button class="j-btn center" id="jPickBtn" type="button">Correct this service area</button>
+
+<h2>Improve the game</h2>
+<p>An idea, a badge to add, a problem? Write to us.</p>
+<button class="j-btn center" id="jIdea" type="button">Give feedback on the game</button>
+
+<h2>Rules</h2>
+<ul class="j-rules">
+
+  <li><strong>10 points</strong> for each service area you check in at.</li>
+  <li><strong>10 points</strong> for each different motorway: by driving on it, or by checking in at one of its services.</li>
+  <li><strong>10 extra points per service area</strong> when you have completed every one on a motorway.</li>
+  <li><strong>30 points</strong> for each restaurant correction, once we have checked it.</li>
+  <li>One service area per stop: save the one across the road for the way back.</li>
+
+</ul>
+
+<h2>Keep my progress</h2>
+<p>There is no account: your progress is stored on this phone only. To change phones or avoid losing it, keep your backup code (in your notes, for example). Do not share it: it gives access to your nickname.</p>
+<button class="j-btn center" id="jSave" type="button">Copy my backup code</button>
+<button class="j-btn center" id="jLoad" type="button">I already have a code</button>
+<p class="j-hint" id="jSaveMsg" role="status"></p>
+
+<script>
+(function () {
+  "use strict";
+  // cc : pays de la page ; loc : langue des dates ; url : adresse du jeu ; aire : adresse d'une aire ; api : classement (vide = masqué)
+  var CFG = {"cc":"pt","lang":"en","loc":"en-GB","url":"/pt/en/game/","aire":"../","api":"https://restautoroute-classement.restautoroute.workers.dev","noms":{"fr":"France","es":"Spain","pt":"Portugal","it":"Italy","de":"Germany","uk":"United Kingdom","at":"Austria","pl":"Poland","gr":"Greece","nl":"Netherlands","be":"Belgium","lu":"Luxembourg","dk":"Denmark","se":"Sweden","fi":"Finland","ie":"Ireland","cz":"Czechia","sk":"Slovakia","hu":"Hungary","si":"Slovenia","hr":"Croatia","ro":"Romania","bg":"Bulgaria","lt":"Lithuania","lv":"Latvia","cy":"Cyprus"},"generic":["Bakery","Café","Fast food","Pizzeria","Restaurant"],"txt":{"J'y suis !":"I'm here!","Premier arrêt":"First stop","Valider 1 aire":"Check in at 1 service area","Bonne pause":"Good break","Valider 5 aires":"Check in at 5 service areas","Habitué":"Regular","Valider 15 aires":"Check in at 15 service areas","Grand rouleur":"Road warrior","Valider 50 aires":"Check in at 50 service areas","Valider 100 aires":"Check in at 100 service areas","Légende":"Legend","Valider toutes les aires":"Check in at every service area","Explorateur":"Explorer","5 autoroutes différentes":"5 different motorways","Tour du pays":"Grand tour","15 autoroutes différentes":"15 different motorways","Sans-faute":"Clean sweep","Terminer 1 autoroute":"Complete 1 motorway","Sudiste":"Southerner","Cap au sud":"Heading south","5 aires dans le Sud":"5 service areas in the South","5 aires dans le sud du pays":"5 service areas in the south of the country","Cap au nord":"Heading north","5 aires dans le Nord":"5 service areas in the North","5 aires dans le nord du pays":"5 service areas in the north of the country","Vent d'Ouest":"West wind","Cap à l'ouest":"Heading west","5 aires dans l'Ouest":"5 service areas in the West","5 aires dans l'ouest du pays":"5 service areas in the west of the country","Cap à l'Est":"Eastbound","Cap à l'est":"Heading east","5 aires dans l'Est":"5 service areas in the East","5 aires dans l'est du pays":"5 service areas in the east of the country","Montagnard":"Mountaineer","5 aires côté Alpes et Jura":"5 service areas near the Alps and Jura","Grande traversée":"Great crossing","1 aire dans le Nord et 1 dans le Sud":"1 service area in the north and 1 in the south","1 aire sur l'A6, l'A7 et l'A9":"1 service area each on the A6, A7 and A9","Aller-retour":"Round trip","Les deux côtés d'une même autoroute, au même endroit":"Both sides of the same motorway, at the same spot","Marathonien":"Marathon driver","4 aires le même jour":"4 service areas on the same day","Noctambule":"Night owl","1 aire entre 22 h et 5 h":"1 service area between 10 pm and 5 am","Fine fourchette":"Food lover","20 enseignes différentes":"20 different brands","McDo Master":"McDonald's Master","Toutes les aires avec un McDonald's":"Every service area with a McDonald's","Burger Royal":"Burger Royalty","Toutes les aires avec un Burger King":"Every service area with a Burger King","Toutes les aires avec une pizzeria":"Every service area with a pizzeria","Inspecteur":"Inspector","1 correction vérifiée":"1 verified correction","Inspecteur en chef":"Chief inspector","5 corrections vérifiées":"5 verified corrections","En route":"On the road","Rouler sur 1 autoroute":"Drive on 1 motorway","Avaleur de bitume":"Mile eater","10 autoroutes, tous pays":"10 motorways, all countries","Roi de l'asphalte":"King of the road","30 autoroutes, tous pays":"30 motorways, all countries","Passe-frontière":"Border crosser","Des autoroutes dans 2 pays":"Motorways in 2 countries","Européen":"European","Des autoroutes dans 5 pays":"Motorways in 5 countries","Corriger":"Correct","Corriger les restaurants":"Correct the restaurants","Voir les {n} autoroutes à découvrir":"Motorways still to discover: {n}","Gagné":"Earned","{n} sur {t} gagnés.":"Earned: {n} of {t}.","vérifiée, +{n} points ✓":"verified, +{n} points ✓","en cours de vérification":"being checked","Badge de bronze":"Bronze badge","Badge d'argent":"Silver badge","Badge d'or":"Gold badge","AIRE VALIDÉE":"CHECKED IN","Badge à gagner":"Badge to earn","J'ai gagné le badge « {b} » au jeu des aires d'autoroute !":"I earned the “{b}” badge in the motorway services game!","Prochain badge : {b}":"Next badge: {b}","Le jeu des aires d'autoroute":"The motorway services game","Texte copié ✓":"Text copied ✓","Copiez ce texte :":"Copy this text:","Partager":"Share","Suivant":"Next","Continuer":"Continue","affichés : {r}":"listed: {r}","ex : le Paul a fermé, il y a maintenant un Burger King":"e.g. the café has closed, there is now a Burger King","Déjà validée":"Already checked in","{a} est déjà dans votre collection.":"{a} is already in your collection.","Une seule aire par arrêt":"One service area per stop","Vous venez de valider {a}. Celle d'en face, ce sera au retour !":"You have just checked in at {a}. Save the one across the road for the way back!","Aire validée !":"Checked in!","Votre {n}e aire":"Service area no. {n}","Votre première aire":"Your first service area","Autoroute terminée":"Motorway completed","Les {n} aires de l'{r}":"{r}: all {n} service areas","L'{r} est complète":"{r} is complete","Points doublés sur les aires de cette autoroute.":"Double points for this motorway's service areas.","J'ai terminé l'{r} au jeu des aires d'autoroute !":"I completed the {r} in the motorway services game!","Nouveau badge : {b}":"New badge: {b}","Attention : votre navigateur bloque l'enregistrement (navigation privée ?). La progression sera perdue en fermant la page.":"Warning: your browser is blocking storage (private browsing?). Your progress will be lost when you close the page.","Restaurants affichés : {r}":"Restaurants listed: {r}","Un restaurant est faux ou manque ?":"Is a restaurant wrong or missing?","+{n} points après vérification":"+{n} points once checked","Ce n'est pas la bonne aire":"This is the wrong service area","Annuler cette validation":"Undo this check-in","Nouvelle autoroute":"New motorway","Position indisponible":"Location unavailable","Ce navigateur ne permet pas la localisation.":"This browser does not support location.","Localisation refusée":"Location refused","Autorisez la position pour ce site dans les réglages de votre navigateur, puis réessayez.":"Allow location for this site in your browser settings, then try again.","Le GPS ne répond pas. Réessayez dans un instant.":"GPS is not responding. Try again in a moment.","Localisation…":"Locating…","Vous roulez !":"You are driving!","Garez-vous d'abord sur l'aire, puis validez à l'arrêt.":"Park at the services first, then check in.","Position trop imprécise":"Location not precise enough","Activez la position exacte (GPS), sortez à l'air libre et réessayez.":"Turn on precise location (GPS), step outside and try again.","Pas encore sur une aire":"Not at a service area yet","La plus proche est {a}, à {d} à vol d'oiseau.":"The closest is {a}, {d} away in a straight line.","Vous êtes sur laquelle ?":"Which one are you at?","Le GPS ne distingue pas toujours les deux côtés de l'autoroute.":"GPS cannot always tell the two sides of the motorway apart.","déjà validée":"already checked in","Position introuvable":"Location not found","Pseudo refusé : 3 à 16 lettres ou chiffres, sans gros mot.":"Nickname refused: 3 to 16 Latin letters or digits, no swear words.","Ce pseudo est déjà pris.":"This nickname is already taken.","Trop d'aires d'un coup : le classement se mettra à jour dans quelques jours.":"Too many at once: the leaderboard will update in a few days.","Trop d'essais. Réessayez dans une minute.":"Too many attempts. Try again in a minute.","Classement indisponible pour le moment. Votre progression est bien gardée.":"Leaderboard unavailable right now. Your progress is safe.","Pas encore de points dans ce classement.":"No points in this leaderboard yet.","{p} : 1er avec {n} points":"{p}: no. 1, {n} points","{p} : {r}e avec {n} points":"{p}: no. {r}, {n} points","Personne pour l'instant : la première place est à prendre !":"Nobody yet: first place is up for grabs!","{n} autoroutes":"{n} motorways","{n} autoroute":"{n} motorway","{n} aires":"{n} service areas","{n} aire":"{n} service area","Voir plus de joueurs":"Show more players","Effacer votre pseudo et votre score du classement ? Votre progression reste sur ce téléphone.":"Delete your nickname and score from the leaderboard? Your progress stays on this phone.","Votre pseudo a été effacé du classement.":"Your nickname has been deleted from the leaderboard.","Votre avis sur le jeu":"Your feedback on the game","N'indiquez pas de données personnelles.":"Please do not include personal data.","ex : ajoutez un badge pour les aires de Bretagne":"e.g. add a badge for coastal service areas","Copiez ce code :":"Copy this code:","Code copié. Collez-le dans vos notes.":"Code copied. Paste it into your notes.","Collez votre code de sauvegarde :":"Paste your backup code:","Progression récupérée ✓":"Progress restored ✓","Ce code n'est pas valide. Copiez-le en entier.":"This code is not valid. Copy all of it.","Touchez le bouton Partager, puis « Sur l'écran d'accueil ». Déjà des aires validées ? Copiez d'abord votre code de sauvegarde (en bas de page) : l'application démarre à zéro.":"Tap the Share button, then “Add to Home Screen”. Already have progress? Copy your backup code first (bottom of the page): the app starts from zero.","Merci pour votre aide":"Thanks for your help","{n} corrections vérifiées":"{n} corrections verified","Correction vérifiée":"Correction verified","Grâce à vous, les infos sont justes.":"Thanks to you, the information is right.","grâce à vous, les infos sont justes.":"thanks to you, the information is right.","Autoroutes d'Europe":"Motorways of Europe","autoroutes":"motorways","Cent bornes":"Century","100 autoroutes, tous pays":"100 motorways, all countries","Grand voyageur":"Globetrotter","Des autoroutes dans 8 pays":"Motorways in 8 countries","Longue journée":"Long day","5 autoroutes le même jour":"5 motorways in one day","J'ai gagné le badge « {b} » en collectionnant les autoroutes d'Europe !":"I earned the “{b}” badge collecting the motorways of Europe!","J'ai roulé sur l'{r} : je collectionne les autoroutes d'Europe !":"I drove on the {r}: I'm collecting the motorways of Europe!"}}, TXT = CFG.txt, EU = CFG.cc === "eu";
+  function t(s, v) {
+    s = TXT[s] || s;
+    for (var k in v) s = s.split("{" + k + "}").join(v[k]);
+    return s;
+  }
+  // [id, autoroute, nom, lat, lng, direction, restaurants, pizza (0/1)]
+  var AIRES = [["pt/a1/area-de-servico-de-antua-norte-sul","A1","Área de Serviço de Antuã Norte-Sul",40.7557,-8.5368,"Southbound",["Colibri Antuã"],0],["pt/a1/area-de-servico-de-antua-sul-norte","A1","Área de Serviço de Antuã Sul-Norte",40.75543,-8.53528,"Northbound",["Colibri Antuã"],0],["pt/a1/prio","A1","Prio",40.68501,-8.52128,"Southbound",["Café"],0],["pt/a1/area-de-servico-da-mealhada","A1","Área de Serviço da Mealhada",40.33331,-8.49237,"Northbound",["Colibri Mealhada"],0],["pt/a1/area-de-servico-da-mealhada-2","A1","Área de Serviço da Mealhada",40.33255,-8.49387,"Southbound",["Colibri Mealhada"],0],["pt/a1/area-de-servico-de-pombal","A1","Área de Serviço de Pombal",40.01411,-8.60042,"Southbound",["Colibri Pombal","Stop Caffè"],0],["pt/a1/area-de-servico-de-pombal-2","A1","Área de Serviço de Pombal",40.01234,-8.59986,"Northbound",["Colibri Pombal"],0],["pt/a1/area-de-servico-de-leiria","A1","Área de Serviço de Leiria",39.71276,-8.7098,"Northbound",["Colibri"],0],["pt/a1/area-de-servico-de-leiria-2","A1","Área de Serviço de Leiria",39.71262,-8.71109,"Southbound",["Colibri"],0],["pt/a1/area-de-servico-de-santarem","A1","Área de Serviço de Santarém",39.39349,-8.64027,"Southbound",["Colibri"],0],["pt/a1/area-de-servico-de-santarem-2","A1","Área de Serviço de Santarém",39.39266,-8.63803,"Northbound",["Colibri"],0],["pt/a1/area-de-servico-de-aveiras","A1","Área de Serviço de Aveiras",39.12385,-8.90746,"Southbound",["Colibri Aveiras"],0],["pt/a1/area-de-servico-de-aveiras-2","A1","Área de Serviço de Aveiras",39.12221,-8.90804,"Northbound",["Colibri Aveiras"],0],["pt/a1/area-de-servico-galp-aeroporto","A1","Área de serviço Galp Aeroporto",38.77954,-9.12406,"Northbound",["Burger King","Pans & Company"],0],["pt/a2/colibri-express-seixal","A2","Colibri Express Seixal",38.62273,-9.1336,"Southbound",["McDonald's"],0],["pt/a2/area-de-servico-de-alcacer-do-sal","A2","Área de Serviço de Alcácer do Sal",38.51565,-8.58455,"Northbound",["Colibri"],0],["pt/a2/area-de-servico-de-alcacer-do-sal-2","A2","Área de Serviço de Alcácer do Sal",38.51517,-8.58625,"Southbound",["Colibri"],0],["pt/a2/area-de-servico-de-grandola","A2","Area de Serviço de Grândola",38.16757,-8.49117,"Northbound",["Colibri Grândola"],0],["pt/a2/area-de-servico-de-grandola-2","A2","Area de Serviço de Grândola",38.16711,-8.49218,"Southbound",["Colibri Grândola"],0],["pt/a2/area-de-servico-de-aljustrel","A2","Área de Serviço de Aljustrel",37.92363,-8.24377,"Southbound",["Colibri N-S"],0],["pt/a2/area-de-servico-de-aljustrel-2","A2","Área de Serviço de Aljustrel",37.92357,-8.24158,"Northbound",["Colibri S-N"],0],["pt/a2/area-de-servico-de-almodovar","A2","Área de Serviço de Almodôvar",37.53604,-8.18288,"Northbound",["Colibri"],0],["pt/a2/area-de-servico-de-almodovar-2","A2","Área de Serviço de Almodôvar",37.53573,-8.18467,"Southbound",["Colibri"],0],["pt/a3/area-de-servico-de-barcelos","A3","Área de serviço de Barcelos",41.60434,-8.54993,"Northbound",["Colibri Barcelos"],0],["pt/a3/area-de-servico-de-sao-mamede-coronado","A3","Área de Serviço de São Mamede Coronado",41.26371,-8.56473,"Southbound",["Restaurant"],0],["pt/a3/area-de-servico-de-sao-mamede-coronado-2","A3","Área de Serviço de São Mamede Coronado",41.2634,-8.56331,"Northbound",["Restaurant"],0],["pt/a4/area-de-servico-de-matosinhos-sul-norte","A4","Área de Serviço de Matosinhos (Sul-Norte)",41.2046,-8.63965,"Eastbound",["Sede Custóias F. C."],0],["pt/a4/area-de-servico-de-aguas-santas","A4","Área de Serviço de Águas Santas",41.20031,-8.56539,"Eastbound",["Tangerina Café"],0],["pt/a4/area-de-servico-de-penafiel","A4","Área de Serviço de Penafiel",41.23289,-8.17883,"Eastbound",["Colibri"],0],["pt/a4/4128-o785","A4","Services A4 (Café Paço Latino)",41.2817,-7.85189,"Westbound",["Café Paço Latino"],0],["pt/a5/area-de-servico-de-oeiras","A5","Área de Serviço de Oeiras",38.71434,-9.2881,"Westbound",["Café","McDonald's"],0],["pt/a6/area-de-servico-de-vendas-novas","A6","Área de Serviço de Vendas Novas",38.62049,-8.58031,"Eastbound",["Colibri O/E"],0],["pt/a6/area-de-servico-de-vendas-novas-2","A6","Área de Serviço de Vendas Novas",38.6226,-8.57798,"Westbound",["Colibri E/O"],0],["pt/a6/area-de-servico-de-montemor-o-novo","A6","Área de Serviço de Montemor-o-Novo",38.61771,-8.08046,"Eastbound",["Colibri"],0],["pt/a6/area-de-servico-de-montemor-o-novo-2","A6","Área de Serviço de Montemor-o-Novo",38.61753,-8.07831,"Westbound",["Colibri"],0],["pt/a6/area-de-servico-estremoz-norte","A6","Área de Serviço Estremoz Norte",38.80059,-7.66104,"Westbound",["Colibri"],0],["pt/a6/area-de-servico-estremoz-sul","A6","Área de Serviço Estremoz Sul",38.79954,-7.66036,"Eastbound",["Colibri"],0],["pt/a7/area-de-servico-do-alvao","A7","Área de Serviço do Alvão",41.50408,-7.72126,"",["Pronto","Sol"],0],["pt/a7/area-de-servico-do-alvao-2","A7","Área de Serviço do Alvão",41.50278,-7.71965,"",["Pronto","Sol"],0],["pt/a8/area-de-servico-torres-vedras","A8","Área de Serviço Torres Vedras",39.15802,-9.22742,"Southbound",["Sol"],1],["pt/a8/area-de-servico-de-loures","A8","Área de Serviço de Loures",38.88281,-9.19671,"Northbound",["Restaurant","Repsol"],0],["pt/a11/area-de-servico-de-barcelos-sul","A11","Área de Serviço de Barcelos Sul",41.50122,-8.65875,"Eastbound",["Sol"],0],["pt/a11/area-de-servico-de-barcelos-sul-2","A11","Área de Serviço de Barcelos Sul",41.50211,-8.65855,"Westbound",["Sol"],0],["pt/a11/area-de-servico-de-lousada","A11","Área de Serviço de Lousada",41.3042,-8.26262,"",["Sol - Area Serviço de Lousada"],0],["pt/a11/area-de-servico-de-lousada-2","A11","Área de Serviço de Lousada",41.30164,-8.26234,"",["Sol"],0],["pt/a13/area-de-servico-de-salvaterra-de-magos","A13","Área de Serviço de Salvaterra de Magos",39.05355,-8.66977,"Southbound",["Restaurant"],0],["pt/a13/area-de-servico-de-salvaterra-de-magos-2","A13","Área de Serviço de Salvaterra de Magos",39.0533,-8.66821,"Northbound",["Restaurant"],0],["pt/a13/area-de-servico-do-montijo","A13","Área de Serviço do Montijo",38.72654,-8.67001,"Northbound",["Rest","Sports Bar Café"],0],["pt/a13/area-de-servico-do-montijo-2","A13","Área de Serviço do Montijo",38.72604,-8.67042,"Southbound",["Rest"],0],["pt/a15/area-de-servico-de-rio-maior","A15","Área de Serviço de Rio Maior",39.29953,-8.89589,"Eastbound",["Café"],0],["pt/a17/area-de-servico-da-figueira-da-foz","A17","Área de Serviço da Figueira da Foz",40.21242,-8.81013,"Northbound",["Rest"],0],["pt/a17/area-de-servico-monte-redondo","A17","Área de Serviço Monte Redondo",39.90837,-8.8026,"Southbound",["Rest Monte Redondo"],0],["pt/a17/area-de-servico-monte-redondo-2","A17","Área de Serviço Monte Redondo",39.9081,-8.80111,"Northbound",["Restaurant"],0],["pt/a21/area-de-servico-da-malveira","A21","Área de serviço da Malveira",38.93536,-9.28333,"Eastbound",["Café"],0],["pt/a21/area-de-servico-da-malveira-2","A21","Área de serviço da Malveira",38.93607,-9.2824,"Westbound",["Café"],0],["pt/a22/area-de-servico-de-lagos","A22","Área de Serviço de Lagos",37.14885,-8.70348,"Westbound",["Tangerina Caffé"],0],["pt/a22/area-de-servico-de-lagos-2","A22","Área de Serviço de Lagos",37.14894,-8.70277,"Eastbound",["Tangerina Caffé"],0],["pt/a22/area-de-servico-de-silves","A22","Área de Serviço de Silves",37.15131,-8.42814,"Eastbound",["Rest Silves"],0],["pt/a22/area-de-servico-de-silves-2","A22","Área de Serviço de Silves",37.15171,-8.42617,"Westbound",["Rest Silves"],0],["pt/a22/area-de-servico-de-loule","A22","Área de Serviço de Loulé",37.13647,-8.11075,"Eastbound",["Tangerina Caffé"],0],["pt/a22/area-de-servico-de-loule-2","A22","Área de Serviço de Loulé",37.13704,-8.1106,"Westbound",["Tangerina Caffé"],0],["pt/a22/area-de-servico-de-olhao","A22","Área de Serviço de Olhão",37.12577,-7.77077,"Westbound",["Café"],0],["pt/a22/area-de-servico-de-olhao-2","A22","Área de Serviço de Olhão",37.12487,-7.77059,"Eastbound",["Café"],0],["pt/a23/3948-o862","A23","Services A23 (Mosteiro do Leitão)",39.478,-8.62291,"Eastbound",["Mosteiro do Leitão"],0],["pt/a23/area-de-servico-de-abrantes","A23","Área de serviço de Abrantes",39.48584,-8.15818,"Westbound",["Caffè Dallucci"],0],["pt/a23/area-de-servico-de-abrantes-2","A23","Área de serviço de Abrantes",39.48513,-8.15578,"Eastbound",["Café"],0],["pt/a23/area-de-servico-de-vila-velha-de-rodao","A23","Área de Serviço de Vila Velha de Ródão",39.57378,-7.78277,"Westbound",["Rest","Telepizza"],1],["pt/a23/area-de-servico-de-vila-velha-de-rodao-2","A23","Área de Serviço de Vila Velha de Ródão",39.57312,-7.78231,"Eastbound",["Rest","Telepizza"],1],["pt/a23/area-de-servico-de-castelo-branco","A23","Área de serviço de Castelo Branco",39.88807,-7.48813,"",["Rest"],0],["pt/a23/area-de-servico-do-fundao","A23","Área de Serviço do Fundão",40.19044,-7.48727,"Eastbound",["Rest"],0],["pt/a23/area-de-servico-de-castelo-branco-2","A23","Área de serviço de Castelo Branco",39.88797,-7.48692,"",["Rest"],0],["pt/a23/area-de-servico-da-guarda","A23","Área de serviço da Guarda",40.54409,-7.21678,"",["Café"],0],["pt/a23/area-de-servico-da-guarda-2","A23","Área de serviço da Guarda",40.54383,-7.21522,"",["Café"],0],["pt/a24/area-de-servico-de-vidago","A24","Área de Serviço de Vidago",41.6688,-7.57157,"Southbound",["Pronto"],0],["pt/a24/area-de-servico-de-vila-real","A24","Área de Serviço de Vila Real",41.33773,-7.70526,"Southbound",["Restaurant"],0],["pt/a25/area-de-servico-da-gafanha-da-nazare","A25","Área de Serviço da Gafanha da Nazaré",40.62852,-8.704,"Westbound",["Restaurant"],0],["pt/a25/area-de-servico-de-aveiro","A25","Área de Serviço de Aveiro",40.66123,-8.59242,"",["Go To - Coffee & Food"],0],["pt/a25/area-de-servico-de-aveiro-2","A25","Área de Serviço de Aveiro",40.66086,-8.59131,"",["Go To - Coffee & Food"],0],["pt/a25/area-de-servico-de-vouzela-sul","A25","Área de Serviço de Vouzela (Sul)",40.68631,-8.23148,"Eastbound",["Sol"],0],["pt/a25/area-de-servico-de-vouzela-norte","A25","Área de Serviço de Vouzela (Norte)",40.68696,-8.23122,"Westbound",["Sol"],0],["pt/a25/area-de-servico-a25-viseu-norte","A25","Área de Serviço A25 Viseu Norte",40.62463,-7.93241,"Westbound",["Sol"],0],["pt/a25/area-de-servico-a25-viseu-sul","A25","Área de Serviço A25 Viseu Sul",40.62357,-7.93219,"Eastbound",["Sol"],0],["pt/a25/area-de-servico-de-leomil","A25","Área de Serviço de Leomil",40.60355,-6.95316,"Eastbound",["Café"],0],["pt/a25/area-de-servico-de-leomil-2","A25","Área de Serviço de Leomil",40.60584,-6.95203,"Westbound",["Café"],0],["pt/a28/area-de-servico-viana-do-castelo","A28","Área de Serviço Viana do Castelo",41.66034,-8.7769,"Southbound",["Restaurant"],0],["pt/a28/area-de-servico-viana-do-castelo-2","A28","Área de Serviço Viana do Castelo",41.65981,-8.77573,"Northbound",["Restaurant"],0],["pt/a28/4165-o877","A28","Services A28 (Café)",41.64563,-8.77203,"Southbound",["Café"],0],["pt/a28/area-de-servico-de-vila-do-conde","A28","Área de Serviço de Vila do Conde",41.28907,-8.70333,"Northbound",["Pans & Company"],0],["pt/a28/area-de-servico-de-vila-do-conde-2","A28","Área de Serviço de Vila do Conde",41.28867,-8.7042,"Southbound",["Burger King"],0],["pt/a29/area-de-servico-de-vilar-do-paraiso-sentido-decres","A29","Área de serviço de Vilar do Paraíso - Sentido decrescente Vilar do Par",41.08529,-8.61909,"",["Burger King"],0],["pt/a29/area-de-servico-de-vilar-do-paraiso-sentido-cresce","A29","Área de serviço de Vilar do Paraíso - Sentido crescente Espinho-Vilar ",41.08433,-8.619,"",["Sol"],0],["pt/a29/area-de-servico-de-ovar-sentido-sul-norte","A29","Área de Serviço de Ovar - Sentido sul-norte",40.90519,-8.60384,"Northbound",["Restaurante SOL"],0],["pt/a29/area-de-servico-de-ovar-sentido-norte-sul","A29","Área de Serviço de Ovar - Sentido norte-sul",40.90497,-8.60516,"Southbound",["Restaurante SOL"],0],["pt/a41/area-de-servico-moreira-maia","A41","Área de Serviço Moreira-Maia",41.23642,-8.65407,"",["Sol","Wild Bean Cafe"],0],["pt/a41/area-de-servico-moreira-maia-2","A41","Área de Serviço Moreira-Maia",41.23643,-8.65227,"Eastbound",["Burger King","Wild Bean Cafe"],0],["pt/a41/4124-o863","A41","Services A41 (Hot Rock)",41.23925,-8.62517,"Eastbound",["Hot Rock"],0],["pt/pvg/area-de-servico-de-alcochete","PVG","Área de Serviço de Alcochete",38.72683,-8.98808,"Westbound",["Burger King","Pans & Company"],0]].map(function (a) {
+    return { id: a[0], route: a[1], name: a[2], lat: a[3], lng: a[4], dir: a[5], restos: a[6], pizza: a[7] };
+  });
+  var ROUTES = AIRES.map(function (a) { return a.route; }).filter(function (r, i, l) { return l.indexOf(r) === i; });
+  var AUTO = {"fr":{"a1":"A1","a2":"A2","a3":"A3","a4":"A4","a5":"A5","a5a":"A5A","a5b":"A5B","a6":"A6","a6a":"A6A","a6b":"A6B","a7":"A7","a8":"A8","a9":"A9","a10":"A10","a11":"A11","a12":"A12","a13":"A13","a14":"A14","a15":"A15","a16":"A16","a19":"A19","a20":"A20","a21":"A21","a22":"A22","a23":"A23","a25":"A25","a26":"A26","a27":"A27","a28":"A28","a29":"A29","a30":"A30","a31":"A31","a33":"A33","a34":"A34","a35":"A35","a36":"A36","a38":"A38","a39":"A39","a40":"A40","a41":"A41","a42":"A42","a43":"A43","a46":"A46","a47":"A47","a48":"A48","a49":"A49","a50":"A50","a51":"A51","a52":"A52","a54":"A54","a55":"A55","a57":"A57","a61":"A61","a62":"A62","a63":"A63","a64":"A64","a65":"A65","a66":"A66","a68":"A68","a69":"A69","a71":"A71","a72":"A72","a75":"A75","a77":"A77","a79":"A79","a81":"A81","a83":"A83","a84":"A84","a85":"A85","a86":"A86","a87":"A87","a87n":"A87N","a88":"A88","a89":"A89","a104":"A104","a106":"A106","a115":"A115","a126":"A126","a131":"A131","a132":"A132","a140":"A140","a150":"A150","a151":"A151","a154":"A154","a304":"A304","a311":"A311","a314":"A314","a320":"A320","a330":"A330","a344":"A344","a352":"A352","a355":"A355","a391":"A391","a404":"A404","a406":"A406","a410":"A410","a430":"A430","a432":"A432","a450":"A450","a466":"A466","a480":"A480","a501":"A501","a507":"A507","a520":"A520","a552":"A552","a570":"A570","a620":"A620","a621":"A621","a624":"A624","a630":"A630","a641":"A641","a645":"A645","a660":"A660","a709":"A709","a711":"A711","a714":"A714","a719":"A719","a750":"A750","a811":"A811","a813":"A813","a837":"A837"},"es":{"a-1":"A-1","a-2":"A-2","a-3":"A-3","a-4":"A-4","a-4r":"A-4R","a-5":"A-5","a-6":"A-6","a-7":"A-7","a-8":"A-8","a-10":"A-10","a-11":"A-11","a-12":"A-12","a-13":"A-13","a-14":"A-14","a-15":"A-15","a-21":"A-21","a-22":"A-22","a-23":"A-23","a-26":"A-26","a-27":"A-27","a-30":"A-30","a-31":"A-31","a-32":"A-32","a-33":"A-33","a-35":"A-35","a-38":"A-38","a-40":"A-40","a-41":"A-41","a-42":"A-42","a-43":"A-43","a-44":"A-44","a-45":"A-45","a-48":"A-48","a-49":"A-49","a-50":"A-50","a-52":"A-52","a-54":"A-54","a-55":"A-55","a-56":"A-56","a-57":"A-57","a-58":"A-58","a-60":"A-60","a-62":"A-62","a-63":"A-63","a-64":"A-64","a-65":"A-65","a-66":"A-66","a-67":"A-67","a-68":"A-68","a-70":"A-70","a-73":"A-73","a-75":"A-75","a-77":"A-77","a-91":"A-91","a-92":"A-92","a-92m":"A-92M","a-92n":"A-92N","a-231":"A-231","a-316":"A-316","a-318":"A-318","a-334":"A-334","a-357":"A-357","a-376":"A-376","a-381":"A-381","a-382":"A-382","a-383":"A-383","a-395":"A-395","a-480":"A-480","a-483":"A-483","a-491":"A-491","a-497":"A-497","a-601":"A-601","a-610":"A-610","a-1051":"A-1051","a-8009":"A-8009","ac-14":"AC-14","ac-15":"AC-15","ag-11":"AG-11","ag-22":"AG-22","ag-31":"AG-31","ag-41":"AG-41","ag-46":"AG-46","ag-51":"AG-51","ag-53":"AG-53","ag-54":"AG-54","ag-55":"AG-55","ag-56":"AG-56","ag-57":"AG-57","ag-59":"AG-59","ag-64":"AG-64","al-12":"AL-12","ap-1":"AP-1","ap-2":"AP-2","ap-4":"AP-4","ap-6":"AP-6","ap-7":"AP-7","ap-8":"AP-8","ap-9":"AP-9","ap-9f":"AP-9F","ap-9v":"AP-9V","ap-15":"AP-15","ap-36":"AP-36","ap-41":"AP-41","ap-46":"AP-46","ap-51":"AP-51","ap-53":"AP-53","ap-61":"AP-61","ap-66":"AP-66","ap-68":"AP-68","ap-71":"AP-71","ap-636":"AP-636","as-17":"AS-17","as-117":"AS-117","as-i":"AS-I","as-ii":"AS-II","av-20":"AV-20","b-20":"B-20","b-23":"B-23","b-24":"B-24","b-25":"B-25","b-40":"B-40","bi-10":"BI-10","bi-30":"BI-30","bi-631":"BI-631","bi-636":"BI-636","bu-11":"BU-11","bu-30":"BU-30","c-13":"C-13","c-13b":"C-13B","c-14":"C-14","c-15":"C-15","c-16":"C-16","c-17":"C-17","c-25":"C-25","c-31":"C-31","c-32":"C-32","c-33":"C-33","c-35":"C-35","c-58":"C-58","c-58c":"C-58C","c-60":"C-60","c-65":"C-65","ca-33":"CA-33","ca-35":"CA-35","cl-631":"CL-631","cm-10":"CM-10","cm-40":"CM-40","cm-41":"CM-41","cm-42":"CM-42","cm-43":"CM-43","cm-45":"CM-45","co-32":"CO-32","cs-22":"CS-22","ct-32":"CT-32","ct-34":"CT-34","cv-10":"CV-10","cv-35":"CV-35","cv-36":"CV-36","cv-50":"CV-50","cv-60":"CV-60","cv-80":"CV-80","el-20":"EL-20","ex-a1":"EX-A1","ex-a2":"EX-A2","ex-c1":"EX-C1","gi-20":"GI-20","gr-30":"GR-30","gr-43":"GR-43","h-30":"H-30","h-31":"H-31","le-11":"LE-11","le-30":"LE-30","ll-12":"LL-12","lo-20":"LO-20","m-11":"M-11","m-12":"M-12","m-14":"M-14","m-21":"M-21","m-23":"M-23","m-30":"M-30","m-31":"M-31","m-40":"M-40","m-45":"M-45","m-50":"M-50","m-100":"M-100","m-111":"M-111","m-203":"M-203","m-407":"M-407","m-423":"M-423","m-501":"M-501","m-506":"M-506","m-607":"M-607","ma-1":"MA-1","ma-13":"MA-13","ma-19":"MA-19","ma-20":"MA-20","ma-21":"MA-21","ma-23":"MA-23","mu-30":"MU-30","mu-32":"MU-32","mu-33":"MU-33","n-i":"N-I","p-11":"P-11","pa-30":"PA-30","r-2":"R-2","r-3":"R-3","r-4":"R-4","r-5":"R-5","rm-1":"RM-1","rm-2":"RM-2","rm-3":"RM-3","rm-15":"RM-15","rm-16":"RM-16","rm-23":"RM-23","s-10":"S-10","s-20":"S-20","s-30":"S-30","se-30":"SE-30","se-40":"SE-40","sg-20":"SG-20","so-20":"SO-20","t-11":"T-11","to-21":"TO-21","to-22":"TO-22","v-21":"V-21","v-23":"V-23","v-30":"V-30","v-31":"V-31","va-30":"VA-30","vg-20":"VG-20","z-32":"Z-32","z-40":"Z-40"},"pt":{"a1":"A1","a2":"A2","a3":"A3","a4":"A4","a5":"A5","a6":"A6","a7":"A7","a8":"A8","a8-1":"A8-1","a9":"A9","a10":"A10","a11":"A11","a12":"A12","a13":"A13","a13-1":"A13-1","a14":"A14","a15":"A15","a16":"A16","a17":"A17","a19":"A19","a20":"A20","a21":"A21","a22":"A22","a23":"A23","a24":"A24","a25":"A25","a26":"A26","a26-1":"A26-1","a27":"A27","a28":"A28","a29":"A29","a32":"A32","a33":"A33","a35":"A35","a41":"A41","a42":"A42","a43":"A43","a44":"A44","pvg":"PVG"},"it":{"a1":"A1","a1dir":"A1DIR","a1var":"A1VAR","a2":"A2","a2dirna":"A2DIRNA","a2dirrc":"A2DIRRC","a3":"A3","a4":"A4","a5":"A5","a6":"A6","a7":"A7","a8":"A8","a9":"A9","a10":"A10","a11":"A11","a12":"A12","a13":"A13","a14":"A14","a14dir":"A14DIR","a15":"A15","a16":"A16","a18":"A18","a18dir":"A18DIR","a19":"A19","a19dir":"A19DIR","a20":"A20","a21":"A21","a21dir":"A21DIR","a21racc":"A21RACC","a22":"A22","a23":"A23","a24":"A24","a25":"A25","a26":"A26","a27":"A27","a28":"A28","a29":"A29","a29dir":"A29DIR","a29racc":"A29RACC","a30":"A30","a31":"A31","a32":"A32","a33":"A33","a34":"A34","a35":"A35","a36":"A36","a50":"A50","a51":"A51","a52":"A52","a53":"A53","a54":"A54","a55":"A55","a56":"A56","a57":"A57","a58":"A58","a60":"A60","a90":"A90","a91":"A91","ra1":"RA1","ra2":"RA2","ra3":"RA3","ra4":"RA4","ra5":"RA5","ra6":"RA6","ra8":"RA8","ra9":"RA9","ra10":"RA10","ra11":"RA11","ra12":"RA12","ra13":"RA13","ra15":"RA15","spv":"SPV"},"de":{"a1":"A1","a2":"A2","a3":"A3","a4":"A4","a5":"A5","a6":"A6","a7":"A7","a8":"A8","a9":"A9","a10":"A10","a11":"A11","a12":"A12","a13":"A13","a14":"A14","a15":"A15","a17":"A17","a19":"A19","a20":"A20","a21":"A21","a23":"A23","a24":"A24","a25":"A25","a26":"A26","a27":"A27","a28":"A28","a29":"A29","a30":"A30","a31":"A31","a33":"A33","a36":"A36","a37":"A37","a38":"A38","a39":"A39","a40":"A40","a42":"A42","a43":"A43","a44":"A44","a45":"A45","a46":"A46","a48":"A48","a49":"A49","a52":"A52","a57":"A57","a59":"A59","a60":"A60","a61":"A61","a62":"A62","a63":"A63","a64":"A64","a64a":"A64A","a65":"A65","a66":"A66","a67":"A67","a70":"A70","a71":"A71","a72":"A72","a73":"A73","a81":"A81","a92":"A92","a93":"A93","a94":"A94","a95":"A95","a96":"A96","a98":"A98","a99":"A99","a100":"A100","a103":"A103","a111":"A111","a113":"A113","a114":"A114","a115":"A115","a117":"A117","a143":"A143","a210":"A210","a215":"A215","a226":"A226","a255":"A255","a261":"A261","a270":"A270","a280":"A280","a281":"A281","a293":"A293","a352":"A352","a369":"A369","a391":"A391","a392":"A392","a445":"A445","a448":"A448","a480":"A480","a485":"A485","a516":"A516","a524":"A524","a535":"A535","a542":"A542","a544":"A544","a553":"A553","a555":"A555","a559":"A559","a560":"A560","a562":"A562","a565":"A565","a573":"A573","a602":"A602","a620":"A620","a623":"A623","a643":"A643","a648":"A648","a650":"A650","a656":"A656","a659":"A659","a661":"A661","a671":"A671","a861":"A861","a864":"A864","a952":"A952","a980":"A980","a995":"A995"},"uk":{"a1-m":"A1(M)","a3-m":"A3(M)","a38-m":"A38(M)","a48-m":"A48(M)","a64-m":"A64(M)","a66-m":"A66(M)","a74-m":"A74(M)","a194-m":"A194(M)","a329-m":"A329(M)","a404-m":"A404(M)","a627-m":"A627(M)","m1":"M1","m2":"M2","m3":"M3","m4":"M4","m5":"M5","m6":"M6","m6toll":"M6TOLL","m8":"M8","m9":"M9","m11":"M11","m18":"M18","m20":"M20","m23":"M23","m25":"M25","m26":"M26","m27":"M27","m32":"M32","m40":"M40","m42":"M42","m45":"M45","m48":"M48","m49":"M49","m50":"M50","m53":"M53","m54":"M54","m55":"M55","m56":"M56","m57":"M57","m58":"M58","m60":"M60","m61":"M61","m62":"M62","m65":"M65","m66":"M66","m67":"M67","m69":"M69","m73":"M73","m74":"M74","m77":"M77","m80":"M80","m90":"M90","m180":"M180","m271":"M271","m275":"M275","m602":"M602","m606":"M606","m621":"M621","m876":"M876"},"at":{"a1":"A1","a2":"A2","a3":"A3","a4":"A4","a5":"A5","a6":"A6","a7":"A7","a8":"A8","a9":"A9","a10":"A10","a11":"A11","a12":"A12","a13":"A13","a14":"A14","a21":"A21","a22":"A22","a23":"A23","a25":"A25","s1":"S1","s2":"S2","s5":"S5","s6":"S6","s7":"S7","s10":"S10","s31":"S31","s33":"S33","s35":"S35","s36":"S36"},"pl":{"a1":"A1","a2":"A2","a4":"A4","a6":"A6","a8":"A8","a18":"A18","s1":"S1","s2":"S2","s3":"S3","s5":"S5","s6":"S6","s7":"S7","s8":"S8","s10":"S10","s11":"S11","s12":"S12","s14":"S14","s16":"S16","s17":"S17","s19":"S19","s22":"S22","s51":"S51","s52":"S52","s61":"S61","s74":"S74","s79":"S79","s86":"S86"},"gr":{"a1":"A1","a2":"A2","a3":"A3","a5":"A5","a6":"A6","a7":"A7","a8":"A8","a11":"A11","a24":"A24","a25":"A25","a27":"A27","a29":"A29","a52":"A52","a62":"A62","a64":"A64","a65":"A65","a71":"A71","a90":"A90","a621":"A621"},"nl":{"a1":"A1","a2":"A2","a3":"A3","a4":"A4","a5":"A5","a6":"A6","a7":"A7","a8":"A8","a9":"A9","a10":"A10","a12":"A12","a13":"A13","a15":"A15","a16":"A16","a17":"A17","a18":"A18","a20":"A20","a22":"A22","a24":"A24","a27":"A27","a28":"A28","a29":"A29","a30":"A30","a31":"A31","a32":"A32","a35":"A35","a37":"A37","a44":"A44","a50":"A50","a58":"A58","a59":"A59","a65":"A65","a67":"A67","a73":"A73","a76":"A76","a77":"A77","a79":"A79","a200":"A200","a270":"A270","a325":"A325","a326":"A326","a348":"A348"},"be":{"a10":"A10","a11":"A11","a12":"A12","a19":"A19","a25":"A25","a54":"A54","a112":"A112","a501":"A501","a503":"A503","a604":"A604","bypassr1":"BYPASSR1","e17":"E17","e19":"E19","e25":"E25","e34":"E34","e40":"E40","e42":"E42","e313":"E313","e314":"E314","e403":"E403","e411":"E411","e429":"E429","r0":"R0","r1":"R1","r2":"R2","r3":"R3","r4":"R4","r5":"R5","r5a":"R5A","r8":"R8"},"lu":{"a1":"A1","a3":"A3","a4":"A4","a6":"A6","a7":"A7","a13":"A13"},"dk":{"8":"8","9":"9","12":"12","13":"13","15":"15","16":"16","17":"17","18":"18","19":"19","21":"21","23":"23","30":"30","201":"201","411":"411","501":"501","502":"502","e20":"E20","e39":"E39","e45":"E45","e47":"E47","e55":"E55","o4":"O4"},"se":{"11":"11","19":"19","25":"25","27":"27","34":"34","40":"40","44":"44","47":"47","49":"49","50":"50","53":"53","55":"55","56":"56","68":"68","73":"73","75":"75","77":"77","222":"222","229":"229","265":"265","277":"277","e4":"E4","e6":"E6","e16":"E16","e18":"E18","e20":"E20","e22":"E22","e45":"E45","e65":"E65"},"fi":{"1":"1","3":"3","4":"4","5":"5","6":"6","7":"7","8":"8","9":"9","12":"12","13":"13","15":"15","18":"18","23":"23","25":"25","29":"29","45":"45","51":"51"},"ie":{"m1":"M1","m2":"M2","m3":"M3","m4":"M4","m6":"M6","m7":"M7","m8":"M8","m9":"M9","m11":"M11","m17":"M17","m18":"M18","m20":"M20","m50":"M50"},"cz":{"16":"16","21":"21","23":"23","38":"38","50":"50","606":"606","d0":"D0","d1":"D1","d2":"D2","d3":"D3","d4":"D4","d5":"D5","d6":"D6","d7":"D7","d8":"D8","d10":"D10","d11":"D11","d35":"D35","d46":"D46","d48":"D48","d49":"D49","d52":"D52","d55":"D55","d56":"D56"},"sk":{"d1":"D1","d2":"D2","d3":"D3","d4":"D4","r1":"R1","r1a":"R1A","r2":"R2","r4":"R4","r7":"R7"},"hu":{"m1":"M1","m3":"M3","m4":"M4","m5":"M5","m6":"M6","m7":"M7","m8":"M8","m15":"M15","m30":"M30","m31":"M31","m35":"M35","m43":"M43","m60":"M60","m70":"M70"},"si":{"a1":"A1","a2":"A2","a3":"A3","a4":"A4","a5":"A5"},"hr":{"a1":"A1","a2":"A2","a3":"A3","a4":"A4","a5":"A5","a6":"A6","a7":"A7","a8":"A8","a9":"A9","a11":"A11"},"ro":{"a0":"A0","a1":"A1","a2":"A2","a3":"A3","a4":"A4","a6":"A6","a7":"A7","a10":"A10","a11":"A11"},"bg":{"a1":"A1","a2":"A2","a3":"A3","a4":"A4","a5":"A5","a6":"A6"},"lt":{"a1":"A1","a2":"A2","a5":"A5"},"lv":{"a7":"A7"},"cy":{"a1":"A1","a2":"A2","a3":"A3","a5":"A5","a6":"A6","a8":"A8","a9":"A9","a22":"A22"}}; // toutes les autoroutes : { pays: { identifiant: nom } }
+  var API = CFG.api;
+  var KEY = "restautoroute-jeu";
+  var RADIUS_KM = 1, TWIN_KM = 1.5, TWIN_WAIT_MS = 3600000, MAX_SPEED = 4; // vitesse en m/s
+  var PTS_AIRE = 10, PTS_CORR = 30, PTS_AUTO = 10;
+  var byId = {};
+  AIRES.forEach(function (a) { byId[a.id] = a; });
+  var $ = function (id) { return document.getElementById(id); };
+  var approved = {}, justAdded = null, installEvent = null, storageOk = true;
+
+  // Une aire française s'écrit a6/nom, une aire étrangère es/a-2/nom ; une autoroute, toujours fr/a6 ou es/a-2.
+  function known(k) { var p = k.split("/"); return p.length === 2 && !!AUTO[p[0]] && Object.prototype.hasOwnProperty.call(AUTO[p[0]], p[1]); }
+  function autoOf(id) { var p = id.split("/"); return p.length === 3 ? p[0] + "/" + p[1] : "fr/" + p[0]; }
+  function ccOf(id) { return autoOf(id).slice(0, 2); }
+  function refOf(k) { return AUTO[k.slice(0, 2)][k.slice(3)]; }
+  function clean(s) {
+    var out = { v: 1, aires: {}, routes: {}, trajet: [], corr: [] };
+    if (!s || typeof s !== "object") return out;
+    Object.keys(s.aires || {}).forEach(function (k) {
+      if (/^([a-z]{2}\/)?[a-z0-9-]+\/[a-z0-9-]+$/.test(k)) out.aires[k] = Number(s.aires[k]) || 0;
+    });
+    Object.keys(s.routes || {}).forEach(function (k) { if (known(k)) out.routes[k] = Number(s.routes[k]) || 0; });
+    // autoroutes gagnées pendant un trajet, dont la récompense n'a pas encore été montrée
+    if (Array.isArray(s.trajet)) out.trajet = s.trajet.filter(function (k) { return k in out.routes; });
+    (Array.isArray(s.corr) ? s.corr : []).forEach(function (c) {
+      if (c && /^[A-Z0-9]{8}$/.test(c.code)) out.corr.push({ code: c.code, aire: String(c.aire), vu: !!c.vu });
+    });
+    var j = s.joueur;
+    if (j && /^[0-9a-f]{32}$/.test(j.cle) && typeof j.pseudo === "string") out.joueur = { cle: j.cle, pseudo: j.pseudo.slice(0, 16) };
+    return out;
+  }
+  function load() {
+    try { return clean(JSON.parse(localStorage.getItem(KEY))); } catch (e) { return clean(null); }
+  }
+  var state = load();
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { storageOk = false; }
+  }
+  // Un autre onglet a pu avancer entre-temps.
+  window.addEventListener("storage", function (e) { if (e.key === KEY) { state = load(); render(); } });
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  function btn(text, small, fn) {
+    var b = el("button", "j-btn", text);
+    b.type = "button";
+    if (small) b.appendChild(el("small", "", small));
+    b.addEventListener("click", fn);
+    return b;
+  }
+  function km(a, lat, lng) {
+    var r = Math.PI / 180, s1 = Math.sin((lat - a.lat) * r / 2), s2 = Math.sin((lng - a.lng) * r / 2);
+    return 12742 * Math.asin(Math.sqrt(s1 * s1 + Math.cos(a.lat * r) * Math.cos(lat * r) * s2 * s2));
+  }
+  function has(a) { return Object.prototype.hasOwnProperty.call(state.aires, a.id); }
+
+  // Autoroutes gagnées, tous pays : celles où on a roulé, et celles dont on a validé une aire.
+  function autos() {
+    var out = {};
+    Object.keys(state.routes).forEach(function (k) { out[k] = 1; });
+    Object.keys(state.aires).forEach(function (id) { var k = autoOf(id); if (known(k)) out[k] = 1; });
+    return Object.keys(out);
+  }
+
+  function stats() {
+    var s = { n: 0, routes: 0, full: 0, pts: 0, corr: 0 }, mine = autos();
+    s.autos = mine.length;
+    s.pays = mine.map(function (k) { return k.slice(0, 2); }).filter(function (c, i, l) { return l.indexOf(c) === i; }).length;
+    s.routes = mine.filter(function (k) { return k.slice(0, 2) === CFG.cc; }).length;
+    s.pts = (EU ? s.autos : s.routes) * PTS_AUTO;
+    var perDay = {};
+    Object.keys(state.routes).forEach(function (k) { var d = new Date(state.routes[k]).toDateString(); perDay[d] = (perDay[d] || 0) + 1; });
+    s.jourAuto = Object.keys(perDay).reduce(function (m, d) { return Math.max(m, perDay[d]); }, 0);
+    ROUTES.forEach(function (r) {
+      var list = AIRES.filter(function (a) { return a.route === r; });
+      var n = list.filter(has).length;
+      s.n += n;
+      s.pts += n * PTS_AIRE;
+      if (n === list.length) { s.full++; s.pts += n * PTS_AIRE; }
+    });
+    var got = AIRES.filter(has), brands = {}, days = {};
+    var count = function (f) { return got.filter(f).length; };
+    Object.keys(ZONES).forEach(function (z) { s[z] = count(ZONES[z]); });
+    s.mcdo = count(isMcdo);
+    s.bk = count(isBk);
+    s.pizza = count(isPizza);
+    s.traversee = (s.nord > 0) + (s.sud > 0);
+    s.nuit = count(function (a) { var h = new Date(state.aires[a.id]).getHours(); return h >= 22 || h < 5; });
+    s.soleil = ["A6", "A7", "A9"].filter(function (r) { return got.some(function (a) { return a.route === r; }); }).length;
+    s.retour = count(function (a) { return got.some(function (o) { return o.id < a.id && o.route === a.route && km(o, a.lat, a.lng) < TWIN_KM; }); });
+    got.forEach(function (a) {
+      a.restos.forEach(function (r) { if (CFG.generic.indexOf(r) < 0) brands[r] = 1; });
+      var d = new Date(state.aires[a.id]).toDateString();
+      days[d] = (days[d] || 0) + 1;
+    });
+    s.enseignes = Object.keys(brands).length;
+    s.jour = Object.keys(days).reduce(function (m, d) { return Math.max(m, days[d]); }, 0);
+    var ok = state.corr.filter(function (c) { return approved[c.code]; });
+    s.corr = ok.length;
+    if (EU) return s; // ici, seules les autoroutes comptent
+    s.pts += ok.filter(function (c) { return ccOf(c.aire) === CFG.cc; }).length * PTS_CORR;
+    return s;
+  }
+
+  function serves(a, brand) { return a.restos.some(function (r) { return r.indexOf(brand) === 0; }); }
+  function total(f) { return AIRES.filter(f).length; }
+  var isMcdo = function (a) { return serves(a, "McDonald's"); };
+  var isBk = function (a) { return serves(a, "Burger King"); };
+  var isPizza = function (a) { return !!a.pizza; };
+  // Régions : dessinées à la main pour la France ; ailleurs, le cinquième des aires le plus au nord, au sud, etc.
+  function edge(key, part) {
+    var l = AIRES.map(function (a) { return a[key]; }).sort(function (a, b) { return a - b; });
+    return l[Math.floor(part * (l.length - 1))];
+  }
+  var N = edge("lat", .8), S = edge("lat", .2), E = edge("lng", .8), O = edge("lng", .2);
+  var ZONES = CFG.cc === "fr" ? {
+    sud: function (a) { return a.lat < 44.3; },
+    nord: function (a) { return a.lat > 49.2; },
+    ouest: function (a) { return a.lng < 0.3 && a.lat > 45.8; },
+    est: function (a) { return a.lng > 4.8 && a.lat > 46.9; },
+    alpes: function (a) { return a.lng > 5.2 && a.lat > 44.3 && a.lat <= 46.9; }
+  } : {
+    sud: function (a) { return a.lat <= S; },
+    nord: function (a) { return a.lat >= N; },
+    ouest: function (a) { return a.lng <= O; },
+    est: function (a) { return a.lng >= E; }
+  };
+  var ALL = Object.keys(AUTO).reduce(function (n, c) { return n + Object.keys(AUTO[c]).length; }, 0);
+  // [nom, comment le gagner, compteur, objectif, métal, dessin]
+  var FR = CFG.cc === "fr";
+  var BADGES = [
+    [t("Premier arrêt"), t("Valider 1 aire"), "n", 1, "b", '<path d="M12 20.5s-6-5.4-6-10.5a6 6 0 0 1 12 0c0 5.1-6 10.5-6 10.5z"/><circle cx="12" cy="10" r="2"/>'],
+    [t("Bonne pause"), t("Valider 5 aires"), "n", 5, "b", '<path d="M5 10h11v4.5a4.5 4.5 0 0 1-4.5 4.5h-2a4.5 4.5 0 0 1-4.5-4.5zM16 11h1.5a2.3 2.3 0 0 1 0 4.6H16M8.5 4.5c-1 1.2 1 1.8 0 3M12.5 4.5c-1 1.2 1 1.8 0 3"/>'],
+    [t("Habitué"), t("Valider 15 aires"), "n", 15, "s", '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/><path d="M4.2 11h5.9M13.9 11h5.9M12 14v6"/>'],
+    [t("Grand rouleur"), t("Valider 50 aires"), "n", 50, "g", '<path d="M8.5 4 4 20M15.5 4 20 20M12 5v2.5M12 10.5v3M12 16.5v3"/>'],
+    [t("Centurion"), t("Valider 100 aires"), "n", 100, "g", '<text x="12" y="14.5" text-anchor="middle">100</text><path d="M5 18.5h14M5 5.5h14"/>'],
+    [t("Légende"), t("Valider toutes les aires"), "n", AIRES.length, "g", '<path d="M4 8l3.8 4L12 5.5l4.2 6.5L20 8l-1.5 9.5h-13zM6 20h12"/>'],
+    [t("Explorateur"), t("5 autoroutes différentes"), "routes", 5, "b", '<circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>'],
+    [FR ? t("Tour de France") : t("Tour du pays"), t("15 autoroutes différentes"), "routes", 15, "g", '<path d="M12.5 3.5l6.5 4-1 5 1 5-5 2-2 1.5-6-2 1-5.5L4 9.5l4-.5 1-2.5z"/><path d="M12 9.5v5M12 9.5l3 1.2-3 1.3"/>'],
+    [t("Sans-faute"), t("Terminer 1 autoroute"), "full", 1, "s", '<path d="M6 21V4M6 5h11.5l-2.5 3.5 2.5 3.5H6"/>'],
+    [FR ? t("Sudiste") : t("Cap au sud"), FR ? t("5 aires dans le Sud") : t("5 aires dans le sud du pays"), "sud", 5, "s", '<circle cx="12" cy="12" r="3.8"/><path d="M12 3.5v2M12 18.5v2M3.5 12h2M18.5 12h2M6 6l1.4 1.4M16.6 16.6 18 18M18 6l-1.4 1.4M7.4 16.6 6 18"/>'],
+    [FR ? t("Ch'ti") : t("Cap au nord"), FR ? t("5 aires dans le Nord") : t("5 aires dans le nord du pays"), "nord", 5, "s", '<path d="M8.5 20.5V9.5L12 3.5l3.5 6v11M5.5 20.5h13M10.5 20.5v-3.5a1.5 1.5 0 0 1 3 0v3.5"/><circle cx="12" cy="11.5" r="1.3"/>'],
+    [FR ? t("Vent d'Ouest") : t("Cap à l'ouest"), FR ? t("5 aires dans l'Ouest") : t("5 aires dans l'ouest du pays"), "ouest", 5, "s", '<path d="M4 9h9.5a2.5 2.5 0 1 0-2.3-3.5M4 12.5h13a2.5 2.5 0 1 1-2.3 3.5M4 16h6.5a2 2 0 1 1-1.8 2.8"/>'],
+    [FR ? t("Cap à l'Est") : t("Cap à l'est"), FR ? t("5 aires dans l'Est") : t("5 aires dans l'est du pays"), "est", 5, "s", '<path d="M12 3.5l4 5.5h-2.2l3.7 5h-2.7l3.2 4H6l3.2-4H6.5l3.7-5H8zM12 18v3"/>'],
+    [t("Montagnard"), t("5 aires côté Alpes et Jura"), "alpes", 5, "s", '<path d="M3 18.5 9 7l3.5 6.5L15 9.5l6 9zM7.3 10.3l1.7 1.2 1.7-1.2"/>'],
+    [t("Grande traversée"), t("1 aire dans le Nord et 1 dans le Sud"), "traversee", 2, "s", '<path d="M12 3.5v17M8.5 7 12 3.5 15.5 7M8.5 17l3.5 3.5 3.5-3.5M6 12h12"/>'],
+    [t("Route du soleil"), t("1 aire sur l'A6, l'A7 et l'A9"), "soleil", 3, "b", '<path d="M7.5 12a4.5 4.5 0 0 1 9 0M12 3.5V5M4.5 7l1.3 1M19.5 7l-1.3 1M3.5 12h17M9 15l-3 5.5M15 15l3 5.5M12 15.5v1.5M12 19v1.5"/>'],
+    [t("Aller-retour"), t("Les deux côtés d'une même autoroute, au même endroit"), "retour", 1, "b", '<path d="M4 8.5h14.5M15 5l3.5 3.5L15 12M20 15.5H5.5M9 12l-3.5 3.5L9 19"/>'],
+    [t("Marathonien"), t("4 aires le même jour"), "jour", 4, "s", '<circle cx="12" cy="13.5" r="7"/><path d="M10 3.5h4M12 3.5v3M12 13.5l2.8-2.8M17.5 6.5 19 8"/>'],
+    [t("Noctambule"), t("1 aire entre 22 h et 5 h"), "nuit", 1, "b", '<path d="M18.5 14.5A7.5 7.5 0 0 1 9.5 5a7.8 7.8 0 1 0 9 9.5zM16 4.5v3M14.5 6h3"/>'],
+    [t("Fine fourchette"), t("20 enseignes différentes"), "enseignes", 20, "s", '<path d="M8 4v16.5M5.5 4v4a2.5 2.5 0 0 0 5 0V4M16 20.5V4c-2 1-3 3.5-3 6.5 0 1.7 1 2.5 3 2.5"/>'],
+    [t("McDo Master"), t("Toutes les aires avec un McDonald's"), "mcdo", total(isMcdo), "g", '<path d="M6 11h12l-1.5 9.5h-9zM8 11V5.5M10.7 11V3.5M13.3 11V5M16 11V4M6 11c1.5 2.5 10.5 2.5 12 0"/>'],
+    [t("Burger Royal"), t("Toutes les aires avec un Burger King"), "bk", total(isBk), "g", '<path d="M5 13a7 4.5 0 0 1 14 0zM4.5 15.5h15M5.5 18h13a2 2 0 0 1-2 2.5h-9a2 2 0 0 1-2-2.5zM9 6.5 8.5 3l2 1.5L12 2.5l1.5 2 2-1.5-.5 3.5z"/>'],
+    [t("Pizzaiolo"), t("Toutes les aires avec une pizzeria"), "pizza", total(isPizza), "g", '<path d="M4 7.5c5-3 11-3 16 0L12 20.5zM5.5 9.8c4-2.2 9-2.2 13 0"/><circle cx="10" cy="12" r="1"/><circle cx="13.5" cy="13" r="1"/><circle cx="12" cy="16.5" r=".7"/>'],
+    [t("Inspecteur"), t("1 correction vérifiée"), "corr", 1, "s", '<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5M8 10.5l1.8 1.8 3.2-3.5"/>'],
+    [t("Inspecteur en chef"), t("5 corrections vérifiées"), "corr", 5, "g", '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.3 15.3 20 20M10.5 7l1.1 2.3 2.4.3-1.8 1.7.5 2.4-2.2-1.2-2.2 1.2.5-2.4L7 9.6l2.4-.3z"/>'],
+    [t("En route"), t("Rouler sur 1 autoroute"), "autos", 1, "b", '<path d="M8.5 4 5 20M15.5 4 19 20M12 5v2M12 10v2.5M12 16v3M3.5 12h2M18.5 12h2"/>'],
+    [t("Avaleur de bitume"), t("10 autoroutes, tous pays"), "autos", 10, "s", '<path d="M4 15.5v-3l2.2-4.5h9.3l3 4.5 1.5.8v2.2zM4 12.5h14.5"/><circle cx="8" cy="16.5" r="2"/><circle cx="16.5" cy="16.5" r="2"/>'],
+    [t("Roi de l'asphalte"), t("30 autoroutes, tous pays"), "autos", 30, "g", '<path d="M7 8 5.5 3.5l3.6 2L12 3l2.9 2.5 3.6-2L17 8zM9 11 6 20.5M15 11l3 9.5M12 11v2M12 15.5V18"/>'],
+    [t("Passe-frontière"), t("Des autoroutes dans 2 pays"), "pays", 2, "s", '<path d="M5 20.5V9M4 9h2.5M6.5 8 20 5.5v3L6.5 11zM10.5 7.3v3M15 6.4v3M3.5 20.5h17"/>'],
+    [t("Européen"), t("Des autoroutes dans 5 pays"), "pays", 5, "g", '<circle cx="12" cy="12" r="8.5"/><path d="M12 6.2v1.6M12 16.2v1.6M6.2 12h1.6M16.2 12h1.6M7.9 7.9 9 9M15 15l1.1 1.1M16.1 7.9 15 9M9 15l-1.1 1.1"/>'],
+    [t("Cent bornes"), t("100 autoroutes, tous pays"), "autos", 100, "g", '<path d="M7 20.5V9a5 5 0 0 1 10 0v11.5zM4.5 20.5h15M7 11h10"/><text x="12" y="18" text-anchor="middle" style="font-size:5px">100</text>'],
+    [t("Grand voyageur"), t("Des autoroutes dans 8 pays"), "pays", 8, "g", '<path d="M4.5 8.5h15v11h-15zM9 8.5v-3a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 5.5v3M8 8.5v11M16 8.5v11"/>'],
+    [t("Longue journée"), t("5 autoroutes le même jour"), "jourAuto", 5, "s", '<circle cx="12" cy="10" r="4"/><path d="M12 2.5v1.5M4.5 10H6M18 10h1.5M6.7 4.7l1 1M17.3 4.7l-1 1M3.5 17h17M7 20.5h10"/>']
+  ];
+  // On retire les badges impossibles dans ce pays (pas assez d'aires, enseigne presque absente).
+  var ROAD = { autos: 1, pays: 1, jourAuto: 1 };
+  BADGES = BADGES.filter(function (b) {
+    if (EU || ROAD[b[2]]) return EU && ROAD[b[2]] && b[3] <= (b[2] === "pays" ? Object.keys(AUTO).length : ALL);
+    var k = b[2], brand = { mcdo: isMcdo, bk: isBk, pizza: isPizza }[k];
+    if (brand) return FR || total(brand) >= 3;
+    if (k === "n") return b[3] <= AIRES.length && (b[3] < AIRES.length || b[0] === t("Légende"));
+    if (k === "routes") return b[3] <= Object.keys(AUTO[CFG.cc]).length;
+    if (ZONES[k]) return total(ZONES[k]) >= b[3];
+    if (k === "soleil" || k === "alpes") return FR;
+    if (k === "enseignes") {
+      var seen = {};
+      AIRES.forEach(function (a) { a.restos.forEach(function (r) { if (CFG.generic.indexOf(r) < 0) seen[r] = 1; }); });
+      return Object.keys(seen).length >= 30;
+    }
+    return true;
+  });
+
+  function renderMap() {
+    var lat = AIRES.map(function (a) { return a.lat; }), lng = AIRES.map(function (a) { return a.lng; });
+    var top = Math.max.apply(0, lat), low = Math.min.apply(0, lat), left = Math.min.apply(0, lng), k = Math.cos((top + low) / 2 * Math.PI / 180);
+    var wide = (Math.max.apply(0, lng) - left) * k, z = Math.min(361 / wide, 420 / (top - low)), pad = 12 + (361 - wide * z) / 2;
+    var x = function (a) { return ((a.lng - left) * k * z + pad).toFixed(1); }, y = function (a) { return ((top - a.lat) * z + 12).toFixed(1); };
+    var paths = ROUTES.map(function (r) {
+      return '<path d="' + AIRES.filter(function (a) { return a.route === r; }).map(function (a, i) {
+        return (i ? "L" : "M") + x(a) + " " + y(a);
+      }).join("") + '"/>';
+    }).join("");
+    var dots = AIRES.slice().sort(function (a, b) { return has(a) - has(b); }).map(function (a) {
+      var on = has(a);
+      return '<circle cx="' + x(a) + '" cy="' + y(a) + '" r="' + (on ? 6 : 3) + '" class="' + (on ? "on" : "") + (a.id === justAdded ? " new" : "") + '"/>';
+    }).join("");
+    $("jMap").setAttribute("viewBox", "0 0 385 " + Math.ceil((top - low) * z + 24));
+    $("jMap").innerHTML = paths + dots;
+  }
+
+
+  // Page du site où l'aire est décrite : la sienne en France, celle de son autoroute ailleurs.
+  function pageOf(a) { return CFG.aire + (CFG.cc === "fr" && CFG.lang === "fr" ? a.id : autoOf(a.id).slice(3)) + "/"; }
+
+  function renderRoutes() {
+    var box = $("jRoutes"), open = {};
+    box.querySelectorAll("details[open]").forEach(function (d) { open[d.dataset.r] = true; });
+    var restOpen = !!box.querySelector(".j-rest[open]");
+    box.textContent = "";
+    var rest = el("details", "j-route j-rest"), rs = el("summary"), nRest = 0;
+    rest.open = restOpen;
+    rest.appendChild(rs);
+    ROUTES.map(function (r) {
+      var list = AIRES.filter(function (a) { return a.route === r; });
+      return { r: r, list: list, n: list.filter(has).length };
+    }).sort(function (a, b) { return (b.n > 0) - (a.n > 0); }).forEach(function (o) {
+      var d = el("details", "j-route" + (o.n === o.list.length ? " full" : ""));
+      d.dataset.r = o.r;
+      d.open = !!open[o.r];
+      var s = el("summary");
+      s.appendChild(el("b", "", o.r));
+      var bar = el("div", "j-bar"), fill = el("i");
+      fill.style.width = (100 * o.n / o.list.length) + "%";
+      bar.appendChild(fill);
+      s.appendChild(bar);
+      s.appendChild(el("span", "", o.n + " / " + o.list.length));
+      d.appendChild(s);
+      o.list.forEach(function (a) {
+        var row = el("div", "j-aire" + (has(a) ? " on" : "")), link = el("a", "", a.name);
+        link.href = pageOf(a);
+        row.appendChild(link);
+        if (has(a)) {
+          var b = el("button", "", t("Corriger"));
+          b.type = "button";
+          b.setAttribute("aria-label", t("Corriger les restaurants") + " : " + a.name);
+          b.addEventListener("click", function () { correct(a); });
+          row.appendChild(b);
+        }
+        d.appendChild(row);
+      });
+      if (o.n) box.appendChild(d); else { rest.appendChild(d); nRest++; }
+    });
+    rs.appendChild(el("b", "", t("Voir les {n} autoroutes à découvrir", { n: nRest })));
+    if (nRest) box.appendChild(rest);
+  }
+
+  function render() {
+    var s = stats();
+    $("jPts").textContent = s.pts;
+    $("jN").textContent = EU ? s.autos : s.n;
+    $("jTotal").textContent = EU ? ALL : AIRES.length;
+    $("jBar").style.width = 100 * (EU ? s.autos / ALL : s.n / AIRES.length) + "%";
+    $("jBadges").textContent = "";
+    var won = 0;
+    BADGES.forEach(function (b) {
+      var on = s[b[2]] >= b[3], c = el("button", "j-badge" + (on ? " on" : ""));
+      if (on) won++;
+      c.type = "button";
+      c.innerHTML = medal(b, on);
+      c.appendChild(el("b", "", b[0]));
+      c.appendChild(document.createTextNode(on ? t("Gagné") : Math.min(s[b[2]], b[3]) + "\u00a0/\u00a0" + b[3]));
+      c.addEventListener("click", function () { reward([badgeStep(b, on, s)]); });
+      $("jBadges").appendChild(c);
+    });
+    $("jBadgeN").textContent = t("{n} sur {t} gagnés.", { n: won, t: BADGES.length });
+    $("jCorrBox").hidden = !state.corr.length;
+    $("jCorr").textContent = "";
+    state.corr.forEach(function (c) {
+      var a = byId[c.aire];
+      $("jCorr").appendChild(el("p", "", (a ? a.name : c.aire) + " · " + (approved[c.code] ? t("vérifiée, +{n} points ✓", { n: PTS_CORR }) : t("en cours de vérification"))));
+    });
+
+    renderMap();
+
+    renderRoutes();
+
+    return s;
+  }
+
+  // ---------- Récompenses ----------
+  var TIERS = { b: t("Badge de bronze"), s: t("Badge d'argent"), g: t("Badge d'or") };
+  function medal(b, on) {
+    var edge = "";
+    for (var i = 0; i < 40; i++) edge += '<path d="M50 3v5" transform="rotate(' + i * 9 + ' 50 50)"/>';
+    var t = on ? b[4] : "0";
+    return '<svg class="medal t-' + t + '" viewBox="0 0 100 100" aria-hidden="true">'
+      + '<circle cx="50" cy="50" r="48" fill="url(#mB' + t + ')"/><g stroke="var(--m3)" stroke-width="1.6" opacity=".7">' + edge + "</g>"
+      + '<circle cx="50" cy="50" r="42" fill="url(#mA' + t + ')"/><circle cx="50" cy="50" r="36" fill="url(#mB' + t + ')"/>'
+      + '<circle cx="50" cy="50" r="34" fill="url(#mIn)"/><circle cx="50" cy="50" r="31" fill="none" stroke="var(--m2)" stroke-width=".7" stroke-dasharray="1.2 2.05" opacity=".9"/>'
+      + '<g class="ic" transform="translate(27.2 27.2) scale(1.9)">' + b[5] + "</g>"
+      + (on ? '<g clip-path="url(#mClip)"><rect class="shine" x="-40" y="-10" width="26" height="120" fill="url(#mShine)" transform="skewX(-18)"/></g>' : "") + "</svg>";
+  }
+  function stamp(a, when) {
+    var d = new Date(when).toLocaleDateString(CFG.loc, { day: "2-digit", month: "2-digit", year: "numeric" });
+    return '<svg class="stamp" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="stT" d="M27 100a73 73 0 0 1 146 0"/><path id="stB" d="M20 100a80 80 0 0 0 160 0"/></defs>'
+      + '<circle class="hit" cx="100" cy="100" r="94" stroke-width="3"/><g class="ink">'
+      + '<circle cx="100" cy="100" r="94" stroke-width="4"/><circle cx="100" cy="100" r="88" stroke-width="1.2"/><circle cx="100" cy="100" r="62" stroke-width="1.2"/>'
+      + '<text font-size="14" font-weight="700" letter-spacing="3"><textPath href="#stT" startOffset="50%">' + t("AIRE VALIDÉE") + '</textPath></text>'
+      + '<text font-size="10.5" font-weight="600" letter-spacing="2"><textPath href="#stB" startOffset="50%">REST\'AUTOROUTE</textPath></text>'
+      + '<text x="100" y="' + (a.route.length > 3 ? 110 : 113) + '" font-size="' + (a.route.length > 3 ? 38 : 48) + '" font-weight="800">' + a.route + "</text>"
+      + '<line x1="58" y1="124" x2="142" y2="124" stroke-width="1.2"/><text x="100" y="140" font-size="12" font-weight="600" letter-spacing="1">' + d + "</text></g></svg>";
+  }
+  function sign(route, n) {
+    var per = Math.min(n, 10), lamps = "";
+    for (var i = 0; i < n; i++) {
+      var row = Math.floor(i / per), inRow = Math.min(per, n - row * per);
+      lamps += '<circle class="lamp" style="--n:' + i + '" cx="' + (100 + (i % per - (inRow - 1) / 2) * 15) + '" cy="' + (146 + row * 14) + '" r="4.5"/>';
+    }
+    return '<svg class="sign" viewBox="0 0 200 ' + (n ? 200 : 140) + '" aria-hidden="true"><path d="M55 -500v544M145 -500v544" stroke="#4b4e55" stroke-width="5"/>'
+      + '<rect x="12" y="40" width="176" height="90" rx="14" fill="currentColor"/><rect x="18" y="46" width="164" height="78" rx="9" fill="none" stroke="#17130a" stroke-width="2.5"/>'
+      + '<text x="100" y="105" text-anchor="middle" font-size="' + (route.length > 3 ? 50 : 58) + '" font-weight="800" fill="#17130a" style="font-family:var(--font-body)">' + route + "</text>" + lamps + "</svg>";
+  }
+  function badgeStep(b, on, s) {
+    var n = Math.min(s[b[2]], b[3]);
+    return {
+      art: medal(b, on), tier: on ? b[4] : "0", rays: on, confetti: on, kick: on ? TIERS[b[4]] : t("Badge à gagner"), title: b[0], text: b[1],
+      bar: on ? null : { label: n + " / " + b[3], from: 0, to: n / b[3] },
+      share: on ? t(EU ? "J'ai gagné le badge « {b} » en collectionnant les autoroutes d'Europe !" : "J'ai gagné le badge « {b} » au jeu des aires d'autoroute !", { b: b[0] }) : null
+    };
+  }
+  // Le badge le plus proche d'être gagné, pour donner envie du prochain arrêt.
+  function nextGoal(before, after) {
+    var best = null;
+    BADGES.forEach(function (b) {
+      var left = b[3] - after[b[2]];
+      if (left > 0 && after[b[2]] > before[b[2]] && (!best || left < best[3] - after[best[2]])) best = b;
+    });
+    return best && { label: t("Prochain badge : {b}", { b: best[0] }) + ", " + after[best[2]] + " / " + best[3], from: before[best[2]] / best[3], to: after[best[2]] / best[3] };
+  }
+  function newBadges(before, after) {
+    return BADGES.filter(function (b) { return before[b[2]] < b[3] && after[b[2]] >= b[3]; }).map(function (b) { return badgeStep(b, true, after); });
+  }
+  var calm = matchMedia("(prefers-reduced-motion: reduce)");
+  function confetti(box, tier) {
+    if (calm.matches || !box.animate) return;
+    var tones = { b: ["#f0c39c", "#b87a4b"], s: ["#f4f6f8", "#aab2bc"], g: ["#fbe6ae", "#d8b25a"] }[tier].concat("#f2f2f0");
+    for (var i = 0; i < 46; i++) {
+      var p = el("i"), w = 5 + Math.random() * 6, a = Math.random() * Math.PI * 2, v = 90 + Math.random() * 170;
+      p.style.cssText = "width:" + w + "px;height:" + (i % 3 ? w * .5 : w) + "px;border-radius:" + (i % 3 ? 1 : 50) + "px;opacity:0;background:" + tones[i % 3];
+      box.appendChild(p);
+      var x = Math.cos(a) * v, y = Math.sin(a) * v - 60, turn = Math.random() * 900 - 450;
+      p.animate([
+        { transform: "translate(0,0) rotate(0deg)", opacity: 1 },
+        { transform: "translate(" + x + "px," + y + "px) rotate(" + turn / 2 + "deg)", opacity: 1, offset: .35, easing: "ease-in" },
+        { transform: "translate(" + x * 1.25 + "px," + (y + 380) + "px) rotate(" + turn + "deg)", opacity: 0 }
+      ], { duration: 1700 + Math.random() * 900, delay: 380, easing: "cubic-bezier(.1,.8,.3,1)" });
+    }
+  }
+  function countUp(node, to) {
+    var out = function (v) { node.firstChild.data = "+" + v; };
+    if (calm.matches) { out(to); return; }
+    var t0 = performance.now() + 700;
+    (function tick(t) {
+      var k = Math.min(1, Math.max(0, (t - t0) / 700));
+      out(Math.round(to * (1 - Math.pow(1 - k, 3))));
+      if (k < 1 && node.isConnected) requestAnimationFrame(tick);
+    })(performance.now());
+  }
+  function share(text, button) {
+    var url = location.origin + CFG.url;
+    if (navigator.share) { navigator.share({ title: EU ? t("Autoroutes d'Europe") : t("Le jeu des aires d'autoroute"), text: text, url: url }).catch(function () {}); return; }
+    var done = function () { button.textContent = t("Texte copié ✓"); };
+    if (navigator.clipboard) navigator.clipboard.writeText(text + " " + url).then(done, function () { window.prompt(t("Copiez ce texte :"), text + " " + url); });
+    else window.prompt(t("Copiez ce texte :"), text + " " + url);
+  }
+  var box = $("jReward"), steps = [], at = 0, shownAt = 0;
+  function reward(list) {
+    if (!list.length) return;
+    if (box.open) { steps = steps.concat(list); return; }
+    if (!box.showModal) return; // vieux navigateur : le résumé sous le bouton suffit
+    steps = list; at = 0;
+    box.showModal();
+    document.documentElement.style.overflow = "hidden";
+    show();
+  }
+  function show() {
+    var s = steps[at], wrap = el("div", "rw-in"), n = 0, pts = null;
+    var rise = function (node) { node.classList.add("rise"); node.style.setProperty("--n", n++); return node; };
+    shownAt = performance.now();
+    var dots = el("div", "rw-dots");
+    if (steps.length > 1) steps.forEach(function (_, i) { dots.appendChild(el("i", i <= at ? "on" : "")); });
+    wrap.appendChild(dots);
+    var body = el("div", "rw-body"), art = el("div", "rw-art t-" + (s.tier || "g") + (s.shake ? " shake" : ""));
+    if (s.flat) art.style.aspectRatio = "200 / 140";
+    art.innerHTML = (s.rays ? '<div class="rw-rays"></div>' : "") + s.art;
+    body.appendChild(art);
+    body.appendChild(rise(el("p", "rw-kick", s.kick)));
+    var title = rise(el("h2", "rw-title", s.title));
+    title.id = "rwTitle";
+    body.appendChild(title);
+    if (s.text) body.appendChild(rise(el("p", "rw-text", s.text)));
+    if (s.points) {
+      pts = rise(el("p", "rw-pts", "+" + s.points));
+      pts.appendChild(el("small", "", " " + t("points")));
+      body.appendChild(pts);
+    }
+    if (s.bar) {
+      var next = rise(el("div", "rw-next", s.bar.label)), bar = el("div", "j-bar"), fill = el("i");
+      fill.style.width = 100 * s.bar.from + "%";
+      bar.appendChild(fill); next.appendChild(bar); body.appendChild(next);
+      requestAnimationFrame(function () { requestAnimationFrame(function () { fill.style.width = 100 * s.bar.to + "%"; }); });
+    }
+    wrap.appendChild(body);
+    var act = el("div", "rw-act");
+    if (s.share) {
+      var sh = btn(t("Partager"), "", function () { share(s.share, sh); });
+      sh.classList.add("center");
+      act.appendChild(sh);
+    }
+    var ok = el("button", "j-main", at < steps.length - 1 ? t("Suivant") : t("Continuer"));
+    ok.type = "button";
+    ok.addEventListener("click", function () {
+      if (performance.now() - shownAt < 450) return; // un double appui ne doit pas sauter la récompense
+      if (++at < steps.length) show(); else box.close();
+    });
+    act.appendChild(ok);
+    wrap.appendChild(act);
+    box.textContent = "";
+    box.appendChild(wrap);
+    // Une fois la fenêtre en place seulement : ces animations ont besoin d'éléments affichés.
+    if (pts) countUp(pts, s.points);
+    if (s.confetti) { var c = el("div", "rw-conf"); box.appendChild(c); confetti(c, s.tier || "g"); }
+    ok.focus({ preventScroll: true });
+    if (navigator.vibrate && s.buzz) navigator.vibrate(s.buzz);
+  }
+  box.addEventListener("close", function () { steps = []; box.textContent = ""; document.documentElement.style.overflow = ""; });
+
+  function panel(title, text) {
+    var p = el("div", "j-panel");
+    p.appendChild(el("h2", "", title));
+    if (text) p.appendChild(el("p", "", text));
+    $("jOut").textContent = "";
+    $("jOut").appendChild(p);
+    return p;
+  }
+
+  function correct(a) {
+    var code = "", abc = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", rnd = crypto.getRandomValues(new Uint8Array(8));
+    rnd.forEach(function (v) { code += abc[v % abc.length]; });
+    raAskText({
+      title: t("Corriger les restaurants"),
+      sub: a.name + " · " + t("affichés : {r}", { r: a.restos.join(", ") || "-" }),
+      placeholder: t("ex : le Paul a fermé, il y a maintenant un Burger King"),
+      required: true,
+      payload: { type: "Jeu : correction", pays: CFG.cc, _subject: "Jeu Rest'Autoroute, correction " + code + " : " + a.name, code: code, aire: a.name, autoroute: a.route, page: new URL(pageOf(a), location.href).href },
+      onSent: function () { state.corr.push({ code: code, aire: a.id }); save(); render(); sync(); }
+    });
+  }
+
+  function validate(a) {
+    var now = Date.now(), before = stats(), old = has(a);
+    var twin = AIRES.filter(function (o) {
+      return o !== a && has(o) && now - state.aires[o.id] < TWIN_WAIT_MS && km(o, a.lat, a.lng) < TWIN_KM;
+    })[0];
+    var p;
+    if (old) {
+      p = panel(t("Déjà validée"), t("{a} est déjà dans votre collection.", { a: a.name }));
+    } else if (twin) {
+      panel(t("Une seule aire par arrêt"), t("Vous venez de valider {a}. Celle d'en face, ce sera au retour !", { a: twin.name }));
+      return;
+    } else {
+      state.aires[a.id] = now;
+      justAdded = a.id;
+      save();
+      var after = render();
+      justAdded = null;
+      sync();
+      if (window.gtag) gtag("event", "jeu_validation");
+      p = panel(t("Aire validée !"), a.name + " (" + a.route + ") · +" + (after.pts - before.pts) + " " + t("points"));
+      var list = [{ art: stamp(a, now), shake: true, kick: after.n > 1 ? t("Votre {n}e aire", { n: after.n }) : t("Votre première aire"), title: a.name, points: PTS_AIRE, buzz: [0, 0, 620, 70], bar: nextGoal(before, after) }];
+      if (after.autos > before.autos) list.push(roadStep(autoOf(a.id)));
+      if (after.full > before.full) {
+        var size = AIRES.filter(function (o) { return o.route === a.route; }).length;
+        list.push({
+          art: sign(a.route, size), confetti: true, kick: t("Autoroute terminée"), title: size > 1 ? t("Les {n} aires de l'{r}", { n: size, r: a.route }) : t("L'{r} est complète", { r: a.route }), text: t("Points doublés sur les aires de cette autoroute."),
+          points: size * PTS_AIRE, buzz: [60, 60, 60, 60, 160], share: t("J'ai terminé l'{r} au jeu des aires d'autoroute !", { r: a.route })
+        });
+      }
+      var fresh = newBadges(before, after);
+      fresh.forEach(function (f) { f.buzz = [40, 60, 120]; p.appendChild(el("p", "", t("Nouveau badge : {b}", { b: f.title }))); });
+      reward(list.concat(fresh));
+      if (!storageOk) p.appendChild(el("p", "", t("Attention : votre navigateur bloque l'enregistrement (navigation privée ?). La progression sera perdue en fermant la page.")));
+    }
+    p.appendChild(el("p", "", t("Restaurants affichés : {r}", { r: a.restos.join(", ") || "-" })));
+    p.appendChild(btn(t("Un restaurant est faux ou manque ?"), t("+{n} points après vérification", { n: PTS_CORR }), function () { correct(a); }));
+    if (!old) p.appendChild(btn(t("Ce n'est pas la bonne aire"), t("Annuler cette validation"), function () {
+      delete state.aires[a.id]; save(); render(); sync(); $("jOut").textContent = "";
+    }));
+  }
+
+  function far(d) {
+    if (CFG.cc === "uk") d /= 1.609;
+    return (d < 10 ? d.toLocaleString(CFG.loc, { maximumFractionDigits: 1 }) : Math.round(d)) + (CFG.cc === "uk" ? " miles" : " " + t("km"));
+  }
+
+  function roadStep(k) {
+    return { art: sign(refOf(k), 0), flat: true, confetti: true, kick: t("Nouvelle autoroute"), title: refOf(k), text: CFG.noms[k.slice(0, 2)], points: PTS_AUTO, buzz: [60, 60, 160],
+      share: t("J'ai roulé sur l'{r} : je collectionne les autoroutes d'Europe !", { r: refOf(k) }) };
+  }
+  function getPos() {
+    return new Promise(function (ok, ko) {
+      navigator.geolocation.getCurrentPosition(ok, ko, { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 });
+    });
+  }
+  // Certains téléphones ne donnent pas la vitesse : on compare alors deux positions.
+  function getPosAndSpeed() {
+    return getPos().then(function (p1) {
+      if (typeof p1.coords.speed === "number" && p1.coords.speed >= 0) return { c: p1.coords, speed: p1.coords.speed };
+      return new Promise(function (r) { setTimeout(r, 2500); }).then(getPos).then(function (p2) {
+        var c1 = p1.coords, c2 = p2.coords;
+        var m = km({ lat: c1.latitude, lng: c1.longitude }, c2.latitude, c2.longitude) * 1000;
+        var sure = Math.max(0, m - Math.max(c1.accuracy, c2.accuracy));
+        return { c: c2, speed: sure / Math.max(1, (p2.timestamp - p1.timestamp) / 1000) };
+      });
+    });
+  }
+
+  var go = $("jGo");
+  go.addEventListener("click", function () {
+    if (!navigator.geolocation) { panel(t("Position indisponible"), t("Ce navigateur ne permet pas la localisation.")); return; }
+    go.disabled = true;
+    go.textContent = t("Localisation…");
+    $("jOut").textContent = "";
+    getPosAndSpeed().then(function (g) {
+      if (g.speed > MAX_SPEED) { panel(t("Vous roulez !"), t("Garez-vous d'abord sur l'aire, puis validez à l'arrêt.")); return; }
+      if (g.c.accuracy > 1000) { panel(t("Position trop imprécise"), t("Activez la position exacte (GPS), sortez à l'air libre et réessayez.")); return; }
+      var near = AIRES.map(function (a) { return { a: a, d: km(a, g.c.latitude, g.c.longitude) }; }).sort(function (x, y) { return x.d - y.d; });
+      var here = near.filter(function (o) { return o.d <= RADIUS_KM; });
+      if (!here.length) {
+        panel(t("Pas encore sur une aire"), t("La plus proche est {a}, à {d} à vol d'oiseau.", { a: near[0].a.name + " (" + near[0].a.route + ")", d: far(near[0].d) }));
+      } else if (here.length === 1) {
+        validate(here[0].a);
+      } else {
+        var p = panel(t("Vous êtes sur laquelle ?"), t("Le GPS ne distingue pas toujours les deux côtés de l'autoroute."));
+        here.forEach(function (o) {
+          p.appendChild(btn(o.a.name, o.a.route + (o.a.dir ? " · " + o.a.dir : "") + (has(o.a) ? " · " + t("déjà validée") : ""), function () { validate(o.a); }));
+        });
+      }
+    }).catch(function (e) {
+      if (e && e.code === 1) panel(t("Localisation refusée"), t("Autorisez la position pour ce site dans les réglages de votre navigateur, puis réessayez."));
+      else panel(t("Position introuvable"), t("Le GPS ne répond pas. Réessayez dans un instant."));
+    }).then(function () {
+      go.disabled = false;
+      go.textContent = t("J'y suis !");
+    });
+  });
+
+  // Classement : le serveur recalcule le score à partir des aires et des codes de correction.
+  var ERR = {
+    pseudo: t("Pseudo refusé : 3 à 16 lettres ou chiffres, sans gros mot."),
+    pris: t("Ce pseudo est déjà pris."),
+    rythme: t("Trop d'aires d'un coup : le classement se mettra à jour dans quelques jours."),
+    trop: t("Trop d'essais. Réessayez dans une minute.")
+  };
+  function post(path, data) {
+    // text/plain : évite une requête de vérification supplémentaire.
+    return fetch(API + path, { method: "POST", body: JSON.stringify(data) }).then(function (r) {
+      return r.json().then(function (d) { if (!r.ok) throw d; return d; });
+    });
+  }
+  function sendScore(player) {
+    var codes = {};
+    state.corr.forEach(function (c) { var p = ccOf(c.aire); (codes[p] = codes[p] || []).push(c.code); });
+    return post("/score", { cle: player.cle, pseudo: player.pseudo, pays: CFG.cc, aires: Object.keys(state.aires), autoroutes: Object.keys(state.routes), codes: codes });
+  }
+  function rankMsg(e) { $("jRankMsg").textContent = (e && ERR[e.erreur]) || t("Classement indisponible pour le moment. Votre progression est bien gardée."); }
+  var tab = EU ? "autoroutes" : CFG.cc, mine = null; // tableau de cette page ; mes deux rangs
+  function showPlayer(me) {
+    if (me) mine = me;
+    var m = mine && (tab === "autoroutes" ? mine.autoroutes : mine);
+    var j = state.joueur;
+    $("jJoin").hidden = $("jJoinHint").hidden = !!j;
+    $("jJoin").style.display = j ? "none" : "";
+    $("jLeave").hidden = !j;
+    if (j && m) {
+      $("jRankMsg").textContent = !m.points ? t("Pas encore de points dans ce classement.")
+        : t(m.rang === 1 ? "{p} : 1er avec {n} points" : "{p} : {r}e avec {n} points", { p: mine.pseudo, r: m.rang, n: m.points });
+    }
+  }
+  function loadTop() {
+    return fetch(API + "/top?tableau=" + tab, { cache: "no-store" }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
+      var ol = $("jRank");
+      ol.textContent = "";
+      if (!d.top.length) ol.appendChild(el("li", "", t("Personne pour l'instant : la première place est à prendre !")));
+      var rank = 0;
+      d.top.forEach(function (p, i) {
+        if (!i || p.points !== d.top[i - 1].points) rank = i + 1;
+        var li = el("li", state.joueur && p.pseudo === state.joueur.pseudo ? "me" : "");
+        li.appendChild(el("span", "", rank));
+        li.appendChild(el("b", "", p.pseudo));
+        li.appendChild(el("em", "", p.points + " " + t("pts") + " · " + (tab === "autoroutes" ? t(p.aires > 1 ? "{n} autoroutes" : "{n} autoroute", { n: p.aires }) : t(p.aires > 1 ? "{n} aires" : "{n} aire", { n: p.aires }))));
+        if (i >= 10 && !li.className) li.hidden = true;
+        ol.appendChild(li);
+      });
+      if (ol.querySelector("li[hidden]")) {
+        var more = el("button", "j-text", t("Voir plus de joueurs"));
+        more.type = "button";
+        more.addEventListener("click", function () { ol.querySelectorAll("li").forEach(function (l) { l.hidden = false; }); more.parentNode.remove(); });
+        var wrap = el("li"); wrap.appendChild(more); ol.appendChild(wrap);
+      }
+    });
+  }
+  // Un envoi à la fois, pour que le dernier état soit bien celui gardé.
+  var queue = Promise.resolve();
+  function sync() {
+    if (!API) return;
+    queue = queue.then(function () {
+      if (!state.joueur) return loadTop();
+      return sendScore(state.joueur).then(function (me) { showPlayer(me); return loadTop(); });
+    }).catch(rankMsg);
+  }
+  if (!API) { $("classement").hidden = $("jRankLink").hidden = true; }
+  $("jJoin").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var hex = "", b = $("jJoinBtn");
+    crypto.getRandomValues(new Uint8Array(16)).forEach(function (v) { hex += (v < 16 ? "0" : "") + v.toString(16); });
+    var player = { cle: hex, pseudo: $("jPseudo").value };
+    b.disabled = true;
+    sendScore(player).then(function (me) {
+      state.joueur = { cle: hex, pseudo: me.pseudo };
+      save(); showPlayer(me);
+      return loadTop();
+    }).catch(rankMsg).then(function () { b.disabled = false; });
+  });
+  $("jLeave").addEventListener("click", function () {
+    if (!window.confirm(t("Effacer votre pseudo et votre score du classement ? Votre progression reste sur ce téléphone."))) return;
+    post("/quitter", { cle: state.joueur.cle }).then(function () {
+      delete state.joueur; mine = null;
+      save(); showPlayer();
+      $("jRankMsg").textContent = t("Votre pseudo a été effacé du classement.");
+      return loadTop();
+    }).catch(rankMsg);
+  });
+
+  // Corriger n'importe quelle aire, même sans l'avoir validée.
+  ROUTES.forEach(function (r) {
+    var g = el("optgroup");
+    g.label = r;
+    AIRES.forEach(function (a) { if (a.route === r) { var o = el("option", "", a.name); o.value = a.id; g.appendChild(o); } });
+    $("jPick").appendChild(g);
+  });
+  $("jPickBtn").addEventListener("click", function () {
+    var a = byId[$("jPick").value];
+    if (a) correct(a); else $("jPick").focus();
+  });
+
+  $("jIdea").addEventListener("click", function () {
+    raAskText({
+      title: t("Votre avis sur le jeu"),
+      sub: t("N'indiquez pas de données personnelles."),
+      placeholder: EU ? "" : t("ex : ajoutez un badge pour les aires de Bretagne"),
+      required: true,
+      payload: { type: "Jeu : avis", _subject: "Jeu Rest'Autoroute : avis d'un joueur", pays: CFG.cc, page: location.origin + CFG.url }
+    });
+  });
+
+  // Sauvegarde : un code texte à garder, sans compte.
+  $("jSave").addEventListener("click", function () {
+    var code = "RA1." + btoa(JSON.stringify(state)), msg = $("jSaveMsg");
+    var manual = function () { window.prompt(t("Copiez ce code :"), code); };
+    if (!navigator.clipboard) { manual(); return; }
+    navigator.clipboard.writeText(code).then(function () { msg.textContent = t("Code copié. Collez-le dans vos notes."); }, manual);
+  });
+  $("jLoad").addEventListener("click", function () {
+    var code = window.prompt(t("Collez votre code de sauvegarde :")), msg = $("jSaveMsg");
+    if (!code) return;
+    try {
+      code = code.trim();
+      if (code.indexOf("RA1.") !== 0) throw 0;
+      var s = clean(JSON.parse(atob(code.slice(4)))), seen = {};
+      // On ajoute à la progression actuelle, sans rien effacer.
+      Object.keys(s.aires).forEach(function (k) { if (!(k in state.aires)) state.aires[k] = s.aires[k]; });
+      Object.keys(s.routes).forEach(function (k) { if (!(k in state.routes)) state.routes[k] = s.routes[k]; });
+      state.corr.forEach(function (c) { seen[c.code] = 1; });
+      s.corr.forEach(function (c) { if (!seen[c.code]) state.corr.push(c); });
+      if (!state.joueur && s.joueur) state.joueur = s.joueur;
+      save(); render(); showPlayer(); sync();
+      msg.textContent = t("Progression récupérée ✓");
+    } catch (e) { msg.textContent = t("Ce code n'est pas valide. Copiez-le en entier."); }
+  });
+
+  // Installation
+  var standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+  var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  if (!standalone && ios) $("jInstall").hidden = false;
+  window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); installEvent = e; $("jInstall").hidden = false; });
+  window.addEventListener("appinstalled", function () { $("jInstall").hidden = true; });
+  $("jInstallBtn").addEventListener("click", function () {
+    if (installEvent) { installEvent.prompt(); installEvent = null; $("jInstall").hidden = true; return; }
+    var h = $("jInstallHelp");
+    h.hidden = false;
+    h.textContent = t("Touchez le bouton Partager, puis « Sur l'écran d'accueil ». Déjà des aires validées ? Copiez d'abord votre code de sauvegarde (en bas de page) : l'application démarre à zéro.");
+  });
+
+  render();
+  showPlayer();
+  sync();
+
+  fetch("/jeu/corrections.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (d) {
+    // Seule l'empreinte des codes validés est publiée.
+    return Promise.all(state.corr.map(function (c) {
+      return crypto.subtle.digest("SHA-256", new TextEncoder().encode(c.code)).then(function (h) {
+        var hex = "";
+        new Uint8Array(h).forEach(function (v) { hex += (v < 16 ? "0" : "") + v.toString(16); });
+        return d.validees.indexOf(hex) !== -1 ? c : null;
+      });
+    }));
+  }).then(function (list) {
+    var ok = list.filter(Boolean), fresh = ok.filter(function (c) { return !c.vu; });
+    ok.forEach(function (c) { if (c.vu) approved[c.code] = true; });
+    var before = stats();
+    fresh.forEach(function (c) { approved[c.code] = true; c.vu = true; });
+    var after = render();
+    if (!fresh.length) return;
+    save();
+    var one = byId[fresh[0].aire];
+    reward([{
+      art: medal(BADGES.filter(function (b) { return b[2] === "corr"; })[0], true), rays: true, confetti: true, tier: "s",
+      kick: t("Merci pour votre aide"), title: fresh.length > 1 ? t("{n} corrections vérifiées", { n: fresh.length }) : t("Correction vérifiée"),
+      text: fresh.length > 1 || !one ? t("Grâce à vous, les infos sont justes.") : one.name + " : " + t("grâce à vous, les infos sont justes."), points: fresh.length * PTS_CORR
+    }].concat(newBadges(before, after)));
+  }).catch(function () {});
+
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(function () {});
+})();
+</script>
+
+  </div>
+  <footer class="legal"><p>Free, independent site. Information only: always follow the road signs. Area data: © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a> contributors.</p>
+  <p class="w-links"><a href="/en/legal-notice/">Legal notice</a><a href="/en/privacy/">Privacy</a><a href="#" onclick="window.googlefc=window.googlefc||{};googlefc.callbackQueue=googlefc.callbackQueue||[];googlefc.callbackQueue.push(function(){googlefc.showRevocationMessage();});return false;">Manage cookies</a></p></footer>
+</div>
+</body>
+</html>

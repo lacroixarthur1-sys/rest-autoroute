@@ -565,6 +565,10 @@ a.chip:hover, button.chip:hover { border-color: #aab2ba; }
     d'accepter, de refuser ou de personnaliser ces cookies. Vous pouvez changer d'avis à tout moment avec le lien
     « Gérer les cookies » en bas de chaque page.</p>
 
+    <h2>Choix du pays</h2>
+    <p>Sur l'accueil, le fuseau horaire de votre appareil est lu dans votre navigateur pour ouvrir la version du pays où vous
+    vous trouvez. Il ne nous est pas envoyé. Si vous choisissez vous-même la France, ce choix est gardé dans votre navigateur.</p>
+
     <h2>Recherche d'itinéraire et géolocalisation</h2>
     <p>Si vous tapez une adresse, elle est envoyée à Nominatim (OpenStreetMap Foundation) pour obtenir ses coordonnées.
     Si vous utilisez « Me localiser », votre navigateur vous demande l'autorisation ; votre position n'est pas enregistrée
@@ -572,13 +576,15 @@ a.chip:hover, button.chip:hover { border-color: #aab2ba; }
     (router.project-osrm.org) pour calculer le trajet.</p>
 
     <h2>Jeu des aires</h2>
-    <p>Dans le jeu, votre position sert uniquement à vérifier, sur votre appareil, que vous êtes sur une aire : elle ne nous
-    est pas envoyée. Les aires validées, leur date et vos corrections sont enregistrées dans le stockage local de votre
+    <p>Dans le jeu, votre position sert uniquement à vérifier, sur votre appareil, que vous êtes sur une aire ou que vous
+    roulez sur une autoroute : elle ne nous est pas envoyée. Pendant un trajet, votre téléphone télécharge le tracé des
+    autoroutes du secteur (un carré d'environ 100 km de côté) et fait la comparaison lui-même ; votre itinéraire n'est pas
+    enregistré. Les aires validées, les autoroutes empruntées, leur date et vos corrections sont enregistrées dans le stockage local de votre
     navigateur, sans compte ; effacer les données du site les supprime. Une correction envoyée depuis le jeu contient aussi un
     code aléatoire, qui permet d'attribuer les points une fois la correction vérifiée. Si vous avez accepté la mesure
     d'audience, Google Analytics compte les validations, sans le nom de l'aire.</p>
-    <p>Le classement est facultatif. Si vous y participez, votre pseudo, votre score et votre nombre d'aires sont publiés. Pour
-    calculer le score, la liste de vos aires validées et vos codes de correction sont envoyés à notre serveur, hébergé par
+    <p>Le classement est facultatif. Si vous y participez, votre pseudo, votre score, votre nombre d'aires et votre nombre
+    d'autoroutes sont publiés. Pour calculer le score, la liste de vos aires, de vos autoroutes et vos codes de correction sont envoyés à notre serveur, hébergé par
     Cloudflare (Cloudflare, Inc., États-Unis ; base de données dans l'Union européenne), sans être conservés. Votre adresse IP
     y sert à limiter les abus et n'est pas enregistrée par nous. « Quitter le classement », dans le jeu, efface votre pseudo
     et votre score immédiatement.</p>
@@ -599,7 +605,7 @@ a.chip:hover, button.chip:hover { border-color: #aab2ba; }
     <p>Vous disposez d'un droit d'accès, de rectification, d'effacement, d'opposition et de limitation sur vos données.
     Pour l'exercer : lacroix.arthur1@gmail.com. Vous pouvez aussi saisir la CNIL (cnil.fr).</p>
   </div>
-  <footer class="legal"><a href="../">← Retour à Rest'Autoroute</a><p class="legal-links"><a href="/mentions-legales/">Mentions légales</a> · <a href="/confidentialite/">Confidentialité</a> · <a href="#" onclick="window.googlefc=window.googlefc||{};googlefc.callbackQueue=googlefc.callbackQueue||[];googlefc.callbackQueue.push(function(){googlefc.showRevocationMessage();});return false;">Gérer les cookies</a></p></footer>
+  <footer class="legal"><a href="../">← Retour à Rest'Autoroute</a><p class="legal-links"><a href="/mentions-legales/">Mentions légales</a> · <a href="/confidentialite/">Confidentialité</a> · <a href="#" onclick="window.googlefc=window.googlefc||{};googlefc.callbackQueue=googlefc.callbackQueue||[];googlefc.callbackQueue.push(function(){googlefc.showRevocationMessage();});return false;">Gérer les cookies</a> · <a href="/en/" hreflang="en" lang="en">English</a></p></footer>
 </div>
 </body>
 </html>

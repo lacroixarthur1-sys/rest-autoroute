@@ -1,0 +1,40 @@
+# Versions étrangères
+
+- `langues.py` : pays, langues de chaque pays, fuseaux horaires et textes généraux
+- `langues_accueil.py`, `langues_jeu.py` : textes de l'accueil et du jeu (en, es, pt, it, de, pl, el)
+- `textes/<langue>.json` : tous les textes des autres langues, un fichier par langue
+- `data/<pays>.json` : aires avec restauration, tirées d'OpenStreetMap (licence ODbL)
+- `data/axes.json` : longueur des autoroutes, villes aux deux bouts, position des aires (pour le curseur)
+- `data/noms.json` : nom de chaque pays dans chaque langue
+- `accueil.py` : l'accueil de chaque pays est l'`index.html` français, traduit phrase par phrase. Une modification de
+  `index.html` profite donc à tous ; si une phrase attendue a changé, la génération s'arrête et dit laquelle.
+- `generate_pays.py` : génère `/es/`, `/be/fr/`, `/en/`… ; à lancer **après** `scripts/generate_seo_pages.py`.
+  Il met aussi à jour la redirection par fuseau horaire et la liste des pays dans `index.html`.
+
+Refaire les données (exemple : Espagne) :
+
+1. `pip install osmium numpy`, puis télécharger `https://download.geofabrik.de/europe/spain-latest.osm.pbf`
+2. `python3 scripts/pays/extract_osm.py spain-latest.osm.pbf brut/es.json`
+3. `python3 scripts/pays/build_data.py brut frontieres.geojson es`
+4. avec les extraits de **tous** les pays dans `brut` (France comprise) :
+   `python3 scripts/pays/build_autoroutes.py brut frontieres.geojson`
+   puis `python3 scripts/pays/build_axes.py brut frontieres.geojson frontieres_50m.geojson cities5000.txt places.geojson`
+5. `python3 scripts/generate_seo_pages.py && python3 scripts/pays/generate_pays.py`
+
+Frontières et villes : Natural Earth (`ne_10m_admin_0_countries`, `ne_50m_admin_0_countries`, `ne_10m_populated_places`), GeoNames (`cities5000`).
+
+Le sens de circulation est déduit du côté de l'autoroute où se trouve l'aire ; il n'est pas affiché quand le calcul est douteux.
+Les corrections manuelles faites dans `data/` sont perdues si on refait l'étape 3.
+
+Malte et l'Estonie n'ont pas d'autoroute. Chypre et la Lettonie n'ont aucune aire avec restaurant connue : elles ne sont
+que dans le jeu « Autoroutes d'Europe » (`JEU_SEUL` dans `langues.py`).
+
+# Jeux
+
+Deux jeux, une seule source, `../jeu.html` (parties `AIRES` et `EUROPE`), remplie par `../jeu_page.py` :
+
+- les aires, un jeu et un classement par pays : `/jeu/`, `/es/game/`…
+- les autoroutes d'Europe, un seul classement : `/jeu/europe/`, `/es/game/europe/`…
+
+- `data/autoroutes.json` et `/jeu/routes/` : autoroutes reconnues quand on roule dessus ; `/jeu/europe.json` : la carte
+- L'identifiant `id` de chaque aire dans `data/<pays>.json` sert à la progression des joueurs : ne pas le modifier.
