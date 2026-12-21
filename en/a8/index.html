@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A8 services in France: restaurants and food (La Croissanterie)</title>
-<meta name="description" content="Service areas with food on the A8 in France: La Croissanterie, Tasty &amp; Co, Courtepaille, Simone Burger, Mezzoday. Direction, brands and facilities.">
+<meta name="description" content="Service areas with food on the A8 in France: La Croissanterie, Tasty &amp; Co, Courtepaille, Stratto, Mezzoday. Direction, brands and facilities.">
 <link rel="canonical" href="https://restautoroute.fr/en/a8/">
 <link rel="alternate" hreflang="fr" href="https://restautoroute.fr/aires/a8/">
 <link rel="alternate" hreflang="en" href="https://restautoroute.fr/en/a8/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="A8 services in France: restaurants and food (La Croissanterie)">
-<meta property="og:description" content="Service areas with food on the A8 in France: La Croissanterie, Tasty &amp; Co, Courtepaille, Simone Burger, Mezzoday. Direction, brands and facilities.">
+<meta property="og:description" content="Service areas with food on the A8 in France: La Croissanterie, Tasty &amp; Co, Courtepaille, Stratto, Mezzoday. Direction, brands and facilities.">
 <meta property="og:url" content="https://restautoroute.fr/en/a8/">
 <meta property="og:image" content="https://restautoroute.fr/icons/icon-512.png">
 <meta name="theme-color" content="#24596e">
@@ -532,6 +532,60 @@ a.chip:hover, button.chip:hover { border-color: #aab2ba; }
 .r-chip:has(use[href="#i-veggie"]) .icon-badge svg, .chip:not(.active):has(use[href="#i-veggie"]) svg { stroke: #3a6a38; }
 .game-link { margin: 18px 0; }
 .game-link .cta-link { display: block; text-align: center; padding: 13px 14px; text-decoration: none; }
+
+/* ---------- lisible au doigt et sans loupe ---------- */
+.aire-name { font-size: 17px; letter-spacing: 0; text-transform: none; }
+.aire-route { font-size: 13px; }
+.hub-tile .aire-name { letter-spacing: 0; }
+.route-h1 { font-size: 20px !important; letter-spacing: 0; text-transform: none; line-height: 1.25; }
+h2, .results-meta h2, .faq-title { font-size: 18px; letter-spacing: 0; text-transform: none; }
+.chip { min-height: 40px; box-sizing: border-box; font-size: 14px; letter-spacing: 0; text-transform: none; }
+.filters .filters-label { flex-basis: 100%; font: 600 15px var(--font-body); letter-spacing: 0; text-transform: none; color: var(--text); }
+.r-chip { font-size: 14px; }
+.service, .report-btn { font-size: 13px; }
+.report-btn { min-height: 40px; }
+button.chip.active, button.chip.active:hover { color: #fff; }
+.card-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; padding: 0 16px 8px; }
+.card-foot .maps-link { display: inline-flex; align-items: center; min-height: 44px; margin: 0; font-size: 15px; text-decoration: none; }
+.card .card-foot .report-btn { min-height: 44px; margin: 0; padding: 0; text-align: right; }
+.lead, .context, .practical, .faq-item p { font-size: 15px; }
+.faq-item summary { font-size: 15px; padding: 4px 0; }
+.stat-num-label, .ev-spec-k { font-size: 13px; letter-spacing: 0; text-transform: none; }
+.ev-title { font-size: 16px; letter-spacing: 0; text-transform: none; }
+.ev-spec-v { font-size: 15px; }
+.route-sign-cities { font-size: 14px; letter-spacing: 0; text-transform: none; }
+.locate-cta, .cta-link { min-height: 52px; box-sizing: border-box; font-size: 15px; }
+.feedback-btn { min-height: 44px; font-size: 14px; }
+footer.legal { font-size: 13px; line-height: 1.6; }
+footer.legal .legal-links a, footer.legal .w-links a { display: inline-block; padding: 8px 0; }
+
+@media (max-width: 640px) {
+  .page { padding-left: 16px; padding-right: 16px; }
+  /* en-tête sur une ligne : logo, nom, partager */
+  .hero { align-items: center; gap: 10px 12px; margin-bottom: 14px; padding: 12px 16px; }
+  .hero .brand { flex: 1; min-width: 0; gap: 11px; }
+  .hero .brand > div:last-child { min-width: 0; }
+  .hero .brand-mark { width: 40px; height: 40px; }
+  .hero h1, .hero .brand-name { font-size: 18px; letter-spacing: .06em; white-space: nowrap; }
+  .hero .tagline { margin-top: 3px; font-size: 13px; line-height: 1.35; }
+  .hero .ra-share { order: 1; padding: 8px 12px; }
+  .hero .ra-share:not([data-ok]) span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .hero .theme-note, .hero .w-tools { order: 2; flex-basis: 100%; text-align: left; }
+  .hero .theme-note > a { display: inline-block; padding: 6px 0; font-size: 14px !important; }
+  .hero .w-tools select { flex: 1 1 130px; min-width: 0; }
+  .grid { grid-template-columns: 1fr; gap: 12px; }
+  .cta-row { gap: 10px; }
+  .locate-cta, .cta-link { flex: 1 1 100%; padding: 12px 14px; }
+  /* listes d'autoroutes et d'enseignes : deux par ligne */
+  .hub-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .hub-tile .card-head { padding: 12px 13px 0; border: 0; }
+  .hub-tile .aire-name { font-size: 17px; overflow-wrap: anywhere; }
+  .hub-tile .stat-row { gap: 10px; margin-top: auto; padding: 6px 13px 12px; }
+  .hub-tile .stat { flex-direction: row; align-items: baseline; gap: 4px; }
+  .hub-tile .stat-num { font-size: 15px; font-weight: 700; letter-spacing: 0; }
+  .hub-tile .stat-num-label { margin: 0; text-transform: lowercase; }
+  .route-sign-row { gap: 12px; }
+}
 /* DA-GOLD:end */
 
 .w-tips { margin: 0; padding-left: 20px; line-height: 1.6; font-size: 15px; }
@@ -670,7 +724,7 @@ function raShare(b){
       <div class="w-foot"><a href="https://www.google.com/maps/search/?api=1&amp;query=43.75331,7.41928" target="_blank" rel="noopener">Google Maps ↗</a><button type="button" data-aire="Aire de la Riviera Française (A8)">Report a mistake</button></div></div>
   </div>
   <h2>Brands on this motorway</h2>
-  <p class="w-text">La Croissanterie, Tasty &amp; Co, Courtepaille, Simone Burger, Mezzoday, Stratto, Pomme de Pain, McDonald&#x27;s, Marie Blachère, Brioche Dorée, Bonjour, Maison Pradier, L&#x27;atelier Charal, Starbucks, Pizza Hut, Deli by Shell, BChef, Roberta Café, L&#x27;Atelier Charal, Tasty&amp;Co&#x27;Cotte, Columbus Café &amp; Co.</p>
+  <p class="w-text">La Croissanterie, Tasty &amp; Co, Courtepaille, Stratto, Mezzoday, Pomme de Pain, Simone Burger, McDonald&#x27;s, Marie Blachère, Brioche Dorée, Bonjour, L&#x27;atelier Charal, Maison Pradier, Starbucks, Deli by Shell, Pizza Hut, Roberta Café, BChef, Tasty&amp;Co&#x27;Cotte, L&#x27;Atelier Charal, Columbus Café &amp; Co.</p>
   <p><a href="../game/" style="color:var(--gold);font-weight:600;">The motorway services game →</a></p>
   <h2>Other motorways</h2>
   <div class="filters"><a class="chip" href="../a1/">A1</a><a class="chip" href="../a4/">A4</a><a class="chip" href="../a5/">A5</a><a class="chip" href="../a6/">A6</a><a class="chip" href="../a7/">A7</a><a class="chip" href="../a9/">A9</a><a class="chip" href="../a10/">A10</a><a class="chip" href="../a11/">A11</a><a class="chip" href="../a13/">A13</a><a class="chip" href="../a16/">A16</a><a class="chip" href="../a19/">A19</a><a class="chip" href="../a20/">A20</a><a class="chip" href="../a26/">A26</a><a class="chip" href="../a28/">A28</a><a class="chip" href="../a29/">A29</a><a class="chip" href="../a31/">A31</a><a class="chip" href="../a34/">A34</a><a class="chip" href="../a35/">A35</a><a class="chip" href="../a36/">A36</a><a class="chip" href="../a39/">A39</a><a class="chip" href="../a40/">A40</a><a class="chip" href="../a41/">A41</a><a class="chip" href="../a42/">A42</a><a class="chip" href="../a43/">A43</a><a class="chip" href="../a46/">A46</a><a class="chip" href="../a48/">A48</a><a class="chip" href="../a49/">A49</a><a class="chip" href="../a50/">A50</a><a class="chip" href="../a51/">A51</a><a class="chip" href="../a57/">A57</a><a class="chip" href="../a61/">A61</a><a class="chip" href="../a62/">A62</a><a class="chip" href="../a63/">A63</a><a class="chip" href="../a64/">A64</a><a class="chip" href="../a68/">A68</a><a class="chip" href="../a71/">A71</a><a class="chip" href="../a72/">A72</a><a class="chip" href="../a75/">A75</a><a class="chip" href="../a77/">A77</a><a class="chip" href="../a81/">A81</a><a class="chip" href="../a83/">A83</a><a class="chip" href="../a84/">A84</a><a class="chip" href="../a85/">A85</a><a class="chip" href="../a87/">A87</a><a class="chip" href="../a88/">A88</a><a class="chip" href="../a89/">A89</a><a class="chip" href="../a620/">A620</a></div>

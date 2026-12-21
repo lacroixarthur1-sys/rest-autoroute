@@ -444,7 +444,7 @@ def render_restaurants_hub_page(brands, all_routes):
     <div class="cta-row">
       <a class="locate-cta" href="../?locate=1">
         <svg viewBox="0 0 24 24"><use href="#i-locate"/></svg>
-        Me localiser — trouver un restaurant à proximité
+        Me localiser
       </a>
       <a class="cta-link" href="../aires/">
         <svg viewBox="0 0 24 24"><use href="#i-road"/></svg>
@@ -545,7 +545,7 @@ def render_brand_page(brand, all_routes):
     <div class="cta-row">
       <a class="locate-cta" href="../../?locate=1">
         <svg viewBox="0 0 24 24"><use href="#i-locate"/></svg>
-        Me localiser — trouver un {name} à proximité
+        Me localiser
       </a>
     </div>
   </div>
@@ -663,7 +663,7 @@ def render_brand_route_page(brand, route_id, entries, all_routes):
     <div class="cta-row">
       <a class="locate-cta" href="../../../?locate=1">
         <svg viewBox="0 0 24 24"><use href="#i-locate"/></svg>
-        Me localiser — trouver un {name} à proximité
+        Me localiser
       </a>
       <a class="cta-link" href="../../../aires/{route_slug}/">
         <svg viewBox="0 0 24 24"><use href="#i-road"/></svg>
@@ -720,9 +720,11 @@ def render_card(aire, route, link=True, official_link=None):
         <div class="restaurants">{r_chips}</div>
         <div class="services">
           {svc_items}
-          <a class="service maps-link" href="{maps_link(aire["name"], route["id"])}" target="_blank" rel="noopener">Google Maps ↗</a>
         </div>
-        <button class="report-btn" type="button" onclick='{report_onclick}'>🚩 Signaler une erreur sur cette aire</button>
+        <div class="card-foot">
+          <a class="maps-link" href="{maps_link(aire["name"], route["id"])}" target="_blank" rel="noopener">Google Maps ↗</a>
+          <button class="report-btn" type="button" onclick='{report_onclick}'>Signaler une erreur</button>
+        </div>
       </div>"""
 
 
@@ -1020,11 +1022,11 @@ def render_aire_page(aire, route, all_routes):
     <div class="cta-row">
       <a class="locate-cta" href="../../../?locate=1">
         <svg viewBox="0 0 24 24"><use href="#i-locate"/></svg>
-        Me localiser — trouver l'aire d'autoroute à proximité
+        Me localiser
       </a>
       <a class="cta-link" href="../../../?route={route['id']}">
         <svg viewBox="0 0 24 24"><use href="#i-road"/></svg>
-        Ouvrir le simulateur {route['id']} en manuel
+        Choisir ma position sur l'{route['id']}
       </a>
       <a class="cta-link" href="{aire["official"]}" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24"><use href="#i-info"/></svg>
@@ -1176,11 +1178,11 @@ def render_route_page(route, all_routes):
     <div class="cta-row">
       <a class="locate-cta" href="../../?locate=1">
         <svg viewBox="0 0 24 24"><use href="#i-locate"/></svg>
-        Me localiser — trouver l'aire d'autoroute à proximité
+        Me localiser
       </a>
       <a class="cta-link" href="../../?route={route['id']}">
         <svg viewBox="0 0 24 24"><use href="#i-road"/></svg>
-        Ouvrir le simulateur {route['id']} en manuel
+        Choisir ma position sur l'{route['id']}
       </a>
     </div>
   </div>
@@ -1277,11 +1279,11 @@ def render_hub_page(all_routes):
     <div class="cta-row">
       <a class="locate-cta" href="../?locate=1">
         <svg viewBox="0 0 24 24"><use href="#i-locate"/></svg>
-        Me localiser — trouver l'aire d'autoroute à proximité
+        Me localiser
       </a>
       <a class="cta-link" href="../">
         <svg viewBox="0 0 24 24"><use href="#i-road"/></svg>
-        Ouvrir le simulateur en manuel
+        Calculer mon trajet
       </a>
     </div>
   </div>
@@ -1581,7 +1583,7 @@ def render_glossary_page(all_routes):
     <div class="cta-row">
       <a class="locate-cta" href="../?locate=1">
         <svg viewBox="0 0 24 24"><use href="#i-locate"/></svg>
-        Me localiser — trouver l'aire de repos à proximité
+        Me localiser
       </a>
       <a class="cta-link" href="../aires/">
         <svg viewBox="0 0 24 24"><use href="#i-road"/></svg>

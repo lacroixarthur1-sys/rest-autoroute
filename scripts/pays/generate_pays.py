@@ -304,9 +304,7 @@ def home_page(c, lang, routes, axes):
     if len(title) + 17 <= G.TITLE_MAX: title += " | Rest'Autoroute"
     tiles = "".join(f'<a href="{r["slug"]}/"><b>{esc(r["ref"])}</b><small>{esc(r["noms"][lang]) + " · " if r.get("noms", {}).get(lang) else ""}{esc(L["count"].format(n=len(r["areas"]))) if len(r["areas"]) > 1 else esc(L["area"]) + ": 1"}</small></a>' for r in routes)
     faq = "".join(f'<details class="faq-item"><summary>{esc(L["q" + i])}</summary><p>{esc(L["a" + i])}</p></details>' for i in "123")
-    link = 'style="color:var(--sign-blue); text-decoration:none; font-weight:600; font-size:13px;"'
-    note = (f'    <a href="#motorways" {link}>{esc(W["voir_routes"].format(n=len(routes)))}</a><br>\n'
-            f'    <a href="#tripPanel" onclick="document.getElementById(\'modeTripBtn\').click();return false" {link}>{esc(W["sur_trajet"])}</a>\n    ' + switcher(c, lang, ""))
+    note = "    " + switcher(c, lang, "")
     head = (f'<html lang="{lang}">\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n' + metas(c, lang, "", title, desc)
             + f"<script>{RA_COUNTRY}</script>\n")
     extra = f"""  <h2 id="motorways" class="w-h2">{esc(L["h1"].format(c=where))}</h2>
@@ -420,6 +418,7 @@ def accueil_francais():
     p = ROOT / "index.html"; s = p.read_text(encoding="utf-8")
     zones = {z: [c, *[l for l in langues_de(c) if l != "en" or PAYS[c][0] == "en"]] for c in PAYS if c != "fr" for z in PAYS[c][2]}
     links = " · ".join(f'<a href="{base(c, J.lang_for(c, "fr"))}" hreflang="{J.lang_for(c, "fr")}">{J.country_name(c, "fr")}</a>' for c in sorted(PAYS, key=lambda c: J.country_name(c, "fr").replace("É", "E")) if c != "fr")
+    s, d = re.subn(r"var DIRECTIONS = \{.*?\};", lambda _: "var DIRECTIONS = " + js(G.DIRECTIONS) + ";", s); assert d == 1
     s, a = re.subn(r"var p = \{.*?\}\[tz\];", lambda _: "var p = " + js(zones) + "[tz];", s)
     s, b = re.subn(r"<!--PAYS-->.*?<!--/PAYS-->", lambda _: f"<!--PAYS-->Autres pays : {links}<!--/PAYS-->", s)
     assert a == b == 1

@@ -60,22 +60,22 @@ def render(src, c, lang, L, routes, head, note, tabs, extra, footer, ad_label, g
     r('register("sw.js")', 'register("/sw.js")')
     r(">Publicité<", f">{ad_label}<")
     cut('<p class="tagline">', "</div>\n  </div>", f'<p class="tagline">{L["tagline"]}</p>\n    ')
-    cut('<div class="theme-note">', "</div>\n\n<div class=\"page\">", '<div class="theme-note">\n' + note + "\n  </div>\n")
+    r("  <!--PAYS-CHOIX-->\n", '  <div class="theme-note">\n' + note + "\n  </div>\n")
+    cut("  <!--LIENS-->", '  <footer class="legal">', "")
     cut('<nav class="version-switch"', "\n\n  <div class=\"mode-tabs\"", tabs)
     # --- outil
     frm, to = VILLES[c][lang]
     ex = lambda *l: A["ex"].format(x=", ".join(l))
-    for fr, k in (('aria-selected="true">Par autoroute<', "par_route"), ('aria-selected="false">Trajet complet (adresses)<', "trajet"), ('for="tripFrom">Départ<', "depart"),
-                  ('for="tripTo">Arrivée<', "arrivee"), ('for="tripDeparture">Heure de départ (optionnel)<', "heure"), ('type="button">Calculer l\'itinéraire<', "calculer"),
-                  ('for="routeSelect">Autoroute<', "autoroute"), ('id="dirLabel">Sens de circulation<', "sens"), ('id="citySearchLabel">Ou tapez une ville / une aire<', "chercher"),
-                  ("margin-top:10px;\">Calculer le trajet jusqu'à cette destination<", "vers_dest"), ("<span>Vous êtes ici — glissez le curseur ▸<", "ici"),
+    for fr, k in (('aria-selected="false">Par autoroute<', "par_route"), ('aria-selected="true">Ton trajet<', "trajet"), ('for="tripFrom">Départ<', "depart"),
+                  ('for="tripTo">Arrivée<', "arrivee"), ('for="tripDeparture">Heure de départ (optionnel)<', "heure"), ('type="button">Voir les aires sur ma route<', "calculer"),
+                  ('for="routeSelect">Autoroute<', "autoroute"), ('id="dirLabel">Où allez-vous ?<', "sens"), ('for="citySearch">Ou cherchez une aire par son nom<', "chercher"),
+                  ('for="positionSlider">Où êtes-vous ? Glissez le rond<', "ici"),
                   ('"filters-label">Filtrer par cuisine :<', "filtrer"), ('"feedback-q">Ce site vous a-t-il été utile ?<', "utile"), ('onclick="sendFeedback(this)">👍 Oui<', "oui"), ('onclick="sendFeedback(this)">👎 Non<', "non")):
         keep = fr[:fr.index(">") + 1] + ("👍 " if "👍" in fr else "👎 " if "👎" in fr else "")
         r(fr, keep + A[k] + "<")
-    r("            Me localiser\n", f"            {A['localiser']}\n")
-    r("<h2>Prochaines aires <span", f"<h2>{A['prochaines']} <span")
+    r("<span>Me localiser<", f"<span>{A['localiser']}<", 2)
     r('placeholder="ex : Paris"', f'placeholder="{ex(frm)}"'); r('placeholder="ex : Montpellier"', f'placeholder="{ex(to)}"')
-    r('placeholder="ex : Montpellier, Beaune, Narbonne…"', f'placeholder="{ex(*generic)}"')
+    r('placeholder="ex : Beaune, Narbonne…"', f'placeholder="{ex(*generic)}"')
     cut('  <footer class="legal">', '  <div class="feedback-widget">', extra + footer)
     # --- fenêtres
     for fr, v in (('">Annuler<', L["cancel"]), ('">Envoyer<', L["send"])): r(fr, f'">{v}<')
@@ -100,55 +100,44 @@ def render(src, c, lang, L, routes, head, note, tabs, extra, footer, ad_label, g
         cut("  ROUTES.slice().sort(", ".forEach(function (r) {\n    var opt", "  ROUTES")
     r('opt.textContent = r.name + " (" + r.from + " → " + r.to + ")";', 'opt.textContent = r.name + " (" + (r.ring ? r.from : r.from + " → " + r.to) + ")";')
     r('resetChip.textContent = "Réinitialiser"', f'resetChip.textContent = {q("reinit")}')
-    r('  function updateDirButtons() {', f'''  function dirText(r, forward) {{
-    if (r.ring) return forward ? {q("horaire")} : {q("antihoraire")};
-    return forward ? r.from + " → " + r.to : r.to + " → " + r.from;
-  }}
-  function updateDirButtons() {{''')
-    r('dirForwardBtn.textContent = r.from + " → " + r.to;', "dirForwardBtn.textContent = dirText(r, true);")
-    r('dirReverseBtn.textContent = r.to + " → " + r.from;', "dirReverseBtn.textContent = dirText(r, false);")
+    r('    return forward ? r.from + " → " + r.to : r.to + " → " + r.from;', f'    if (r.ring) return forward ? {q("horaire")} : {q("antihoraire")};\n    return forward ? r.from + " → " + r.to : r.to + " → " + r.from;')
+    # les grandes villes des panneaux ne sont connues que pour la France, en français ; ailleurs, le bouton dit « de → à »
+    cut("  var DIRECTIONS = ", "  var IDEAS", "  var DIRECTIONS = {};\n")
+    longs = sorted((x for x in routes if not x.get("ring") and x["from"] != x["to"]), key=lambda x: -x.get("len", x["aires"][-1]["pk"]))
+    idees = list(dict.fromkeys([(frm, to), *((x["from"], x["to"]) for x in longs)]))[:4]
+    cut("  var IDEAS = ", "\n\n  (function applyRouteFromUrl", "  var IDEAS = " + js(idees) + ";")
     # --- messages
-    r('" Sens détecté automatiquement."', q("detecte"), 2); r('" Vérifiez le sens de circulation ci-dessus."', q("verifiez"), 2)
-    r('citySearchLabel.textContent = "Votre destination"', f'citySearchLabel.textContent = {q("destination")}')
-    r('citySearch.placeholder = "ex : Montpellier, Narbonne, Barcelone…"', f"citySearch.placeholder = {js(ex(to))}")
+    r('" Sens détecté automatiquement."', q("detecte"), 2); r('" Vérifiez le sens de circulation ci-dessous."', q("verifiez"), 2)
     r("&countrycodes=fr&q=", f"&countrycodes={CODE_NOMINATIM.get(c, c)}&q="); r('"Accept-Language": "fr"', f'"Accept-Language": "{lang}"')
     r('" (+" + dayOffset + "j)"', '" (+" + dayOffset + ")"')
     r('"Calcul de l\'itinéraire (" +', js(A["calcul"] + " (") + " +")
     r('"Impossible de calculer un itinéraire entre ces deux points."', q("impossible"))
-    cut('tripSummary.innerHTML = "Trajet réel', "      tripSummary.classList.add", "tripSummary.innerHTML = " + tpl("resume", km="withUnit(totalKm)", t="formatEta(totalMin)") + " +\n        (coveredRoutes.length ? "
-        + tpl("couvertes", l='coveredRoutes.map(function (r) { return r.id; }).join(", ")') + " : " + q("non_couvert") + ");\n")
-    r('kept.length + " aire(s) trouvée(s) sur ce trajet."', tpl("trouvees", n="kept.length"))
-    r('"Trajet calculé, mais aucune aire couverte ne s\'y trouve."', q("rien_trajet"))
+    r('"Aucune des autoroutes de ce trajet n\'est encore sur le site."', q("non_couvert"))
+    r('results.length + (results.length > 1 ? " aires sur ce trajet" : " aire sur ce trajet")', tpl("trouvees", n="results.length") + '.replace(/[.。]$/, "")')
     r('"Indiquez une ville ou adresse de départ et d\'arrivée."', q("indiquez")); r('"Recherche des adresses…"', q("recherche"))
-    for a, v in (("Adresse de départ introuvable", "fromQuery"), ("Adresse d'arrivée introuvable", "toQuery"), ("Destination introuvable", "toQ")):
+    for a, v in (("Adresse de départ introuvable", "fromQuery"), ("Adresse d'arrivée introuvable", "toQuery")):
         r(f'"{a} : « " + {v} + " »."', f'{js(A["introuvable"] + " ")} + {v}')
-    r('"Erreur réseau lors du calcul (" + err.message + "). Réessayez."', q("reseau"), 2)
-    r('"Indiquez une destination."', q("indiquez")); r('"Recherche de la destination…"', q("recherche"))
+    r('"Erreur réseau lors du calcul (" + err.message + "). Réessayez."', q("reseau"))
     r("if (normText(a.name).indexOf(q) !== -1)", 'if (normText(a.name + " " + a.restaurants.map(function (x) { return x.n; }).join(" ")).indexOf(q) !== -1)')
     r('"Aucune aire ne correspond à « " + citySearch.value.trim() + " »."', js(A["aucune"] + " “") + ' + citySearch.value.trim() + "”"')
     r('"Position calée sur " + m.aire.name + " (" + m.route.id + ")."', tpl("calee", x='m.aire.name + " (" + m.route.id + ")"'))
-    cut('"Géolocalisation non disponible', ";\n      return;", q("loc_non")); r('"Localisation en cours…"', q("loc_cours"))
-    r('"Votre position actuelle"', q("ma_position")); r('" Tapez votre destination ci-dessous pour calculer le trajet complet."', q("tapez_dest"))
-    cut('"Position calée sur l\'" +', "\n          (best.aire.direction ?", tpl("pres_de", r="best.route.name", a="best.aire.name", d="withUnit(best.d)") + " +")
-    cut('locateStatus.textContent = "Aucune des "', "      }\n    }, function (err)", "locateStatus.textContent = " + tpl("loin", a="best.aire.name", d="withUnit(best.d)") + " + destinationHint;\n")
-    cut('      var hint = "Utilisez', "      gtag('event', 'locate_me', { action: 'error'", "")
-    r('"Impossible de récupérer votre position (" + err.message + "). " + hint', q("loc_ko"))
+    r('"La localisation n\'est pas disponible sur cet appareil. Tapez votre ville de départ."', q("loc_non")); r('"La localisation n\'est pas disponible sur cet appareil. Choisissez votre autoroute ci-dessous."', q("loc_non"))
+    r('"Localisation en cours…"', q("loc_cours"), 2); r('label: "Ma position"', "label: " + q("ma_position"))
+    r('"Position introuvable. Tapez votre ville de départ."', q("loc_ko")); r('"Position introuvable. Choisissez votre autoroute ci-dessous."', q("loc_ko"))
+    r('"Vous êtes sur l\'" + best.route.id + ". Aire la plus proche : " + best.aire.name + "."', tpl("pres_de", r="best.route.name", a="best.aire.name", d="withUnit(best.d)"))
+    r('"Aucune autoroute du site n\'est proche de vous. Aire la plus proche : " + best.aire.name + " (" + withUnit(best.d) + ")."', tpl("loin", a="best.aire.name", d="withUnit(best.d)"))
     # --- cartes
-    r('    return (km < 10 ? km.toFixed(1) : Math.round(km)) + "";\n  }', f'''    {"km /= 1.609;" if uk else ""}
-    return (km < 10 ? km.toFixed(1) : Math.round(km)).toString(){"" if lang in ("en", "ja", "ko") else '.replace(".", ",")'};
-  }}
-  function withUnit(km) {{ return formatKm(km) + " {"miles" if uk else L["km"]}"; }}''')
+    if uk: r("  function formatKm(km) {\n", "  function formatKm(km) {\n    km /= 1.609;\n")
+    if lang in ("en", "ja", "ko"): r('.toString().replace(".", ",")', ".toString()")
+    r('formatKm(km) + " km"', f'formatKm(km) + " {"miles" if uk else L["km"]}"')
     r("'<small>km</small></span><span class=\"stat-num-label\">Distance<", f"'<small>{'mi' if uk else L['km']}</small></span><span class=\"stat-num-label\">{A['distance']}<")
-    r('stat-num-label">Temps estimé<', f'stat-num-label">{A["temps"]}<'); r('stat-num-label">Heure de passage<', f'stat-num-label">{A["passage"]}<')
+    r('stat-num-label">Dans<', f'stat-num-label">{A["temps"]}<'); r('stat-num-label">Vers<', f'stat-num-label">{A["passage"]}<')
     r('next-badge">Prochaine<', f'next-badge">{A["prochaine"]}<')
-    r('"🚩 Signaler une erreur sur cette aire"', js("🚩 " + A["signaler"]))
+    r('reportBtn.textContent = "Signaler une erreur"', "reportBtn.textContent = " + js(L["report"]))
     r('card.href = "aires/" + routeId.toLowerCase() + "/" + a.slug + "/";', "card.href = a.slug;")
     r('(location.origin + "/aires/" + routeId.toLowerCase() + "/" + a.slug + "/")', "new URL(a.slug, location.href).href")
-    r('r.name + " · sens " + (state.forward ? r.from + " → " + r.to : r.to + " → " + r.from) +\n      " · position km " + Math.round(state.position) + " / " + max;',
-      f'r.name + " · {A["sens_court"]} " + dirText(r, state.forward) + " · " + formatKm(state.position) + " / " + withUnit(max);')
+    r('"Prochaines aires (" +', js(A["prochaines"] + " (") + " +"); r('Prochaine aire · ', js(A["prochaine"])[1:-1].replace("'", "\\'") + " · ")
+    r('"Plus d\'aire devant vous dans ce sens."', q("plus_rien"))
     r('"Aucune aire à venir ne correspond à ce filtre. Essayez d\'en retirer un."', q("filtre_vide")); r('"Plus aucune aire à venir sur ce tronçon avec ces réglages."', q("plus_rien"))
-    r('r.name + " · ~" + item.aire.pk + " km"', 'r.name + " · ~" + withUnit(item.aire.pk)')
-    r('"Indiquez un départ et une arrivée ci-dessus, puis cliquez sur « Calculer l\'itinéraire »."', q("indiquez"))
-    r('"Aucune aire sur ce trajet ne correspond à ce filtre."', q("filtre_vide")); r('"Aucune aire couverte par cette collecte ne se trouve sur ce trajet."', q("rien_trajet"))
-    r('item.route.name + " · ~" + Math.round(item.distKm) + " km du départ"', 'item.route.name + " · " + ' + tpl("du_depart", d="withUnit(item.distKm)"))
+    r('"Aucune aire sur ce trajet ne correspond à ce filtre."', q("filtre_vide")); r('"Aucune aire avec restaurant trouvée sur ce trajet."', q("rien_trajet"))
     return s

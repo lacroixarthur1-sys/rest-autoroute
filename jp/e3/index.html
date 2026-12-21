@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>E3 九州自動車道のSA・PA：レストラン・グルメ: スターバックス, ドトール, ロイヤル, かつや, 食事処　三南</title>
-<meta name="description" content="日本のE3 九州自動車道で食事ができるサービスエリア・パーキングエリア：スターバックス, ドトール, ロイヤル, かつや, 食事処　三南, いきなり！ステーキ, おても庵, うまか軒, むぞが亭, 山江亭。進行方向、ブランド、設備の情報。">
+<title>E3 九州自動車道のSA・PA：レストラン・グルメ: スターバックス, ドトール, ロイヤル, かつや, 食事処　三南, うまか軒</title>
+<meta name="description" content="日本のE3 九州自動車道で食事ができるサービスエリア・パーキングエリア：スターバックス, ドトール, ロイヤル, かつや, 食事処　三南, うまか軒, いきなり！ステーキ, おても庵, むぞが亭, 山江亭。進行方向、ブランド、設備の情報。">
 <link rel="canonical" href="https://restautoroute.fr/jp/e3/">
 <link rel="alternate" hreflang="ja" href="https://restautoroute.fr/jp/e3/">
 <link rel="alternate" hreflang="en" href="https://restautoroute.fr/jp/en/e3/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="E3 九州自動車道のSA・PA：レストラン・グルメ: スターバックス, ドトール, ロイヤル, かつや, 食事処　三南">
-<meta property="og:description" content="日本のE3 九州自動車道で食事ができるサービスエリア・パーキングエリア：スターバックス, ドトール, ロイヤル, かつや, 食事処　三南, いきなり！ステーキ, おても庵, うまか軒, むぞが亭, 山江亭。進行方向、ブランド、設備の情報。">
+<meta property="og:title" content="E3 九州自動車道のSA・PA：レストラン・グルメ: スターバックス, ドトール, ロイヤル, かつや, 食事処　三南, うまか軒">
+<meta property="og:description" content="日本のE3 九州自動車道で食事ができるサービスエリア・パーキングエリア：スターバックス, ドトール, ロイヤル, かつや, 食事処　三南, うまか軒, いきなり！ステーキ, おても庵, むぞが亭, 山江亭。進行方向、ブランド、設備の情報。">
 <meta property="og:url" content="https://restautoroute.fr/jp/e3/">
 <meta property="og:image" content="https://restautoroute.fr/icons/icon-512.png">
 <meta name="theme-color" content="#24596e">
@@ -532,6 +532,60 @@ a.chip:hover, button.chip:hover { border-color: #aab2ba; }
 .r-chip:has(use[href="#i-veggie"]) .icon-badge svg, .chip:not(.active):has(use[href="#i-veggie"]) svg { stroke: #3a6a38; }
 .game-link { margin: 18px 0; }
 .game-link .cta-link { display: block; text-align: center; padding: 13px 14px; text-decoration: none; }
+
+/* ---------- lisible au doigt et sans loupe ---------- */
+.aire-name { font-size: 17px; letter-spacing: 0; text-transform: none; }
+.aire-route { font-size: 13px; }
+.hub-tile .aire-name { letter-spacing: 0; }
+.route-h1 { font-size: 20px !important; letter-spacing: 0; text-transform: none; line-height: 1.25; }
+h2, .results-meta h2, .faq-title { font-size: 18px; letter-spacing: 0; text-transform: none; }
+.chip { min-height: 40px; box-sizing: border-box; font-size: 14px; letter-spacing: 0; text-transform: none; }
+.filters .filters-label { flex-basis: 100%; font: 600 15px var(--font-body); letter-spacing: 0; text-transform: none; color: var(--text); }
+.r-chip { font-size: 14px; }
+.service, .report-btn { font-size: 13px; }
+.report-btn { min-height: 40px; }
+button.chip.active, button.chip.active:hover { color: #fff; }
+.card-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; padding: 0 16px 8px; }
+.card-foot .maps-link { display: inline-flex; align-items: center; min-height: 44px; margin: 0; font-size: 15px; text-decoration: none; }
+.card .card-foot .report-btn { min-height: 44px; margin: 0; padding: 0; text-align: right; }
+.lead, .context, .practical, .faq-item p { font-size: 15px; }
+.faq-item summary { font-size: 15px; padding: 4px 0; }
+.stat-num-label, .ev-spec-k { font-size: 13px; letter-spacing: 0; text-transform: none; }
+.ev-title { font-size: 16px; letter-spacing: 0; text-transform: none; }
+.ev-spec-v { font-size: 15px; }
+.route-sign-cities { font-size: 14px; letter-spacing: 0; text-transform: none; }
+.locate-cta, .cta-link { min-height: 52px; box-sizing: border-box; font-size: 15px; }
+.feedback-btn { min-height: 44px; font-size: 14px; }
+footer.legal { font-size: 13px; line-height: 1.6; }
+footer.legal .legal-links a, footer.legal .w-links a { display: inline-block; padding: 8px 0; }
+
+@media (max-width: 640px) {
+  .page { padding-left: 16px; padding-right: 16px; }
+  /* en-tête sur une ligne : logo, nom, partager */
+  .hero { align-items: center; gap: 10px 12px; margin-bottom: 14px; padding: 12px 16px; }
+  .hero .brand { flex: 1; min-width: 0; gap: 11px; }
+  .hero .brand > div:last-child { min-width: 0; }
+  .hero .brand-mark { width: 40px; height: 40px; }
+  .hero h1, .hero .brand-name { font-size: 18px; letter-spacing: .06em; white-space: nowrap; }
+  .hero .tagline { margin-top: 3px; font-size: 13px; line-height: 1.35; }
+  .hero .ra-share { order: 1; padding: 8px 12px; }
+  .hero .ra-share:not([data-ok]) span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .hero .theme-note, .hero .w-tools { order: 2; flex-basis: 100%; text-align: left; }
+  .hero .theme-note > a { display: inline-block; padding: 6px 0; font-size: 14px !important; }
+  .hero .w-tools select { flex: 1 1 130px; min-width: 0; }
+  .grid { grid-template-columns: 1fr; gap: 12px; }
+  .cta-row { gap: 10px; }
+  .locate-cta, .cta-link { flex: 1 1 100%; padding: 12px 14px; }
+  /* listes d'autoroutes et d'enseignes : deux par ligne */
+  .hub-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .hub-tile .card-head { padding: 12px 13px 0; border: 0; }
+  .hub-tile .aire-name { font-size: 17px; overflow-wrap: anywhere; }
+  .hub-tile .stat-row { gap: 10px; margin-top: auto; padding: 6px 13px 12px; }
+  .hub-tile .stat { flex-direction: row; align-items: baseline; gap: 4px; }
+  .hub-tile .stat-num { font-size: 15px; font-weight: 700; letter-spacing: 0; }
+  .hub-tile .stat-num-label { margin: 0; text-transform: lowercase; }
+  .route-sign-row { gap: 12px; }
+}
 /* DA-GOLD:end */
 
 .w-tips { margin: 0; padding-left: 20px; line-height: 1.6; font-size: 15px; }
@@ -661,7 +715,7 @@ function raShare(b){
       <div class="w-foot"><a href="https://www.google.com/maps/search/?api=1&amp;query=32.2613,130.76846" target="_blank" rel="noopener">Google Maps ↗</a><button type="button" data-aire="山江SA (下り) (E3)">間違いを報告</button></div></div>
   </div>
   <h2>この高速道路のブランド</h2>
-  <p class="w-text">スターバックス, ドトール, ロイヤル, かつや, 食事処　三南, いきなり！ステーキ, おても庵, うまか軒, むぞが亭, 山江亭。</p>
+  <p class="w-text">スターバックス, ドトール, ロイヤル, かつや, 食事処　三南, うまか軒, いきなり！ステーキ, おても庵, むぞが亭, 山江亭。</p>
   <p><a href="../game/" style="color:var(--gold);font-weight:600;">SA・PAゲーム →</a></p>
   <h2>ほかの高速道路</h2>
   <div class="filters"><a class="chip" href="../e1/">E1</a><a class="chip" href="../e1a/">E1A</a><a class="chip" href="../e2/">E2</a><a class="chip" href="../e2a/">E2A</a><a class="chip" href="../e4/">E4</a><a class="chip" href="../e5/">E5</a><a class="chip" href="../e6/">E6</a><a class="chip" href="../e8/">E8</a><a class="chip" href="../e9/">E9</a><a class="chip" href="../e10/">E10</a><a class="chip" href="../e11/">E11</a><a class="chip" href="../e14/">E14</a><a class="chip" href="../e16/">E16</a><a class="chip" href="../e17/">E17</a><a class="chip" href="../e18/">E18</a><a class="chip" href="../e19/">E19</a><a class="chip" href="../e20/">E20</a><a class="chip" href="../e23/">E23</a><a class="chip" href="../e24/">E24</a><a class="chip" href="../e25/">E25</a><a class="chip" href="../e26/">E26</a><a class="chip" href="../e27/">E27</a><a class="chip" href="../e28/">E28</a><a class="chip" href="../e30/">E30</a><a class="chip" href="../e32/">E32</a><a class="chip" href="../e34/">E34</a><a class="chip" href="../e38/">E38</a><a class="chip" href="../e41/">E41</a><a class="chip" href="../e42/">E42</a><a class="chip" href="../e48/">E48</a><a class="chip" href="../e49/">E49</a><a class="chip" href="../e50/">E50</a><a class="chip" href="../e51/">E51</a><a class="chip" href="../e58/">E58</a><a class="chip" href="../e68/">E68</a><a class="chip" href="../e73/">E73</a><a class="chip" href="../e83/">E83</a><a class="chip" href="../e84/">E84</a><a class="chip" href="../e86/">E86</a><a class="chip" href="../e89/">E89</a><a class="chip" href="../e93/">E93</a><a class="chip" href="../b/">B</a><a class="chip" href="../c4/">C4</a><a class="chip" href="../ca/">CA</a></div>

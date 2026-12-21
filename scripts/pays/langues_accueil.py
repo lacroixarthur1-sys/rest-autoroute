@@ -6,7 +6,7 @@ LANGUES = ("en", "es", "pt", "it", "de", "pl", "el")
 
 ACCUEIL = {
 "par_route": ("By motorway", "Por autopista", "Por autoestrada", "Per autostrada", "Nach Autobahn", "Według autostrady", "Ανά αυτοκινητόδρομο"),
-"trajet": ("Full trip (addresses)", "Viaje completo (direcciones)", "Viagem completa (moradas)", "Viaggio completo (indirizzi)", "Ganze Strecke (Adressen)", "Cała trasa (adresy)", "Πλήρης διαδρομή (διευθύνσεις)"),
+"trajet": ("Your trip", "Tu viaje", "A tua viagem", "Il tuo viaggio", "Deine Strecke", "Twoja trasa", "Η διαδρομή σου"),
 "depart": ("From", "Salida", "Partida", "Partenza", "Start", "Start", "Αφετηρία"),
 "arrivee": ("To", "Llegada", "Chegada", "Arrivo", "Ziel", "Cel", "Προορισμός"),
 "heure": ("Departure time (optional)", "Hora de salida (opcional)", "Hora de partida (opcional)", "Ora di partenza (facoltativa)", "Abfahrtszeit (optional)", "Godzina wyjazdu (opcjonalnie)", "Ώρα αναχώρησης (προαιρετικά)"),

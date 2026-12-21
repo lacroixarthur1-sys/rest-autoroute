@@ -533,6 +533,60 @@ a.chip:hover, button.chip:hover { border-color: #aab2ba; }
 .r-chip:has(use[href="#i-veggie"]) .icon-badge svg, .chip:not(.active):has(use[href="#i-veggie"]) svg { stroke: #3a6a38; }
 .game-link { margin: 18px 0; }
 .game-link .cta-link { display: block; text-align: center; padding: 13px 14px; text-decoration: none; }
+
+/* ---------- lisible au doigt et sans loupe ---------- */
+.aire-name { font-size: 17px; letter-spacing: 0; text-transform: none; }
+.aire-route { font-size: 13px; }
+.hub-tile .aire-name { letter-spacing: 0; }
+.route-h1 { font-size: 20px !important; letter-spacing: 0; text-transform: none; line-height: 1.25; }
+h2, .results-meta h2, .faq-title { font-size: 18px; letter-spacing: 0; text-transform: none; }
+.chip { min-height: 40px; box-sizing: border-box; font-size: 14px; letter-spacing: 0; text-transform: none; }
+.filters .filters-label { flex-basis: 100%; font: 600 15px var(--font-body); letter-spacing: 0; text-transform: none; color: var(--text); }
+.r-chip { font-size: 14px; }
+.service, .report-btn { font-size: 13px; }
+.report-btn { min-height: 40px; }
+button.chip.active, button.chip.active:hover { color: #fff; }
+.card-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; padding: 0 16px 8px; }
+.card-foot .maps-link { display: inline-flex; align-items: center; min-height: 44px; margin: 0; font-size: 15px; text-decoration: none; }
+.card .card-foot .report-btn { min-height: 44px; margin: 0; padding: 0; text-align: right; }
+.lead, .context, .practical, .faq-item p { font-size: 15px; }
+.faq-item summary { font-size: 15px; padding: 4px 0; }
+.stat-num-label, .ev-spec-k { font-size: 13px; letter-spacing: 0; text-transform: none; }
+.ev-title { font-size: 16px; letter-spacing: 0; text-transform: none; }
+.ev-spec-v { font-size: 15px; }
+.route-sign-cities { font-size: 14px; letter-spacing: 0; text-transform: none; }
+.locate-cta, .cta-link { min-height: 52px; box-sizing: border-box; font-size: 15px; }
+.feedback-btn { min-height: 44px; font-size: 14px; }
+footer.legal { font-size: 13px; line-height: 1.6; }
+footer.legal .legal-links a, footer.legal .w-links a { display: inline-block; padding: 8px 0; }
+
+@media (max-width: 640px) {
+  .page { padding-left: 16px; padding-right: 16px; }
+  /* en-tête sur une ligne : logo, nom, partager */
+  .hero { align-items: center; gap: 10px 12px; margin-bottom: 14px; padding: 12px 16px; }
+  .hero .brand { flex: 1; min-width: 0; gap: 11px; }
+  .hero .brand > div:last-child { min-width: 0; }
+  .hero .brand-mark { width: 40px; height: 40px; }
+  .hero h1, .hero .brand-name { font-size: 18px; letter-spacing: .06em; white-space: nowrap; }
+  .hero .tagline { margin-top: 3px; font-size: 13px; line-height: 1.35; }
+  .hero .ra-share { order: 1; padding: 8px 12px; }
+  .hero .ra-share:not([data-ok]) span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .hero .theme-note, .hero .w-tools { order: 2; flex-basis: 100%; text-align: left; }
+  .hero .theme-note > a { display: inline-block; padding: 6px 0; font-size: 14px !important; }
+  .hero .w-tools select { flex: 1 1 130px; min-width: 0; }
+  .grid { grid-template-columns: 1fr; gap: 12px; }
+  .cta-row { gap: 10px; }
+  .locate-cta, .cta-link { flex: 1 1 100%; padding: 12px 14px; }
+  /* listes d'autoroutes et d'enseignes : deux par ligne */
+  .hub-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .hub-tile .card-head { padding: 12px 13px 0; border: 0; }
+  .hub-tile .aire-name { font-size: 17px; overflow-wrap: anywhere; }
+  .hub-tile .stat-row { gap: 10px; margin-top: auto; padding: 6px 13px 12px; }
+  .hub-tile .stat { flex-direction: row; align-items: baseline; gap: 4px; }
+  .hub-tile .stat-num { font-size: 15px; font-weight: 700; letter-spacing: 0; }
+  .hub-tile .stat-num-label { margin: 0; text-transform: lowercase; }
+  .route-sign-row { gap: 12px; }
+}
 /* DA-GOLD:end */
 
 .w-tips { margin: 0; padding-left: 20px; line-height: 1.6; font-size: 15px; }
@@ -677,7 +731,7 @@ function raShare(b){
       <div class="w-foot"><a href="https://www.google.com/maps/search/?api=1&amp;query=38.77954,-9.12406" target="_blank" rel="noopener">Google Maps ↗</a><button type="button" data-aire="Área de serviço Galp Aeroporto (A1)">Report a mistake</button></div></div>
   </div>
   <h2>Brands on this motorway</h2>
-  <p class="w-text">Colibri, Colibri Antuã, Colibri Mealhada, Colibri Pombal, Colibri Aveiras, Stop Caffè, Pans &amp; Company, Burger King.</p>
+  <p class="w-text">Colibri, Colibri Antuã, Colibri Mealhada, Colibri Pombal, Colibri Aveiras, Stop Caffè, Burger King, Pans &amp; Company.</p>
   <p><a href="../game/" style="color:var(--gold);font-weight:600;">The motorway services game →</a></p>
   <h2>Other motorways</h2>
   <div class="filters"><a class="chip" href="../a2/">A2</a><a class="chip" href="../a3/">A3</a><a class="chip" href="../a4/">A4</a><a class="chip" href="../a5/">A5</a><a class="chip" href="../a6/">A6</a><a class="chip" href="../a7/">A7</a><a class="chip" href="../a8/">A8</a><a class="chip" href="../a11/">A11</a><a class="chip" href="../a13/">A13</a><a class="chip" href="../a15/">A15</a><a class="chip" href="../a17/">A17</a><a class="chip" href="../a21/">A21</a><a class="chip" href="../a22/">A22</a><a class="chip" href="../a23/">A23</a><a class="chip" href="../a24/">A24</a><a class="chip" href="../a25/">A25</a><a class="chip" href="../a28/">A28</a><a class="chip" href="../a29/">A29</a><a class="chip" href="../a41/">A41</a><a class="chip" href="../pvg/">PVG</a></div>

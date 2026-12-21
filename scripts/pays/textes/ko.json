@@ -247,7 +247,7 @@
 },
 "ACCUEIL": {
 "par_route": "고속도로별",
-"trajet": "전체 경로(주소)",
+"trajet": "내 경로",
 "depart": "출발지",
 "arrivee": "도착지",
 "heure": "출발 시간(선택)",

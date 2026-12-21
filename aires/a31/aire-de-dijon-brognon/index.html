@@ -631,6 +631,60 @@ a.chip:hover, button.chip:hover { border-color: #aab2ba; }
 .r-chip:has(use[href="#i-veggie"]) .icon-badge svg, .chip:not(.active):has(use[href="#i-veggie"]) svg { stroke: #3a6a38; }
 .game-link { margin: 18px 0; }
 .game-link .cta-link { display: block; text-align: center; padding: 13px 14px; text-decoration: none; }
+
+/* ---------- lisible au doigt et sans loupe ---------- */
+.aire-name { font-size: 17px; letter-spacing: 0; text-transform: none; }
+.aire-route { font-size: 13px; }
+.hub-tile .aire-name { letter-spacing: 0; }
+.route-h1 { font-size: 20px !important; letter-spacing: 0; text-transform: none; line-height: 1.25; }
+h2, .results-meta h2, .faq-title { font-size: 18px; letter-spacing: 0; text-transform: none; }
+.chip { min-height: 40px; box-sizing: border-box; font-size: 14px; letter-spacing: 0; text-transform: none; }
+.filters .filters-label { flex-basis: 100%; font: 600 15px var(--font-body); letter-spacing: 0; text-transform: none; color: var(--text); }
+.r-chip { font-size: 14px; }
+.service, .report-btn { font-size: 13px; }
+.report-btn { min-height: 40px; }
+button.chip.active, button.chip.active:hover { color: #fff; }
+.card-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; padding: 0 16px 8px; }
+.card-foot .maps-link { display: inline-flex; align-items: center; min-height: 44px; margin: 0; font-size: 15px; text-decoration: none; }
+.card .card-foot .report-btn { min-height: 44px; margin: 0; padding: 0; text-align: right; }
+.lead, .context, .practical, .faq-item p { font-size: 15px; }
+.faq-item summary { font-size: 15px; padding: 4px 0; }
+.stat-num-label, .ev-spec-k { font-size: 13px; letter-spacing: 0; text-transform: none; }
+.ev-title { font-size: 16px; letter-spacing: 0; text-transform: none; }
+.ev-spec-v { font-size: 15px; }
+.route-sign-cities { font-size: 14px; letter-spacing: 0; text-transform: none; }
+.locate-cta, .cta-link { min-height: 52px; box-sizing: border-box; font-size: 15px; }
+.feedback-btn { min-height: 44px; font-size: 14px; }
+footer.legal { font-size: 13px; line-height: 1.6; }
+footer.legal .legal-links a, footer.legal .w-links a { display: inline-block; padding: 8px 0; }
+
+@media (max-width: 640px) {
+  .page { padding-left: 16px; padding-right: 16px; }
+  /* en-tête sur une ligne : logo, nom, partager */
+  .hero { align-items: center; gap: 10px 12px; margin-bottom: 14px; padding: 12px 16px; }
+  .hero .brand { flex: 1; min-width: 0; gap: 11px; }
+  .hero .brand > div:last-child { min-width: 0; }
+  .hero .brand-mark { width: 40px; height: 40px; }
+  .hero h1, .hero .brand-name { font-size: 18px; letter-spacing: .06em; white-space: nowrap; }
+  .hero .tagline { margin-top: 3px; font-size: 13px; line-height: 1.35; }
+  .hero .ra-share { order: 1; padding: 8px 12px; }
+  .hero .ra-share:not([data-ok]) span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .hero .theme-note, .hero .w-tools { order: 2; flex-basis: 100%; text-align: left; }
+  .hero .theme-note > a { display: inline-block; padding: 6px 0; font-size: 14px !important; }
+  .hero .w-tools select { flex: 1 1 130px; min-width: 0; }
+  .grid { grid-template-columns: 1fr; gap: 12px; }
+  .cta-row { gap: 10px; }
+  .locate-cta, .cta-link { flex: 1 1 100%; padding: 12px 14px; }
+  /* listes d'autoroutes et d'enseignes : deux par ligne */
+  .hub-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .hub-tile .card-head { padding: 12px 13px 0; border: 0; }
+  .hub-tile .aire-name { font-size: 17px; overflow-wrap: anywhere; }
+  .hub-tile .stat-row { gap: 10px; margin-top: auto; padding: 6px 13px 12px; }
+  .hub-tile .stat { flex-direction: row; align-items: baseline; gap: 4px; }
+  .hub-tile .stat-num { font-size: 15px; font-weight: 700; letter-spacing: 0; }
+  .hub-tile .stat-num-label { margin: 0; text-transform: lowercase; }
+  .route-sign-row { gap: 12px; }
+}
 /* DA-GOLD:end */
 </style>
 </head>
@@ -709,11 +763,11 @@ function raShare(b){
     <div class="cta-row">
       <a class="locate-cta" href="../../../?locate=1">
         <svg viewBox="0 0 24 24"><use href="#i-locate"/></svg>
-        Me localiser — trouver l'aire d'autoroute à proximité
+        Me localiser
       </a>
       <a class="cta-link" href="../../../?route=A31">
         <svg viewBox="0 0 24 24"><use href="#i-road"/></svg>
-        Ouvrir le simulateur A31 en manuel
+        Choisir ma position sur l'A31
       </a>
       <a class="cta-link" href="https://ulys.com/aire/aire-de-dijon-brognon/" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24"><use href="#i-info"/></svg>
@@ -735,9 +789,11 @@ function raShare(b){
         <div class="restaurants"><span class="r-chip"><span class="icon-badge"><svg><use href="#i-self"/></svg></span>Sorebo</span><span class="r-chip"><span class="icon-badge"><svg><use href="#i-bakery"/></svg></span>La Croissanterie</span><span class="r-chip"><span class="icon-badge"><svg><use href="#i-burger"/></svg></span>Burger King</span></div>
         <div class="services">
           <span class="service"><svg><use href="#i-ev"/></svg>Borne électrique</span><span class="service"><svg><use href="#i-fuel"/></svg>Carburant</span><span class="service"><svg><use href="#i-play"/></svg>Aire de jeux</span><span class="service"><svg><use href="#i-shop"/></svg>Boutique</span><span class="service"><svg><use href="#i-wc"/></svg>Toilettes</span>
-          <a class="service maps-link" href="https://www.google.com/maps/search/?api=1&query=Aire%20de%20Dijon-Brognon%20aire%20autoroute%20A31" target="_blank" rel="noopener">Google Maps ↗</a>
         </div>
-        <button class="report-btn" type="button" onclick='reportAireError(this, event, "Aire de Dijon-Brognon", "A31", "https://restautoroute.fr/aires/a31/aire-de-dijon-brognon/")'>🚩 Signaler une erreur sur cette aire</button>
+        <div class="card-foot">
+          <a class="maps-link" href="https://www.google.com/maps/search/?api=1&query=Aire%20de%20Dijon-Brognon%20aire%20autoroute%20A31" target="_blank" rel="noopener">Google Maps ↗</a>
+          <button class="report-btn" type="button" onclick='reportAireError(this, event, "Aire de Dijon-Brognon", "A31", "https://restautoroute.fr/aires/a31/aire-de-dijon-brognon/")'>Signaler une erreur</button>
+        </div>
       </div></div>
 
   <p class="game-link"><a class="cta-link" href="../../../jeu/">Vous êtes ici ? Validez cette aire dans le jeu</a></p>

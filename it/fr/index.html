@@ -829,7 +829,7 @@ a.card:hover, .hub-tile:hover { border-color: var(--gold-line); box-shadow: var(
 .r-chip .icon-badge { background: var(--gold-soft); }
 .r-chip .icon-badge svg { stroke: var(--gold); }
 .services { border-top: 1px solid var(--line); }
-.maps-link { margin-left: auto; color: var(--sign-blue); font-weight: 600; text-decoration: none; }
+.maps-link { color: var(--gold); }
 .route-badge {
   font-family: var(--font-display);
   background: transparent;
@@ -972,6 +972,60 @@ a.chip:hover, button.chip:hover { border-color: #aab2ba; }
 .r-chip:has(use[href="#i-veggie"]) .icon-badge svg, .chip:not(.active):has(use[href="#i-veggie"]) svg { stroke: #3a6a38; }
 .game-link { margin: 18px 0; }
 .game-link .cta-link { display: block; text-align: center; padding: 13px 14px; text-decoration: none; }
+
+/* ---------- lisible au doigt et sans loupe ---------- */
+.aire-name { font-size: 17px; letter-spacing: 0; text-transform: none; }
+.aire-route { font-size: 13px; }
+.hub-tile .aire-name { letter-spacing: 0; }
+.route-h1 { font-size: 20px !important; letter-spacing: 0; text-transform: none; line-height: 1.25; }
+h2, .results-meta h2, .faq-title { font-size: 18px; letter-spacing: 0; text-transform: none; }
+.chip { min-height: 40px; box-sizing: border-box; font-size: 14px; letter-spacing: 0; text-transform: none; }
+.filters .filters-label { flex-basis: 100%; font: 600 15px var(--font-body); letter-spacing: 0; text-transform: none; color: var(--text); }
+.r-chip { font-size: 14px; }
+.service, .report-btn { font-size: 13px; }
+.report-btn { min-height: 40px; }
+button.chip.active, button.chip.active:hover { color: #fff; }
+.card-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; padding: 0 16px 8px; }
+.card-foot .maps-link { display: inline-flex; align-items: center; min-height: 44px; margin: 0; font-size: 15px; text-decoration: none; }
+.card .card-foot .report-btn { min-height: 44px; margin: 0; padding: 0; text-align: right; }
+.lead, .context, .practical, .faq-item p { font-size: 15px; }
+.faq-item summary { font-size: 15px; padding: 4px 0; }
+.stat-num-label, .ev-spec-k { font-size: 13px; letter-spacing: 0; text-transform: none; }
+.ev-title { font-size: 16px; letter-spacing: 0; text-transform: none; }
+.ev-spec-v { font-size: 15px; }
+.route-sign-cities { font-size: 14px; letter-spacing: 0; text-transform: none; }
+.locate-cta, .cta-link { min-height: 52px; box-sizing: border-box; font-size: 15px; }
+.feedback-btn { min-height: 44px; font-size: 14px; }
+footer.legal { font-size: 13px; line-height: 1.6; }
+footer.legal .legal-links a, footer.legal .w-links a { display: inline-block; padding: 8px 0; }
+
+@media (max-width: 640px) {
+  .page { padding-left: 16px; padding-right: 16px; }
+  /* en-tête sur une ligne : logo, nom, partager */
+  .hero { align-items: center; gap: 10px 12px; margin-bottom: 14px; padding: 12px 16px; }
+  .hero .brand { flex: 1; min-width: 0; gap: 11px; }
+  .hero .brand > div:last-child { min-width: 0; }
+  .hero .brand-mark { width: 40px; height: 40px; }
+  .hero h1, .hero .brand-name { font-size: 18px; letter-spacing: .06em; white-space: nowrap; }
+  .hero .tagline { margin-top: 3px; font-size: 13px; line-height: 1.35; }
+  .hero .ra-share { order: 1; padding: 8px 12px; }
+  .hero .ra-share:not([data-ok]) span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .hero .theme-note, .hero .w-tools { order: 2; flex-basis: 100%; text-align: left; }
+  .hero .theme-note > a { display: inline-block; padding: 6px 0; font-size: 14px !important; }
+  .hero .w-tools select { flex: 1 1 130px; min-width: 0; }
+  .grid { grid-template-columns: 1fr; gap: 12px; }
+  .cta-row { gap: 10px; }
+  .locate-cta, .cta-link { flex: 1 1 100%; padding: 12px 14px; }
+  /* listes d'autoroutes et d'enseignes : deux par ligne */
+  .hub-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .hub-tile .card-head { padding: 12px 13px 0; border: 0; }
+  .hub-tile .aire-name { font-size: 17px; overflow-wrap: anywhere; }
+  .hub-tile .stat-row { gap: 10px; margin-top: auto; padding: 6px 13px 12px; }
+  .hub-tile .stat { flex-direction: row; align-items: baseline; gap: 4px; }
+  .hub-tile .stat-num { font-size: 15px; font-weight: 700; letter-spacing: 0; }
+  .hub-tile .stat-num-label { margin: 0; text-transform: lowercase; }
+  .route-sign-row { gap: 12px; }
+}
 /* DA-GOLD:end */
 </style>
 
@@ -1043,8 +1097,6 @@ footer.legal .w-links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 1
     </div>
   </div>
   <div class="theme-note">
-    <a href="#motorways" style="color:var(--sign-blue); text-decoration:none; font-weight:600; font-size:13px;">Voir les 55 autoroutes →</a><br>
-    <a href="#tripPanel" onclick="document.getElementById('modeTripBtn').click();return false" style="color:var(--sign-blue); text-decoration:none; font-weight:600; font-size:13px;">Les aires sur mon trajet →</a>
     <div class="w-tools"><select aria-label="Pays" onchange="raCountry(this)"><option value="/de/fr/">Allemagne</option><option value="/at/">Autriche</option><option value="/be/fr/">Belgique</option><option value="/bg/">Bulgarie</option><option value="/kr/">Corée du Sud</option><option value="/hr/">Croatie</option><option value="/dk/">Danemark</option><option value="/es/fr/">Espagne</option><option value="/fi/">Finlande</option><option value="/">France</option><option value="/gr/">Grèce</option><option value="/hu/">Hongrie</option><option value="/ie/">Irlande</option><option value="/it/fr/" selected>Italie</option><option value="/jp/">Japon</option><option value="/lt/">Lituanie</option><option value="/lu/">Luxembourg</option><option value="/ma/">Maroc</option><option value="/nl/">Pays-Bas</option><option value="/pl/">Pologne</option><option value="/pt/fr/">Portugal</option><option value="/ro/">Roumanie</option><option value="/uk/">Royaume-Uni</option><option value="/sk/">Slovaquie</option><option value="/si/">Slovénie</option><option value="/ch/fr/">Suisse</option><option value="/se/">Suède</option><option value="/cz/">Tchéquie</option><option value="/tr/">Turquie</option></select><a href="/it/" hreflang="it" lang="it">Italiano</a><a href="/it/en/" hreflang="en" lang="en">English</a></div>
   </div>
   <!--partage--><style>
@@ -1068,84 +1120,139 @@ function raShare(b){
   <!-- Le jeu est une page à part (/jeu/) : cette page garde son fonctionnement habituel. -->
   <style>
     .version-switch { display: flex; gap: 6px; margin: 0 0 12px; padding: 4px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface-1); }
-    .version-switch > * { flex: 1; text-align: center; padding: 9px 6px; border-radius: 10px; font-size: 14px; font-weight: 600; text-decoration: none; color: var(--text-dim); }
-    .mode-tab { min-width: 0; }
-    @media (max-width: 400px) { .mode-tab { padding-left: 6px; padding-right: 6px; letter-spacing: 0.04em; } }
-    .ruler-caption { gap: 6px; letter-spacing: 0.04em; }
-    .ruler-caption > :nth-child(2) { text-align: center; } .ruler-caption > :last-child { text-align: right; }
+    .version-switch > * { flex: 1; text-align: center; padding: 11px 6px; border-radius: 10px; font-size: 14px; font-weight: 600; text-decoration: none; color: var(--text-dim); }
     .version-switch > [aria-current] { background: var(--surface-3); color: var(--text); }
+    /* deux façons de chercher : onglets soulignés, collés au panneau */
+    .mode-tabs { gap: 0; margin: 0 0 14px; border-bottom: 1px solid var(--line); }
+    #modeTripBtn, #modeRouteBtn { min-width: 0; min-height: 48px; padding: 10px 6px; border: 0; border-bottom: 3px solid transparent; border-radius: 0; background: none; color: var(--text-dim); font: 600 16px var(--font-body); letter-spacing: 0; text-transform: none; transform: none; }
+    #modeTripBtn.active, #modeRouteBtn.active { background: none; border-color: var(--gold); color: var(--gold); font-weight: 700; }
+    .console, .trip-panel { padding: 18px; border-radius: 18px; }
+    .page .console-label { font: 600 14px var(--font-body); letter-spacing: 0; text-transform: none; color: var(--text); }
+    .page .console-field { gap: 7px; }
+    .page .console-grid, .page .trip-grid { grid-template-columns: 1fr; gap: 16px; }
+    /* 16 px au moins : en dessous, l'iPhone zoome tout seul quand on touche le champ */
+    .page .console select, .page .console input[type="text"], .page .trip-panel input { box-sizing: border-box; min-height: 52px; padding: 12px 14px !important; border-radius: 12px !important; font: 500 16px var(--font-body) !important; letter-spacing: 0; }
+    .page .trip-panel input { color-scheme: light; }
+    .page .route-select { font-weight: 700 !important; text-overflow: ellipsis; }
+    .label-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .here-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin: -10px 0; padding: 0 2px; border: 0; background: none; color: var(--gold); font: 600 14px var(--font-body); cursor: pointer; }
+    .here-btn svg { width: 18px; height: 18px; stroke: currentColor; fill: none; }
+    .page .locate-btn { width: 100%; min-height: 54px; border-radius: 14px; font: 700 16px var(--font-body); }
+    .page .locate-btn svg { width: 20px; height: 20px; }
+    .page .locate-btn:disabled { opacity: .65; }
+    .page .locate-status { min-height: 0; font-size: 14px; line-height: 1.45; } .page .locate-status:empty { display: none; }
+    #tripStatus:not(:empty) { margin-top: 12px; }
+    .page .trip-summary { margin-top: 14px; font-size: 15px; } .page .trip-summary b { font-family: inherit; }
+    .ideas { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .ideas button { min-height: 44px; padding: 8px 13px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--text); font: 500 14px var(--font-body); cursor: pointer; }
+    /* sens : deux grandes lignes, le texte n'est jamais coupé */
+    .page .direction-toggle { display: grid; gap: 8px; padding: 0; background: none; overflow: visible; }
+    .page .direction-toggle button { display: grid; grid-template-columns: 22px 1fr; align-items: center; column-gap: 12px; min-height: 54px; padding: 9px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-1); color: var(--text); font: 600 16px/1.3 var(--font-body); letter-spacing: 0; text-align: left; text-transform: none; white-space: normal; }
+    .page .direction-toggle button::before { content: ""; grid-row: 1 / span 2; box-sizing: border-box; width: 22px; height: 22px; border: 2px solid #8a959d; border-radius: 50%; }
+    .page .direction-toggle button small { grid-column: 2; color: var(--text-dim); font-size: 13px; font-weight: 400; }
+    .page .direction-toggle button.active { border-color: var(--gold); background: var(--gold-soft); color: var(--text); box-shadow: inset 0 0 0 1px var(--gold); font-weight: 700; }
+    .page .direction-toggle button.active::before { border: 7px solid var(--gold); }
+    /* position sur l'autoroute : gros curseur, et la prochaine aire écrite juste dessous */
+    .page .ruler-wrap { margin: 20px 0 0; }
+    .page .ruler-track-holder { padding: 0; }
+    .page input[type="range"].ruler { display: block; height: 12px; margin: 20px 0 16px; touch-action: pan-y; }
+    .page input[type="range"].ruler::-webkit-slider-thumb { width: 32px; height: 32px; margin-top: 0; border: 4px solid #fff; border-radius: 50%; background: var(--terre, #c4683f); filter: none; box-shadow: 0 1px 6px rgba(20, 40, 50, .45); }
+    .page input[type="range"].ruler::-moz-range-thumb { box-sizing: border-box; width: 32px; height: 32px; border: 4px solid #fff; border-radius: 50%; background: var(--terre, #c4683f); filter: none; box-shadow: 0 1px 6px rgba(20, 40, 50, .45); }
+    .page .ruler-caption { gap: 10px; margin: 0; font: 600 13px var(--font-body); letter-spacing: 0; text-transform: none; color: var(--text-dim); }
+    .page .ruler-caption > :nth-child(2) { color: var(--text); white-space: nowrap; } .page .ruler-caption > :last-child { text-align: right; }
+    .ruler-next { margin-top: 14px; padding: 13px 14px; border-radius: 12px; background: var(--gold-soft); font-size: 14px; line-height: 1.45; }
+    .ruler-next b { display: block; font-size: 17px; line-height: 1.3; } .ruler-next span { display: block; } .ruler-next .rn-eat { color: var(--text-dim); }
+    .ruler-next .rn-top { color: var(--gold); font-weight: 700; }
+    /* filtres sur une ligne qui défile */
+    .page #filters { flex-wrap: nowrap; margin: 0 -20px 16px; padding: 2px 20px; overflow-x: auto; scrollbar-width: none; } .page #filters::-webkit-scrollbar { display: none; }
+    .page #filters .filters-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .page #filters .chip { flex: none; min-height: 44px; padding: 8px 14px; font: 600 14px var(--font-body); letter-spacing: 0; text-transform: none; }
+    .page #filters .chip svg { width: 17px; height: 17px; }
+    .page #filters .chip.active svg { stroke: #fff; }
+    .page [hidden] { display: none !important; }
+    .page .results-meta { display: block; margin: 0 0 12px; scroll-margin-top: 12px; }
+    .page .results-meta h2 { font: 700 19px var(--font-body); letter-spacing: 0; text-transform: none; }
+    .page .results-meta #routeSummary { margin: 3px 0 0; color: var(--text-dim); font-size: 14px; line-height: 1.45; }
+    /* carte d'une aire */
+    .page .card .card-head { padding: 13px 16px 0; border: 0; } .page .card.next .card-head { padding-bottom: 11px; }
+    .page .card .stat-row { gap: 0; padding: 10px 16px 2px; }
+    .page .card .stat { flex: 1; } .page .card .stat-num { font: 700 19px/1.2 var(--font-body); letter-spacing: 0; white-space: nowrap; }
+    .page .card .stat-num-label { margin: 0; font: 400 13px var(--font-body); letter-spacing: 0; text-transform: none; }
+    .page .card .services { margin-top: 8px; padding: 10px 16px; gap: 6px 14px; } .page .card .service { font-size: 13px; }
+    .liens { display: grid; gap: 8px; margin: 26px 0 0; }
+    .liens a { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; padding: 8px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface-1); color: var(--text); font-size: 15px; font-weight: 600; text-decoration: none; }
+    .liens a::after { content: "→"; color: var(--gold); }
+    @media (min-width: 700px) {
+      .page .trip-grid { grid-template-columns: 1fr 1fr 170px; } .page .trip-grid .full { grid-column: 1 / -1; }
+      .page .direction-toggle { grid-template-columns: 1fr 1fr; } .page #filters { flex-wrap: wrap; } .liens { grid-template-columns: 1fr 1fr; }
+    }
   </style>
   <nav class="version-switch" aria-label="Version du site"><span aria-current="page">Trouver une aire</span><a href="/it/fr/game/">Le jeu</a></nav>
 
   <div class="mode-tabs" role="tablist">
-    <button class="mode-tab active" id="modeRouteBtn" type="button" role="tab" aria-selected="true">Par autoroute</button>
-    <button class="mode-tab" id="modeTripBtn" type="button" role="tab" aria-selected="false">Trajet complet (adresses)</button>
+    <button class="mode-tab active" id="modeTripBtn" type="button" role="tab" aria-selected="true">Ton trajet</button>
+    <button class="mode-tab" id="modeRouteBtn" type="button" role="tab" aria-selected="false">Par autoroute</button>
   </div>
 
-  <div class="trip-panel" id="tripPanel" style="display:none;">
+  <div class="trip-panel" id="tripPanel">
     <div class="trip-grid">
       <div class="console-field">
-        <label class="console-label" for="tripFrom">Départ</label>
-        <input type="text" id="tripFrom" placeholder="ex : Turin" autocomplete="off">
+        <div class="label-row">
+          <label class="console-label" for="tripFrom">Départ</label>
+          <button class="here-btn" id="tripHereBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-locate"/></svg><span>Me localiser</span></button>
+        </div>
+        <input type="text" id="tripFrom" placeholder="ex : Turin" autocomplete="off" enterkeyhint="next">
       </div>
       <div class="console-field">
         <label class="console-label" for="tripTo">Arrivée</label>
-        <input type="text" id="tripTo" placeholder="ex : Rome" autocomplete="off">
+        <input type="text" id="tripTo" placeholder="ex : Rome" autocomplete="off" enterkeyhint="go">
       </div>
       <div class="console-field">
         <label class="console-label" for="tripDeparture">Heure de départ (optionnel)</label>
         <input type="time" id="tripDeparture">
       </div>
-      <div class="console-field">
-        <label class="console-label">&nbsp;</label>
+      <div class="console-field full">
         <button class="locate-btn" id="tripGoBtn" type="button">Calculer l'itinéraire</button>
       </div>
     </div>
-    <div class="locate-status" id="tripStatus"></div>
+    <div class="locate-status" id="tripStatus" role="status"></div>
     <div class="trip-summary" id="tripSummary"></div>
+    <div class="ideas" id="tripIdeas"></div>
   </div>
 
-  <div class="console" id="routeConsole">
+  <div class="console" id="routeConsole" hidden>
     <div class="console-grid">
-      <div class="console-field full">
+      <div class="console-field">
+        <button class="locate-btn" id="locateBtn" type="button">
+          <svg viewBox="0 0 24 24"><use href="#i-locate"/></svg>
+          <span>Me localiser</span>
+        </button>
+        <div class="locate-status" id="locateStatus" role="status"></div>
+      </div>
+      <div class="console-field">
         <label class="console-label" for="routeSelect">Autoroute</label>
         <select id="routeSelect" class="route-select"></select>
       </div>
-      <div class="console-row full">
-        <div class="console-field" style="flex: 2;">
-          <label class="console-label" id="dirLabel">Sens de circulation</label>
-          <div class="direction-toggle" role="group" aria-labelledby="dirLabel">
-            <button id="dirForwardBtn" type="button"></button>
-            <button id="dirReverseBtn" type="button"></button>
-          </div>
-        </div>
-        <div class="console-field" style="flex: 1;">
-          <label class="console-label">&nbsp;</label>
-          <button class="locate-btn" id="locateBtn" type="button">
-            <svg viewBox="0 0 24 24"><use href="#i-locate"/></svg>
-            Me localiser
-          </button>
+      <div class="console-field">
+        <span class="console-label" id="dirLabel">Sens de circulation</span>
+        <div class="direction-toggle" role="group" aria-labelledby="dirLabel">
+          <button id="dirForwardBtn" type="button"></button>
+          <button id="dirReverseBtn" type="button"></button>
         </div>
       </div>
-      <div class="console-field full" style="position: relative;">
-        <label class="console-label" for="citySearch" id="citySearchLabel">Ou tapez une aire / une enseigne</label>
-        <input type="text" id="citySearch" class="city-search" placeholder="ex : Autogrill, Sarni, Chef Express" autocomplete="off">
-        <div class="search-results" id="searchResults"></div>
-        <button class="locate-btn" id="destinationGoBtn" type="button" style="display:none; margin-top:10px;">Calculer le trajet jusqu'à cette destination</button>
-      </div>
-      <div class="locate-status" id="locateStatus"></div>
     </div>
 
     <div class="ruler-wrap">
-      <div class="ruler-caption">
-        <span id="rulerFrom"></span>
-        <span>Vous êtes ici — glissez le curseur ▸</span>
-        <span id="rulerTo"></span>
-      </div>
-      <div class="ruler-track-holder">
-        <input type="range" class="ruler" id="positionSlider" min="0" max="100" value="0" step="1">
-        <div class="ruler-ticks" id="rulerTicks"></div>
-      </div>
+      <label class="console-label" for="positionSlider">Vous êtes ici — glissez le curseur ▸</label>
+      <input type="range" class="ruler" id="positionSlider" min="0" max="100" value="0" step="1">
+      <div class="ruler-caption"><span id="rulerFrom"></span><span id="rulerKm" class="tabular"></span><span id="rulerTo"></span></div>
+      <div class="ruler-next" id="rulerNext"></div>
+    </div>
+
+    <div class="console-field" style="position: relative; margin-top: 20px;">
+      <label class="console-label" for="citySearch">Ou tapez une aire / une enseigne</label>
+      <input type="text" id="citySearch" class="city-search" placeholder="ex : Autogrill, Sarni, Chef Express" autocomplete="off">
+      <div class="search-results" id="searchResults"></div>
     </div>
   </div>
 
@@ -1153,9 +1260,9 @@ function raShare(b){
     <span class="filters-label">Filtrer par cuisine :</span>
   </div>
 
-  <div class="results-meta">
-    <h2>Prochaines aires <span class="count tabular" id="resultCount"></span></h2>
-    <h2 id="routeSummary" style="color:var(--text-dim); font-weight:500; text-transform:none; font-family:var(--font-body); font-size:13px;"></h2>
+  <div class="results-meta" id="resultsMeta">
+    <h2 id="resultsTitle"></h2>
+    <p id="routeSummary"></p>
   </div>
 
   <div class="grid" id="cardGrid"></div>
@@ -1321,7 +1428,7 @@ function raShare(b){
   // State
   // ---------------------------------------------------------------------
   var state = {
-    mode: "route", // "route" | "trip"
+    mode: "trip", // "trip" | "route"
     routeId: ROUTES[0].id,
     forward: true,
     speed: 125, // fixed cruising speed assumption used for all time estimates
@@ -1330,16 +1437,19 @@ function raShare(b){
     tripResults: null, // array of {aire, route, distKm, etaMin} once a trip is computed
     tripLabel: null,
     tripDepartureTime: null, // "HH:MM" if the user filled in a departure time, else null
-    myLocation: null, // {lat, lon, label} once "Me localiser" succeeds -- fuels the destination search below it
-    destinationMode: false
+    myLocation: null // {lat, lon, label} : position du téléphone, utilisée comme départ du trajet
   };
+
+  // Grandes villes des panneaux : [sens « forward », sens « reverse »]. Copié de generate_seo_pages.py par generate_pays.py.
+  var DIRECTIONS = {};
+  var IDEAS = [["Turin","Rome"],["Milan","Naples"],["Bologne","Tarente"],["Turin","Trieste"]];
 
   (function applyRouteFromUrl() {
     var wanted = new URLSearchParams(location.search).get("route");
     if (!wanted) return;
     wanted = wanted.toUpperCase();
     for (var i = 0; i < ROUTES.length; i++) {
-      if (ROUTES[i].id === wanted) { state.routeId = wanted; break; }
+      if (ROUTES[i].id === wanted) { state.routeId = wanted; state.mode = "route"; break; }
     }
   })();
 
@@ -1361,8 +1471,6 @@ function raShare(b){
   var locateBtn = document.getElementById("locateBtn");
   var locateStatus = document.getElementById("locateStatus");
   var citySearch = document.getElementById("citySearch");
-  var citySearchLabel = document.getElementById("citySearchLabel");
-  var destinationGoBtn = document.getElementById("destinationGoBtn");
   var searchResults = document.getElementById("searchResults");
   var positionSlider = document.getElementById("positionSlider");
   var modeRouteBtn = document.getElementById("modeRouteBtn");
@@ -1374,12 +1482,15 @@ function raShare(b){
   var tripGoBtn = document.getElementById("tripGoBtn");
   var tripStatus = document.getElementById("tripStatus");
   var tripSummary = document.getElementById("tripSummary");
-  var rulerTicks = document.getElementById("rulerTicks");
+  var rulerKm = document.getElementById("rulerKm");
+  var rulerNext = document.getElementById("rulerNext");
+  var tripHereBtn = document.getElementById("tripHereBtn");
   var rulerFrom = document.getElementById("rulerFrom");
   var rulerTo = document.getElementById("rulerTo");
   var filtersEl = document.getElementById("filters");
   var cardGrid = document.getElementById("cardGrid");
-  var resultCount = document.getElementById("resultCount");
+  var resultsMeta = document.getElementById("resultsMeta");
+  var resultsTitle = document.getElementById("resultsTitle");
   var routeSummary = document.getElementById("routeSummary");
 
   // ---------------------------------------------------------------------
@@ -1402,6 +1513,7 @@ function raShare(b){
     chip.type = "button";
     chip.className = "chip";
     chip.dataset.type = key;
+    chip.setAttribute("aria-pressed", "false");
     chip.innerHTML = '<svg viewBox="0 0 24 24"><use href="#' + meta.icon + '"/></svg><span>' + meta.label + "</span>";
     chip.addEventListener("click", function () {
       var idx = state.activeCuisines.indexOf(key);
@@ -1431,10 +1543,12 @@ function raShare(b){
   }
   function updateDirButtons() {
     var r = currentRoute();
-    dirForwardBtn.textContent = dirText(r, true);
-    dirReverseBtn.textContent = dirText(r, false);
-    dirForwardBtn.classList.toggle("active", state.forward);
-    dirReverseBtn.classList.toggle("active", !state.forward);
+    [[dirForwardBtn, true], [dirReverseBtn, false]].forEach(function (x) {
+      var signs = DIRECTIONS[r.id], text = dirText(r, x[1]), on = state.forward === x[1];
+      x[0].innerHTML = signs ? "<span>Vers " + signs[x[1] ? 0 : 1] + "</span><small>" + text + "</small>" : "<span>" + text + "</span>";
+      x[0].classList.toggle("active", on);
+      x[0].setAttribute("aria-pressed", on);
+    });
   }
   dirForwardBtn.addEventListener("click", function () {
     if (!state.forward) { state.forward = true; state.position = 0; setupSlider(); render(); }
@@ -1456,7 +1570,9 @@ function raShare(b){
 
 
   positionSlider.addEventListener("input", function () {
-    state.position = parseFloat(positionSlider.value);
+    // le curseur part toujours de la gauche, dans le sens où l'on roule
+    var v = parseFloat(positionSlider.value);
+    state.position = state.forward ? v : maxPk(currentRoute()) - v;
     render();
   });
 
@@ -1468,7 +1584,7 @@ function raShare(b){
     var max = maxPk(r);
     positionSlider.min = 0;
     positionSlider.max = max;
-    positionSlider.value = state.position;
+    positionSlider.value = state.forward ? state.position : max - state.position;
 
     // Only draw aires reachable in the currently selected travel direction --
     // an aire tagged for the opposite carriageway can't be shown as a waypoint here.
@@ -1476,44 +1592,17 @@ function raShare(b){
     var sideAires = r.aires.filter(function (a) { return !a.direction || a.direction === wantedSide; });
 
     var stops = ["rgba(var(--ruler-rgb, 255,255,255),0.25) 0%"];
-    sideAires.forEach(function (a) {
-      var pct = (a.pk / max) * 100;
-      stops.push("rgba(var(--ruler-rgb, 255,255,255),0.25) " + (pct - 0.4) + "%");
+    sideAires.map(function (a) { return (state.forward ? a.pk : max - a.pk) / max * 100; }).sort(function (a, b) { return a - b; }).forEach(function (pct) {
+      stops.push("rgba(var(--ruler-rgb, 255,255,255),0.25) " + (pct - 0.6) + "%");
       stops.push("rgba(var(--ruler-rgb, 255,255,255),0.9) " + pct + "%");
-      stops.push("rgba(var(--ruler-rgb, 255,255,255),0.25) " + (pct + 0.4) + "%");
+      stops.push("rgba(var(--ruler-rgb, 255,255,255),0.25) " + (pct + 0.6) + "%");
     });
     stops.push("rgba(var(--ruler-rgb, 255,255,255),0.25) 100%");
     positionSlider.style.setProperty("--ruler-gradient", "linear-gradient(to right, " + stops.join(", ") + ")");
     positionSlider.style.background = "linear-gradient(to right, " + stops.join(", ") + ")";
 
-    rulerTicks.innerHTML = "";
-    // Labels are ~64px wide; when two aires sit close together on the scale their
-    // labels would overlap and become unreadable. Greedily assign each tick to the
-    // first row (top offset) whose last-placed label doesn't collide with it.
-    var containerWidth = rulerTicks.getBoundingClientRect().width || rulerTicks.offsetWidth || 600;
-    var labelHalfWidth = 34; // ~64px label width / 2, plus a little breathing room
-    var rowRightEdge = [-Infinity, -Infinity, -Infinity];
-    var rowConnector = [0, 12, 24]; // extra vertical offset so the label stays tied to its dot
-
-    sideAires.forEach(function (a) {
-      var pct = (a.pk / max) * 100;
-      var leftPx = (pct / 100) * containerWidth;
-      var row = rowRightEdge.findIndex(function (edge) { return leftPx - labelHalfWidth > edge; });
-      if (row === -1) row = rowRightEdge.length - 1; // last resort: stack on the bottom row anyway
-      rowRightEdge[row] = leftPx + labelHalfWidth;
-
-      var tick = document.createElement("div");
-      tick.className = "ruler-tick"; // top always stays at the track line; only the label drops down
-      tick.style.left = pct + "%";
-      var connector = rowConnector[row]
-        ? '<span class="lbl-connector" style="height:' + rowConnector[row] + 'px"></span>'
-        : "";
-      tick.innerHTML = '<span class="dot"></span>' + connector + '<span class="lbl">' + a.name + "</span>";
-      rulerTicks.appendChild(tick);
-    });
-
-    rulerFrom.textContent = r.from;
-    rulerTo.textContent = r.to;
+    rulerFrom.textContent = state.forward ? r.from : r.to;
+    rulerTo.textContent = state.forward ? r.to : r.from;
     updateDirButtons();
   }
 
@@ -1579,7 +1668,6 @@ function raShare(b){
     state.forward = direction === "reverse" ? false : true;
     state.position = pk;
     setupSlider();
-    positionSlider.value = state.position;
     render();
     locateStatus.textContent = statusText;
   }
@@ -1594,23 +1682,11 @@ function raShare(b){
     modeTripBtn.classList.toggle("active", mode === "trip");
     modeRouteBtn.setAttribute("aria-selected", mode === "route");
     modeTripBtn.setAttribute("aria-selected", mode === "trip");
-    routeConsole.style.display = mode === "route" ? "" : "none";
-    tripPanel.style.display = mode === "trip" ? "" : "none";
+    routeConsole.hidden = mode !== "route";
+    tripPanel.hidden = mode !== "trip";
     render();
   }
 
-  // Once "Me localiser" succeeds, the city/aire search field below it turns
-  // into a destination field: typing a place there and validating computes
-  // the full real trip (all aires en route) from here to that destination,
-  // reusing the same engine as the "Trajet complet" panel.
-  function enableDestinationMode() {
-    state.destinationMode = true;
-    citySearchLabel.textContent = "Votre destination";
-    citySearch.placeholder = "ex : Rome";
-    citySearch.value = "";
-    closeSearchResults();
-    destinationGoBtn.style.display = "";
-  }
   modeRouteBtn.addEventListener("click", function () { setMode("route"); gtag('event', 'switch_mode', { mode: 'route' }); });
   modeTripBtn.addEventListener("click", function () { setMode("trip"); gtag('event', 'switch_mode', { mode: 'trip' }); });
 
@@ -1714,6 +1790,7 @@ function raShare(b){
         var routeRef = normalizeRef(route.id);
         var samePoints = points.filter(function (p) { return p.ref.split(";").indexOf(routeRef) !== -1; });
         if (!samePoints.length) return;
+        var found = [];
         route.aires.forEach(function (aire) {
           var best = null;
           samePoints.forEach(function (p) {
@@ -1721,9 +1798,19 @@ function raShare(b){
             if (!best || d < best.d) best = { d: d, cumKm: p.cumKm };
           });
           if (best && best.d <= 2.5) {
-            matches.push({ aire: aire, route: route, matchDist: best.d, distKm: best.cumKm, etaMin: (best.cumKm / state.speed) * 60 });
+            found.push({ aire: aire, route: route, matchDist: best.d, distKm: best.cumKm, etaMin: (best.cumKm / state.speed) * 60 });
           }
         });
+        // Dans quel sens roule-t-on ? Les repères kilométriques montent ou descendent le long du trajet.
+        // Une aire connue pour être de l'autre côté de l'autoroute n'est pas accessible : on l'écarte.
+        var trend = 0;
+        if (!route.ring) found.forEach(function (a, i) {
+          found.slice(i + 1).forEach(function (b) {
+            if (Math.abs(a.distKm - b.distKm) > 3) trend += (b.aire.pk - a.aire.pk) * (b.distKm - a.distKm) > 0 ? 1 : -1;
+          });
+        });
+        var side = trend > 0 ? "forward" : trend < 0 ? "reverse" : null;
+        found.forEach(function (m) { if (!side || !m.aire.direction || m.aire.direction === side) matches.push(m); });
       });
 
       // Two aires can both sit close to the same stretch of road (a Nord/Sud
@@ -1742,19 +1829,22 @@ function raShare(b){
       kept.sort(function (a, b) { return a.distKm - b.distKm; });
 
       state.tripResults = kept;
-      state.tripDepartureTime = tripDeparture.value || null;
-      state.tripLabel = fromPos.label + " → " + toPos.label + " · " + coveredRoutes.map(function (r) { return r.id; }).join(", ");
+      if (!timeTouched || !tripDeparture.value) tripDeparture.value = currentHHMM();
+      state.tripDepartureTime = tripDeparture.value;
+      state.tripLabel = fromPos.label + " → " + toPos.label;
       var totalKm = Math.round(leg.distance / 1000);
       var totalMin = Math.round((totalKm / state.speed) * 60);
-      tripSummary.innerHTML = ("Trajet : <b>" + withUnit(totalKm) + "<\/b>, environ <b>" + formatEta(totalMin) + "<\/b> de route. ") +
-        (coveredRoutes.length ? ("Autoroutes couvertes : " + coveredRoutes.map(function (r) { return r.id; }).join(", ") + ".") : "Aucune autoroute de ce trajet n'est couverte.");
+      tripSummary.innerHTML = "<b>" + withUnit(totalKm) + "</b> · <b>" + formatEta(totalMin) + "</b> · " +
+        (coveredRoutes.length ? coveredRoutes.map(function (r) { return r.id; }).join(", ") : "Aucune autoroute de ce trajet n'est couverte.");
       tripSummary.classList.add("show");
-      tripStatus.textContent = kept.length
-        ? ("Aires trouvées sur ce trajet : " + kept.length + ".")
-        : "Trajet calculé, mais aucune aire de la liste ne s'y trouve.";
+      tripStatus.textContent = "";
       render();
+      resultsMeta.scrollIntoView({ block: "start", behavior: "smooth" });
     });
   }
+
+  var timeTouched = false;
+  tripDeparture.addEventListener("change", function () { timeTouched = true; });
 
   function computeTrip() {
     var fromQuery = tripFrom.value.trim();
@@ -1766,8 +1856,9 @@ function raShare(b){
     gtag('event', 'compute_trip', { method: 'address' });
     tripSummary.classList.remove("show");
     tripStatus.textContent = "Recherche des adresses…";
+    tripGoBtn.disabled = true;
 
-    Promise.all([geocode(fromQuery), geocode(toQuery)]).then(function (geo) {
+    Promise.all([state.myLocation || geocode(fromQuery), geocode(toQuery)]).then(function (geo) {
       var fromPos = geo[0], toPos = geo[1];
       if (!fromPos) { tripStatus.textContent = "Adresse introuvable : " + fromQuery; throw new Error("stop"); }
       if (!toPos) { tripStatus.textContent = "Adresse introuvable : " + toQuery; throw new Error("stop"); }
@@ -1776,38 +1867,41 @@ function raShare(b){
       if (err.message !== "stop") {
         tripStatus.textContent = "Erreur réseau. Réessayez.";
       }
-    });
+    }).then(function () { tripGoBtn.disabled = false; });
   }
 
-  // "Me localiser" + destination: same engine, but the departure point is the
-  // browser's own geolocation instead of a geocoded address.
-  function computeTripFromMyLocation(toQuery) {
-    var toQ = (toQuery || "").trim();
-    if (!state.myLocation) return;
-    if (!toQ) { locateStatus.textContent = "Indiquez un départ et une arrivée."; return; }
-    gtag('event', 'compute_trip', { method: 'geolocation' });
+  // « Me localiser » à côté de Départ : le téléphone donne le point de départ.
+  tripHereBtn.addEventListener("click", function () {
+    gtag('event', 'locate_me', { action: 'click', mode: 'trip' });
+    if (!navigator.geolocation) { tripStatus.textContent = "La localisation n'est pas disponible sur cet appareil. Utilisez la recherche."; return; }
+    tripStatus.textContent = "Localisation en cours…";
+    navigator.geolocation.getCurrentPosition(function (pos) {
+      state.myLocation = { lat: pos.coords.latitude, lon: pos.coords.longitude, label: "Votre position actuelle" };
+      tripFrom.value = state.myLocation.label;
+      tripStatus.textContent = "";
+      gtag('event', 'locate_me', { action: 'success', mode: 'trip' });
+      if (!tripTo.value) tripTo.focus();
+    }, function (err) {
+      gtag('event', 'locate_me', { action: 'error', error_code: err.code });
+      tripStatus.textContent = "Impossible de récupérer votre position. Utilisez la recherche ou le curseur.";
+    }, { timeout: 8000 });
+  });
+  tripFrom.addEventListener("input", function () { state.myLocation = null; });
 
-    tripFrom.value = state.myLocation.label;
-    tripTo.value = toQ;
-    tripDeparture.value = currentHHMM();
-    setMode("trip");
-    tripSummary.classList.remove("show");
-    tripStatus.textContent = "Recherche des adresses…";
-
-    geocode(toQ).then(function (toPos) {
-      if (!toPos) { tripStatus.textContent = "Adresse introuvable : " + toQ; throw new Error("stop"); }
-      return runTripBetween(state.myLocation, toPos);
-    }).catch(function (err) {
-      if (err.message !== "stop") {
-        tripStatus.textContent = "Erreur réseau. Réessayez.";
-      }
+  IDEAS.forEach(function (x) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.textContent = x[0] + " → " + x[1];
+    b.addEventListener("click", function () {
+      state.myLocation = null; tripFrom.value = x[0]; tripTo.value = x[1];
+      computeTrip();
     });
-  }
+    document.getElementById("tripIdeas").appendChild(b);
+  });
 
   tripGoBtn.addEventListener("click", computeTrip);
-  [tripFrom, tripTo].forEach(function (input) {
-    input.addEventListener("keydown", function (e) { if (e.key === "Enter") computeTrip(); });
-  });
+  tripFrom.addEventListener("keydown", function (e) { if (e.key === "Enter") tripTo.focus(); });
+  tripTo.addEventListener("keydown", function (e) { if (e.key === "Enter") { tripTo.blur(); computeTrip(); } });
 
   // ---------------------------------------------------------------------
   // Manual fallback: search by city/aire name (no browser permission needed).
@@ -1827,7 +1921,6 @@ function raShare(b){
   }
 
   function runSearch() {
-    if (state.destinationMode) return; // field now searches a destination, not an aire name
     var q = normText(citySearch.value.trim());
     if (!q) { closeSearchResults(); return; }
     var matches = [];
@@ -1861,10 +1954,6 @@ function raShare(b){
 
   citySearch.addEventListener("input", runSearch);
   citySearch.addEventListener("focus", function () { if (citySearch.value.trim()) runSearch(); });
-  citySearch.addEventListener("keydown", function (e) {
-    if (e.key === "Enter" && state.destinationMode) computeTripFromMyLocation(citySearch.value);
-  });
-  destinationGoBtn.addEventListener("click", function () { computeTripFromMyLocation(citySearch.value); });
   document.addEventListener("click", function (e) {
     if (e.target !== citySearch && !searchResults.contains(e.target)) closeSearchResults();
   });
@@ -1878,9 +1967,7 @@ function raShare(b){
     locateStatus.textContent = "Localisation en cours…";
     navigator.geolocation.getCurrentPosition(function (pos) {
       var lat = pos.coords.latitude, lng = pos.coords.longitude;
-      state.myLocation = { lat: lat, lon: lng, label: "Votre position actuelle" };
       gtag('event', 'locate_me', { action: 'success' });
-      enableDestinationMode();
 
       var best = null;
       ROUTES.forEach(function (r) {
@@ -1889,7 +1976,6 @@ function raShare(b){
           if (!best || d < best.d) best = { d: d, route: r, aire: a };
         });
       });
-      var destinationHint = " Tapez votre destination ci-dessous pour calculer le trajet complet.";
       if (best && best.d <= 30) {
         // Use the nearest aire only to pick the route and a direction hint --
         // your actual position is interpolated along the route, not snapped
@@ -1897,10 +1983,9 @@ function raShare(b){
         var projectedPk = projectPositionOnRoute(best.route, lat, lng);
         jumpToPosition(best.route, projectedPk, best.aire.direction,
           (best.route.name + ", près de " + best.aire.name + " (" + withUnit(best.d) + ").") +
-          (best.aire.direction ? " Sens détecté automatiquement." : " Vérifiez le sens de circulation ci-dessus.") +
-          destinationHint);
+          (best.aire.direction ? " Sens détecté automatiquement." : " Vérifiez le sens de circulation ci-dessus."));
       } else {
-        locateStatus.textContent = ("Aucune autoroute de la liste n'est proche. Aire la plus proche : " + best.aire.name + " (" + withUnit(best.d) + ").") + destinationHint;
+        locateStatus.textContent = ("Aucune autoroute de la liste n'est proche. Aire la plus proche : " + best.aire.name + " (" + withUnit(best.d) + ").");
       }
     }, function (err) {
       gtag('event', 'locate_me', { action: 'error', error_code: err.code });
@@ -1912,7 +1997,6 @@ function raShare(b){
   // Render
   // ---------------------------------------------------------------------
   function formatKm(km) {
-    
     return (km < 10 ? km.toFixed(1) : Math.round(km)).toString().replace(".", ",");
   }
   function withUnit(km) { return formatKm(km) + " km"; }
@@ -1935,7 +2019,7 @@ function raShare(b){
     var head = document.createElement("div");
     head.className = "card-head";
     head.innerHTML =
-      '<div><p class="aire-name">' + a.name + '</p><p class="aire-route">' + routeLabel + "</p>" +
+      '<div><p class="aire-name">' + a.name + '</p>' + (routeLabel ? '<p class="aire-route">' + routeLabel + "</p>" : "") +
       "</div>" +
       (isNext ? '<span class="next-badge">Prochaine</span>' : "");
     card.appendChild(head);
@@ -1977,20 +2061,22 @@ function raShare(b){
     maps.href = "https://www.google.com/maps/search/?api=1&query=" + a.lat + "," + a.lng;
     maps.target = "_blank"; maps.rel = "noopener";
     maps.textContent = "Google Maps ↗";
-    svcWrap.appendChild(maps);
-    card.appendChild(svcWrap);
+    if (svcWrap.children.length) card.appendChild(svcWrap);
 
     var reportBtn = document.createElement("button");
     reportBtn.type = "button";
     reportBtn.className = "report-btn";
-    reportBtn.textContent = "🚩 Signaler une erreur sur cette aire";
+    reportBtn.textContent = "Signaler une erreur";
     reportBtn.addEventListener("click", function (e) {
       var pageUrl = (a.slug && routeId)
         ? new URL(a.slug, location.href).href
         : location.href;
       reportAireError(reportBtn, e, a.name, routeId || "", pageUrl);
     });
-    card.appendChild(reportBtn);
+    var foot = document.createElement("div");
+    foot.className = "card-foot";
+    foot.appendChild(maps); foot.appendChild(reportBtn);
+    card.appendChild(foot);
 
     return card;
   }
@@ -2002,6 +2088,14 @@ function raShare(b){
     empty.style.gridColumn = "1 / -1";
     empty.textContent = message;
     cardGrid.appendChild(empty);
+  }
+
+  // Sous le curseur : la prochaine aire change pendant qu'on le déplace.
+  function renderNext(item, r) {
+    if (!item) { rulerNext.textContent = "Plus aucune aire dans ce sens."; return; }
+    var a = item.aire;
+    rulerNext.innerHTML = '<span class="rn-top">Prochaine · ' + withUnit(item.dist) + " · " + formatEta(item.dist / state.speed * 60) + "</span><b>" + a.name +
+      '</b><span class="rn-eat">' + a.restaurants.map(function (x) { return x.n; }).join(", ") + "</span>";
   }
 
   function renderRouteMode() {
@@ -2029,8 +2123,10 @@ function raShare(b){
       });
     }
 
-    resultCount.textContent = "(" + ahead.length + ")";
-    routeSummary.textContent = r.name + " · sens " + dirText(r, state.forward) + " · " + formatKm(state.position) + " / " + withUnit(max);
+    resultsTitle.textContent = "Prochaines aires (" + ahead.length + ")";
+    rulerKm.textContent = withUnit(state.forward ? state.position : max - state.position) + " / " + withUnit(max);
+    renderNext(ahead[0], r);
+    routeSummary.textContent = r.name + " · " + dirText(r, state.forward);
 
     cardGrid.innerHTML = "";
     if (!ahead.length) {
@@ -2044,15 +2140,13 @@ function raShare(b){
     ahead.forEach(function (item, idx) {
       var etaMin = (item.dist / state.speed) * 60;
       var clockTime = formatClockTime(nowHHMM, etaMin);
-      cardGrid.appendChild(buildAireCard(item.aire, r.name + " · ~" + withUnit(item.aire.pk), item.dist, etaMin, idx === 0, clockTime, r.id));
+      cardGrid.appendChild(buildAireCard(item.aire, "", item.dist, etaMin, idx === 0, clockTime, r.id));
     });
   }
 
   function renderTripMode() {
     if (!state.tripResults) {
-      resultCount.textContent = "";
-      routeSummary.textContent = "";
-      renderEmpty("Indiquez un départ et une arrivée.");
+      cardGrid.innerHTML = "";
       return;
     }
 
@@ -2065,7 +2159,7 @@ function raShare(b){
       });
     }
 
-    resultCount.textContent = "(" + results.length + ")";
+    resultsTitle.textContent = ("Aires trouvées sur ce trajet : " + results.length + ".").replace(/[.。]$/, "");
     routeSummary.textContent = state.tripLabel || "";
 
     cardGrid.innerHTML = "";
@@ -2078,17 +2172,25 @@ function raShare(b){
 
     results.forEach(function (item, idx) {
       var clockTime = state.tripDepartureTime ? formatClockTime(state.tripDepartureTime, item.etaMin) : null;
-      cardGrid.appendChild(buildAireCard(item.aire, item.route.name + " · " + ("à " + withUnit(item.distKm) + " du départ"), item.distKm, item.etaMin, idx === 0, clockTime, item.route.id));
+      cardGrid.appendChild(buildAireCard(item.aire, item.route.id, item.distKm, item.etaMin, idx === 0, clockTime, item.route.id));
     });
   }
 
   function render() {
+    var empty = state.mode === "trip" && !state.tripResults; // rien à filtrer tant qu'aucun trajet n'est calculé
+    filtersEl.hidden = resultsMeta.hidden = empty;
+    filtersEl.querySelectorAll(".chip[data-type]").forEach(function (c) {
+      var on = state.activeCuisines.indexOf(c.dataset.type) !== -1;
+      c.classList.toggle("active", on); c.setAttribute("aria-pressed", on);
+    });
+    resetChip.hidden = !state.activeCuisines.length;
     if (state.mode === "trip") renderTripMode();
     else renderRouteMode();
   }
 
+  tripDeparture.value = currentHHMM();
   setupSlider();
-  render();
+  setMode(state.mode);
 
   // Arrivée depuis /aire-de-repos-sur-mon-trajet/ : villes lues une seule fois.
   if (new URLSearchParams(location.search).get("trajet") === "1") {
@@ -2099,7 +2201,6 @@ function raShare(b){
       if (savedTrip && savedTrip.from && savedTrip.to) {
         tripFrom.value = savedTrip.from;
         tripTo.value = savedTrip.to;
-        if (!tripDeparture.value) tripDeparture.value = currentHHMM();
         computeTrip();
       }
     } catch (e) {}
@@ -2107,6 +2208,7 @@ function raShare(b){
   }
 
   if (new URLSearchParams(location.search).get("locate") === "1") {
+    setMode("route");
     locateBtn.click();
   }
 })();
