@@ -99,6 +99,9 @@ LEGAL_LINKS_HTML = (
     'Gérer les cookies</a></p>'
 )
 
+# Adresse du serveur du classement (voir serveur-classement/LISEZMOI.md). Vide : classement masqué dans le jeu.
+CLASSEMENT_URL = "https://restautoroute-classement.restautoroute.workers.dev"
+
 EDITEUR_PATH = ROOT / "scripts" / "editeur.json"
 
 # Bannière AdSense en haut de page (absente des pages légales).
@@ -1439,7 +1442,10 @@ PAGE_CSS = """
 # DA « noir + doré » (même direction que Leakpok) : couche posée après les
 # styles de base. Source unique partagée avec index.html (scripts/apply_theme.py).
 FONT_IMPORT = "@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');"
-THEME_CSS = (ROOT / "scripts" / "theme_gold.css").read_text(encoding="utf-8")
+# Le jeu garde le noir et doré ; le reste du site ajoute des couleurs claires et sobres par-dessus.
+GAME_THEME_CSS = (ROOT / "scripts" / "theme_gold.css").read_text(encoding="utf-8")
+THEME_CSS = GAME_THEME_CSS.replace(
+    "/* DA-GOLD:end */", (ROOT / "scripts" / "theme_clair.css").read_text(encoding="utf-8") + "/* DA-GOLD:end */")
 # Le thème est inséré en dernier dans chaque <style> (après HUB_CSS sur les
 # hubs), comme le fait apply_theme.py : il doit rester la couche finale.
 PAGE_CSS = FONT_IMPORT + "\n" + PAGE_CSS
@@ -1685,8 +1691,8 @@ def render_trip_page(all_routes):
     <style>
       .trip-form {{ display: grid; gap: 12px; margin: 18px 0; }}
       .trip-form label {{ display: grid; gap: 6px; font-size: 13px; font-weight: 600; }}
-      .trip-form input {{ font: inherit; font-size: 16px; padding: 13px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel, #0d0e10); color: var(--text); width: 100%; box-sizing: border-box; }}
-      .trip-form button {{ font: inherit; font-weight: 700; padding: 14px; border-radius: 12px; border: 0; background: var(--gold); color: #17130a; cursor: pointer; }}
+      .trip-form input {{ font: inherit; font-size: 16px; padding: 13px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-1); color: var(--text); width: 100%; box-sizing: border-box; }}
+      .trip-form button {{ font: inherit; font-weight: 700; padding: 14px; border-radius: 12px; border: 0; cursor: pointer; }}
       .trip-chip {{ font: inherit; cursor: pointer; }}
     </style>
     <form class="trip-form" id="tripForm">
@@ -1725,6 +1731,38 @@ def render_trip_page(all_routes):
         body,
     )
     return page.replace(SVG_DEFS + "\n", SVG_DEFS + "\n" + TOP_AD_HTML + "\n", 1)
+
+
+def render_game_page(all_routes):
+    """Version jeu du site (/jeu/). Pas de bannière du haut ici : des boutons à toucher juste à côté d'une annonce
+    provoquent des clics involontaires, ce qu'AdSense interdit."""
+    aires, route_ids = [], []
+    for route in sorted(all_routes, key=route_sort_key):
+        route_ids.append(route["id"])
+        for a in sorted(route["aires"], key=lambda a: a["pk"]):
+            sens = a.get("direction")
+            city = direction_of(route, sens) if sens and a["name"] not in DIRECTION_A_VERIFIER else None
+            aires.append([f"{route['id'].lower()}/{a['_slug']}", route["id"], a["name"], round(a["lat"], 5), round(a["lng"], 5),
+                          city or "", list(dict.fromkeys(r["n"] for r in a["restaurants"])),
+                          int(any(r["t"] == "pizza" for r in a["restaurants"]))])
+
+    def js(data):
+        return json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+
+    body = (ROOT / "scripts" / "jeu.html").read_text(encoding="utf-8").replace("__AIRES__.map", js(aires) + ".map").replace(
+        "ROUTES = __ROUTES__", "ROUTES = " + js(route_ids)).replace("API = __API__", "API = " + js(CLASSEMENT_URL))
+    page = render_static_page(
+        "jeu",
+        f"Jeu des aires d'autoroute : {len(aires)} aires à collectionner",
+        f"Validez les aires d'autoroute où vous vous arrêtez, gagnez des points et des badges, et complétez la carte des {len(aires)} aires. Gratuit, sans compte.",
+        "Le jeu des aires d'autoroute",
+        body,
+    )
+    page = page.replace(THEME_CSS, GAME_THEME_CSS, 1)
+    return page.replace("</head>", '<link rel="manifest" href="../manifest.webmanifest">\n'
+                        '<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">\n'
+                        '<meta name="theme-color" content="#0d0e10">\n'
+                        f"<script>{WIDGETS_JS}</script>\n</head>", 1)
 
 
 def render_mentions_legales(ed):
@@ -1786,6 +1824,18 @@ def render_confidentialite(ed):
     par nous. Les coordonnées de départ et d'arrivée sont envoyées au service de calcul d'itinéraire OSRM
     (router.project-osrm.org) pour calculer le trajet.</p>
 
+    <h2>Jeu des aires</h2>
+    <p>Dans le jeu, votre position sert uniquement à vérifier, sur votre appareil, que vous êtes sur une aire : elle ne nous
+    est pas envoyée. Les aires validées, leur date et vos corrections sont enregistrées dans le stockage local de votre
+    navigateur, sans compte ; effacer les données du site les supprime. Une correction envoyée depuis le jeu contient aussi un
+    code aléatoire, qui permet d'attribuer les points une fois la correction vérifiée. Si vous avez accepté la mesure
+    d'audience, Google Analytics compte les validations, sans le nom de l'aire.</p>
+    <p>Le classement est facultatif. Si vous y participez, votre pseudo, votre score et votre nombre d'aires sont publiés. Pour
+    calculer le score, la liste de vos aires validées et vos codes de correction sont envoyés à notre serveur, hébergé par
+    Cloudflare (Cloudflare, Inc., États-Unis ; base de données dans l'Union européenne), sans être conservés. Votre adresse IP
+    y sert à limiter les abus et n'est pas enregistrée par nous. « Quitter le classement », dans le jeu, efface votre pseudo
+    et votre score immédiatement.</p>
+
     <h2>Signalements et sondage</h2>
     <p>Les signalements d'erreur et les réponses au sondage sont transmis via Formspree (Formspree, Inc., États-Unis) :
     votre message, le type de signalement, l'aire et la page concernées. Aucune adresse e-mail n'est demandée ;
@@ -1795,7 +1845,7 @@ def render_confidentialite(ed):
     <p>Les polices sont chargées depuis Google Fonts, ce qui transmet votre adresse IP à Google.</p>
 
     <h2>Transferts hors de l'Union européenne</h2>
-    <p>Certains prestataires (Google, Formspree, GitHub) peuvent traiter des données aux États-Unis, dans le cadre du
+    <p>Certains prestataires (Google, Formspree, GitHub, Cloudflare) peuvent traiter des données aux États-Unis, dans le cadre du
     Data Privacy Framework UE–États-Unis ou de clauses contractuelles types.</p>
 
     <h2>Vos droits</h2>
@@ -1811,7 +1861,7 @@ def render_confidentialite(ed):
 
 
 def build_sitemap(all_routes, brands):
-    urls = [f"{DOMAIN}/", f"{DOMAIN}/aires/", f"{DOMAIN}/aire-de-repos/", f"{DOMAIN}/aire-de-repos-sur-mon-trajet/", f"{DOMAIN}/restaurants/", f"{DOMAIN}/mentions-legales/", f"{DOMAIN}/confidentialite/"]
+    urls = [f"{DOMAIN}/", f"{DOMAIN}/aires/", f"{DOMAIN}/aire-de-repos/", f"{DOMAIN}/aire-de-repos-sur-mon-trajet/", f"{DOMAIN}/jeu/", f"{DOMAIN}/restaurants/", f"{DOMAIN}/mentions-legales/", f"{DOMAIN}/confidentialite/"]
     for r in all_routes:
         slug = r["id"].lower()
         urls.append(f"{DOMAIN}/aires/{slug}/")
@@ -1874,6 +1924,12 @@ def main():
     trip_dir = ROOT / "aire-de-repos-sur-mon-trajet"
     trip_dir.mkdir(exist_ok=True)
     (trip_dir / "index.html").write_text(render_trip_page(routes), encoding="utf-8")
+
+    game_dir = ROOT / "jeu"  # contient aussi corrections.json, tenu à la main
+    game_dir.mkdir(exist_ok=True)
+    (game_dir / "aires.json").write_text(json.dumps(
+        {r["id"]: [f"{r['id'].lower()}/{a['_slug']}" for a in r["aires"]] for r in routes}, separators=(",", ":")), encoding="utf-8")
+    (game_dir / "index.html").write_text(render_game_page(routes), encoding="utf-8")
 
     editeur = load_editeur()
     for slug, render in (("mentions-legales", render_mentions_legales), ("confidentialite", render_confidentialite)):

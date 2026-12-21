@@ -1,7 +1,8 @@
-const CACHE_NAME = "rest-autoroute-v2";
+const CACHE_NAME = "rest-autoroute-v3";
 const APP_SHELL = [
   "./",
   "./index.html",
+  "./jeu/",
   "./manifest.webmanifest",
   "./icons/icon-192.png",
   "./icons/icon-512.png",

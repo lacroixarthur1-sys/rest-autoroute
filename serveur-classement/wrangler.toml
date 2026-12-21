@@ -1,0 +1,18 @@
+# Classement du jeu (Cloudflare Workers + D1, offre gratuite).
+# Mise en place : voir LISEZMOI.md
+name = "restautoroute-classement"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+SITE = "https://restautoroute.fr"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "restautoroute-classement"
+database_id = "9848a2bc-41c0-4b32-9cc7-4bfe6df7203f"
+
+[[ratelimits]]
+name = "LIMITE"
+namespace_id = "1001"
+simple = { limit = 20, period = 60 }

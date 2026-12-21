@@ -1,0 +1,593 @@
+<!-- Source du jeu : scripts/jeu.html. __AIRES__ et __ROUTES__ sont remplis par generate_seo_pages.py. -->
+<style>
+  .hero .tagline, .hero .theme-note { display: none; }
+  .hero { padding-bottom: 6px; }
+  .page > .route-h1 { margin: 4px 0 10px !important; }
+  .static-text { max-width: 620px; margin: 0 auto; }
+  .page > .route-h1 { max-width: 620px; margin-left: auto !important; margin-right: auto !important; }
+  .j-switch { display: flex; gap: 6px; margin: 0 0 14px; padding: 4px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface-1); }
+  .j-switch > * { flex: 1; text-align: center; padding: 9px 6px; border-radius: 10px; font-size: 14px; font-weight: 600; text-decoration: none; color: var(--text-dim); }
+  .j-switch > [aria-current] { background: var(--gold-soft); color: var(--gold); }
+  .j-score { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .j-score b { font-size: 34px; font-weight: 600; line-height: 1.1; color: var(--text); }
+  .j-score span { color: var(--text-dim); font-size: 14px; }
+  .j-bar { height: 6px; border-radius: 6px; background: var(--surface-3); overflow: hidden; margin: 8px 0 14px; }
+  .j-bar i { display: block; height: 100%; min-width: 0; background: var(--gold); border-radius: 6px; transition: width .5s ease-out; }
+  .j-main { width: 100%; min-height: 60px; border: 0; border-radius: 16px; background: var(--gold); color: #17130a; font: 700 18px var(--font-body); cursor: pointer; touch-action: manipulation; }
+  .j-main:disabled { opacity: .65; }
+  .static-text .j-hint { margin: 8px 0 0; font-size: 13px; color: var(--text-dim); text-align: center; }
+  .j-panel { margin-top: 14px; padding: 16px; border: 1px solid var(--gold-line); border-radius: 16px; background: var(--surface-1); }
+  .j-panel p:last-child { margin-bottom: 0; }
+  .j-panel h2 { margin-top: 0; }
+  .j-btn { display: block; width: 100%; min-height: 48px; margin-top: 10px; padding: 11px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2); color: var(--text); font: 600 15px/1.35 var(--font-body); text-align: left; cursor: pointer; touch-action: manipulation; }
+  .j-btn small { display: block; font-weight: 400; font-size: 13px; color: var(--text-dim); }
+  .j-btn.center { text-align: center; }
+  .j-map { display: block; width: 100%; max-height: 420px; margin: 18px auto 4px; }
+  .j-map path { fill: none; stroke: #2e3035; stroke-width: 1; }
+  .j-map circle { fill: #60636b; }
+  .j-map circle.on { fill: var(--gold); }
+  .j-map circle.new { animation: j-pop .9s ease-out; transform-box: fill-box; transform-origin: center; }
+  @keyframes j-pop { from { transform: scale(5); opacity: .2; } to { transform: none; opacity: 1; } }
+  .j-badges { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .j-badge { padding: 11px 12px; border: 1px solid var(--line); border-radius: 12px; color: var(--text-dim); font-size: 13px; line-height: 1.4; }
+  .j-badge b { display: block; font-size: 14px; }
+  .j-badge.on { border-color: var(--gold-line); background: var(--gold-soft); color: var(--text); }
+  .j-badge.on b { color: var(--gold); }
+  .j-route { border-bottom: 1px solid var(--line); }
+  .j-route summary { display: flex; align-items: center; gap: 12px; min-height: 48px; cursor: pointer; list-style: none; }
+  .j-route summary::-webkit-details-marker { display: none; }
+  .j-route summary b { width: 52px; }
+  .j-route summary .j-bar { flex: 1; margin: 0; }
+  .j-route summary span { min-width: 58px; text-align: right; font-size: 13px; color: var(--text-dim); }
+  .j-route.j-rest > summary b { width: auto; color: var(--gold); font-size: 14px; }
+  .j-route.full > summary b, .j-route.full > summary span { color: var(--gold); }
+  .j-aire { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 4px 0 4px 2px; min-height: 44px; }
+  .j-aire a { color: var(--text-dim); text-decoration: none; padding: 8px 0; }
+  .j-aire.on a { color: var(--text); font-weight: 600; }
+  .j-aire.on a::before { content: "✓ "; color: var(--gold); }
+  .j-aire button { flex: none; min-height: 40px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 10px; background: none; color: var(--gold); font: 600 13px var(--font-body); cursor: pointer; }
+  .j-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; margin-top: 12px; }
+  .j-links a { padding: 10px 2px; color: var(--gold); font-size: 14px; font-weight: 600; text-decoration: none; }
+  .j-rank { list-style: none; margin: 0; padding: 0; }
+  .static-text .j-rank li { display: flex; gap: 12px; align-items: baseline; margin: 0; padding: 10px 8px; border-bottom: 1px solid var(--line); }
+  .j-rank li span { width: 26px; color: var(--text-dim); }
+  .j-rank li b { flex: 1; min-width: 0; overflow-wrap: anywhere; font-weight: 600; }
+  .j-rank li em { font-style: normal; color: var(--text-dim); font-size: 13px; white-space: nowrap; }
+  .j-rank li.me { background: var(--gold-soft); border-radius: 10px; }
+  .j-rank li.me b { color: var(--gold); }
+  .j-form { display: flex; gap: 8px; margin-top: 12px; }
+  .j-form input, .j-select { min-width: 0; flex: 1; width: 100%; min-height: 48px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); color: var(--text); font: 400 16px var(--font-body); }
+  .j-form button { min-height: 48px; padding: 0 18px; border: 0; border-radius: 12px; background: var(--gold); color: #17130a; font: 700 15px var(--font-body); cursor: pointer; }
+  .j-text { padding: 10px 0; border: 0; background: none; color: var(--text-dim); font: 400 13px var(--font-body); text-decoration: underline; cursor: pointer; }
+  .j-rules li { margin-bottom: 6px; }
+  .page > footer.legal { max-width: 620px; margin-left: auto; margin-right: auto; }
+  @media (prefers-reduced-motion: reduce) { .j-map circle.new { animation: none; } .j-bar i { transition: none; } }
+</style>
+<nav class="j-switch" aria-label="Version du site"><a href="../">Trouver une aire</a><span aria-current="page">Le jeu</span></nav>
+
+<div class="j-score"><div><b id="jPts">0</b> <span>points</span></div><span><strong id="jN">0</strong> / <span id="jTotal"></span> aires</span></div>
+<div class="j-bar"><i id="jBar" style="width:0"></i></div>
+<button class="j-main" id="jGo" type="button">J'y suis !</button>
+<p class="j-hint">Uniquement à l'arrêt, une fois garé sur l'aire. Votre position reste sur votre téléphone.</p>
+<div id="jOut" role="status" aria-live="polite"></div>
+<nav class="j-links" aria-label="Sections du jeu"><a href="#classement" id="jRankLink">Classement</a><a href="#badges">Badges</a><a href="#autoroutes">Autoroutes</a><a href="#corriger">Corriger une aire</a></nav>
+
+<svg class="j-map" id="jMap" role="img" aria-label="Carte de France des aires : celles que vous avez validées sont en doré"></svg>
+
+<div id="jInstall" hidden>
+  <button class="j-btn center" id="jInstallBtn" type="button">Installer sur mon téléphone<small>Gratuit, le jeu s'ouvre comme une application</small></button>
+  <p class="j-hint" id="jInstallHelp" hidden></p>
+</div>
+
+<section id="classement">
+  <h2>Classement</h2>
+  <ol class="j-rank" id="jRank"></ol>
+  <p class="j-hint" id="jRankMsg" role="status"></p>
+  <form class="j-form" id="jJoin">
+    <input id="jPseudo" type="text" minlength="3" maxlength="16" required autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Votre pseudo" aria-label="Votre pseudo">
+    <button type="submit" id="jJoinBtn">Participer</button>
+  </form>
+  <p class="j-hint" id="jJoinHint">Votre pseudo et votre score seront visibles par tous. N'utilisez pas votre vrai nom.</p>
+  <button class="j-text" id="jLeave" type="button" hidden>Quitter le classement et effacer mon pseudo</button>
+</section>
+
+<h2 id="badges">Badges</h2>
+<div class="j-badges" id="jBadges"></div>
+
+<div id="jCorrBox" hidden><h2>Mes corrections</h2><div id="jCorr"></div></div>
+
+<h2 id="autoroutes">Mes autoroutes</h2>
+<div id="jRoutes"></div>
+
+<h2 id="corriger">Corriger une aire</h2>
+<p>Un restaurant a fermé, changé ou manque ? Dites-le-nous et gagnez <strong>30 points</strong> après vérification.</p>
+<select class="j-select" id="jPick" aria-label="Aire à corriger"><option value="">Choisir une aire…</option></select>
+<button class="j-btn center" id="jPickBtn" type="button">Corriger cette aire</button>
+
+<h2>Améliorer le jeu</h2>
+<p>Une idée, un badge à ajouter, un problème ? Écrivez-nous.</p>
+<button class="j-btn center" id="jIdea" type="button">Donner mon avis sur le jeu</button>
+
+<h2>Règles</h2>
+<ul class="j-rules">
+  <li><strong>10 points</strong> par aire validée sur place.</li>
+  <li><strong>Points doublés</strong> sur une autoroute quand toutes ses aires sont validées.</li>
+  <li><strong>30 points</strong> par correction de restaurant, une fois que nous l'avons vérifiée.</li>
+  <li>Une seule aire par arrêt : celle d'en face, ce sera pour le retour.</li>
+</ul>
+
+<h2>Garder ma progression</h2>
+<p>Il n'y a pas de compte : la progression est enregistrée sur ce téléphone uniquement. Pour changer de téléphone ou ne rien perdre,
+gardez votre code de sauvegarde (dans vos notes, par exemple). Ne le partagez pas : il donne accès à votre pseudo.</p>
+<button class="j-btn center" id="jSave" type="button">Copier mon code de sauvegarde</button>
+<button class="j-btn center" id="jLoad" type="button">J'ai déjà un code</button>
+<p class="j-hint" id="jSaveMsg" role="status"></p>
+
+<script>
+(function () {
+  "use strict";
+  // [id, autoroute, nom, lat, lng, direction, restaurants, pizza (0/1)]
+  var AIRES = __AIRES__.map(function (a) {
+    return { id: a[0], route: a[1], name: a[2], lat: a[3], lng: a[4], dir: a[5], restos: a[6], pizza: a[7] };
+  });
+  var ROUTES = __ROUTES__;
+  var API = __API__; // serveur du classement ; vide = classement masqué
+  var KEY = "restautoroute-jeu";
+  var RADIUS_KM = 1, TWIN_KM = 1.5, TWIN_WAIT_MS = 3600000, MAX_SPEED = 4; // vitesse en m/s
+  var PTS_AIRE = 10, PTS_CORR = 30;
+  var byId = {};
+  AIRES.forEach(function (a) { byId[a.id] = a; });
+  var $ = function (id) { return document.getElementById(id); };
+  var approved = {}, justAdded = null, installEvent = null, storageOk = true;
+
+  function clean(s) {
+    var out = { v: 1, aires: {}, corr: [] };
+    if (!s || typeof s !== "object") return out;
+    Object.keys(s.aires || {}).forEach(function (k) {
+      if (/^[a-z0-9-]+\/[a-z0-9-]+$/.test(k)) out.aires[k] = Number(s.aires[k]) || 0;
+    });
+    (Array.isArray(s.corr) ? s.corr : []).forEach(function (c) {
+      if (c && /^[A-Z0-9]{8}$/.test(c.code)) out.corr.push({ code: c.code, aire: String(c.aire) });
+    });
+    var j = s.joueur;
+    if (j && /^[0-9a-f]{32}$/.test(j.cle) && typeof j.pseudo === "string") out.joueur = { cle: j.cle, pseudo: j.pseudo.slice(0, 16) };
+    return out;
+  }
+  function load() {
+    try { return clean(JSON.parse(localStorage.getItem(KEY))); } catch (e) { return clean(null); }
+  }
+  var state = load();
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { storageOk = false; }
+  }
+  // Un autre onglet a pu avancer entre-temps.
+  window.addEventListener("storage", function (e) { if (e.key === KEY) { state = load(); render(); } });
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  function btn(text, small, fn) {
+    var b = el("button", "j-btn", text);
+    b.type = "button";
+    if (small) b.appendChild(el("small", "", small));
+    b.addEventListener("click", fn);
+    return b;
+  }
+  function km(a, lat, lng) {
+    var r = Math.PI / 180, s1 = Math.sin((lat - a.lat) * r / 2), s2 = Math.sin((lng - a.lng) * r / 2);
+    return 12742 * Math.asin(Math.sqrt(s1 * s1 + Math.cos(a.lat * r) * Math.cos(lat * r) * s2 * s2));
+  }
+  function has(a) { return Object.prototype.hasOwnProperty.call(state.aires, a.id); }
+
+  function stats() {
+    var s = { n: 0, routes: 0, full: 0, pts: 0, corr: 0 };
+    ROUTES.forEach(function (r) {
+      var list = AIRES.filter(function (a) { return a.route === r; });
+      var n = list.filter(has).length;
+      s.n += n;
+      if (n) s.routes++;
+      s.pts += n * PTS_AIRE;
+      if (n === list.length) { s.full++; s.pts += n * PTS_AIRE; }
+    });
+    var got = AIRES.filter(has), brands = {}, days = {};
+    var count = function (f) { return got.filter(f).length; };
+    s.sud = count(function (a) { return a.lat < 44.3; });
+    s.nord = count(function (a) { return a.lat > 49.2; });
+    s.ouest = count(function (a) { return a.lng < 0.3 && a.lat > 45.8; });
+    s.est = count(function (a) { return a.lng > 4.8 && a.lat > 46.9; });
+    s.alpes = count(function (a) { return a.lng > 5.2 && a.lat > 44.3 && a.lat <= 46.9; });
+    s.mcdo = count(isMcdo);
+    s.bk = count(isBk);
+    s.pizza = count(isPizza);
+    s.traversee = (s.nord > 0) + (s.sud > 0);
+    s.nuit = count(function (a) { var h = new Date(state.aires[a.id]).getHours(); return h >= 22 || h < 5; });
+    s.soleil = ["A6", "A7", "A9"].filter(function (r) { return got.some(function (a) { return a.route === r; }); }).length;
+    s.retour = count(function (a) { return got.some(function (o) { return o.id < a.id && o.route === a.route && km(o, a.lat, a.lng) < TWIN_KM; }); });
+    got.forEach(function (a) {
+      a.restos.forEach(function (r) { brands[r] = 1; });
+      var d = new Date(state.aires[a.id]).toDateString();
+      days[d] = (days[d] || 0) + 1;
+    });
+    s.enseignes = Object.keys(brands).length;
+    s.jour = Object.keys(days).reduce(function (m, d) { return Math.max(m, days[d]); }, 0);
+    s.corr = state.corr.filter(function (c) { return approved[c.code]; }).length;
+    s.pts += s.corr * PTS_CORR;
+    return s;
+  }
+
+  function serves(a, brand) { return a.restos.some(function (r) { return r.indexOf(brand) === 0; }); }
+  function total(f) { return AIRES.filter(f).length; }
+  var isMcdo = function (a) { return serves(a, "McDonald's"); };
+  var isBk = function (a) { return serves(a, "Burger King"); };
+  var isPizza = function (a) { return !!a.pizza; };
+  var BADGES = [
+    ["Premier arrêt", "Valider 1 aire", "n", 1],
+    ["Bonne pause", "Valider 5 aires", "n", 5],
+    ["Habitué", "Valider 15 aires", "n", 15],
+    ["Grand rouleur", "Valider 50 aires", "n", 50],
+    ["Centurion", "Valider 100 aires", "n", 100],
+    ["Légende", "Valider toutes les aires", "n", AIRES.length],
+    ["Explorateur", "5 autoroutes différentes", "routes", 5],
+    ["Tour de France", "15 autoroutes différentes", "routes", 15],
+    ["Sans-faute", "Terminer 1 autoroute", "full", 1],
+    ["Sudiste", "5 aires dans le Sud", "sud", 5],
+    ["Ch'ti", "5 aires dans le Nord", "nord", 5],
+    ["Vent d'Ouest", "5 aires dans l'Ouest", "ouest", 5],
+    ["Cap à l'Est", "5 aires dans l'Est", "est", 5],
+    ["Montagnard", "5 aires côté Alpes et Jura", "alpes", 5],
+    ["Grande traversée", "1 aire dans le Nord et 1 dans le Sud", "traversee", 2],
+    ["Route du soleil", "1 aire sur l'A6, l'A7 et l'A9", "soleil", 3],
+    ["Aller-retour", "Les deux côtés d'une même autoroute, au même endroit", "retour", 1],
+    ["Marathonien", "4 aires le même jour", "jour", 4],
+    ["Noctambule", "1 aire entre 22 h et 5 h", "nuit", 1],
+    ["Fine fourchette", "20 enseignes différentes", "enseignes", 20],
+    ["McDo Master", "Toutes les aires avec un McDonald's", "mcdo", total(isMcdo)],
+    ["Burger Royal", "Toutes les aires avec un Burger King", "bk", total(isBk)],
+    ["Pizzaiolo", "Toutes les aires avec une pizzeria", "pizza", total(isPizza)],
+    ["Inspecteur", "1 correction vérifiée", "corr", 1],
+    ["Inspecteur en chef", "5 corrections vérifiées", "corr", 5]
+  ];
+
+  function renderMap() {
+    var k = 0.69, x = function (a) { return ((a.lng + 5) * k * 40).toFixed(1); }, y = function (a) { return ((51.3 - a.lat) * 40).toFixed(1); };
+    var paths = ROUTES.map(function (r) {
+      return '<path d="' + AIRES.filter(function (a) { return a.route === r; }).map(function (a, i) {
+        return (i ? "L" : "M") + x(a) + " " + y(a);
+      }).join("") + '"/>';
+    }).join("");
+    var dots = AIRES.slice().sort(function (a, b) { return has(a) - has(b); }).map(function (a) {
+      var on = has(a);
+      return '<circle cx="' + x(a) + '" cy="' + y(a) + '" r="' + (on ? 6 : 3) + '" class="' + (on ? "on" : "") + (a.id === justAdded ? " new" : "") + '"/>';
+    }).join("");
+    $("jMap").setAttribute("viewBox", "0 0 385 365");
+    $("jMap").innerHTML = paths + dots;
+  }
+
+  function renderRoutes() {
+    var box = $("jRoutes"), open = {};
+    box.querySelectorAll("details[open]").forEach(function (d) { open[d.dataset.r] = true; });
+    var restOpen = !!box.querySelector(".j-rest[open]");
+    box.textContent = "";
+    var rest = el("details", "j-route j-rest"), rs = el("summary"), nRest = 0;
+    rest.open = restOpen;
+    rest.appendChild(rs);
+    ROUTES.map(function (r) {
+      var list = AIRES.filter(function (a) { return a.route === r; });
+      return { r: r, list: list, n: list.filter(has).length };
+    }).sort(function (a, b) { return (b.n > 0) - (a.n > 0); }).forEach(function (o) {
+      var d = el("details", "j-route" + (o.n === o.list.length ? " full" : ""));
+      d.dataset.r = o.r;
+      d.open = !!open[o.r];
+      var s = el("summary");
+      s.appendChild(el("b", "", o.r));
+      var bar = el("div", "j-bar"), fill = el("i");
+      fill.style.width = (100 * o.n / o.list.length) + "%";
+      bar.appendChild(fill);
+      s.appendChild(bar);
+      s.appendChild(el("span", "", o.n + " / " + o.list.length));
+      d.appendChild(s);
+      o.list.forEach(function (a) {
+        var row = el("div", "j-aire" + (has(a) ? " on" : "")), link = el("a", "", a.name);
+        link.href = "../aires/" + a.id + "/";
+        row.appendChild(link);
+        if (has(a)) {
+          var b = el("button", "", "Corriger");
+          b.type = "button";
+          b.setAttribute("aria-label", "Corriger les restaurants : " + a.name);
+          b.addEventListener("click", function () { correct(a); });
+          row.appendChild(b);
+        }
+        d.appendChild(row);
+      });
+      if (o.n) box.appendChild(d); else { rest.appendChild(d); nRest++; }
+    });
+    rs.appendChild(el("b", "", "Voir les " + nRest + " autoroutes à découvrir"));
+    if (nRest) box.appendChild(rest);
+  }
+
+  function render() {
+    var s = stats();
+    $("jPts").textContent = s.pts;
+    $("jN").textContent = s.n;
+    $("jTotal").textContent = AIRES.length;
+    $("jBar").style.width = (100 * s.n / AIRES.length) + "%";
+    $("jBadges").textContent = "";
+    BADGES.forEach(function (b) {
+      var on = s[b[2]] >= b[3], c = el("div", "j-badge" + (on ? " on" : ""));
+      c.appendChild(el("b", "", b[0]));
+      c.appendChild(document.createTextNode(b[1] + (on ? " ✓" : b[3] > 1 && s[b[2]] ? " (" + s[b[2]] + "\u00a0/\u00a0" + b[3] + ")" : "")));
+      $("jBadges").appendChild(c);
+    });
+    $("jCorrBox").hidden = !state.corr.length;
+    $("jCorr").textContent = "";
+    state.corr.forEach(function (c) {
+      var a = byId[c.aire];
+      $("jCorr").appendChild(el("p", "", (a ? a.name : "Aire") + " · " + (approved[c.code] ? "vérifiée, +" + PTS_CORR + " points ✓" : "en cours de vérification")));
+    });
+    renderMap();
+    renderRoutes();
+    return s;
+  }
+
+  function panel(title, text) {
+    var p = el("div", "j-panel");
+    p.appendChild(el("h2", "", title));
+    if (text) p.appendChild(el("p", "", text));
+    $("jOut").textContent = "";
+    $("jOut").appendChild(p);
+    return p;
+  }
+
+  function correct(a) {
+    var code = "", abc = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", rnd = crypto.getRandomValues(new Uint8Array(8));
+    rnd.forEach(function (v) { code += abc[v % abc.length]; });
+    raAskText({
+      title: "Corriger les restaurants",
+      sub: a.name + " · affichés : " + (a.restos.join(", ") || "aucun"),
+      placeholder: "ex : le Paul a fermé, il y a maintenant un Burger King",
+      required: true,
+      payload: { type: "Jeu : correction", _subject: "Jeu Rest'Autoroute, correction " + code + " : " + a.name, code: code, aire: a.name, autoroute: a.route, page: location.origin + "/aires/" + a.id + "/" },
+      onSent: function () { state.corr.push({ code: code, aire: a.id }); save(); render(); sync(); }
+    });
+  }
+
+  function validate(a) {
+    var now = Date.now(), before = stats(), old = has(a);
+    var twin = AIRES.filter(function (o) {
+      return o !== a && has(o) && now - state.aires[o.id] < TWIN_WAIT_MS && km(o, a.lat, a.lng) < TWIN_KM;
+    })[0];
+    var p;
+    if (old) {
+      p = panel("Déjà validée", a.name + " est déjà dans votre collection.");
+    } else if (twin) {
+      panel("Une seule aire par arrêt", "Vous venez de valider " + twin.name + ". Celle d'en face, ce sera au retour !");
+      return;
+    } else {
+      state.aires[a.id] = now;
+      justAdded = a.id;
+      save();
+      var after = render();
+      justAdded = null;
+      sync();
+      if (navigator.vibrate) navigator.vibrate(60);
+      if (window.gtag) gtag("event", "jeu_validation");
+      p = panel("Aire validée !", a.name + " (" + a.route + ") · +" + (after.pts - before.pts) + " points");
+      if (after.full > before.full) p.appendChild(el("p", "", "Autoroute " + a.route + " terminée : points doublés !"));
+      BADGES.forEach(function (b) {
+        if (before[b[2]] < b[3] && after[b[2]] >= b[3]) p.appendChild(el("p", "", "Nouveau badge : " + b[0]));
+      });
+      if (!storageOk) p.appendChild(el("p", "", "Attention : votre navigateur bloque l'enregistrement (navigation privée ?). La progression sera perdue en fermant la page."));
+    }
+    p.appendChild(el("p", "", "Restaurants affichés : " + (a.restos.join(", ") || "aucun") + "."));
+    p.appendChild(btn("Un restaurant est faux ou manque ?", "+" + PTS_CORR + " points après vérification", function () { correct(a); }));
+    if (!old) p.appendChild(btn("Ce n'est pas la bonne aire", "Annuler cette validation", function () {
+      delete state.aires[a.id]; save(); render(); sync(); $("jOut").textContent = "";
+    }));
+  }
+
+  function getPos() {
+    return new Promise(function (ok, ko) {
+      navigator.geolocation.getCurrentPosition(ok, ko, { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 });
+    });
+  }
+  // Certains téléphones ne donnent pas la vitesse : on compare alors deux positions.
+  function getPosAndSpeed() {
+    return getPos().then(function (p1) {
+      if (typeof p1.coords.speed === "number" && p1.coords.speed >= 0) return { c: p1.coords, speed: p1.coords.speed };
+      return new Promise(function (r) { setTimeout(r, 2500); }).then(getPos).then(function (p2) {
+        var c1 = p1.coords, c2 = p2.coords;
+        var m = km({ lat: c1.latitude, lng: c1.longitude }, c2.latitude, c2.longitude) * 1000;
+        var sure = Math.max(0, m - Math.max(c1.accuracy, c2.accuracy));
+        return { c: c2, speed: sure / Math.max(1, (p2.timestamp - p1.timestamp) / 1000) };
+      });
+    });
+  }
+
+  var go = $("jGo");
+  go.addEventListener("click", function () {
+    if (!navigator.geolocation) { panel("Position indisponible", "Ce navigateur ne permet pas la localisation."); return; }
+    go.disabled = true;
+    go.textContent = "Localisation…";
+    $("jOut").textContent = "";
+    getPosAndSpeed().then(function (g) {
+      if (g.speed > MAX_SPEED) { panel("Vous roulez !", "Garez-vous d'abord sur l'aire, puis validez à l'arrêt."); return; }
+      if (g.c.accuracy > 1000) { panel("Position trop imprécise", "Activez la position exacte (GPS), sortez à l'air libre et réessayez."); return; }
+      var near = AIRES.map(function (a) { return { a: a, d: km(a, g.c.latitude, g.c.longitude) }; }).sort(function (x, y) { return x.d - y.d; });
+      var here = near.filter(function (o) { return o.d <= RADIUS_KM; });
+      if (!here.length) {
+        panel("Pas encore sur une aire", "La plus proche est " + near[0].a.name + " (" + near[0].a.route + "), à " + (near[0].d < 10 ? near[0].d.toFixed(1).replace(".", ",") : Math.round(near[0].d)) + " km à vol d'oiseau.");
+      } else if (here.length === 1) {
+        validate(here[0].a);
+      } else {
+        var p = panel("Vous êtes sur laquelle ?", "Le GPS ne distingue pas toujours les deux côtés de l'autoroute.");
+        here.forEach(function (o) {
+          p.appendChild(btn(o.a.name, o.a.route + (o.a.dir ? " · direction " + o.a.dir : "") + (has(o.a) ? " · déjà validée" : ""), function () { validate(o.a); }));
+        });
+      }
+    }).catch(function (e) {
+      if (e && e.code === 1) panel("Localisation refusée", "Autorisez la position pour ce site dans les réglages de votre navigateur, puis réessayez.");
+      else panel("Position introuvable", "Le GPS ne répond pas. Réessayez dans un instant.");
+    }).then(function () {
+      go.disabled = false;
+      go.textContent = "J'y suis !";
+    });
+  });
+
+  // Classement : le serveur recalcule le score à partir des aires et des codes de correction.
+  var ERR = {
+    pseudo: "Pseudo refusé : 3 à 16 lettres ou chiffres, sans gros mot.",
+    pris: "Ce pseudo est déjà pris.",
+    rythme: "Trop d'aires d'un coup : le classement se mettra à jour dans quelques jours.",
+    trop: "Trop d'essais. Réessayez dans une minute."
+  };
+  function post(path, data) {
+    // text/plain : évite une requête de vérification supplémentaire.
+    return fetch(API + path, { method: "POST", body: JSON.stringify(data) }).then(function (r) {
+      return r.json().then(function (d) { if (!r.ok) throw d; return d; });
+    });
+  }
+  function sendScore(player) {
+    return post("/score", { cle: player.cle, pseudo: player.pseudo, aires: Object.keys(state.aires), codes: state.corr.map(function (c) { return c.code; }) });
+  }
+  function rankMsg(e) { $("jRankMsg").textContent = (e && ERR[e.erreur]) || "Classement indisponible pour le moment. Votre progression est bien gardée."; }
+  function showPlayer(me) {
+    var j = state.joueur;
+    $("jJoin").hidden = $("jJoinHint").hidden = !!j;
+    $("jJoin").style.display = j ? "none" : "";
+    $("jLeave").hidden = !j;
+    if (me) $("jRankMsg").textContent = me.pseudo + " : " + me.rang + (me.rang === 1 ? "er" : "e") + " avec " + me.points + " points";
+  }
+  function loadTop() {
+    return fetch(API + "/top", { cache: "no-store" }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
+      var ol = $("jRank");
+      ol.textContent = "";
+      if (!d.top.length) ol.appendChild(el("li", "", "Personne pour l'instant : la première place est à prendre !"));
+      var rank = 0;
+      d.top.forEach(function (p, i) {
+        if (!i || p.points !== d.top[i - 1].points) rank = i + 1;
+        var li = el("li", state.joueur && p.pseudo === state.joueur.pseudo ? "me" : "");
+        li.appendChild(el("span", "", rank));
+        li.appendChild(el("b", "", p.pseudo));
+        li.appendChild(el("em", "", p.points + " pts · " + p.aires + (p.aires > 1 ? " aires" : " aire")));
+        if (i >= 10 && !li.className) li.hidden = true;
+        ol.appendChild(li);
+      });
+      if (ol.querySelector("li[hidden]")) {
+        var more = el("button", "j-text", "Voir plus de joueurs");
+        more.type = "button";
+        more.addEventListener("click", function () { ol.querySelectorAll("li").forEach(function (l) { l.hidden = false; }); more.parentNode.remove(); });
+        var wrap = el("li"); wrap.appendChild(more); ol.appendChild(wrap);
+      }
+    });
+  }
+  // Un envoi à la fois, pour que le dernier état soit bien celui gardé.
+  var queue = Promise.resolve();
+  function sync() {
+    if (!API) return;
+    queue = queue.then(function () {
+      if (!state.joueur) return loadTop();
+      return sendScore(state.joueur).then(function (me) { showPlayer(me); return loadTop(); });
+    }).catch(rankMsg);
+  }
+  if (!API) { $("classement").hidden = $("jRankLink").hidden = true; }
+  $("jJoin").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var hex = "", b = $("jJoinBtn");
+    crypto.getRandomValues(new Uint8Array(16)).forEach(function (v) { hex += (v < 16 ? "0" : "") + v.toString(16); });
+    var player = { cle: hex, pseudo: $("jPseudo").value };
+    b.disabled = true;
+    sendScore(player).then(function (me) {
+      state.joueur = { cle: hex, pseudo: me.pseudo };
+      save(); showPlayer(me);
+      return loadTop();
+    }).catch(rankMsg).then(function () { b.disabled = false; });
+  });
+  $("jLeave").addEventListener("click", function () {
+    if (!window.confirm("Effacer votre pseudo et votre score du classement ? Votre progression reste sur ce téléphone.")) return;
+    post("/quitter", { cle: state.joueur.cle }).then(function () {
+      delete state.joueur;
+      save(); showPlayer();
+      $("jRankMsg").textContent = "Votre pseudo a été effacé du classement.";
+      return loadTop();
+    }).catch(rankMsg);
+  });
+
+  // Corriger n'importe quelle aire, même sans l'avoir validée.
+  ROUTES.forEach(function (r) {
+    var g = el("optgroup");
+    g.label = r;
+    AIRES.forEach(function (a) { if (a.route === r) { var o = el("option", "", a.name); o.value = a.id; g.appendChild(o); } });
+    $("jPick").appendChild(g);
+  });
+  $("jPickBtn").addEventListener("click", function () {
+    var a = byId[$("jPick").value];
+    if (a) correct(a); else $("jPick").focus();
+  });
+  $("jIdea").addEventListener("click", function () {
+    raAskText({
+      title: "Votre avis sur le jeu",
+      sub: "N'indiquez pas de données personnelles.",
+      placeholder: "ex : ajoutez un badge pour les aires de Bretagne",
+      required: true,
+      payload: { type: "Jeu : avis", _subject: "Jeu Rest'Autoroute : avis d'un joueur", page: location.origin + "/jeu/" }
+    });
+  });
+
+  // Sauvegarde : un code texte à garder, sans compte.
+  $("jSave").addEventListener("click", function () {
+    var code = "RA1." + btoa(JSON.stringify(state)), msg = $("jSaveMsg");
+    var manual = function () { window.prompt("Copiez ce code :", code); };
+    if (!navigator.clipboard) { manual(); return; }
+    navigator.clipboard.writeText(code).then(function () { msg.textContent = "Code copié. Collez-le dans vos notes."; }, manual);
+  });
+  $("jLoad").addEventListener("click", function () {
+    var t = window.prompt("Collez votre code de sauvegarde :"), msg = $("jSaveMsg");
+    if (!t) return;
+    try {
+      t = t.trim();
+      if (t.indexOf("RA1.") !== 0) throw 0;
+      var s = clean(JSON.parse(atob(t.slice(4)))), known = {};
+      // On ajoute à la progression actuelle, sans rien effacer.
+      Object.keys(s.aires).forEach(function (k) { if (!(k in state.aires)) state.aires[k] = s.aires[k]; });
+      state.corr.forEach(function (c) { known[c.code] = 1; });
+      s.corr.forEach(function (c) { if (!known[c.code]) state.corr.push(c); });
+      if (!state.joueur && s.joueur) state.joueur = s.joueur;
+      save(); render(); showPlayer(); sync();
+      msg.textContent = "Progression récupérée ✓";
+    } catch (e) { msg.textContent = "Ce code n'est pas valide. Copiez-le en entier."; }
+  });
+
+  // Installation
+  var standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+  var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  if (!standalone && ios) $("jInstall").hidden = false;
+  window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); installEvent = e; $("jInstall").hidden = false; });
+  window.addEventListener("appinstalled", function () { $("jInstall").hidden = true; });
+  $("jInstallBtn").addEventListener("click", function () {
+    if (installEvent) { installEvent.prompt(); installEvent = null; $("jInstall").hidden = true; return; }
+    var h = $("jInstallHelp");
+    h.hidden = false;
+    h.textContent = "Touchez le bouton Partager, puis « Sur l'écran d'accueil ». Déjà des aires validées ? Copiez d'abord votre code de sauvegarde (en bas de page) : l'application démarre à zéro.";
+  });
+
+  render();
+  showPlayer();
+  sync();
+  fetch("corrections.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (d) {
+    // Seule l'empreinte des codes validés est publiée.
+    return Promise.all(state.corr.map(function (c) {
+      return crypto.subtle.digest("SHA-256", new TextEncoder().encode(c.code)).then(function (h) {
+        var hex = "";
+        new Uint8Array(h).forEach(function (v) { hex += (v < 16 ? "0" : "") + v.toString(16); });
+        if (d.validees.indexOf(hex) !== -1) approved[c.code] = true;
+      });
+    }));
+  }).then(function () {
+    render();
+  }).catch(function () {});
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("../sw.js").catch(function () {});
+})();
+</script>

@@ -1,0 +1,1194 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jeu des aires d'autoroute : 238 aires à collectionner</title>
+<meta name="description" content="Validez les aires d'autoroute où vous vous arrêtez, gagnez des points et des badges, et complétez la carte des 238 aires. Gratuit, sans compte.">
+<link rel="canonical" href="https://restautoroute.fr/jeu/">
+<link rel="icon" href="../icons/favicon-32.png" sizes="32x32">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8743184001828384" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HBTCYGW0FW"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', wait_for_update: 500});
+  gtag('js', new Date());
+  gtag('config', 'G-HBTCYGW0FW');
+</script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+  :root {
+    --ink: #12151a; --surface-1: #ffffff; --surface-2: #eef0f4; --surface-3: #e2e6ec;
+    --sign-blue: #1d4e89; --sign-blue-deep: #123a68; --sign-blue-pale: #e7eef7;
+    --amber: #e08a1e; --amber-deep: #a8630f; --amber-pale: #fdf1de;
+    --paper: #f5f2ea; --line: #ccd1da; --text: #1b2028; --text-dim: #5b6675;
+    --radius: 12px; --shadow: 0 6px 18px rgba(18,21,26,0.09);
+    --font-display: 'Arial Narrow', 'Roboto Condensed', 'Helvetica Neue Condensed', sans-serif;
+    --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, 'SF Mono', Consolas, 'Roboto Mono', monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ink: #eef1f5; --surface-1: #1a1f27; --surface-2: #20262f; --surface-3: #262d38;
+      --sign-blue: #4a86c9; --sign-blue-deep: #2c5d95; --sign-blue-pale: #1c2c40;
+      --amber: #f0a63f; --amber-deep: #f5b25c; --amber-pale: #35291a;
+      --paper: #0f1216; --line: #333b46; --text: #eef1f5; --text-dim: #99a3b1;
+      --shadow: 0 6px 20px rgba(0,0,0,0.4);
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { background: var(--paper); color: var(--text); font-family: var(--font-body); line-height: 1.45; }
+  a { color: inherit; }
+  h1, h2, .chip, .aire-name, .stat-num-label { font-family: var(--font-display); text-transform: uppercase; }
+  svg { display: block; }
+
+  .page { max-width: 1180px; margin: 0 auto; padding: 0 20px 64px; }
+  .hero { padding: 30px 20px 22px; max-width: 1180px; margin: 0 auto; display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 14px; }
+  .brand-mark { width: 46px; height: 46px; border-radius: 8px; background: linear-gradient(155deg, var(--sign-blue), var(--sign-blue-deep)); display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow); flex: none; }
+  .brand-mark svg { width: 26px; height: 26px; stroke: #fff; fill: none; }
+  .brand-name { margin: 0; font-size: 30px; font-weight: 800; letter-spacing: 0.01em; line-height: 1; text-transform: none; font-family: var(--font-body); }
+  .brand-name span { color: var(--amber); }
+  .route-h1 { color: #fff; font-size: 17px; margin: 0 0 2px; font-weight: 700; letter-spacing: 0.02em; }
+  .tagline { margin: 4px 0 0; font-size: 14.5px; color: var(--text-dim); max-width: 46ch; }
+  .theme-note { font-size: 13px; }
+  .theme-note a { color: var(--sign-blue); text-decoration: none; font-weight: 600; }
+
+  .console { background: linear-gradient(160deg, var(--sign-blue-deep), var(--sign-blue)); border-radius: var(--radius); padding: 20px 22px; box-shadow: var(--shadow); color: #fff; margin-bottom: 22px; }
+  .route-sign-row { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin-bottom: 16px; }
+  .route-badge { font-family: var(--font-display); font-size: 34px; font-weight: 800; background: #fff; color: var(--sign-blue-deep); padding: 6px 16px; border-radius: 8px; letter-spacing: 0.02em; line-height: 1; flex: none; }
+  .route-sign-cities { font-size: 14px; text-transform: uppercase; letter-spacing: 0.06em; opacity: 0.85; font-family: var(--font-display); }
+  .route-sign-stats { font-size: 22px; font-weight: 800; margin-top: 2px; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
+  .locate-cta, .cta-link {
+    flex: 1 1 200px;
+    display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+    padding: 14px 20px; border-radius: 12px; font-family: var(--font-body);
+    font-weight: 700; font-size: 14px; text-decoration: none; text-align: center;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+  }
+  .locate-cta {
+    background: linear-gradient(135deg, var(--amber), var(--amber-deep));
+    color: #241703; border: 2px solid rgba(255,255,255,0.55);
+    box-shadow: 0 10px 26px rgba(224,138,30,0.5), 0 0 0 1px rgba(0,0,0,0.05);
+  }
+  .locate-cta:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(224,138,30,0.6), 0 0 0 1px rgba(0,0,0,0.05); }
+  .locate-cta:active { transform: translateY(0); }
+  .locate-cta svg { width: 19px; height: 19px; stroke: #241703; fill: none; flex: none; }
+  .cta-link {
+    background: rgba(255,255,255,0.1); color: #fff; border: 2px solid rgba(255,255,255,0.5);
+  }
+  .cta-link:hover { background: rgba(255,255,255,0.2); border-color: rgba(255,255,255,0.75); transform: translateY(-2px); }
+  .cta-link:active { transform: translateY(0); }
+  .cta-link svg { width: 17px; height: 17px; stroke: currentColor; fill: none; flex: none; }
+
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 4px 0 20px; }
+  .filters .filters-label { font-size: 11.5px; color: var(--text-dim); letter-spacing: 0.06em; margin-right: 4px; text-transform: uppercase; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface-1); color: var(--text-dim); font-size: 12px; letter-spacing: 0.03em; text-decoration: none; }
+  .chip svg { width: 14px; height: 14px; stroke: currentColor; fill: none; }
+
+  .lead { color: var(--text-dim); font-size: 14px; margin: 0 0 16px; }
+  .practical { font-size: 13.5px; color: var(--text-dim); margin: 22px 0 0; line-height: 1.6; }
+  .practical a { color: var(--sign-blue); font-weight: 600; text-decoration: none; }
+  .practical a:hover { text-decoration: underline; }
+  .context { font-size: 13.5px; color: var(--text-dim); margin: 10px 0 0; line-height: 1.6; }
+
+  .ev-box { background: var(--surface-1); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; margin-top: 16px; }
+  .ev-box.ev-none { opacity: 0.75; }
+  .ev-title { font-weight: 700; font-size: 13.5px; margin: 0 0 10px; color: var(--sign-blue-deep); }
+  .ev-detail { font-size: 13px; color: var(--text-dim); margin: 0; line-height: 1.5; }
+  .ev-source { font-size: 11px; color: var(--text-dim); margin: 10px 0 0; opacity: 0.8; }
+  .ev-specs { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px 18px; }
+  .ev-spec { display: flex; flex-direction: column; gap: 2px; }
+  .ev-spec-k { font-size: 10.5px; color: var(--text-dim); letter-spacing: 0.04em; text-transform: uppercase; }
+  .ev-spec-v { font-size: 13.5px; font-weight: 600; }
+
+
+  .faq { margin-top: 28px; }
+  .faq-title { font-size: 15px; letter-spacing: 0.04em; color: var(--sign-blue); margin: 0 0 10px; }
+  .faq-item { background: var(--surface-1); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; margin-bottom: 8px; }
+  .faq-item summary { cursor: pointer; font-weight: 600; font-size: 13.5px; list-style: none; }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::before { content: "+ "; color: var(--sign-blue); font-weight: 800; }
+  .faq-item[open] summary::before { content: "– "; }
+  .faq-item p { font-size: 13px; color: var(--text-dim); margin: 8px 0 0; line-height: 1.55; }
+
+  .results-meta { display: flex; justify-content: space-between; align-items: baseline; margin: 28px 0 12px; flex-wrap: wrap; gap: 8px; }
+  .results-meta h2 { font-size: 15px; margin: 0; letter-spacing: 0.04em; color: var(--sign-blue); }
+  .results-meta h2.dim { color: var(--text-dim); font-weight: 500; text-transform: none; font-family: var(--font-body); font-size: 13px; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+  .card { background: var(--surface-1); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column; }
+  .card-head { background: var(--sign-blue-pale); padding: 12px 16px; border-bottom: 1px solid var(--line); }
+  .aire-name { font-size: 16px; font-weight: 700; color: var(--sign-blue-deep); line-height: 1.15; margin: 0; text-transform: none; }
+  .aire-link { text-decoration: none; }
+  .aire-link:hover { text-decoration: underline; }
+  .aire-route { font-size: 11px; color: var(--text-dim); margin: 2px 0 0; }
+  .restaurants { padding: 12px 16px 4px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .r-chip { display: inline-flex; align-items: center; gap: 6px; background: var(--surface-2); border-radius: 8px; padding: 5px 9px 5px 6px; font-size: 12.5px; }
+  .r-chip .icon-badge { width: 20px; height: 20px; border-radius: 5px; background: var(--sign-blue); display: flex; align-items: center; justify-content: center; flex: none; }
+  .r-chip .icon-badge svg { width: 12px; height: 12px; stroke: #fff; fill: none; }
+  .services { padding: 10px 16px 14px; display: flex; gap: 14px; flex-wrap: wrap; margin-top: auto; border-top: 1px dashed var(--line); }
+  .service { display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--text-dim); text-decoration: none; }
+  .service svg { width: 15px; height: 15px; stroke: var(--text-dim); fill: none; }
+  .maps-link { margin-left: auto; color: var(--sign-blue); }
+
+  .stat-row { display: flex; gap: 18px; padding: 12px 16px 16px; }
+  .stat { display: flex; flex-direction: column; }
+  .stat-num { font-family: var(--font-mono); font-size: 22px; font-weight: 700; line-height: 1; }
+  .stat-num-label { font-size: 10px; color: var(--text-dim); letter-spacing: 0.06em; margin-top: 3px; }
+
+  footer.legal { max-width: 1180px; margin: 34px auto 0; padding: 16px 20px 0; border-top: 1px solid var(--line); font-size: 12px; color: var(--text-dim); }
+  footer.legal a { color: var(--sign-blue); }
+
+  @media (max-width: 640px) {
+    h1 { font-size: 24px; }
+    .route-badge { font-size: 26px; }
+  }
+
+  .report-btn {
+    -webkit-appearance: none; appearance: none; background: none; border: none;
+    font-family: inherit; font-size: 11px; color: var(--text-dim); cursor: pointer;
+    display: flex; align-items: center; gap: 5px; text-align: left;
+    padding: 0 16px 12px; margin: -4px 0 0;
+  }
+  .report-btn:hover:not(:disabled) { color: var(--sign-blue); }
+  .report-btn:disabled { cursor: default; opacity: 0.75; }
+
+  .feedback-widget {
+    max-width: 1180px; margin: 28px auto 0; padding: 16px 20px; border-top: 1px solid var(--line);
+    display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 13px; color: var(--text-dim);
+  }
+  .feedback-btn {
+    -webkit-appearance: none; appearance: none; cursor: pointer; font-family: inherit; font-size: 13px;
+    padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface-1); color: var(--text);
+  }
+  .feedback-btn:hover:not(:disabled) { border-color: var(--sign-blue); color: var(--sign-blue); }
+  .feedback-btn:disabled { opacity: 0.6; cursor: default; }
+  .feedback-thanks { font-weight: 600; color: var(--sign-blue); }
+
+.static-text { max-width: 760px; font-size: 14.5px; line-height: 1.65; }
+.static-text h2 { font-size: 16px; margin: 26px 0 8px; }
+.static-text p, .static-text li { margin: 0 0 10px; }
+
+/* DA-GOLD:start — DA « noir neutre + doré » (même direction que Leakpok).
+   Couche posée après les styles d'origine : elle redéfinit les variables
+   et restyle les composants. Source unique : scripts/theme_gold.css
+   (injectée dans index.html et dans les pages générées). */
+:root, :root[data-theme] {
+  color-scheme: dark;
+  --ink: #f2f2f0;
+  --paper: #0d0e10;
+  --surface-1: #141518;
+  --surface-2: #1c1d21;
+  --surface-3: #24262a;
+  --line: #2a2c30;
+  --text: #f2f2f0;
+  --text-dim: #a9abb0;
+  --sign-blue: #d8b25a;
+  --sign-blue-deep: #f2f2f0;
+  --sign-blue-pale: #141518;
+  --amber: #d8b25a;
+  --amber-deep: #e7c97f;
+  --amber-pale: rgba(216, 178, 90, 0.1);
+  --good: #a3c99d;
+  --good-pale: rgba(163, 201, 157, 0.1);
+  --gold: #d8b25a;
+  --gold-soft: rgba(216, 178, 90, 0.14);
+  --gold-line: rgba(216, 178, 90, 0.5);
+  --radius: 16px;
+  --shadow: 0 24px 48px -30px rgba(0, 0, 0, 0.9);
+  --font-display: Inter, -apple-system, system-ui, 'Segoe UI', Roboto, sans-serif;
+  --font-body: Inter, -apple-system, system-ui, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: Inter, -apple-system, system-ui, 'Segoe UI', Roboto, sans-serif;
+}
+body {
+  background: var(--paper);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: 'tnum' 1, 'cv11' 1;
+}
+::selection { background: rgba(216, 178, 90, 0.35); }
+
+/* ---------- titres : capitales espacées, doré ---------- */
+h1, .brand-name {
+  font-family: var(--font-display);
+  font-weight: 300;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--gold);
+  font-size: 30px;
+}
+h1 span, .brand-name span { color: var(--gold); font-weight: 500; }
+.route-h1 {
+  color: var(--gold) !important;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 14px !important;
+  line-height: 1.4;
+}
+h2, .results-meta h2, .faq-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 13px;
+  color: var(--gold);
+}
+.results-meta h2.dim, #routeSummary { letter-spacing: 0; color: var(--text-dim); }
+.services { flex-wrap: wrap; gap: 8px 14px; }
+.service { white-space: nowrap; }
+.results-meta .count { color: var(--text); }
+.tagline, .lead, .context, .practical { color: var(--text-dim); }
+.theme-note a, .practical a, footer.legal a { color: var(--gold) !important; }
+
+/* ---------- logo ---------- */
+.brand-mark {
+  background: var(--surface-1);
+  border: 1px solid var(--gold-line);
+  border-radius: 12px;
+  box-shadow: none;
+}
+.brand-mark svg { stroke: var(--gold); }
+
+/* ---------- panneaux de commande ---------- */
+.console, .trip-panel {
+  background: linear-gradient(160deg, #17181c, #111215);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  color: var(--text);
+  box-shadow: var(--shadow);
+}
+.console-label, .ruler-caption, .filters .filters-label, .stat-num-label, .ev-spec-k {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--text-dim);
+  text-transform: uppercase;
+}
+.console select, .console input[type="number"], .console input[type="text"],
+.trip-panel input[type="text"], .trip-panel input[type="time"] {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  color: var(--text);
+  border-radius: 10px;
+}
+.console select:focus, .console input:focus, .trip-panel input:focus { border-color: var(--gold-line); outline: none; }
+.console select option { background: var(--surface-1); color: var(--text); }
+.console input[type="text"]::placeholder, .trip-panel input[type="text"]::placeholder { color: #6c6e73; }
+.route-select { font-weight: 600 !important; letter-spacing: 0.02em; }
+.trip-summary { border-top-color: var(--line); color: var(--text-dim); }
+.trip-summary b { color: var(--gold); }
+.locate-status { color: var(--text-dim); }
+
+/* sens de circulation : contrôle segmenté */
+.direction-toggle { background: var(--surface-3); border: 0; border-radius: 10px; padding: 3px; gap: 3px; }
+.direction-toggle button { color: var(--text-dim); border-radius: 8px; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+.direction-toggle button.active { background: var(--gold-soft); color: var(--gold); box-shadow: inset 0 0 0 1px var(--gold-line); }
+
+/* ---------- boutons ---------- */
+.locate-btn, .locate-cta {
+  background: var(--gold);
+  color: #17130a;
+  border: 0;
+  border-radius: 12px;
+  font-weight: 600;
+  box-shadow: none;
+}
+.locate-btn:hover, .locate-cta:hover { background: #e7c97f; box-shadow: 0 10px 28px -12px rgba(216, 178, 90, 0.6); }
+.locate-cta svg { stroke: #17130a; }
+.cta-link {
+  background: transparent;
+  color: var(--gold);
+  border: 1px solid var(--gold-line);
+  border-radius: 12px;
+  font-weight: 600;
+}
+.cta-link:hover { background: var(--gold-soft); border-color: var(--gold); }
+
+#modeRouteBtn, #modeTripBtn {
+  background: var(--surface-1);
+  border: 1px solid var(--line);
+  color: var(--text-dim);
+  border-radius: 14px;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  box-shadow: none;
+}
+#modeRouteBtn:hover, #modeTripBtn:hover { color: var(--text); }
+#modeRouteBtn.active, #modeTripBtn.active { background: var(--gold-soft); border-color: var(--gold-line); color: var(--gold); }
+
+/* ---------- puces ---------- */
+.chip {
+  font-family: var(--font-display);
+  background: var(--surface-1);
+  border-color: var(--line);
+  color: var(--text-dim);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+}
+a.chip:hover, button.chip:hover { color: var(--text); border-color: #3a3c41; }
+.chip.active { background: var(--gold); border-color: var(--gold); color: #17130a; font-weight: 600; }
+.chip.reset { color: var(--gold); border-color: var(--gold-line); }
+
+/* ---------- cartes ---------- */
+.card {
+  background: var(--surface-1);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+a.card:hover, .hub-tile:hover { border-color: var(--gold-line); box-shadow: var(--shadow); }
+.card.next { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold-line), var(--shadow); }
+.card-head { background: transparent; border-bottom: 1px solid var(--line); padding-top: 14px; }
+.aire-name {
+  font-family: var(--font-display);
+  color: var(--text);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  font-size: 14px;
+}
+.hub-tile .aire-name { letter-spacing: 0.1em; color: var(--gold); }
+.next-badge { font-family: var(--font-display); background: var(--gold); color: #17130a; border-radius: 6px; letter-spacing: 0.1em; }
+.stat-num { font-family: var(--font-display); font-weight: 400; font-size: 26px; letter-spacing: -0.02em; color: var(--text); }
+.stat:first-child .stat-num { color: var(--good); }
+.r-chip { background: var(--surface-2); color: var(--text); border-radius: 8px; }
+.r-chip .icon-badge { background: var(--gold-soft); }
+.r-chip .icon-badge svg { stroke: var(--gold); }
+.services { border-top: 1px solid var(--line); }
+.maps-link { color: var(--gold); }
+.route-badge {
+  font-family: var(--font-display);
+  background: transparent;
+  color: var(--gold);
+  border: 1.5px solid var(--gold-line);
+  border-radius: 12px;
+  font-weight: 300;
+  letter-spacing: 0.08em;
+}
+.route-sign-cities { font-family: var(--font-display); letter-spacing: 0.16em; color: var(--text-dim); opacity: 1; font-weight: 600; font-size: 12px; }
+.route-sign-stats { font-weight: 300; letter-spacing: -0.01em; }
+
+/* ---------- blocs de contenu ---------- */
+.faq-item, .ev-box { background: var(--surface-1); border-color: var(--line); border-radius: 14px; }
+.faq-item summary::before { color: var(--gold); }
+.ev-title { color: var(--gold); text-transform: uppercase; letter-spacing: 0.14em; font-size: 12px; }
+.empty-state { border-color: var(--line); }
+.search-results { background: var(--surface-1); border-color: var(--line); }
+.search-result-item { border-bottom-color: var(--line); }
+.search-result-item .route-tag { color: var(--gold); font-family: var(--font-display); letter-spacing: 0.1em; }
+.feedback-btn { background: var(--surface-1); border-color: var(--line); color: var(--text); }
+.feedback-btn:hover:not(:disabled) { border-color: var(--gold-line); color: var(--gold); }
+.feedback-thanks { color: var(--gold); }
+.report-btn:hover:not(:disabled) { color: var(--gold); }
+footer.legal { border-top-color: var(--line); }
+
+/* ---------- fenêtre « signaler une erreur » / « pourquoi non ? » ---------- */
+.ra-dialog {
+  width: min(460px, calc(100vw - 32px));
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface-1);
+  color: var(--text);
+  box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.9);
+}
+.ra-dialog::backdrop { background: rgba(5, 5, 6, 0.7); backdrop-filter: blur(2px); }
+.ra-dialog-box { padding: 22px 22px 18px; display: flex; flex-direction: column; gap: 10px; margin: 0; }
+.ra-dialog-title {
+  margin: 0; color: var(--gold); font-family: var(--font-display);
+  font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.16em;
+}
+.ra-dialog-sub { margin: -4px 0 2px; color: var(--text-dim); font-size: 13px; }
+.ra-dialog textarea {
+  width: 100%; resize: vertical; min-height: 96px;
+  background: var(--paper); color: var(--text);
+  border: 1px solid var(--line); border-radius: 12px;
+  padding: 11px 12px; font: 400 14px/1.45 var(--font-body);
+}
+.ra-dialog textarea:focus { outline: none; border-color: var(--gold-line); }
+.ra-dialog textarea::placeholder { color: #6c6e73; }
+.ra-dialog-status { margin: 0; font-size: 13px; font-weight: 600; color: var(--gold); }
+.ra-dialog-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 4px; }
+.ra-btn {
+  -webkit-appearance: none; appearance: none; cursor: pointer;
+  font: 600 13.5px var(--font-body); padding: 10px 18px; border-radius: 12px;
+}
+.ra-cancel { background: transparent; color: var(--text-dim); border: 1px solid var(--line); }
+.ra-cancel:hover { color: var(--text); }
+.ra-send { background: var(--gold); color: #17130a; border: 0; }
+.ra-send:hover:not(:disabled) { background: #e7c97f; }
+.ra-send:disabled { opacity: 0.6; cursor: default; }
+
+button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible, .chip:focus-visible {
+  outline: 2px solid var(--gold); outline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+  h1, .brand-name { font-size: 22px; letter-spacing: 0.12em; }
+}
+/* DA-GOLD:end */
+</style>
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<meta name="theme-color" content="#0d0e10">
+<script>/* RA-WIDGETS — signalement d'erreur + sondage « site utile ? ».
+   Source unique : scripts/widgets.js (injecté par generate_seo_pages.py et
+   par apply_theme.py). https://formspree.io/f/xdenkryr est remplacé à l'injection. */
+  function raPost(data) {
+    return fetch("https://formspree.io/f/xdenkryr", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify(data)
+    }).then(function (r) { return r.ok; }).catch(function () { return false; });
+  }
+
+  /* Petite fenêtre avec un champ texte, puis envoi à Formspree. */
+  function raAskText(o) {
+    var d = document.createElement("dialog");
+    d.className = "ra-dialog";
+    d.innerHTML = '<form class="ra-dialog-box">'
+      + '<p class="ra-dialog-title"></p><p class="ra-dialog-sub"></p>'
+      + '<textarea rows="4" maxlength="2000"></textarea>'
+      + '<p class="ra-dialog-status" hidden></p>'
+      + '<div class="ra-dialog-actions">'
+      + '<button type="button" class="ra-btn ra-cancel">Annuler</button>'
+      + '<button type="submit" class="ra-btn ra-send">Envoyer</button>'
+      + '</div></form>';
+    d.querySelector(".ra-dialog-title").textContent = o.title;
+    var sub = d.querySelector(".ra-dialog-sub");
+    if (o.sub) sub.textContent = o.sub; else sub.remove();
+    var ta = d.querySelector("textarea");
+    ta.placeholder = o.placeholder || "";
+    ta.required = !!o.required;
+    var st = d.querySelector(".ra-dialog-status");
+    var send = d.querySelector(".ra-send");
+    var sent = false;
+    function close() { if (d.open) d.close(); }
+    d.addEventListener("close", function () {
+      if (!sent && o.onCancel) o.onCancel();
+      d.remove();
+    });
+    d.querySelector(".ra-cancel").addEventListener("click", close);
+    d.addEventListener("click", function (e) { if (e.target === d) close(); });
+    d.querySelector("form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var msg = ta.value.trim();
+      if (o.required && !msg) { ta.focus(); return; }
+      send.disabled = true;
+      send.textContent = "Envoi...";
+      var data = { message: msg };
+      for (var k in o.payload) data[k] = o.payload[k];
+      raPost(data).then(function (ok) {
+        st.hidden = false;
+        if (ok) {
+          sent = true;
+          st.textContent = "Merci, c'est bien reçu ✓";
+          if (o.onSent) o.onSent();
+          setTimeout(close, 1200);
+        } else {
+          st.textContent = "Erreur d'envoi, réessayez.";
+          send.disabled = false;
+          send.textContent = "Envoyer";
+        }
+      });
+    });
+    document.body.appendChild(d);
+    d.showModal();
+    ta.focus();
+  }
+
+  function reportAireError(btn, ev, aireName, routeId, pageUrl) {
+    if (ev) { ev.preventDefault(); ev.stopPropagation(); }
+    if (btn.disabled) return;
+    raAskText({
+      title: "Signaler une erreur",
+      sub: aireName + (routeId ? " · " + routeId : ""),
+      placeholder: "Décrivez l'erreur : restaurant fermé ou manquant, mauvais sens de circulation, service absent…",
+      required: true,
+      payload: {
+        type: "Signalement d'erreur",
+        _subject: "Signalement Rest'Autoroute : " + aireName,
+        aire: aireName,
+        autoroute: routeId || "",
+        page: pageUrl || location.href
+      },
+      onSent: function () {
+        btn.textContent = "Signalé, merci ✓";
+        btn.disabled = true;
+      }
+    });
+  }
+
+  function sendFeedback(btn) {
+    var wrap = btn.closest(".feedback-widget");
+    var val = btn.dataset.val;
+    var payload = {
+      type: "Sondage : site utile ?",
+      _subject: "Rest'Autoroute — sondage : " + val,
+      reponse: val,
+      page: location.href
+    };
+    function finish(ok) {
+      wrap.querySelector(".feedback-q").style.display = "none";
+      wrap.querySelectorAll(".feedback-btn").forEach(function (b) { b.style.display = "none"; });
+      var t = wrap.querySelector(".feedback-thanks");
+      t.textContent = ok ? "Merci pour votre retour !" : "Erreur d'envoi, réessayez plus tard.";
+      t.hidden = false;
+    }
+    wrap.querySelectorAll(".feedback-btn").forEach(function (b) { b.disabled = true; });
+    if (val === "Non") {
+      /* Le « Non » est envoyé dans tous les cas, avec ou sans explication. */
+      raAskText({
+        title: "Dommage ! Qu'est-ce qui n'allait pas ?",
+        sub: "Facultatif, mais ça nous aide à améliorer le site.",
+        placeholder: "ex : il manque une aire, un restaurant a fermé, je n'ai pas trouvé ce que je cherchais…",
+        payload: payload,
+        onSent: function () { finish(true); },
+        onCancel: function () { raPost(payload).then(finish); }
+      });
+      return;
+    }
+    raPost(payload).then(finish);
+  }
+/* RA-WIDGETS:end */
+</script>
+</head>
+<body>
+<svg style="position:absolute; width:0; height:0; overflow:hidden;" aria-hidden="true">
+  <defs>
+    <symbol id="i-road" viewBox="0 0 24 24"><path d="M4 20 L9 4 M20 20 L15 4" stroke-width="2" stroke-linecap="round"/><path d="M12 6 L12 9 M12 12.5 L12 15.5" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-burger" viewBox="0 0 24 24"><path d="M4 9 h16 M4 12 h16 M4 15 h16" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-bakery" viewBox="0 0 24 24"><path d="M4 15c0-5 4-9 9-9-1 3-1 6 1 9-3 2-7 2-10 0z" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-pizza" viewBox="0 0 24 24"><path d="M12 4 L21 19 H3 Z" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="10" cy="15.5" r="1.2" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-coffee" viewBox="0 0 24 24"><path d="M5 9h11v5a5 5 0 0 1-5 5H10a5 5 0 0 1-5-5V9z" stroke-width="2"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16" stroke-width="2"/><path d="M8 5c0 1-1 1-1 2 M12 5c0 1-1 1-1 2" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-self" viewBox="0 0 24 24"><path d="M6 3v8M6 3c-1.5 0-2 1.2-2 2.5S4.5 8 6 8" stroke-width="2" stroke-linecap="round"/><path d="M6 11v10" stroke-width="2" stroke-linecap="round"/><path d="M17 3c-2 0-3 2-3 5s1 3 3 3v9" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-veggie" viewBox="0 0 24 24"><path d="M12 20c-6-1-8-7-6-13 6 0 10 3 10 8" stroke-width="2" stroke-linejoin="round"/><path d="M6 7c3 2 5 6 6 13" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-fuel" viewBox="0 0 24 24"><rect x="4" y="4" width="10" height="16" rx="1" stroke-width="2"/><path d="M6 8h6" stroke-width="2"/><path d="M14 10h2l3 3v5a1.5 1.5 0 0 1-3 0v-1a1 1 0 0 0-1-1h-1" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-wc" viewBox="0 0 24 24"><circle cx="9" cy="5" r="2" stroke-width="2"/><path d="M9 8v6M6 10l3-2 3 2M7 14l-1 6M11 14l1 6" stroke-width="2" stroke-linecap="round"/><circle cx="18" cy="5" r="2" stroke-width="2"/><path d="M15 20l1.5-7h3L21 20M15.5 13h5" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M12 3v18M6 7l6-4 6 4M6 17l6 4 6-4M4 12h16" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-ev" viewBox="0 0 24 24"><path d="M13 2 5 13h5l-1 9 8-13h-5l1-7z" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-shop" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8z" stroke-width="2" stroke-linejoin="round"/><path d="M9 8V6a3 3 0 0 1 6 0v2" stroke-width="2"/></symbol>
+    <symbol id="i-locate" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" stroke-width="2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke-width="2"/><path d="M12 11v5M12 8v.01" stroke-width="2" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+<div class="hero">
+  <div class="brand">
+    <a href="../" style="text-decoration:none;"><div class="brand-mark"><svg viewBox="0 0 24 24"><use href="#i-road"/></svg></div></a>
+    <div>
+      <p class="brand-name">Rest'<span>Autoroute</span></p>
+      <p class="tagline">Le jeu des aires d'autoroute</p>
+    </div>
+  </div>
+  <div class="theme-note"><a href="../">← Accueil</a></div>
+</div>
+<div class="page">
+  <h1 class="route-h1" style="font-size:19px; margin-bottom:14px;">Le jeu des aires d'autoroute</h1>
+  <div class="static-text">
+<!-- Source du jeu : scripts/jeu.html. __AIRES__ et __ROUTES__ sont remplis par generate_seo_pages.py. -->
+<style>
+  .hero .tagline, .hero .theme-note { display: none; }
+  .hero { padding-bottom: 6px; }
+  .page > .route-h1 { margin: 4px 0 10px !important; }
+  .static-text { max-width: 620px; margin: 0 auto; }
+  .page > .route-h1 { max-width: 620px; margin-left: auto !important; margin-right: auto !important; }
+  .j-switch { display: flex; gap: 6px; margin: 0 0 14px; padding: 4px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface-1); }
+  .j-switch > * { flex: 1; text-align: center; padding: 9px 6px; border-radius: 10px; font-size: 14px; font-weight: 600; text-decoration: none; color: var(--text-dim); }
+  .j-switch > [aria-current] { background: var(--gold-soft); color: var(--gold); }
+  .j-score { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .j-score b { font-size: 34px; font-weight: 600; line-height: 1.1; color: var(--text); }
+  .j-score span { color: var(--text-dim); font-size: 14px; }
+  .j-bar { height: 6px; border-radius: 6px; background: var(--surface-3); overflow: hidden; margin: 8px 0 14px; }
+  .j-bar i { display: block; height: 100%; min-width: 0; background: var(--gold); border-radius: 6px; transition: width .5s ease-out; }
+  .j-main { width: 100%; min-height: 60px; border: 0; border-radius: 16px; background: var(--gold); color: #17130a; font: 700 18px var(--font-body); cursor: pointer; touch-action: manipulation; }
+  .j-main:disabled { opacity: .65; }
+  .static-text .j-hint { margin: 8px 0 0; font-size: 13px; color: var(--text-dim); text-align: center; }
+  .j-panel { margin-top: 14px; padding: 16px; border: 1px solid var(--gold-line); border-radius: 16px; background: var(--surface-1); }
+  .j-panel p:last-child { margin-bottom: 0; }
+  .j-panel h2 { margin-top: 0; }
+  .j-btn { display: block; width: 100%; min-height: 48px; margin-top: 10px; padding: 11px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2); color: var(--text); font: 600 15px/1.35 var(--font-body); text-align: left; cursor: pointer; touch-action: manipulation; }
+  .j-btn small { display: block; font-weight: 400; font-size: 13px; color: var(--text-dim); }
+  .j-btn.center { text-align: center; }
+  .j-map { display: block; width: 100%; max-height: 420px; margin: 18px auto 4px; }
+  .j-map path { fill: none; stroke: #2e3035; stroke-width: 1; }
+  .j-map circle { fill: #60636b; }
+  .j-map circle.on { fill: var(--gold); }
+  .j-map circle.new { animation: j-pop .9s ease-out; transform-box: fill-box; transform-origin: center; }
+  @keyframes j-pop { from { transform: scale(5); opacity: .2; } to { transform: none; opacity: 1; } }
+  .j-badges { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .j-badge { padding: 11px 12px; border: 1px solid var(--line); border-radius: 12px; color: var(--text-dim); font-size: 13px; line-height: 1.4; }
+  .j-badge b { display: block; font-size: 14px; }
+  .j-badge.on { border-color: var(--gold-line); background: var(--gold-soft); color: var(--text); }
+  .j-badge.on b { color: var(--gold); }
+  .j-route { border-bottom: 1px solid var(--line); }
+  .j-route summary { display: flex; align-items: center; gap: 12px; min-height: 48px; cursor: pointer; list-style: none; }
+  .j-route summary::-webkit-details-marker { display: none; }
+  .j-route summary b { width: 52px; }
+  .j-route summary .j-bar { flex: 1; margin: 0; }
+  .j-route summary span { min-width: 58px; text-align: right; font-size: 13px; color: var(--text-dim); }
+  .j-route.j-rest > summary b { width: auto; color: var(--gold); font-size: 14px; }
+  .j-route.full > summary b, .j-route.full > summary span { color: var(--gold); }
+  .j-aire { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 4px 0 4px 2px; min-height: 44px; }
+  .j-aire a { color: var(--text-dim); text-decoration: none; padding: 8px 0; }
+  .j-aire.on a { color: var(--text); font-weight: 600; }
+  .j-aire.on a::before { content: "✓ "; color: var(--gold); }
+  .j-aire button { flex: none; min-height: 40px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 10px; background: none; color: var(--gold); font: 600 13px var(--font-body); cursor: pointer; }
+  .j-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; margin-top: 12px; }
+  .j-links a { padding: 10px 2px; color: var(--gold); font-size: 14px; font-weight: 600; text-decoration: none; }
+  .j-rank { list-style: none; margin: 0; padding: 0; }
+  .static-text .j-rank li { display: flex; gap: 12px; align-items: baseline; margin: 0; padding: 10px 8px; border-bottom: 1px solid var(--line); }
+  .j-rank li span { width: 26px; color: var(--text-dim); }
+  .j-rank li b { flex: 1; min-width: 0; overflow-wrap: anywhere; font-weight: 600; }
+  .j-rank li em { font-style: normal; color: var(--text-dim); font-size: 13px; white-space: nowrap; }
+  .j-rank li.me { background: var(--gold-soft); border-radius: 10px; }
+  .j-rank li.me b { color: var(--gold); }
+  .j-form { display: flex; gap: 8px; margin-top: 12px; }
+  .j-form input, .j-select { min-width: 0; flex: 1; width: 100%; min-height: 48px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); color: var(--text); font: 400 16px var(--font-body); }
+  .j-form button { min-height: 48px; padding: 0 18px; border: 0; border-radius: 12px; background: var(--gold); color: #17130a; font: 700 15px var(--font-body); cursor: pointer; }
+  .j-text { padding: 10px 0; border: 0; background: none; color: var(--text-dim); font: 400 13px var(--font-body); text-decoration: underline; cursor: pointer; }
+  .j-rules li { margin-bottom: 6px; }
+  .page > footer.legal { max-width: 620px; margin-left: auto; margin-right: auto; }
+  @media (prefers-reduced-motion: reduce) { .j-map circle.new { animation: none; } .j-bar i { transition: none; } }
+</style>
+<nav class="j-switch" aria-label="Version du site"><a href="../">Trouver une aire</a><span aria-current="page">Le jeu</span></nav>
+
+<div class="j-score"><div><b id="jPts">0</b> <span>points</span></div><span><strong id="jN">0</strong> / <span id="jTotal"></span> aires</span></div>
+<div class="j-bar"><i id="jBar" style="width:0"></i></div>
+<button class="j-main" id="jGo" type="button">J'y suis !</button>
+<p class="j-hint">Uniquement à l'arrêt, une fois garé sur l'aire. Votre position reste sur votre téléphone.</p>
+<div id="jOut" role="status" aria-live="polite"></div>
+<nav class="j-links" aria-label="Sections du jeu"><a href="#classement" id="jRankLink">Classement</a><a href="#badges">Badges</a><a href="#autoroutes">Autoroutes</a><a href="#corriger">Corriger une aire</a></nav>
+
+<svg class="j-map" id="jMap" role="img" aria-label="Carte de France des aires : celles que vous avez validées sont en doré"></svg>
+
+<div id="jInstall" hidden>
+  <button class="j-btn center" id="jInstallBtn" type="button">Installer sur mon téléphone<small>Gratuit, le jeu s'ouvre comme une application</small></button>
+  <p class="j-hint" id="jInstallHelp" hidden></p>
+</div>
+
+<section id="classement">
+  <h2>Classement</h2>
+  <ol class="j-rank" id="jRank"></ol>
+  <p class="j-hint" id="jRankMsg" role="status"></p>
+  <form class="j-form" id="jJoin">
+    <input id="jPseudo" type="text" minlength="3" maxlength="16" required autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Votre pseudo" aria-label="Votre pseudo">
+    <button type="submit" id="jJoinBtn">Participer</button>
+  </form>
+  <p class="j-hint" id="jJoinHint">Votre pseudo et votre score seront visibles par tous. N'utilisez pas votre vrai nom.</p>
+  <button class="j-text" id="jLeave" type="button" hidden>Quitter le classement et effacer mon pseudo</button>
+</section>
+
+<h2 id="badges">Badges</h2>
+<div class="j-badges" id="jBadges"></div>
+
+<div id="jCorrBox" hidden><h2>Mes corrections</h2><div id="jCorr"></div></div>
+
+<h2 id="autoroutes">Mes autoroutes</h2>
+<div id="jRoutes"></div>
+
+<h2 id="corriger">Corriger une aire</h2>
+<p>Un restaurant a fermé, changé ou manque ? Dites-le-nous et gagnez <strong>30 points</strong> après vérification.</p>
+<select class="j-select" id="jPick" aria-label="Aire à corriger"><option value="">Choisir une aire…</option></select>
+<button class="j-btn center" id="jPickBtn" type="button">Corriger cette aire</button>
+
+<h2>Améliorer le jeu</h2>
+<p>Une idée, un badge à ajouter, un problème ? Écrivez-nous.</p>
+<button class="j-btn center" id="jIdea" type="button">Donner mon avis sur le jeu</button>
+
+<h2>Règles</h2>
+<ul class="j-rules">
+  <li><strong>10 points</strong> par aire validée sur place.</li>
+  <li><strong>Points doublés</strong> sur une autoroute quand toutes ses aires sont validées.</li>
+  <li><strong>30 points</strong> par correction de restaurant, une fois que nous l'avons vérifiée.</li>
+  <li>Une seule aire par arrêt : celle d'en face, ce sera pour le retour.</li>
+</ul>
+
+<h2>Garder ma progression</h2>
+<p>Il n'y a pas de compte : la progression est enregistrée sur ce téléphone uniquement. Pour changer de téléphone ou ne rien perdre,
+gardez votre code de sauvegarde (dans vos notes, par exemple). Ne le partagez pas : il donne accès à votre pseudo.</p>
+<button class="j-btn center" id="jSave" type="button">Copier mon code de sauvegarde</button>
+<button class="j-btn center" id="jLoad" type="button">J'ai déjà un code</button>
+<p class="j-hint" id="jSaveMsg" role="status"></p>
+
+<script>
+(function () {
+  "use strict";
+  // [id, autoroute, nom, lat, lng, direction, restaurants, pizza (0/1)]
+  var AIRES = [["a1/aire-de-la-courneuve-est","A1","Aire de La Courneuve Est",48.93378,2.39178,"Lille",["La belle époque","La Croissanterie","Corner Café"],0],["a1/aire-de-la-courneuve-ouest","A1","Aire de La Courneuve Ouest",48.9346,2.39397,"Paris",["La belle époque","La Croissanterie","Corner Café"],0],["a1/aire-de-vemars-ouest","A1","Aire de Vémars-Ouest",49.07232,2.5506,"Paris",["McDonald's","La Croissanterie"],0],["a1/aire-de-vemars-est","A1","Aire de Vémars-Est",49.07228,2.55328,"Lille",["Roberta Café","B Chef","Deli by Shell","La Croissanterie","Chaud Devant"],0],["a1/aire-de-ressons-ouest","A1","Aire de Ressons Ouest",49.51893,2.71901,"Paris",["Flunch"],0],["a1/aire-de-ressons-est","A1","Aire de Ressons Est",49.52512,2.7246,"Lille",["McDonald's","Starbucks","Territoires de France"],0],["a1/aire-coeur-des-hauts-de-france-ouest","A1","Aire Cœur des Hauts-de-France Ouest",49.88678,2.83646,"Paris",["à Table!","McDonald's","Paul"],0],["a1/aire-coeur-des-hauts-de-france-est","A1","Aire Cœur des Hauts-de-France Est",49.88842,2.84133,"Lille",["à Table!","McDonald's","Paul"],0],["a1/aire-de-wancourt-est","A1","Aire de Wancourt Est",50.26351,2.86648,"Lille",["Starbucks","Ciao"],0],["a1/aire-de-phalempin-est","A1","Aire de Phalempin-Est",50.53027,3.04629,"Lille",["Stratto","Autogrill"],0],["a4/aire-de-ferrieres","A4","Aire de Ferrières",48.82861,2.74218,"Strasbourg",["Brioche Dorée","Charal L'Atelier","Paul Le Café"],0],["a4/aire-de-bussy-saint-georges","A4","Aire de Bussy Saint-Georges",48.83039,2.74527,"Paris",["Brioche Dorée","Charal L'Atelier","Paul Le Café"],0],["a4/aire-de-tardenois-sud","A4","Aire de Tardenois Sud",49.12587,3.53736,"Strasbourg",["La Croissanterie","Comptoir Café","Lunch Grill"],0],["a4/aire-de-reims-champagne-sud","A4","Aire de Reims Champagne-Sud",49.11958,4.24386,"Strasbourg",["Autogrill","Buffalo Grill","Burger King","Brioche Dorée"],0],["a4/aire-de-valmy-orbeval","A4","Aire de Valmy Orbeval",49.07241,4.78821,"Strasbourg",["La Croissanterie"],0],["a4/aire-de-valmy-le-moulin","A4","Aire de Valmy le Moulin",49.07397,4.79047,"Paris",["La Croissanterie"],0],["a4/aire-de-verdun-saint-nicolas-sud","A4","Aire de Verdun Saint-Nicolas-Sud",49.1183,5.50916,"Strasbourg",["Starbucks","Pomme de Pain"],0],["a4/aire-de-verdun-saint-nicolas-nord","A4","Aire de Verdun Saint-Nicolas-Nord",49.12002,5.50886,"Paris",["Starbucks","KFC","Pomme de Pain"],0],["a4/aire-de-metz-saint-privat","A4","Aire de Metz Saint-Privat",49.17965,6.05428,"Strasbourg",["McDonald's","Grandbar"],0],["a4/aire-de-longeville-sud","A4","Aire de Longeville-Sud",49.13268,6.65928,"Strasbourg",["KFC","Starbucks"],0],["a4/aire-de-keskastel-est","A4","Aire de Keskastel-Est",48.97224,7.06867,"Paris",["La Croissanterie"],0],["a4/aire-de-saverne-eckartswiller","A4","Aire de Saverne - Eckartswiller",48.7617,7.36416,"Paris",["Lunch Grill","La Croissanterie","Leo Resto"],0],["a5/aire-des-jonchets-la-grande-paroisse","A5","Aire des Jonchets -La Grande Paroisse",48.42689,2.92914,"Troyes",["Atelier Café"],0],["a5/aire-de-villeneuve-vauluisant","A5","Aire de Villeneuve Vauluisant",48.24657,3.55465,"Paris",["Maison Pradier"],0],["a5/aire-de-troyes-fresnoy","A5","Aire de Troyes-Fresnoy",48.21213,4.24083,"Troyes",["Bistrot","Burger King"],0],["a6/aire-des-bruyeres-paisy","A6","Aire des Bruyères - Paisy",45.80898,4.76952,"Paris",["Bonjour","Brioche Dorée"],0],["a6/aire-de-taponas","A6","Aire de Taponas",46.13595,4.76758,"Paris",["Burger King","La Croissanterie","Ciao Restaurant"],0],["a6/aire-de-drace","A6","Aire de Dracé",46.14238,4.76711,"Lyon",["Burger King","O'Tacos"],0],["a6/aire-de-macon-la-salle","A6","Aire de Mâcon-La Salle",46.41964,4.86639,"Paris",["À Table","Paul","Starbucks"],0],["a6/aire-de-macon-saint-albain","A6","Aire de Mâcon-Saint-Albain",46.41993,4.86426,"Lyon",["McDonald's","Paul","Starbucks","À Table!"],0],["a6/aire-de-la-ferte","A6","Aire de La Ferté",46.69176,4.84274,"Lyon",["L'Arche","La Croissanterie"],0],["a6/aire-de-saint-ambreuil","A6","Aire de Saint-Ambreuil",46.69244,4.84469,"Paris",["Paul","Hippopotamus","Franprix","Atelier Café"],0],["a6/aire-de-beaune-tailly","A6","Aire de Beaune-Tailly",46.96226,4.83584,"Lyon",["Bistrot","Starbucks"],0],["a6/aire-de-beaune-merceuil","A6","Aire de Beaune-Merceuil",46.96343,4.83838,"Paris",["Burger King","Brioche Dorée","Exki"],0],["a6/aire-de-la-foret","A6","Aire de la Forêt",47.10504,4.71366,"Lyon",["Philéas"],0],["a6/aire-du-creux-moreau","A6","Aire du Creux Moreau",47.11308,4.71185,"Paris",["L'Atelier Charal","Tasty"],0],["a6/aire-des-locheres","A6","Aire des Lochères",47.31141,4.50055,"Paris",["Ciao","La Croissanterie"],0],["a6/aire-du-chien-blanc","A6","Aire du Chien Blanc",47.31503,4.49602,"Lyon",["Brioche Dorée","Stratto","Crep'Eat"],0],["a6/aire-de-la-chaponne","A6","Aire de la Chaponne",47.50278,4.03608,"Lyon",["Columbus Café & Co","Hippopotamus","L'Arche"],0],["a6/aire-de-maison-dieu","A6","Aire de Maison-Dieu",47.5045,4.03571,"Paris",["McDonald's","Paul"],0],["a6/aire-de-venoy-soleil-levant","A6","Aire de Venoy-Soleil Levant",47.78931,3.67153,"Paris",["Columbus Café & Co","À Table"],0],["a7/aire-de-vitrolles","A7","Aire de Vitrolles",43.44674,5.24248,"Lyon",["Via Italia"],0],["a7/aire-de-lancon-de-provence-ouest","A7","Aire de Lançon de Provence Ouest",43.58843,5.18986,"Marseille",["Paul","Burger King"],0],["a7/aire-de-lancon-de-provence-est","A7","Aire de Lançon de Provence Est",43.58992,5.19151,"Lyon",["Paul"],0],["a7/aire-de-morieres","A7","Aire de Morières",43.92313,4.91235,"Lyon",["La Croissanterie"],0],["a7/aire-de-sorgues","A7","Aire de Sorgues",44.02341,4.88991,"Lyon",["KFC","Marie Blachère"],0],["a7/aire-de-mornas-village","A7","Aire de Mornas Village",44.19557,4.732,"Marseille",["Paul","Pizza Hut Express","À Table!","Go Johnny Go","Comptoir du Vaucluse"],1],["a7/aire-de-mornas-les-adrets","A7","Aire de Mornas-Les Adrets",44.21512,4.72324,"Lyon",["Subway","L'atelier Papilles","Origin’R","Louise"],0],["a7/aire-de-montelimar-est","A7","Aire de Montélimar Est",44.51447,4.78262,"Lyon",["Territoires de France","McDonald's","Brioche Dorée"],0],["a7/aire-de-montelimar-ouest","A7","Aire de Montélimar Ouest",44.51567,4.78082,"Marseille",["Brioche Dorée","Starbucks"],0],["a7/aire-de-saulce","A7","Aire de Saulce",44.72171,4.78719,"Lyon",["Brioche Dorée","La Mie Câline","Cook Mie Grill"],0],["a7/aire-de-portes-les-valence-ouest","A7","Aire de Portes-lès-Valence Ouest",44.86577,4.86507,"Marseille",["Bistronome","Café Marie Blachère","Café de Marie"],0],["a7/aire-de-portes-les-valence-est","A7","Aire de Portes-lès-Valence Est",44.86615,4.86665,"Lyon",["Mezzo Di Pasta","Bistro Régent","La Croissanterie","Bonjour"],0],["a7/aire-de-pont-de-l-isere-les-vinays","A7","Aire de Pont-de-l'Isère-Les Vinays",45.01688,4.87472,"Marseille",["McDonald's","McCafé","Bonjour"],0],["a7/aire-de-la-latitude-45","A7","Aire de la Latitude 45",45.02182,4.87631,"Lyon",["McDonald's","McCafé"],0],["a7/aire-de-saint-rambert-d-albon-ouest","A7","Aire de Saint-Rambert-d'Albon Ouest",45.27623,4.826,"Marseille",["Boulangerie, Patisserie","Paul","Subway","Hippopotamus","L'arche Comptoir"],0],["a7/aire-de-saint-rambert-d-albon-est","A7","Aire de Saint-Rambert-d'Albon Est",45.27649,4.82814,"Lyon",["La Boîte à Pizza","Columbus Café & Co","Go Johny go","PAUL"],1],["a8/aire-de-vidauban-sud","A8","Aire de Vidauban Sud",43.41442,6.45334,"Nice",["Tasty & Co","Courtepaille"],0],["a8/aire-de-provence-verdon","A8","Aire de Provence Verdon",43.41567,6.45226,"Aix-en-Provence",["Pomme de Pain","Stratto","Mezzoday","Simone Burger"],0],["a8/aire-du-canaver","A8","Aire du Canaver",43.46707,6.67227,"Aix-en-Provence",["McDonald's"],0],["a8/aire-de-l-esterel","A8","Aire de l'Estérel",43.54223,6.78638,"Nice",["Marie Blachère"],0],["a8/aire-de-cambarette","A8","Aire de Cambarette",43.42371,5.9914,"Aix-en-Provence",["Brioche Dorée"],0],["a8/aire-des-terrasses-de-provence-centre-vl","A8","Aire des Terrasses de Provence Centre VL",43.42236,5.99188,"Nice",["La Croissanterie"],0],["a8/aire-de-la-cote-d-azur","A8","Aire de la Cote d'Azur",43.58913,7.0348,"Nice",["Maison Pradier","L'atelier Charal","Bonjour"],0],["a8/aire-de-mougins","A8","Aire de Mougins",43.59142,7.03495,"Aix-en-Provence",["Starbucks","Pizza Hut","Deli by Shell"],1],["a8/aire-de-la-sainte-victoire","A8","Aire de la Sainte Victoire",43.46872,5.65459,"Nice",["Roberta Café","BChef"],0],["a8/aire-de-rousset","A8","Aire de Rousset",43.47162,5.64423,"Aix-en-Provence",["L'Atelier Charal","Tasty&Co'Cotte"],0],["a8/aire-de-la-via-julia-augusta","A8","Aire de la Via Julia Augusta",43.75493,7.39778,"Aix-en-Provence",["Columbus Café & Co"],0],["a8/aire-de-la-riviera-francaise","A8","Aire de la Riviera Française",43.75331,7.41928,"Nice",["La Croissanterie"],0],["a9/aire-du-village-catalan","A9","Aire du Village Catalan",42.57993,2.84613,"Perpignan",["Les Comptoirs Casino","Coeur de Blé"],0],["a9/aire-de-la-palme-ouest","A9","Aire de la Palme Ouest",42.95013,2.96831,"Perpignan",["Pizza Hut","Go Johnny Go"],1],["a9/aire-de-la-palme-est","A9","Aire de la Palme Est",42.95051,2.97225,"Nîmes",["La Croissanterie","Lunch Grill","Les Tables"],0],["a9/aire-de-narbonne-vinassan-nord","A9","Aire de Narbonne-Vinassan Nord",43.2146,3.08907,"Perpignan",["Burger King","La Croissanterie","Lunch Grill"],0],["a9/aire-de-narbonne-vinassan-sud","A9","Aire de Narbonne-Vinassan Sud",43.21557,3.09308,"Nîmes",["Brioche Dorée","Caffé Del Arte","Bonjour"],0],["a9/aire-de-beziers-montblanc-sud","A9","Aire de Béziers-Montblanc Sud",43.35908,3.34635,"Nîmes",["Pizza Hut"],1],["a9/aire-de-beziers-montblanc-nord-boby-lapointe","A9","Aire de Béziers-Montblanc Nord Boby Lapointe",43.36031,3.3446,"Perpignan",["La Croissanterie","Buffalo Grill","Ciao"],0],["a9/aire-de-montpellier-fabregues-nord","A9","Aire de Montpellier-Fabrègues Nord",43.54766,3.79564,"Perpignan",["Léo O Resto","La Mie Câline","Steak 'n Shake","Origin'R","Bonjour","Paul"],0],["a9/aire-d-ambrussum-sud","A9","Aire d'Ambrussum Sud",43.71243,4.1319,"Nîmes",["McDonald's","Ciao","CIAO Café","Bonjour"],0],["a9/aire-d-ambrussum-nord","A9","Aire d'Ambrussum Nord",43.715,4.13286,"Perpignan",["Stratto","Starbucks","Burger King","Pomme de Pain"],0],["a9/aire-de-marguerittes-sud","A9","Aire de Marguerittes Sud",43.86909,4.44016,"Nîmes",["La Paline","Tasty","L'Olivado","Le Chaudron","L'atelier Charal"],0],["a9/aire-de-marguerittes-nord","A9","Aire de Marguerittes Nord",43.87564,4.44967,"Perpignan",["Brioche Dorée","Bonjour"],0],["a9/aire-de-tavel-sud","A9","Aire de Tavel-Sud",44.00056,4.70143,"Nîmes",["Leo Resto","Via Italia","Origin'R"],0],["a9/aire-de-tavel-nord","A9","Aire de Tavel-Nord",44.00316,4.70204,"Perpignan",["Lunch Grill","La Croissanterie"],0],["a10/aire-de-l-estalot","A10","Aire de l'Estalot",44.97851,-0.43242,"Bordeaux",["Lunch Grill","La Croissanterie"],0],["a10/aire-des-terres-de-l-estuaire","A10","Aire des Terres de l'Estuaire",45.18859,-0.4904,"Paris",["Nature Gourmande","L'Authentique","O'Tacos"],0],["a10/aire-de-saugon-ouest","A10","Aire de Saugon Ouest",45.18914,-0.49388,"Bordeaux",["Flunch","Brioche Dorée"],0],["a10/aire-de-saint-leger-est","A10","Aire de Saint-Léger Est",45.6117,-0.60021,"Paris",["Burger King","Paul","Stratto"],0],["a10/aire-de-fenioux","A10","Aire de Fenioux",45.89341,-0.60335,"Paris",["Brioche Dorée","Mezzoday","Leo Resto"],0],["a10/aire-du-poitou-charentes-nord","A10","Aire du Poitou-Charentes Nord",46.29638,-0.37684,"Bordeaux",["Cafétéria L'Arche","Paul","Les Ruralies","L'Arche Comptoir"],0],["a10/aire-du-poitou-charentes-sud","A10","Aire du Poitou-Charentes Sud",46.2977,-0.37103,"Paris",["La Croissanterie","Mezzo Di Pasta"],0],["a10/aire-de-rouille-pamproux-sud","A10","Aire de Rouillé - Pamproux Sud",46.45213,-0.01636,"Paris",["La Mie Câline"],0],["a10/aire-de-rouille-pamproux-nord","A10","Aire de Rouillé - Pamproux Nord",46.45337,-0.0166,"Bordeaux",["Brioche Dorée"],0],["a10/aire-de-poitiers-jaunay-clan","A10","Aire de Poitiers Jaunay-Clan",46.70153,0.36665,"Bordeaux",["La Croissanterie","Un Jour de Marché"],0],["a10/aire-de-poitiers-chince","A10","Aire de Poitiers-Chincé",46.70213,0.37155,"Paris",["Paul","Courtepaille Comptoir"],0],["a10/aire-de-chatellerault-usseau","A10","Aire de Châtellerault-Usseau",46.90587,0.52392,"Paris",["Brioche Dorée","Un Jour de Marché"],0],["a10/aire-de-chatellerault-antran","A10","Aire de Châtellerault-Antran",46.90691,0.52204,"Bordeaux",["Columbus Café & Co","Go Johnny Go"],0],["a10/aire-de-la-fontaine-colette","A10","Aire de La Fontaine Colette",47.16563,0.63191,"Paris",["Stratto"],0],["a10/aire-de-sainte-maure-de-touraine","A10","Aire de Sainte-Maure de Touraine",47.16689,0.63074,"Bordeaux",["La Croissanterie","Lunch Grill"],0],["a10/aire-de-tours-val-de-loire","A10","Aire de Tours-Val de Loire",47.47379,0.7766,"Paris",["Les Comptoirs Casino","Brioche Dorée"],0],["a10/aire-de-tours-la-longue-vue","A10","Aire de Tours-La Longue Vue",47.4754,0.7756,"Bordeaux",["Léo","Courtepaille"],0],["a10/aire-de-blois-villerbon","A10","Aire de Blois-Villerbon",47.66489,1.38675,"Bordeaux",["Burger King","Territoires de France"],0],["a10/aire-de-blois-menars","A10","Aire de Blois-Ménars",47.66376,1.38806,"Paris",["Costa","La Croissanterie"],0],["a11/aire-de-varades-pays-d-ancenis","A11","Aire de Varades - Pays d'Ancenis",47.41817,-1.01761,"Paris",["Brioche Dorée"],0],["a11/aire-des-portes-d-angers-sud","A11","Aire des Portes d'Angers Sud",47.49991,-0.4901,"Paris",["McDonald's","Starbucks","Stratto"],0],["a13/aire-nord-de-giberville","A13","Aire Nord de Giberville",49.16804,-0.27505,"Caen",["Pomme de Pain","Starbucks","Buffalo Grill"],0],["a13/aire-de-beuzeville-nord","A13","Aire de Beuzeville Nord",49.32439,0.32792,"Caen",["Brioche Dorée"],0],["a13/aire-de-bosgouet-sud","A13","Aire de Bosgouet Sud",49.36049,0.86112,"Paris",["McDonald's","Paul le Café"],0],["a13/aire-de-bosgouet-nord","A13","Aire de Bosgouet Nord",49.36157,0.86267,"Caen",["Stratto Cafeteria","Columbus Café & Co","KFC"],0],["a13/aire-sud-de-vironvay","A13","Aire Sud de Vironvay",49.21127,1.21845,"Paris",["La Mie Câline"],0],["a13/aire-sud-de-rosny-sur-seine","A13","Aire Sud de Rosny-sur-Seine",48.99216,1.63302,"Paris",["Starbucks","Pomme de Pain"],0],["a13/aire-sud-de-morainvilliers","A13","Aire Sud de Morainvilliers",48.94178,1.95122,"Paris",["McDonald's","Spizzico"],1],["a13/aire-nord-de-morainvilliers","A13","Aire Nord de Morainvilliers",48.9417,1.95367,"Caen",["McDonald's","Spizzico"],1],["a16/aire-d-attainville","A16","Aire d'Attainville",49.06012,2.34808,"Paris",["Subway"],0],["a16/aire-dhardivillers","A16","Aire d’Hardivillers",49.60904,2.20412,"Paris",["La Croissanterie"],0],["a16/aire-de-la-baie-de-somme","A16","Aire de la Baie de Somme",50.16862,1.7547,"Paris",["Stratto","Starbucks"],0],["a19/aire-du-loiret","A19","Aire du Loiret",48.08408,2.47129,"Orléans",["Leo Resto"],0],["a19/aire-de-villeroy","A19","Aire de Villeroy",48.16716,3.1725,"Orléans",["Autogrill"],0],["a20/aire-jardin-des-causses-du-lot","A20","Aire-Jardin des Causses du Lot",44.65795,1.56828,"Toulouse",["Pains à la Ligne","Steak 'n Shake"],0],["a20/aire-de-pech-montat","A20","Aire de Pech-Montat",45.03252,1.52598,"Paris",["Leo Resto","Origin'R"],0],["a20/aire-porte-de-correze","A20","Aire Porte de Corrèze",45.54106,1.50961,"Toulouse",["Bonjour"],0],["a20/aire-de-limoges-est","A20","Aire de Limoges-Est",45.90849,1.2928,"Paris",["Le garge","L'Épi Gourmand","Don bernado","Donner Kebab","Subway","Au cœur du café","Les tendres à cuire"],0],["a20/aire-de-limoges-ouest","A20","Aire de Limoges-Ouest",45.91346,1.29253,"Toulouse",["Philéas Grill"],0],["a20/aire-de-boismande","A20","Aire de Boismandé",46.31397,1.41989,"Paris",["Paul"],0],["a20/aire-des-champs-d-amour","A20","Aire des Champs d'Amour",47.08991,1.84514,"Toulouse",["Phileas"],0],["a26/aire-de-sommesous","A26","Aire de Sommesous",48.72977,4.22686,"Calais",["McDonald's","Deli by Shell","Maison Pradier"],0],["a26/aire-du-mont-de-nizy","A26","Aire du Mont de Nizy",49.44939,3.92525,"Troyes",["KM Café"],0],["a26/aire-durvillers","A26","Aire d’Urvillers",49.78569,3.33445,"Calais",["Paul","À Table!"],0],["a26/aire-de-souchez","A26","Aire de Souchez",50.40386,2.74411,"Troyes",["Autogrill"],0],["a26/aire-de-saint-hilaire-cottes","A26","Aire de Saint-Hilaire-Cottes",50.5724,2.37995,"Calais",["Honiby","philéas"],0],["a28/aire-de-la-dentelle-d-alencon","A28","Aire de la Dentelle d'Alençon",48.45668,0.12579,"",["Paul","L'Arche Cafétéria"],0],["a29/aire-de-bolleville","A29","Aire de Bolleville",49.61379,0.54551,"Amiens",["Paul"],0],["a29/aire-de-croixrault","A29","Aire de Croixrault",49.80752,1.97051,"Amiens",["Pomme de Pain"],0],["a29/aire-de-villers-bretonneux","A29","Aire de Villers-Bretonneux",49.8547,2.52088,"Le Havre",["Honiby"],0],["a31/aire-de-gevrey-chambertin-ouest","A31","Aire de Gevrey-Chambertin Ouest",47.21717,5.00232,"Beaune",["Leo Resto","Marie Blachère"],0],["a31/aire-de-gevrey-chambertin-est","A31","Aire de Gevrey-Chambertin Est",47.22291,5.01026,"Nancy",["Paul"],0],["a31/aire-de-dijon-brognon","A31","Aire de Dijon-Brognon",47.42249,5.17045,"Beaune",["Sorebo","La Croissanterie","Burger King"],0],["a34/aire-des-ardennes-woinic","A34","Aire des Ardennes Woinic",49.59313,4.50438,"",["La Croissanterie"],0],["a35/aire-de-battenheim","A35","Aire de Battenheim",47.83653,7.39506,"",["Cœur de Blé"],0],["a36/aire-de-glanon","A36","Aire de Glanon",47.03219,5.10917,"Beaune",["Les Comptoirs Casino"],0],["a36/aire-de-dole-audelange","A36","Aire de Dole Audelange",47.14739,5.58209,"Mulhouse",["Pomme de Pain"],0],["a36/aire-de-dole-romange","A36","Aire de Dole Romange",47.14899,5.58332,"Beaune",["Pomme de Pain"],0],["a36/aire-de-besancon-marchaux","A36","Aire de Besançon Marchaux",47.32741,6.12475,"Mulhouse",["McDonald's Original","Super Wild Coffee"],0],["a36/aire-de-besancon-champoux","A36","Aire de Besançon Champoux",47.32853,6.12665,"Beaune",["Roberta Caffe","deli By Shell","Philéas"],0],["a39/aire-de-pont-chene-dargent","A39","Aire de Pont Chêne d’Argent",47.18033,5.33377,"Dijon",["La Croissanterie","Lunch Grill"],0],["a39/aire-de-pont-val-de-saone","A39","Aire de Pont Val de Saône",47.18463,5.33262,"Bourg-en-Bresse",["Go Fresh"],0],["a40/aire-de-valleiry-sud","A40","Aire de Valleiry Sud",46.09614,5.96299,"Genève",["Brioche Dorée"],0],["a40/aire-de-valleiry-nord","A40","Aire de Valleiry Nord",46.0973,5.96277,"Mâcon",["Flunch"],0],["a40/aire-de-ceignes-cerdon","A40","Aire de Ceignes-Cerdon",46.11662,5.49182,"Genève",["Brioche Dorée"],0],["a40/aire-de-ceignes-haut-bugey","A40","Aire de Ceignes Haut-Bugey",46.11808,5.49032,"Mâcon",["Stratto"],0],["a40/aire-de-bourg-jasseron","A40","Aire de Bourg Jasseron",46.20448,5.29663,"Mâcon",["Columbus Café & Co","Autogrill","Courtepaille"],0],["a40/aire-de-bourg-teyssonge","A40","Aire de Bourg Teyssonge",46.204,5.2943,"Genève",["Pomme de Pain","Starbucks","14 Bis"],0],["a41/aire-de-saint-nazaire-les-eymes","A41","Aire de Saint-Nazaire-les-Eymes",45.2442,5.8619,"",["Brioche Dorée"],0],["a42/aire-de-lyon-dagneux","A42","Aire de Lyon-Dagneux",45.84329,5.07031,"Genève",["La Croissanterie","Pomme de Pain"],0],["a42/aire-de-lyon-montluel","A42","Aire de Lyon-Montluel",45.84521,5.07002,"Lyon",["La Croissanterie","Corner Café"],0],["a43/aire-de-saint-julien-mont-denis","A43","Aire de Saint-Julien-Mont-Denis",45.24629,6.42362,"Lyon",["Brioche Dorée"],0],["a43/aire-du-val-gelon","A43","Aire du Val Gelon",45.54768,6.15671,"Chambéry",["La Mie Câline"],0],["a43/aire-du-granier","A43","Aire du Granier",45.5264,5.97424,"Chambéry",["La Croissanterie","Territoires de France"],0],["a43/aire-de-romagnieu","A43","Aire de Romagnieu",45.57811,5.63347,"Chambéry",["Courtepaille","Philéas"],0],["a43/aire-du-guiers","A43","Aire du Guiers",45.57811,5.63347,"Lyon",["Ciao"],0],["a43/aire-de-l-isle-d-abeau-sud","A43","Aire de l'Isle d'Abeau Sud",45.61209,5.20982,"Chambéry",["Bistrot","Autogrill","McDonald's","Brioche Dorée"],0],["a43/aire-de-manissieux-saint-priest","A43","Aire de Manissieux (Saint-Priest)",45.69835,4.97667,"Lyon",["Pomme de Pain","L'Adresse"],0],["a46/aire-de-communay-nord","A46","Aire de Communay-Nord",45.59096,4.82673,"",["Cafétéria La Rocade"],0],["a46/aire-de-mionnay","A46","Aire de Mionnay",45.88802,4.89442,"",["À table !"],0],["a48/aire-de-l-ile-rose","A48","Aire de l'Île Rose",45.2764,5.62329,"Lyon",["Leo Resto"],0],["a48/aire-de-voreppe","A48","Aire de Voreppe",45.27837,5.62398,"Grenoble",["Speed Rabbit Pizza","Brioche Dorée"],1],["a49/aire-de-royans-vercors","A49","Aire de Royans-Vercors",45.07226,5.21128,"Grenoble",["Brioche Dorée"],0],["a49/aire-porte-de-la-drome","A49","Aire Porte de la Drôme",45.07414,5.20989,"Valence",["Ciao","Starbucks"],0],["a50/aire-des-freres-lumiere","A50","Aire des Frères Lumière",43.19248,5.66791,"Toulon",["Stratto"],0],["a50/aire-de-la-baie-de-la-ciotat","A50","Aire de la Baie de La Ciotat",43.19381,5.66864,"Marseille",["Pasta Bella","Pomme de Pain"],0],["a50/aire-de-la-pomme","A50","Aire de la Pomme",43.29201,5.45389,"Marseille",["Street Pizz'","Master Café"],0],["a51/aire-des-chabauds","A51","Aire des Chabauds",43.43348,5.39523,"Gap",["Philéas","La Terrasse","C'zen","Columbus Café & Co"],0],["a51/aire-de-la-champouse","A51","Aire de la Champouse",43.441,5.39539,"Marseille",["Restaurant des Muriers"],0],["a51/aire-de-meyrargues-fontbelle","A51","Aire de Meyrargues-Fontbelle",43.63265,5.49322,"Marseille",["Km Café"],0],["a57/aire-de-la-bigue","A57","Aire de la Bigue",43.14274,6.01101,"",["Philéas","Restaurant IKEA Toulon"],0],["a61/aire-de-service-des-corbieres-nord","A61","Aire de service des Corbières (Nord)",43.17872,2.54269,"Toulouse",["McDonald's","Baguettes & Friends","Storie Di Caffé","Territoires de France"],0],["a61/aire-de-service-de-carcassonne-arzens-sud","A61","Aire de service de Carcassonne-Arzens (Sud)",43.21662,2.22105,"Narbonne",["Stratto","KFC"],0],["a61/aire-de-service-de-carcassonne-arzens-nord","A61","Aire de service de Carcassonne-Arzens (Nord)",43.22005,2.2172,"Toulouse",["Stratto"],0],["a61/aire-de-service-de-port-lauragais-sud","A61","Aire de service de Port-Lauragais (Sud)",43.3525,1.80452,"Narbonne",["Bonjour","La Dinée","Midi Pile","Sur le Pouce","Comptoir du Lauragais"],0],["a61/aire-de-service-de-toulouse-sud-sud","A61","Aire de service de Toulouse Sud (Sud)",43.48341,1.54953,"Narbonne",["Brioche Dorée","Brioche Dorée Grill","Crep'Eat","Mezzoday"],0],["a61/aire-de-service-de-toulouse-sud-nord","A61","Aire de service de Toulouse Sud (Nord)",43.48585,1.54914,"Toulouse",["Brioche Dorée","Brioche Dorée Grill","Mezzoday"],0],["a62/aire-du-frontonnais-nord","A62","Aire du Frontonnais Nord",43.812,1.36225,"Bordeaux",["McDonald's","Les Cantines","Café Bacquie","Croque Croque"],0],["a62/aire-de-garonne","A62","Aire de Garonne",44.04114,1.004,"Toulouse",["Subway","L'Authentique","Nature Gourmande"],0],["a62/aire-du-mas-d-agenais","A62","Aire du Mas d'Agenais",44.405,0.1868,"Bordeaux",["Origin'R","La Croissanterie","Comptoir Café"],0],["a63/aire-de-service-de-bidart-est","A63","Aire de service de Bidart (Est)",43.42235,-1.59736,"Bordeaux",["Bonjour","La Croissanterie"],0],["a63/aire-de-service-de-bidart-ouest","A63","Aire de service de Bidart (Ouest)",43.42302,-1.59844,"Espagne",["Bonjour","La Croissanterie"],0],["a63/aire-de-labenne-ouest","A63","Aire de Labenne Ouest",43.58587,-1.42034,"",["Franprix"],0],["a63/aire-de-la-porte-des-landes-ouest","A63","Aire de la Porte des Landes-Ouest",44.36186,-0.85233,"Espagne",["Flunch"],0],["a63/aire-de-la-porte-des-landes-est","A63","Aire de la Porte des Landes-Est",44.3609,-0.85004,"Bordeaux",["Brioche Dorée","Un Jour de Marché"],0],["a64/aire-de-service-du-comminges","A64","Aire de service du Comminges",43.11022,0.61555,"Bayonne",["L'Arche Comptoir","Philéas"],0],["a64/aire-de-service-des-pyrenees","A64","Aire de service des Pyrénées",43.22954,-0.07889,"Bayonne",["Mezzo Di Pasta","La Croissanterie","Lunch Grill"],0],["a64/aire-de-service-de-lacq-audejos-sud","A64","Aire de service de Lacq-Audéjos (Sud)",43.42154,-0.59876,"",["Brioche Dorée"],0],["a64/aire-de-service-d-hastingues","A64","Aire de service d'Hastingues",43.52923,-1.15157,"Bayonne",["Lunch Grill","La Croissanterie"],0],["a68/aire-de-repos-du-peage-de-toulouse-est","A68","Aire de repos du péage de Toulouse Est",43.64769,1.51,"Albi",["l'Aparté"],0],["a68/aire-de-service-des-portes-du-tarn","A68","Aire de service des Portes du Tarn",43.75211,1.6563,"Albi",["Courtepaille","Léo Bistrot"],0],["a71/aire-des-volcans-d-auvergne","A71","Aire des Volcans d'Auvergne",46.05736,3.11346,"Clermont-Ferrand",["Autogrill","Le Grill","La Croissanterie","Paul Le Café","Burger King"],0],["a71/aire-de-l-allier-doyet-saulzet","A71","Aire de l'Allier (Doyet-Saulzet)",46.35474,2.80308,"Clermont-Ferrand",["Tasty","L'Atelier Charal","Bistronome"],0],["a71/aire-de-bourges-sainte-thorette","A71","Aire de Bourges-Sainte-Thorette",47.09481,2.2412,"Clermont-Ferrand",["Courtepaille","Columbus Café & Co"],0],["a71/aire-de-bourges-marmagne","A71","Aire de Bourges-Marmagne",47.09548,2.2419,"Paris",["Paul"],0],["a71/aire-de-salbris-la-loge","A71","Aire de Salbris La Loge",47.34869,2.05037,"Paris",["Del Arte","Les Comptoirs Casino","L'Arche Cafétéria"],1],["a71/aire-de-salbris-theillay","A71","Aire de Salbris-Theillay",47.34834,2.04827,"Clermont-Ferrand",["Brioche Dorée"],0],["a71/aire-de-la-ferte-saint-aubin","A71","Aire de La Ferté-Saint-Aubin",47.6635,1.9291,"Paris",["Columbus Café & Co"],0],["a71/aire-de-coeur-de-sologne","A71","Aire de Cœur de Sologne",47.66538,1.92596,"Clermont-Ferrand",["Maison Pradier","La Table de Sologne","Leo Resto"],0],["a72/aire-de-la-plaine-du-forez-est","A72","Aire de la Plaine du Forez Est",45.68038,4.15659,"Saint-Étienne",["Tasty"],0],["a72/aire-de-la-plaine-du-forez-ouest","A72","Aire de la Plaine du Forez Ouest",45.682,4.15453,"Clermont-Ferrand",["Deli2go"],0],["a75/aire-du-caylar","A75","Aire du Caylar",43.86376,3.31263,"Clermont-Ferrand",["Les Délices du Caylar","Café de la Place","Le Rockastel","Les Comptoirs Casino","Berger & Burger","La Terrasse du Larzac","O'Resto","La Casa d'Italia","Freshfood"],0],["a75/aire-de-l-aveyron","A75","Aire de l'Aveyron",44.33086,3.07976,"Montpellier",["Léo Resto"],0],["a75/aire-de-la-lozere-la-garde","A75","Aire de la Lozère (La Garde)",44.86998,3.24822,"Montpellier",["McDonald's","Subway"],0],["a75/aire-de-la-fayette-lorlanges","A75","Aire de La Fayette-Lorlanges",45.33648,3.27299,"Montpellier",["Autogrill"],0],["a75/aire-d-authezat","A75","Aire d'Authezat",45.64236,3.1842,"Clermont-Ferrand",["Philéas"],0],["a75/aire-de-veyre","A75","Aire de Veyre",45.66016,3.15292,"Montpellier",["La Croissanterie"],0],["a77/aire-de-pouilly","A77","Aire de Pouilly",47.257,2.98766,"Paris",["Relais de Pouilly"],0],["a77/aire-des-vignobles","A77","Aire des Vignobles",47.33808,2.92806,"Nevers",["Cœur de Blé"],0],["a77/aire-du-jardin-des-arbres","A77","Aire du Jardin des Arbres",47.85152,2.68539,"Nevers",["Autogrill"],0],["a81/aire-de-saint-denis-d-orques","A81","Aire de Saint-Denis-d'Orques",48.02348,-0.32549,"Rennes",["Paul"],0],["a81/aire-de-la-vallee-de-l-erve","A81","Aire de la Vallée de l'Erve",48.02686,-0.34204,"Le Mans",["Brioche Dorée","Brioche Dorée Grill"],0],["a81/aire-de-la-mayenne","A81","Aire de la Mayenne",48.0957,-0.69679,"Le Mans",["Les Comptoirs Casino","Stratto"],0],["a83/aire-de-vendee","A83","Aire de Vendée",46.57237,-1.11479,"Nantes",["Rest'O 85"],0],["a83/aire-des-brouzils","A83","Aire des Brouzils",46.88694,-1.32132,"Niort",["La Mie Câline","Manhattan Hot Dog"],0],["a83/aire-des-deux-sevres","A83","Aire des Deux-Sèvres",46.40766,-0.53699,"Niort",["Crep'Eat","Sicard"],0],["a84/aire-du-mont-saint-michel","A84","Aire du Mont-Saint-Michel",48.58568,-1.3267,"Caen",["Les Comptoirs Casino"],0],["a84/aire-de-la-vallee-de-la-vire-gouvets","A84","Aire de la Vallée de la Vire Gouvets",48.90753,-1.10492,"Caen",["Les Bruyères"],0],["a85/aire-du-val-de-cher","A85","Aire du Val de Cher",47.30163,0.88877,"Tours",["Leo Resto"],0],["a85/aire-des-jardins-de-villandry","A85","Aire des Jardins de Villandry",47.31088,0.51017,"Vierzon",["Jour de Marché","Brioche Dorée"],0],["a85/aire-de-romorantin","A85","Aire de Romorantin",47.33835,1.66647,"Tours",["La Croissanterie","Mezzo Di Pasta"],0],["a87/aire-de-trementines","A87","Aire de Trémentines",47.13533,-0.82647,"Angers",["Eni Café","Casino Everyday"],0],["a87/aire-des-herbiers","A87","Aire des Herbiers",46.90459,-1.04818,"La Roche-sur-Yon",["La Croissanterie"],0],["a88/aire-du-pays-d-argentan","A88","Aire du Pays d'Argentan",48.72206,-0.05707,"",["Flunch"],0],["a89/aire-des-palombieres","A89","Aire des Palombières",45.00192,0.03474,"Bordeaux",["Bonjour","Stratto","Ottolina Café"],0],["a89/aire-du-manoire","A89","Aire du Manoire",45.14949,0.79966,"Bordeaux",["Philéas","L'Arche Cafétéria"],0],["a89/aire-du-pays-de-brive","A89","Aire du Pays de Brive",45.16134,1.44068,"Lyon",["Léo"],0],["a89/aire-de-la-correze","A89","Aire de la Corrèze",45.35941,1.93745,"Bordeaux",["Maison Pradier","La Table de Corrèze","Starbucks"],0],["a89/aire-du-chavanon","A89","Aire du Chavanon",45.62224,2.45706,"Bordeaux",["Jour de Marché"],0],["a89/aire-de-manzat","A89","Aire de Manzat",45.95637,2.9878,"Bordeaux",["Leo"],0],["a89/aire-de-limagne","A89","Aire de Limagne",45.85086,3.40565,"Bordeaux",["La Croissanterie"],0],["a89/aire-du-haut-forez-sud","A89","Aire du Haut-Forez Sud",45.85444,3.81102,"Lyon",["McDonald's","Roberta Café","La Table du Forez"],0],["a89/aire-du-haut-forez-nord","A89","Aire du Haut-Forez Nord",45.85611,3.81231,"Bordeaux",["Deli by Shell","McDonald's","Roberta Caffe","La Table du Forez"],0],["a620/aire-de-service-de-purpan-exterieur","A620","Aire de service de Purpan (Extérieur)",43.59421,1.39721,"",["Les 4 petits cochons"],0],["a620/aire-de-service-de-purpan-interieur","A620","Aire de service de Purpan (Intérieur)",43.60059,1.39853,"",["Biergarten Purpan"],0]].map(function (a) {
+    return { id: a[0], route: a[1], name: a[2], lat: a[3], lng: a[4], dir: a[5], restos: a[6], pizza: a[7] };
+  });
+  var ROUTES = ["A1","A4","A5","A6","A7","A8","A9","A10","A11","A13","A16","A19","A20","A26","A28","A29","A31","A34","A35","A36","A39","A40","A41","A42","A43","A46","A48","A49","A50","A51","A57","A61","A62","A63","A64","A68","A71","A72","A75","A77","A81","A83","A84","A85","A87","A88","A89","A620"];
+  var API = "https://restautoroute-classement.restautoroute.workers.dev"; // serveur du classement ; vide = classement masqué
+  var KEY = "restautoroute-jeu";
+  var RADIUS_KM = 1, TWIN_KM = 1.5, TWIN_WAIT_MS = 3600000, MAX_SPEED = 4; // vitesse en m/s
+  var PTS_AIRE = 10, PTS_CORR = 30;
+  var byId = {};
+  AIRES.forEach(function (a) { byId[a.id] = a; });
+  var $ = function (id) { return document.getElementById(id); };
+  var approved = {}, justAdded = null, installEvent = null, storageOk = true;
+
+  function clean(s) {
+    var out = { v: 1, aires: {}, corr: [] };
+    if (!s || typeof s !== "object") return out;
+    Object.keys(s.aires || {}).forEach(function (k) {
+      if (/^[a-z0-9-]+\/[a-z0-9-]+$/.test(k)) out.aires[k] = Number(s.aires[k]) || 0;
+    });
+    (Array.isArray(s.corr) ? s.corr : []).forEach(function (c) {
+      if (c && /^[A-Z0-9]{8}$/.test(c.code)) out.corr.push({ code: c.code, aire: String(c.aire) });
+    });
+    var j = s.joueur;
+    if (j && /^[0-9a-f]{32}$/.test(j.cle) && typeof j.pseudo === "string") out.joueur = { cle: j.cle, pseudo: j.pseudo.slice(0, 16) };
+    return out;
+  }
+  function load() {
+    try { return clean(JSON.parse(localStorage.getItem(KEY))); } catch (e) { return clean(null); }
+  }
+  var state = load();
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { storageOk = false; }
+  }
+  // Un autre onglet a pu avancer entre-temps.
+  window.addEventListener("storage", function (e) { if (e.key === KEY) { state = load(); render(); } });
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  function btn(text, small, fn) {
+    var b = el("button", "j-btn", text);
+    b.type = "button";
+    if (small) b.appendChild(el("small", "", small));
+    b.addEventListener("click", fn);
+    return b;
+  }
+  function km(a, lat, lng) {
+    var r = Math.PI / 180, s1 = Math.sin((lat - a.lat) * r / 2), s2 = Math.sin((lng - a.lng) * r / 2);
+    return 12742 * Math.asin(Math.sqrt(s1 * s1 + Math.cos(a.lat * r) * Math.cos(lat * r) * s2 * s2));
+  }
+  function has(a) { return Object.prototype.hasOwnProperty.call(state.aires, a.id); }
+
+  function stats() {
+    var s = { n: 0, routes: 0, full: 0, pts: 0, corr: 0 };
+    ROUTES.forEach(function (r) {
+      var list = AIRES.filter(function (a) { return a.route === r; });
+      var n = list.filter(has).length;
+      s.n += n;
+      if (n) s.routes++;
+      s.pts += n * PTS_AIRE;
+      if (n === list.length) { s.full++; s.pts += n * PTS_AIRE; }
+    });
+    var got = AIRES.filter(has), brands = {}, days = {};
+    var count = function (f) { return got.filter(f).length; };
+    s.sud = count(function (a) { return a.lat < 44.3; });
+    s.nord = count(function (a) { return a.lat > 49.2; });
+    s.ouest = count(function (a) { return a.lng < 0.3 && a.lat > 45.8; });
+    s.est = count(function (a) { return a.lng > 4.8 && a.lat > 46.9; });
+    s.alpes = count(function (a) { return a.lng > 5.2 && a.lat > 44.3 && a.lat <= 46.9; });
+    s.mcdo = count(isMcdo);
+    s.bk = count(isBk);
+    s.pizza = count(isPizza);
+    s.traversee = (s.nord > 0) + (s.sud > 0);
+    s.nuit = count(function (a) { var h = new Date(state.aires[a.id]).getHours(); return h >= 22 || h < 5; });
+    s.soleil = ["A6", "A7", "A9"].filter(function (r) { return got.some(function (a) { return a.route === r; }); }).length;
+    s.retour = count(function (a) { return got.some(function (o) { return o.id < a.id && o.route === a.route && km(o, a.lat, a.lng) < TWIN_KM; }); });
+    got.forEach(function (a) {
+      a.restos.forEach(function (r) { brands[r] = 1; });
+      var d = new Date(state.aires[a.id]).toDateString();
+      days[d] = (days[d] || 0) + 1;
+    });
+    s.enseignes = Object.keys(brands).length;
+    s.jour = Object.keys(days).reduce(function (m, d) { return Math.max(m, days[d]); }, 0);
+    s.corr = state.corr.filter(function (c) { return approved[c.code]; }).length;
+    s.pts += s.corr * PTS_CORR;
+    return s;
+  }
+
+  function serves(a, brand) { return a.restos.some(function (r) { return r.indexOf(brand) === 0; }); }
+  function total(f) { return AIRES.filter(f).length; }
+  var isMcdo = function (a) { return serves(a, "McDonald's"); };
+  var isBk = function (a) { return serves(a, "Burger King"); };
+  var isPizza = function (a) { return !!a.pizza; };
+  var BADGES = [
+    ["Premier arrêt", "Valider 1 aire", "n", 1],
+    ["Bonne pause", "Valider 5 aires", "n", 5],
+    ["Habitué", "Valider 15 aires", "n", 15],
+    ["Grand rouleur", "Valider 50 aires", "n", 50],
+    ["Centurion", "Valider 100 aires", "n", 100],
+    ["Légende", "Valider toutes les aires", "n", AIRES.length],
+    ["Explorateur", "5 autoroutes différentes", "routes", 5],
+    ["Tour de France", "15 autoroutes différentes", "routes", 15],
+    ["Sans-faute", "Terminer 1 autoroute", "full", 1],
+    ["Sudiste", "5 aires dans le Sud", "sud", 5],
+    ["Ch'ti", "5 aires dans le Nord", "nord", 5],
+    ["Vent d'Ouest", "5 aires dans l'Ouest", "ouest", 5],
+    ["Cap à l'Est", "5 aires dans l'Est", "est", 5],
+    ["Montagnard", "5 aires côté Alpes et Jura", "alpes", 5],
+    ["Grande traversée", "1 aire dans le Nord et 1 dans le Sud", "traversee", 2],
+    ["Route du soleil", "1 aire sur l'A6, l'A7 et l'A9", "soleil", 3],
+    ["Aller-retour", "Les deux côtés d'une même autoroute, au même endroit", "retour", 1],
+    ["Marathonien", "4 aires le même jour", "jour", 4],
+    ["Noctambule", "1 aire entre 22 h et 5 h", "nuit", 1],
+    ["Fine fourchette", "20 enseignes différentes", "enseignes", 20],
+    ["McDo Master", "Toutes les aires avec un McDonald's", "mcdo", total(isMcdo)],
+    ["Burger Royal", "Toutes les aires avec un Burger King", "bk", total(isBk)],
+    ["Pizzaiolo", "Toutes les aires avec une pizzeria", "pizza", total(isPizza)],
+    ["Inspecteur", "1 correction vérifiée", "corr", 1],
+    ["Inspecteur en chef", "5 corrections vérifiées", "corr", 5]
+  ];
+
+  function renderMap() {
+    var k = 0.69, x = function (a) { return ((a.lng + 5) * k * 40).toFixed(1); }, y = function (a) { return ((51.3 - a.lat) * 40).toFixed(1); };
+    var paths = ROUTES.map(function (r) {
+      return '<path d="' + AIRES.filter(function (a) { return a.route === r; }).map(function (a, i) {
+        return (i ? "L" : "M") + x(a) + " " + y(a);
+      }).join("") + '"/>';
+    }).join("");
+    var dots = AIRES.slice().sort(function (a, b) { return has(a) - has(b); }).map(function (a) {
+      var on = has(a);
+      return '<circle cx="' + x(a) + '" cy="' + y(a) + '" r="' + (on ? 6 : 3) + '" class="' + (on ? "on" : "") + (a.id === justAdded ? " new" : "") + '"/>';
+    }).join("");
+    $("jMap").setAttribute("viewBox", "0 0 385 365");
+    $("jMap").innerHTML = paths + dots;
+  }
+
+  function renderRoutes() {
+    var box = $("jRoutes"), open = {};
+    box.querySelectorAll("details[open]").forEach(function (d) { open[d.dataset.r] = true; });
+    var restOpen = !!box.querySelector(".j-rest[open]");
+    box.textContent = "";
+    var rest = el("details", "j-route j-rest"), rs = el("summary"), nRest = 0;
+    rest.open = restOpen;
+    rest.appendChild(rs);
+    ROUTES.map(function (r) {
+      var list = AIRES.filter(function (a) { return a.route === r; });
+      return { r: r, list: list, n: list.filter(has).length };
+    }).sort(function (a, b) { return (b.n > 0) - (a.n > 0); }).forEach(function (o) {
+      var d = el("details", "j-route" + (o.n === o.list.length ? " full" : ""));
+      d.dataset.r = o.r;
+      d.open = !!open[o.r];
+      var s = el("summary");
+      s.appendChild(el("b", "", o.r));
+      var bar = el("div", "j-bar"), fill = el("i");
+      fill.style.width = (100 * o.n / o.list.length) + "%";
+      bar.appendChild(fill);
+      s.appendChild(bar);
+      s.appendChild(el("span", "", o.n + " / " + o.list.length));
+      d.appendChild(s);
+      o.list.forEach(function (a) {
+        var row = el("div", "j-aire" + (has(a) ? " on" : "")), link = el("a", "", a.name);
+        link.href = "../aires/" + a.id + "/";
+        row.appendChild(link);
+        if (has(a)) {
+          var b = el("button", "", "Corriger");
+          b.type = "button";
+          b.setAttribute("aria-label", "Corriger les restaurants : " + a.name);
+          b.addEventListener("click", function () { correct(a); });
+          row.appendChild(b);
+        }
+        d.appendChild(row);
+      });
+      if (o.n) box.appendChild(d); else { rest.appendChild(d); nRest++; }
+    });
+    rs.appendChild(el("b", "", "Voir les " + nRest + " autoroutes à découvrir"));
+    if (nRest) box.appendChild(rest);
+  }
+
+  function render() {
+    var s = stats();
+    $("jPts").textContent = s.pts;
+    $("jN").textContent = s.n;
+    $("jTotal").textContent = AIRES.length;
+    $("jBar").style.width = (100 * s.n / AIRES.length) + "%";
+    $("jBadges").textContent = "";
+    BADGES.forEach(function (b) {
+      var on = s[b[2]] >= b[3], c = el("div", "j-badge" + (on ? " on" : ""));
+      c.appendChild(el("b", "", b[0]));
+      c.appendChild(document.createTextNode(b[1] + (on ? " ✓" : b[3] > 1 && s[b[2]] ? " (" + s[b[2]] + "\u00a0/\u00a0" + b[3] + ")" : "")));
+      $("jBadges").appendChild(c);
+    });
+    $("jCorrBox").hidden = !state.corr.length;
+    $("jCorr").textContent = "";
+    state.corr.forEach(function (c) {
+      var a = byId[c.aire];
+      $("jCorr").appendChild(el("p", "", (a ? a.name : "Aire") + " · " + (approved[c.code] ? "vérifiée, +" + PTS_CORR + " points ✓" : "en cours de vérification")));
+    });
+    renderMap();
+    renderRoutes();
+    return s;
+  }
+
+  function panel(title, text) {
+    var p = el("div", "j-panel");
+    p.appendChild(el("h2", "", title));
+    if (text) p.appendChild(el("p", "", text));
+    $("jOut").textContent = "";
+    $("jOut").appendChild(p);
+    return p;
+  }
+
+  function correct(a) {
+    var code = "", abc = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", rnd = crypto.getRandomValues(new Uint8Array(8));
+    rnd.forEach(function (v) { code += abc[v % abc.length]; });
+    raAskText({
+      title: "Corriger les restaurants",
+      sub: a.name + " · affichés : " + (a.restos.join(", ") || "aucun"),
+      placeholder: "ex : le Paul a fermé, il y a maintenant un Burger King",
+      required: true,
+      payload: { type: "Jeu : correction", _subject: "Jeu Rest'Autoroute, correction " + code + " : " + a.name, code: code, aire: a.name, autoroute: a.route, page: location.origin + "/aires/" + a.id + "/" },
+      onSent: function () { state.corr.push({ code: code, aire: a.id }); save(); render(); sync(); }
+    });
+  }
+
+  function validate(a) {
+    var now = Date.now(), before = stats(), old = has(a);
+    var twin = AIRES.filter(function (o) {
+      return o !== a && has(o) && now - state.aires[o.id] < TWIN_WAIT_MS && km(o, a.lat, a.lng) < TWIN_KM;
+    })[0];
+    var p;
+    if (old) {
+      p = panel("Déjà validée", a.name + " est déjà dans votre collection.");
+    } else if (twin) {
+      panel("Une seule aire par arrêt", "Vous venez de valider " + twin.name + ". Celle d'en face, ce sera au retour !");
+      return;
+    } else {
+      state.aires[a.id] = now;
+      justAdded = a.id;
+      save();
+      var after = render();
+      justAdded = null;
+      sync();
+      if (navigator.vibrate) navigator.vibrate(60);
+      if (window.gtag) gtag("event", "jeu_validation");
+      p = panel("Aire validée !", a.name + " (" + a.route + ") · +" + (after.pts - before.pts) + " points");
+      if (after.full > before.full) p.appendChild(el("p", "", "Autoroute " + a.route + " terminée : points doublés !"));
+      BADGES.forEach(function (b) {
+        if (before[b[2]] < b[3] && after[b[2]] >= b[3]) p.appendChild(el("p", "", "Nouveau badge : " + b[0]));
+      });
+      if (!storageOk) p.appendChild(el("p", "", "Attention : votre navigateur bloque l'enregistrement (navigation privée ?). La progression sera perdue en fermant la page."));
+    }
+    p.appendChild(el("p", "", "Restaurants affichés : " + (a.restos.join(", ") || "aucun") + "."));
+    p.appendChild(btn("Un restaurant est faux ou manque ?", "+" + PTS_CORR + " points après vérification", function () { correct(a); }));
+    if (!old) p.appendChild(btn("Ce n'est pas la bonne aire", "Annuler cette validation", function () {
+      delete state.aires[a.id]; save(); render(); sync(); $("jOut").textContent = "";
+    }));
+  }
+
+  function getPos() {
+    return new Promise(function (ok, ko) {
+      navigator.geolocation.getCurrentPosition(ok, ko, { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 });
+    });
+  }
+  // Certains téléphones ne donnent pas la vitesse : on compare alors deux positions.
+  function getPosAndSpeed() {
+    return getPos().then(function (p1) {
+      if (typeof p1.coords.speed === "number" && p1.coords.speed >= 0) return { c: p1.coords, speed: p1.coords.speed };
+      return new Promise(function (r) { setTimeout(r, 2500); }).then(getPos).then(function (p2) {
+        var c1 = p1.coords, c2 = p2.coords;
+        var m = km({ lat: c1.latitude, lng: c1.longitude }, c2.latitude, c2.longitude) * 1000;
+        var sure = Math.max(0, m - Math.max(c1.accuracy, c2.accuracy));
+        return { c: c2, speed: sure / Math.max(1, (p2.timestamp - p1.timestamp) / 1000) };
+      });
+    });
+  }
+
+  var go = $("jGo");
+  go.addEventListener("click", function () {
+    if (!navigator.geolocation) { panel("Position indisponible", "Ce navigateur ne permet pas la localisation."); return; }
+    go.disabled = true;
+    go.textContent = "Localisation…";
+    $("jOut").textContent = "";
+    getPosAndSpeed().then(function (g) {
+      if (g.speed > MAX_SPEED) { panel("Vous roulez !", "Garez-vous d'abord sur l'aire, puis validez à l'arrêt."); return; }
+      if (g.c.accuracy > 1000) { panel("Position trop imprécise", "Activez la position exacte (GPS), sortez à l'air libre et réessayez."); return; }
+      var near = AIRES.map(function (a) { return { a: a, d: km(a, g.c.latitude, g.c.longitude) }; }).sort(function (x, y) { return x.d - y.d; });
+      var here = near.filter(function (o) { return o.d <= RADIUS_KM; });
+      if (!here.length) {
+        panel("Pas encore sur une aire", "La plus proche est " + near[0].a.name + " (" + near[0].a.route + "), à " + (near[0].d < 10 ? near[0].d.toFixed(1).replace(".", ",") : Math.round(near[0].d)) + " km à vol d'oiseau.");
+      } else if (here.length === 1) {
+        validate(here[0].a);
+      } else {
+        var p = panel("Vous êtes sur laquelle ?", "Le GPS ne distingue pas toujours les deux côtés de l'autoroute.");
+        here.forEach(function (o) {
+          p.appendChild(btn(o.a.name, o.a.route + (o.a.dir ? " · direction " + o.a.dir : "") + (has(o.a) ? " · déjà validée" : ""), function () { validate(o.a); }));
+        });
+      }
+    }).catch(function (e) {
+      if (e && e.code === 1) panel("Localisation refusée", "Autorisez la position pour ce site dans les réglages de votre navigateur, puis réessayez.");
+      else panel("Position introuvable", "Le GPS ne répond pas. Réessayez dans un instant.");
+    }).then(function () {
+      go.disabled = false;
+      go.textContent = "J'y suis !";
+    });
+  });
+
+  // Classement : le serveur recalcule le score à partir des aires et des codes de correction.
+  var ERR = {
+    pseudo: "Pseudo refusé : 3 à 16 lettres ou chiffres, sans gros mot.",
+    pris: "Ce pseudo est déjà pris.",
+    rythme: "Trop d'aires d'un coup : le classement se mettra à jour dans quelques jours.",
+    trop: "Trop d'essais. Réessayez dans une minute."
+  };
+  function post(path, data) {
+    // text/plain : évite une requête de vérification supplémentaire.
+    return fetch(API + path, { method: "POST", body: JSON.stringify(data) }).then(function (r) {
+      return r.json().then(function (d) { if (!r.ok) throw d; return d; });
+    });
+  }
+  function sendScore(player) {
+    return post("/score", { cle: player.cle, pseudo: player.pseudo, aires: Object.keys(state.aires), codes: state.corr.map(function (c) { return c.code; }) });
+  }
+  function rankMsg(e) { $("jRankMsg").textContent = (e && ERR[e.erreur]) || "Classement indisponible pour le moment. Votre progression est bien gardée."; }
+  function showPlayer(me) {
+    var j = state.joueur;
+    $("jJoin").hidden = $("jJoinHint").hidden = !!j;
+    $("jJoin").style.display = j ? "none" : "";
+    $("jLeave").hidden = !j;
+    if (me) $("jRankMsg").textContent = me.pseudo + " : " + me.rang + (me.rang === 1 ? "er" : "e") + " avec " + me.points + " points";
+  }
+  function loadTop() {
+    return fetch(API + "/top", { cache: "no-store" }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
+      var ol = $("jRank");
+      ol.textContent = "";
+      if (!d.top.length) ol.appendChild(el("li", "", "Personne pour l'instant : la première place est à prendre !"));
+      var rank = 0;
+      d.top.forEach(function (p, i) {
+        if (!i || p.points !== d.top[i - 1].points) rank = i + 1;
+        var li = el("li", state.joueur && p.pseudo === state.joueur.pseudo ? "me" : "");
+        li.appendChild(el("span", "", rank));
+        li.appendChild(el("b", "", p.pseudo));
+        li.appendChild(el("em", "", p.points + " pts · " + p.aires + (p.aires > 1 ? " aires" : " aire")));
+        if (i >= 10 && !li.className) li.hidden = true;
+        ol.appendChild(li);
+      });
+      if (ol.querySelector("li[hidden]")) {
+        var more = el("button", "j-text", "Voir plus de joueurs");
+        more.type = "button";
+        more.addEventListener("click", function () { ol.querySelectorAll("li").forEach(function (l) { l.hidden = false; }); more.parentNode.remove(); });
+        var wrap = el("li"); wrap.appendChild(more); ol.appendChild(wrap);
+      }
+    });
+  }
+  // Un envoi à la fois, pour que le dernier état soit bien celui gardé.
+  var queue = Promise.resolve();
+  function sync() {
+    if (!API) return;
+    queue = queue.then(function () {
+      if (!state.joueur) return loadTop();
+      return sendScore(state.joueur).then(function (me) { showPlayer(me); return loadTop(); });
+    }).catch(rankMsg);
+  }
+  if (!API) { $("classement").hidden = $("jRankLink").hidden = true; }
+  $("jJoin").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var hex = "", b = $("jJoinBtn");
+    crypto.getRandomValues(new Uint8Array(16)).forEach(function (v) { hex += (v < 16 ? "0" : "") + v.toString(16); });
+    var player = { cle: hex, pseudo: $("jPseudo").value };
+    b.disabled = true;
+    sendScore(player).then(function (me) {
+      state.joueur = { cle: hex, pseudo: me.pseudo };
+      save(); showPlayer(me);
+      return loadTop();
+    }).catch(rankMsg).then(function () { b.disabled = false; });
+  });
+  $("jLeave").addEventListener("click", function () {
+    if (!window.confirm("Effacer votre pseudo et votre score du classement ? Votre progression reste sur ce téléphone.")) return;
+    post("/quitter", { cle: state.joueur.cle }).then(function () {
+      delete state.joueur;
+      save(); showPlayer();
+      $("jRankMsg").textContent = "Votre pseudo a été effacé du classement.";
+      return loadTop();
+    }).catch(rankMsg);
+  });
+
+  // Corriger n'importe quelle aire, même sans l'avoir validée.
+  ROUTES.forEach(function (r) {
+    var g = el("optgroup");
+    g.label = r;
+    AIRES.forEach(function (a) { if (a.route === r) { var o = el("option", "", a.name); o.value = a.id; g.appendChild(o); } });
+    $("jPick").appendChild(g);
+  });
+  $("jPickBtn").addEventListener("click", function () {
+    var a = byId[$("jPick").value];
+    if (a) correct(a); else $("jPick").focus();
+  });
+  $("jIdea").addEventListener("click", function () {
+    raAskText({
+      title: "Votre avis sur le jeu",
+      sub: "N'indiquez pas de données personnelles.",
+      placeholder: "ex : ajoutez un badge pour les aires de Bretagne",
+      required: true,
+      payload: { type: "Jeu : avis", _subject: "Jeu Rest'Autoroute : avis d'un joueur", page: location.origin + "/jeu/" }
+    });
+  });
+
+  // Sauvegarde : un code texte à garder, sans compte.
+  $("jSave").addEventListener("click", function () {
+    var code = "RA1." + btoa(JSON.stringify(state)), msg = $("jSaveMsg");
+    var manual = function () { window.prompt("Copiez ce code :", code); };
+    if (!navigator.clipboard) { manual(); return; }
+    navigator.clipboard.writeText(code).then(function () { msg.textContent = "Code copié. Collez-le dans vos notes."; }, manual);
+  });
+  $("jLoad").addEventListener("click", function () {
+    var t = window.prompt("Collez votre code de sauvegarde :"), msg = $("jSaveMsg");
+    if (!t) return;
+    try {
+      t = t.trim();
+      if (t.indexOf("RA1.") !== 0) throw 0;
+      var s = clean(JSON.parse(atob(t.slice(4)))), known = {};
+      // On ajoute à la progression actuelle, sans rien effacer.
+      Object.keys(s.aires).forEach(function (k) { if (!(k in state.aires)) state.aires[k] = s.aires[k]; });
+      state.corr.forEach(function (c) { known[c.code] = 1; });
+      s.corr.forEach(function (c) { if (!known[c.code]) state.corr.push(c); });
+      if (!state.joueur && s.joueur) state.joueur = s.joueur;
+      save(); render(); showPlayer(); sync();
+      msg.textContent = "Progression récupérée ✓";
+    } catch (e) { msg.textContent = "Ce code n'est pas valide. Copiez-le en entier."; }
+  });
+
+  // Installation
+  var standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+  var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  if (!standalone && ios) $("jInstall").hidden = false;
+  window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); installEvent = e; $("jInstall").hidden = false; });
+  window.addEventListener("appinstalled", function () { $("jInstall").hidden = true; });
+  $("jInstallBtn").addEventListener("click", function () {
+    if (installEvent) { installEvent.prompt(); installEvent = null; $("jInstall").hidden = true; return; }
+    var h = $("jInstallHelp");
+    h.hidden = false;
+    h.textContent = "Touchez le bouton Partager, puis « Sur l'écran d'accueil ». Déjà des aires validées ? Copiez d'abord votre code de sauvegarde (en bas de page) : l'application démarre à zéro.";
+  });
+
+  render();
+  showPlayer();
+  sync();
+  fetch("corrections.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (d) {
+    // Seule l'empreinte des codes validés est publiée.
+    return Promise.all(state.corr.map(function (c) {
+      return crypto.subtle.digest("SHA-256", new TextEncoder().encode(c.code)).then(function (h) {
+        var hex = "";
+        new Uint8Array(h).forEach(function (v) { hex += (v < 16 ? "0" : "") + v.toString(16); });
+        if (d.validees.indexOf(hex) !== -1) approved[c.code] = true;
+      });
+    }));
+  }).then(function () {
+    render();
+  }).catch(function () {});
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("../sw.js").catch(function () {});
+})();
+</script>
+
+  </div>
+  <footer class="legal"><a href="../">← Retour à Rest'Autoroute</a><p class="legal-links"><a href="/mentions-legales/">Mentions légales</a> · <a href="/confidentialite/">Confidentialité</a> · <a href="#" onclick="window.googlefc=window.googlefc||{};googlefc.callbackQueue=googlefc.callbackQueue||[];googlefc.callbackQueue.push(function(){googlefc.showRevocationMessage();});return false;">Gérer les cookies</a></p></footer>
+</div>
+</body>
+</html>

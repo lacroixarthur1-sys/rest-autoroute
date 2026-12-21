@@ -7,10 +7,10 @@
 <meta property="og:title" content="Aire d'autoroute à proximité avec restaurant | Rest'Autoroute">
 <meta property="og:description" content="Trouvez une aire de repos ou d'autoroute à proximité avec restaurant (self, burger, pizza, boulangerie...) avant de manquer la sortie.">
 <meta property="og:url" content="https://restautoroute.fr/">
-<meta name="theme-color" content="#0d0e10">
+<meta name="theme-color" content="#24596e">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Rest'Autoroute">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/favicon-32.png" sizes="32x32">
@@ -431,7 +431,7 @@
     width: 100%;
     height: 10px;
     border-radius: 6px;
-    background: var(--ruler-gradient, rgba(255,255,255,0.25));
+    background: var(--ruler-gradient, rgba(var(--ruler-rgb, 255,255,255),0.25));
     cursor: pointer;
     margin: 0;
   }
@@ -468,17 +468,17 @@
   }
   .ruler-tick .lbl-connector {
     width: 1px;
-    background: rgba(255,255,255,0.3);
+    background: rgba(var(--ruler-rgb, 255,255,255),0.3);
     margin: 0 auto;
   }
   .ruler-tick .dot {
     width: 6px; height: 6px; border-radius: 50%;
-    background: rgba(255,255,255,0.55);
+    background: rgba(var(--ruler-rgb, 255,255,255),0.55);
   }
-  .ruler-tick.passed .dot { background: rgba(255,255,255,0.3); }
+  .ruler-tick.passed .dot { background: rgba(var(--ruler-rgb, 255,255,255),0.3); }
   .ruler-tick .lbl {
     font-size: 10px;
-    color: rgba(255,255,255,0.65);
+    color: rgba(var(--ruler-rgb, 255,255,255),0.65);
     text-align: center;
     line-height: 1.15;
     max-width: 64px;
@@ -914,6 +914,76 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
 @media (max-width: 640px) {
   h1, .brand-name { font-size: 22px; letter-spacing: 0.12em; }
 }
+/* DA claire du site : bleu pétrole, une touche terre cuite, pastels par cuisine (tout sauf le jeu, qui garde le noir et doré).
+   Posée après theme_gold.css, qui fournit la mise en forme : ici, seulement les couleurs. */
+:root, :root[data-theme] {
+  color-scheme: light;
+  --ink: #1c2a31;
+  --paper: #f3f7f8;
+  --surface-1: #ffffff;
+  --surface-2: #eaf1f3;
+  --surface-3: #dce8eb;
+  --line: #d3dfe3;
+  --text: #1c2a31;
+  --text-dim: #52636b;
+  --sign-blue: #24596e;
+  --sign-blue-deep: #1c2a31;
+  --sign-blue-pale: #e3eef1;
+  --amber: #c8734f;
+  --amber-deep: #24596e;
+  --amber-pale: #f8e6dd;
+  --good: #24596e;
+  --good-pale: #e3eef1;
+  --gold: #24596e;
+  --gold-soft: #e3eef1;
+  --gold-line: #9dbdc8;
+  --bouton: #24596e;
+  --ruler-rgb: 36, 89, 110;
+  --shadow: 0 1px 2px rgba(29, 33, 37, 0.05);
+}
+::selection { background: #cfdeed; }
+h1, .brand-name { font-weight: 500; }
+h1, h1 span, .brand-name, .brand-name span, h2, .results-meta h2, .faq-title, .ev-title, .ra-dialog-title { color: var(--text); }
+.route-h1 { color: var(--text) !important; }
+.console, .trip-panel { background: var(--surface-1); }
+.console input[type="text"]::placeholder, .trip-panel input[type="text"]::placeholder, .ra-dialog textarea::placeholder { color: #69727b; }
+.direction-toggle button { color: #505962; }
+.direction-toggle button.active { background: #fff; color: var(--text); box-shadow: 0 1px 2px rgba(29, 33, 37, 0.18); }
+.ruler-tick .lbl { color: var(--text-dim); }
+.locate-btn, .locate-cta, .chip.active, .ra-send, .trip-form button { background: var(--bouton); border-color: var(--bouton); color: #fff; }
+.locate-btn:hover, .locate-cta:hover, .ra-send:hover:not(:disabled) { background: #1b4759; box-shadow: none; }
+.locate-cta svg { stroke: #fff; }
+#modeRouteBtn.active, #modeTripBtn.active { background: var(--gold-soft); border-color: var(--gold); color: var(--gold); }
+.card.next { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold); }
+.card.next .card-head { background: var(--gold-soft); border-radius: var(--radius) var(--radius) 0 0; }
+.r-chip .icon-badge { background: transparent; }
+a.chip:hover, button.chip:hover { border-color: #aab2ba; }
+.ra-dialog { box-shadow: 0 24px 60px -20px rgba(29, 33, 37, 0.45); }
+.ra-dialog::backdrop { background: rgba(29, 33, 37, 0.45); }
+.next-badge { background: #f8e0d5; color: #83401f; }
+.route-badge { background: var(--gold); border-color: var(--gold); color: #fff; font-weight: 500; }
+
+/* bandeau du haut */
+.hero { max-width: none; margin-bottom: 18px; padding-left: max(20px, (100% - 1180px) / 2 + 20px); padding-right: max(20px, (100% - 1180px) / 2 + 20px); background: linear-gradient(120deg, #24596e, #2f6f7f); }
+.hero h1, .hero h1 span, .hero .brand-name, .hero .brand-name span { color: #fff; }
+.hero .tagline { color: #e2eef1; }
+.hero .theme-note, .hero .theme-note a { color: #fff !important; }
+.hero .brand-mark { background: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.4); }
+.hero .brand-mark svg { stroke: #fff; }
+
+/* une teinte douce par type de restaurant */
+.r-chip:has(use[href="#i-burger"]) { background: #f9e7de; }
+.r-chip:has(use[href="#i-burger"]) .icon-badge svg, .chip:not(.active):has(use[href="#i-burger"]) svg { stroke: #93482a; }
+.r-chip:has(use[href="#i-bakery"]) { background: #f8eed6; }
+.r-chip:has(use[href="#i-bakery"]) .icon-badge svg, .chip:not(.active):has(use[href="#i-bakery"]) svg { stroke: #7a5a14; }
+.r-chip:has(use[href="#i-pizza"]) { background: #f8e3e4; }
+.r-chip:has(use[href="#i-pizza"]) .icon-badge svg, .chip:not(.active):has(use[href="#i-pizza"]) svg { stroke: #93373f; }
+.r-chip:has(use[href="#i-coffee"]) { background: #ede6f4; }
+.r-chip:has(use[href="#i-coffee"]) .icon-badge svg, .chip:not(.active):has(use[href="#i-coffee"]) svg { stroke: #624a80; }
+.r-chip:has(use[href="#i-self"]) { background: #dfeef0; }
+.r-chip:has(use[href="#i-self"]) .icon-badge svg, .chip:not(.active):has(use[href="#i-self"]) svg { stroke: #24596e; }
+.r-chip:has(use[href="#i-veggie"]) { background: #e3f0e1; }
+.r-chip:has(use[href="#i-veggie"]) .icon-badge svg, .chip:not(.active):has(use[href="#i-veggie"]) svg { stroke: #3a6a38; }
 /* DA-GOLD:end */
 </style>
 
@@ -963,12 +1033,19 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
   <div class="theme-note">
     <a href="aires/" style="color:var(--sign-blue); text-decoration:none; font-weight:600;">Voir les 48 autoroutes couvertes →</a><br>
     <a href="aire-de-repos-sur-mon-trajet/" style="color:var(--sign-blue); text-decoration:none; font-weight:600; font-size:13px;">Les aires de repos sur mon trajet →</a><br>
-    <a href="restaurants/" style="color:var(--sign-blue); text-decoration:none; font-weight:600; font-size:13px;">Chercher par enseigne (McDonald's, Starbucks...) →</a><br>
-    <a href="aire-de-repos/" style="color:var(--sign-blue); text-decoration:none; font-weight:600; font-size:13px;">Aire de repos ou de service : quelle différence ? →</a>
+    <a href="restaurants/" style="color:var(--sign-blue); text-decoration:none; font-weight:600; font-size:13px;">Chercher par enseigne (McDonald's, Starbucks...) →</a>
   </div>
 </div>
 
 <div class="page">
+
+  <!-- Le jeu est une page à part (/jeu/) : cette page garde son fonctionnement habituel. -->
+  <style>
+    .version-switch { display: flex; gap: 6px; margin: 0 0 12px; padding: 4px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface-1); }
+    .version-switch > * { flex: 1; text-align: center; padding: 9px 6px; border-radius: 10px; font-size: 14px; font-weight: 600; text-decoration: none; color: var(--text-dim); }
+    .version-switch > [aria-current] { background: var(--surface-3); color: var(--text); }
+  </style>
+  <nav class="version-switch" aria-label="Version du site"><span aria-current="page">Trouver une aire</span><a href="jeu/">Le jeu</a></nav>
 
   <div class="mode-tabs" role="tablist">
     <button class="mode-tab active" id="modeRouteBtn" type="button" role="tab" aria-selected="true">Par autoroute</button>
@@ -1055,6 +1132,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
 
   <footer class="legal">
     Rest'Autoroute. Distances et temps de trajet calculés à vol d'oiseau à partir de repères kilométriques approximatifs, à titre indicatif uniquement. Ne remplace pas la signalisation routière ni les applis officielles des sociétés d'autoroutes. Ne consultez pas cette application en conduisant.
+    <p><a href="aire-de-repos/">Aire de repos ou de service : quelle différence ?</a></p>
     <p>Données des aires : © les contributeurs d'<a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a>, sites des sociétés d'autoroutes et signalements des utilisateurs.</p>
     <p class="legal-links"><a href="/mentions-legales/">Mentions légales</a> · <a href="/confidentialite/">Confidentialité</a> · <a href="#" onclick="window.googlefc=window.googlefc||{};googlefc.callbackQueue=googlefc.callbackQueue||[];googlefc.callbackQueue.push(function(){googlefc.showRevocationMessage();});return false;">Gérer les cookies</a></p>
   </footer>
@@ -7944,14 +8022,14 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
     var wantedSide = state.forward ? "forward" : "reverse";
     var sideAires = r.aires.filter(function (a) { return !a.direction || a.direction === wantedSide; });
 
-    var stops = ["rgba(255,255,255,0.25) 0%"];
+    var stops = ["rgba(var(--ruler-rgb, 255,255,255),0.25) 0%"];
     sideAires.forEach(function (a) {
       var pct = (a.pk / max) * 100;
-      stops.push("rgba(255,255,255,0.25) " + (pct - 0.4) + "%");
-      stops.push("rgba(255,255,255,0.9) " + pct + "%");
-      stops.push("rgba(255,255,255,0.25) " + (pct + 0.4) + "%");
+      stops.push("rgba(var(--ruler-rgb, 255,255,255),0.25) " + (pct - 0.4) + "%");
+      stops.push("rgba(var(--ruler-rgb, 255,255,255),0.9) " + pct + "%");
+      stops.push("rgba(var(--ruler-rgb, 255,255,255),0.25) " + (pct + 0.4) + "%");
     });
-    stops.push("rgba(255,255,255,0.25) 100%");
+    stops.push("rgba(var(--ruler-rgb, 255,255,255),0.25) 100%");
     positionSlider.style.setProperty("--ruler-gradient", "linear-gradient(to right, " + stops.join(", ") + ")");
     positionSlider.style.background = "linear-gradient(to right, " + stops.join(", ") + ")";
 

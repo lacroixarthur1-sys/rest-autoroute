@@ -1,3 +1,5 @@
 .DS_Store
 __pycache__/
 scripts/_irve_tmp.csv
+serveur-classement/.wrangler/
+serveur-classement/node_modules/

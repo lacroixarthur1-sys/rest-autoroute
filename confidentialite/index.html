@@ -434,6 +434,76 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
 @media (max-width: 640px) {
   h1, .brand-name { font-size: 22px; letter-spacing: 0.12em; }
 }
+/* DA claire du site : bleu pétrole, une touche terre cuite, pastels par cuisine (tout sauf le jeu, qui garde le noir et doré).
+   Posée après theme_gold.css, qui fournit la mise en forme : ici, seulement les couleurs. */
+:root, :root[data-theme] {
+  color-scheme: light;
+  --ink: #1c2a31;
+  --paper: #f3f7f8;
+  --surface-1: #ffffff;
+  --surface-2: #eaf1f3;
+  --surface-3: #dce8eb;
+  --line: #d3dfe3;
+  --text: #1c2a31;
+  --text-dim: #52636b;
+  --sign-blue: #24596e;
+  --sign-blue-deep: #1c2a31;
+  --sign-blue-pale: #e3eef1;
+  --amber: #c8734f;
+  --amber-deep: #24596e;
+  --amber-pale: #f8e6dd;
+  --good: #24596e;
+  --good-pale: #e3eef1;
+  --gold: #24596e;
+  --gold-soft: #e3eef1;
+  --gold-line: #9dbdc8;
+  --bouton: #24596e;
+  --ruler-rgb: 36, 89, 110;
+  --shadow: 0 1px 2px rgba(29, 33, 37, 0.05);
+}
+::selection { background: #cfdeed; }
+h1, .brand-name { font-weight: 500; }
+h1, h1 span, .brand-name, .brand-name span, h2, .results-meta h2, .faq-title, .ev-title, .ra-dialog-title { color: var(--text); }
+.route-h1 { color: var(--text) !important; }
+.console, .trip-panel { background: var(--surface-1); }
+.console input[type="text"]::placeholder, .trip-panel input[type="text"]::placeholder, .ra-dialog textarea::placeholder { color: #69727b; }
+.direction-toggle button { color: #505962; }
+.direction-toggle button.active { background: #fff; color: var(--text); box-shadow: 0 1px 2px rgba(29, 33, 37, 0.18); }
+.ruler-tick .lbl { color: var(--text-dim); }
+.locate-btn, .locate-cta, .chip.active, .ra-send, .trip-form button { background: var(--bouton); border-color: var(--bouton); color: #fff; }
+.locate-btn:hover, .locate-cta:hover, .ra-send:hover:not(:disabled) { background: #1b4759; box-shadow: none; }
+.locate-cta svg { stroke: #fff; }
+#modeRouteBtn.active, #modeTripBtn.active { background: var(--gold-soft); border-color: var(--gold); color: var(--gold); }
+.card.next { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold); }
+.card.next .card-head { background: var(--gold-soft); border-radius: var(--radius) var(--radius) 0 0; }
+.r-chip .icon-badge { background: transparent; }
+a.chip:hover, button.chip:hover { border-color: #aab2ba; }
+.ra-dialog { box-shadow: 0 24px 60px -20px rgba(29, 33, 37, 0.45); }
+.ra-dialog::backdrop { background: rgba(29, 33, 37, 0.45); }
+.next-badge { background: #f8e0d5; color: #83401f; }
+.route-badge { background: var(--gold); border-color: var(--gold); color: #fff; font-weight: 500; }
+
+/* bandeau du haut */
+.hero { max-width: none; margin-bottom: 18px; padding-left: max(20px, (100% - 1180px) / 2 + 20px); padding-right: max(20px, (100% - 1180px) / 2 + 20px); background: linear-gradient(120deg, #24596e, #2f6f7f); }
+.hero h1, .hero h1 span, .hero .brand-name, .hero .brand-name span { color: #fff; }
+.hero .tagline { color: #e2eef1; }
+.hero .theme-note, .hero .theme-note a { color: #fff !important; }
+.hero .brand-mark { background: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.4); }
+.hero .brand-mark svg { stroke: #fff; }
+
+/* une teinte douce par type de restaurant */
+.r-chip:has(use[href="#i-burger"]) { background: #f9e7de; }
+.r-chip:has(use[href="#i-burger"]) .icon-badge svg, .chip:not(.active):has(use[href="#i-burger"]) svg { stroke: #93482a; }
+.r-chip:has(use[href="#i-bakery"]) { background: #f8eed6; }
+.r-chip:has(use[href="#i-bakery"]) .icon-badge svg, .chip:not(.active):has(use[href="#i-bakery"]) svg { stroke: #7a5a14; }
+.r-chip:has(use[href="#i-pizza"]) { background: #f8e3e4; }
+.r-chip:has(use[href="#i-pizza"]) .icon-badge svg, .chip:not(.active):has(use[href="#i-pizza"]) svg { stroke: #93373f; }
+.r-chip:has(use[href="#i-coffee"]) { background: #ede6f4; }
+.r-chip:has(use[href="#i-coffee"]) .icon-badge svg, .chip:not(.active):has(use[href="#i-coffee"]) svg { stroke: #624a80; }
+.r-chip:has(use[href="#i-self"]) { background: #dfeef0; }
+.r-chip:has(use[href="#i-self"]) .icon-badge svg, .chip:not(.active):has(use[href="#i-self"]) svg { stroke: #24596e; }
+.r-chip:has(use[href="#i-veggie"]) { background: #e3f0e1; }
+.r-chip:has(use[href="#i-veggie"]) .icon-badge svg, .chip:not(.active):has(use[href="#i-veggie"]) svg { stroke: #3a6a38; }
 /* DA-GOLD:end */
 </style>
 </head>
@@ -494,6 +564,18 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
     par nous. Les coordonnées de départ et d'arrivée sont envoyées au service de calcul d'itinéraire OSRM
     (router.project-osrm.org) pour calculer le trajet.</p>
 
+    <h2>Jeu des aires</h2>
+    <p>Dans le jeu, votre position sert uniquement à vérifier, sur votre appareil, que vous êtes sur une aire : elle ne nous
+    est pas envoyée. Les aires validées, leur date et vos corrections sont enregistrées dans le stockage local de votre
+    navigateur, sans compte ; effacer les données du site les supprime. Une correction envoyée depuis le jeu contient aussi un
+    code aléatoire, qui permet d'attribuer les points une fois la correction vérifiée. Si vous avez accepté la mesure
+    d'audience, Google Analytics compte les validations, sans le nom de l'aire.</p>
+    <p>Le classement est facultatif. Si vous y participez, votre pseudo, votre score et votre nombre d'aires sont publiés. Pour
+    calculer le score, la liste de vos aires validées et vos codes de correction sont envoyés à notre serveur, hébergé par
+    Cloudflare (Cloudflare, Inc., États-Unis ; base de données dans l'Union européenne), sans être conservés. Votre adresse IP
+    y sert à limiter les abus et n'est pas enregistrée par nous. « Quitter le classement », dans le jeu, efface votre pseudo
+    et votre score immédiatement.</p>
+
     <h2>Signalements et sondage</h2>
     <p>Les signalements d'erreur et les réponses au sondage sont transmis via Formspree (Formspree, Inc., États-Unis) :
     votre message, le type de signalement, l'aire et la page concernées. Aucune adresse e-mail n'est demandée ;
@@ -503,7 +585,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
     <p>Les polices sont chargées depuis Google Fonts, ce qui transmet votre adresse IP à Google.</p>
 
     <h2>Transferts hors de l'Union européenne</h2>
-    <p>Certains prestataires (Google, Formspree, GitHub) peuvent traiter des données aux États-Unis, dans le cadre du
+    <p>Certains prestataires (Google, Formspree, GitHub, Cloudflare) peuvent traiter des données aux États-Unis, dans le cadre du
     Data Privacy Framework UE–États-Unis ou de clauses contractuelles types.</p>
 
     <h2>Vos droits</h2>
