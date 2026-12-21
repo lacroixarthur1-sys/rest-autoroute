@@ -1,7 +1,9 @@
 // Classement du jeu Rest'Autoroute. Le score est calculé ici : le téléphone n'envoie que ses aires et ses codes.
 const PTS_AIRE = 10, PTS_CORR = 30, TOP = 50;
 const MAX_DEBUT = 40, MAX_JOUR = 20; // aires plausibles à l'inscription, puis par jour
-const INTERDITS = /(connard|conard|connasse|salope|salaud|pute|putain|encul|nique|bite|couille|chatte|merde|batard|negre|negro|bougnoul|youpin|pede|tapette|gouine|nazi|hitler|fuck|bitch|nigg|porn|viol(?:eur|er))/;
+// Partout dans le pseudo ; puis, pour les mots qui en cachent d'innocents (technique, habite, dispute), au début d'un mot seulement.
+const INTERDITS = /connard|conard|connasse|salope|salaud|putain|encul|couille|merde|batard|bougnoul|youpin|tapette|gouine|hitler|fuck|bitch|nigger|nigga|violeur/;
+const INTERDITS_DEBUT = /^(nique|pute|bite|chatte|pedes?$|negre|negro|nazi|porn|violer$)/;
 
 const cle = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 
@@ -9,8 +11,11 @@ export function pseudoValide(p) {
   if (typeof p !== "string") return null;
   p = p.normalize("NFC").trim().replace(/ +/g, " ");
   if (!/^[\p{Script=Latin}0-9 _-]{3,16}$/u.test(p) || !/\p{Script=Latin}/u.test(p)) return null;
-  const k = cle(p).replace(/0/g, "o").replace(/1/g, "i").replace(/3/g, "e").replace(/4/g, "a").replace(/5/g, "s").replace(/[^a-z]/g, "");
-  return INTERDITS.test(k) || /restautoroute/.test(k) ? null : p;
+  const lettres = cle(p).replace(/0/g, "o").replace(/1/g, "i").replace(/3/g, "e").replace(/4/g, "a").replace(/5/g, "s");
+  const k = lettres.replace(/[^a-z]/g, "");
+  const mots = [k, ...lettres.split(/[^a-z]+/)];
+  if (INTERDITS.test(k) || /restautoroute/.test(k) || mots.some((m) => INTERDITS_DEBUT.test(m))) return null;
+  return p;
 }
 
 async function sha(s) {
