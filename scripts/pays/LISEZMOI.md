@@ -8,6 +8,7 @@
 - `data/noms.json` : nom de chaque pays dans chaque langue
 - `accueil.py` : l'accueil de chaque pays est l'`index.html` français, traduit phrase par phrase. Une modification de
   `index.html` profite donc à tous ; si une phrase attendue a changé, la génération s'arrête et dit laquelle.
+- `voyageurs.py` : pages en français pour les voyageurs (titres « où manger », conseils, liens depuis les autoroutes qui mènent à la frontière)
 - `generate_pays.py` : génère `/es/`, `/be/fr/`, `/en/`… ; à lancer **après** `scripts/generate_seo_pages.py`.
   Il met aussi à jour la redirection par fuseau horaire et la liste des pays dans `index.html`.
 

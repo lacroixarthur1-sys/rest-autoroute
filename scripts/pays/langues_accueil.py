@@ -70,8 +70,8 @@ ACCUEIL = {
 }
 # villes d'exemple : départ, arrivée
 VILLES = {
-    "es": {"es": ("Madrid", "Valencia"), "en": ("Madrid", "Valencia")}, "pt": {"pt": ("Lisboa", "Faro"), "en": ("Lisbon", "Faro")},
-    "it": {"it": ("Milano", "Napoli"), "en": ("Milan", "Naples")}, "de": {"de": ("Hamburg", "München"), "en": ("Hamburg", "Munich")},
+    "es": {"es": ("Madrid", "Valencia"), "fr": ("Barcelone", "Valence"), "en": ("Madrid", "Valencia")}, "pt": {"pt": ("Lisboa", "Faro"), "fr": ("Porto", "Lisbonne"), "en": ("Lisbon", "Faro")},
+    "it": {"it": ("Milano", "Napoli"), "fr": ("Turin", "Rome"), "en": ("Milan", "Naples")}, "de": {"de": ("Hamburg", "München"), "fr": ("Francfort", "Munich"), "en": ("Hamburg", "Munich")},
     "uk": {"en": ("London", "Manchester")}, "at": {"de": ("Wien", "Salzburg"), "en": ("Vienna", "Salzburg")},
     "pl": {"pl": ("Gdańsk", "Kraków"), "en": ("Gdańsk", "Kraków")}, "gr": {"el": ("Αθήνα", "Θεσσαλονίκη"), "en": ("Athens", "Thessaloniki")},
     "fr": {"en": ("Paris", "Lyon")},

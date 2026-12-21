@@ -13,6 +13,7 @@ import generate_seo_pages as G  # noqa: E402
 import jeu_page as J  # noqa: E402
 import accueil as A  # noqa: E402
 from langues_accueil import accueil as mots  # noqa: E402
+import voyageurs as V
 from langues import NOM_LANGUE, PAYS, T, langues_de  # noqa: E402
 from langues_jeu import SEO, SEO_EUROPE, textes  # noqa: E402
 
@@ -24,6 +25,7 @@ esc = lambda s: escape(str(s), quote=True)
 js = lambda d: json.dumps(d, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 
 CSS = """
+.w-tips { margin: 0; padding-left: 20px; line-height: 1.6; font-size: 15px; }
 .w-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .w-tools select, .w-tools a { box-sizing: border-box; min-height: 44px; padding: 10px 12px; border: 1px solid rgba(255,255,255,.45); border-radius: 10px; background: rgba(255,255,255,.12); color: #fff !important; font: 600 14px var(--font-body); text-decoration: none; }
 .w-tools a { display: inline-flex; align-items: center; }
@@ -89,7 +91,7 @@ HOME_CSS = """
 .theme-note .w-tools { margin-top: 10px; }
 @media (max-width: 760px) { .hero .theme-note { width: 100%; text-align: left; } }
 .w-routes small { overflow-wrap: anywhere; }
-""" + "\n".join(l for l in CSS.splitlines() if l.startswith((".w-tools", ".w-routes", "footer.legal .w-links"))) + "\n" + "\n".join(l for l in G.PAGE_CSS.splitlines() if ".faq" in l) + "\n"
+""" + "\n".join(l for l in CSS.splitlines() if l.startswith((".w-tips", ".w-tools", ".w-routes", "footer.legal .w-links"))) + "\n" + "\n".join(l for l in G.PAGE_CSS.splitlines() if ".faq" in l) + "\n"
 
 
 def france():
@@ -245,14 +247,20 @@ def route_page(c, lang, r, routes):
     L, where = T[lang], PAYS[c][3].get(lang) or PAYS[c][3]["en"]
     names = brands_of([r])
     prefix = L["route_title"].format(ref=r["ref"])
+    tip, h1, intro = "", L["route_h1"].format(ref=r["ref"]), L["route_intro"].format(ref=r["ref"])
+    if lang == "fr":
+        a = V.article(r["ref"])
+        prefix = f"Aires de {a} {where} : où manger".replace("de le ", "du ")
+        h1, intro, tip = f"Où manger sur {a} {where} ?", V.fr(intro, r["ref"]).replace(", d'un bout", f" {where}, d'un bout"), V.conseils_html(c)
     # même langue dans plusieurs pays : le pays va dans le titre, sinon deux A1 auraient le même
     if lang == "en": prefix = prefix.replace(" services", " services " + PAYS[c][3]["en"], 1)
-    elif c != J.home_country(lang): prefix += " " + PAYS[c][3][lang]
+    elif lang != "fr" and c != J.home_country(lang): prefix += " " + PAYS[c][3][lang]
     title = fit(prefix, names, G.TITLE_MAX)
     k = len(names)
     listed = names or list(dict.fromkeys(L["generic"][t] for a in r["areas"] for _, t in a["f"]))
     while True:
         desc = L["route_desc"].format(ref=r["ref"], c=where, names=", ".join(listed[:k] if names else listed))
+        if lang == "fr": desc = V.fr(desc, r["ref"])
         if len(desc) <= G.DESC_MAX or k <= 1: break
         k -= 1
     dirs = list(dict.fromkeys(a["d"] for a in r["areas"] if a["d"]))
@@ -263,12 +271,12 @@ def route_page(c, lang, r, routes):
     brand = f'  <h2>{esc(L["brands"])}</h2>\n  <p class="w-text">{esc(", ".join(names))}.</p>\n' if names else ""
     others = "".join(f'<a class="chip" href="../{o["slug"]}/">{esc(o["ref"])}</a>' for o in routes if o is not r)
     body = f"""  <p><a href="../" style="color:var(--gold);font-weight:600;">← {esc(L["all"])}</a></p>
-  <h1 class="route-h1" style="font-size:20px !important;letter-spacing:.02em;text-transform:none;">{esc(L["route_h1"].format(ref=r["ref"]))}</h1>
-  <p class="w-note">{esc(L["route_intro"].format(ref=r["ref"]))} {esc(L["count"].format(n=len(r["areas"])) + ".") if len(r["areas"]) > 1 else ""}</p>
+  <h1 class="route-h1" style="font-size:20px !important;letter-spacing:.02em;text-transform:none;">{esc(h1)}</h1>
+  <p class="w-note">{esc(intro)} {esc(L["count"].format(n=len(r["areas"])) + ".") if len(r["areas"]) > 1 else ""}</p>
 {chips}  <div class="grid">
 {chr(10).join(card(L, a, r["ref"]) for a in r["areas"])}
   </div>
-{brand}  <p><a href="../game/" style="color:var(--gold);font-weight:600;">{esc(textes(lang)["Le jeu des aires d'autoroute"])} →</a></p>
+{brand}{tip}  <p><a href="../game/" style="color:var(--gold);font-weight:600;">{esc(textes(lang)["Le jeu des aires d'autoroute"])} →</a></p>
   <h2>{esc(L["others"])}</h2>
   <div class="filters">{others}</div>
   <script>document.querySelectorAll('.w-dirs button').forEach(function(b){{b.addEventListener('click',function(){{var f=b.dataset.f;
@@ -276,7 +284,7 @@ def route_page(c, lang, r, routes):
     // une aire sans sens connu reste toujours affichée
     document.querySelectorAll('.w-card').forEach(function(k){{k.hidden=!!f&&!!k.dataset.d&&k.dataset.d!==f}})}})}});</script>"""
     ld = [{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
-        {"@type": "ListItem", "position": 1, "name": PAYS[c][1], "item": DOMAIN + base(c, lang)},
+        {"@type": "ListItem", "position": 1, "name": J.country_name(c, lang), "item": DOMAIN + base(c, lang)},
         {"@type": "ListItem", "position": 2, "name": r["ref"], "item": f"{DOMAIN}{base(c, lang)}{r['slug']}/"}]}]
     return page(c, lang, r["slug"], title, desc, L["home_title"].format(c=where), body, ld=ld)
 
@@ -295,7 +303,7 @@ def home_page(c, lang, routes, axes):
             + f"<script>{RA_COUNTRY}</script>\n")
     extra = f"""  <h2 id="motorways" class="w-h2">{esc(L["h1"].format(c=where))}</h2>
   <div class="w-routes">{tiles}</div>
-  <h2 class="w-h2">{esc(L["faq"])}</h2>
+{V.conseils_html(c) if lang == "fr" else ""}  <h2 class="w-h2">{esc(L["faq"])}</h2>
   <div class="faq">{faq}</div>
 """
     h = A.render(HOME_SRC, c, lang, L, A.route_data(c, lang, routes, axes, area_name, L), head, note, J.tabs(c, lang, "home", ""), extra,
@@ -398,7 +406,7 @@ def accueil_francais():
     """Dans index.html : redirection selon le fuseau horaire, et liens vers les autres pays."""
     p = ROOT / "index.html"; s = p.read_text(encoding="utf-8")
     zones = {z: [c, *[l for l in langues_de(c) if l != "en" or PAYS[c][0] == "en"]] for c in PAYS if c != "fr" for z in PAYS[c][2]}
-    links = " · ".join(f'<a href="{base(c, PAYS[c][0])}" hreflang="{PAYS[c][0]}">{J.country_name(c, "fr")}</a>' for c in sorted(PAYS, key=lambda c: J.country_name(c, "fr").replace("É", "E")) if c != "fr")
+    links = " · ".join(f'<a href="{base(c, J.lang_for(c, "fr"))}" hreflang="{J.lang_for(c, "fr")}">{J.country_name(c, "fr")}</a>' for c in sorted(PAYS, key=lambda c: J.country_name(c, "fr").replace("É", "E")) if c != "fr")
     s, a = re.subn(r"var p = \{.*?\}\[tz\];", lambda _: "var p = " + js(zones) + "[tz];", s)
     s, b = re.subn(r"<!--PAYS-->.*?<!--/PAYS-->", lambda _: f"<!--PAYS-->Autres pays : {links}<!--/PAYS-->", s)
     assert a == b == 1

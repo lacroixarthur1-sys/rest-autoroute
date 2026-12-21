@@ -461,6 +461,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
 }
 /* DA-GOLD:end */
 
+.w-tips { margin: 0; padding-left: 20px; line-height: 1.6; font-size: 15px; }
 .w-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .w-tools select, .w-tools a { box-sizing: border-box; min-height: 44px; padding: 10px 12px; border: 1px solid rgba(255,255,255,.45); border-radius: 10px; background: rgba(255,255,255,.12); color: #fff !important; font: 600 14px var(--font-body); text-decoration: none; }
 .w-tools a { display: inline-flex; align-items: center; }
@@ -891,7 +892,8 @@ footer.legal .w-links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 1
   function t(s, v) {
     s = TXT[s] || s;
     for (var k in v) s = s.split("{" + k + "}").join(v[k]);
-    return s;
+    // « l'A6 », mais « la M-30 »
+    return CFG.lang === "fr" ? s.replace(/([lL])'(?=[B-DF-HJ-NP-TV-Z][A-Z]*-?\d)/g, "$1a ") : s;
   }
   // [id, autoroute, nom, lat, lng, direction, restaurants, pizza (0/1)]
   var AIRES = [["lu/a1/aire-de-wasserbillig","A1","Aire de Wasserbillig",49.72745,6.49058,"Westbound",["Café Bonjour"],1],["lu/a1/aire-de-wasserbillig-2","A1","Aire de Wasserbillig",49.7278,6.49227,"Eastbound",["Burger King"],0],["lu/a3/aire-de-berchem-ouest","A3","Aire de Berchem-Ouest",49.54206,6.11724,"Southbound",["Phileas"],0],["lu/a6/aire-de-capellen","A6","Aire de Capellen",49.6367,5.97108,"",["Panos","Wild Bean Cafe"],0],["lu/a6/aire-de-capellen-2","A6","Aire de Capellen",49.63509,5.97103,"",["Burger King","Dunkin'"],0]].map(function (a) {

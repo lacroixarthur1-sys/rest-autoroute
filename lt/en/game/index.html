@@ -461,6 +461,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
 }
 /* DA-GOLD:end */
 
+.w-tips { margin: 0; padding-left: 20px; line-height: 1.6; font-size: 15px; }
 .w-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .w-tools select, .w-tools a { box-sizing: border-box; min-height: 44px; padding: 10px 12px; border: 1px solid rgba(255,255,255,.45); border-radius: 10px; background: rgba(255,255,255,.12); color: #fff !important; font: 600 14px var(--font-body); text-decoration: none; }
 .w-tools a { display: inline-flex; align-items: center; }
@@ -891,7 +892,8 @@ footer.legal .w-links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 1
   function t(s, v) {
     s = TXT[s] || s;
     for (var k in v) s = s.split("{" + k + "}").join(v[k]);
-    return s;
+    // « l'A6 », mais « la M-30 »
+    return CFG.lang === "fr" ? s.replace(/([lL])'(?=[B-DF-HJ-NP-TV-Z][A-Z]*-?\d)/g, "$1a ") : s;
   }
   // [id, autoroute, nom, lat, lng, direction, restaurants, pizza (0/1)]
   var AIRES = [["lt/a1/5550-2245","A1","Services A1 (Kava ledai)",55.50399,22.45028,"Westbound",["Kava ledai"],0],["lt/a1/5528-2334","A1","Services A1 (Račiai)",55.27947,23.34306,"Westbound",["Račiai"],0],["lt/a2/5508-2488","A2","Services A2 (Suzana)",55.0763,24.88016,"Northbound",["Suzana"],0],["lt/a2/5497-2495","A2","Services A2 (Silga)",54.97152,24.94659,"Southbound",["Silga"],0],["lt/a2/5496-2495","A2","Services A2 (Alinavos karčema)",54.96252,24.95442,"Northbound",["Alinavos karčema"],0]].map(function (a) {

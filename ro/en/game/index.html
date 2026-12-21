@@ -461,6 +461,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
 }
 /* DA-GOLD:end */
 
+.w-tips { margin: 0; padding-left: 20px; line-height: 1.6; font-size: 15px; }
 .w-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .w-tools select, .w-tools a { box-sizing: border-box; min-height: 44px; padding: 10px 12px; border: 1px solid rgba(255,255,255,.45); border-radius: 10px; background: rgba(255,255,255,.12); color: #fff !important; font: 600 14px var(--font-body); text-decoration: none; }
 .w-tools a { display: inline-flex; align-items: center; }
@@ -891,7 +892,8 @@ footer.legal .w-links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 1
   function t(s, v) {
     s = TXT[s] || s;
     for (var k in v) s = s.split("{" + k + "}").join(v[k]);
-    return s;
+    // « l'A6 », mais « la M-30 »
+    return CFG.lang === "fr" ? s.replace(/([lL])'(?=[B-DF-HJ-NP-TV-Z][A-Z]*-?\d)/g, "$1a ") : s;
   }
   // [id, autoroute, nom, lat, lng, direction, restaurants, pizza (0/1)]
   var AIRES = [["ro/a1/4619-2109","A1","Services A1 (KFC)",46.19437,21.09081,"Westbound",["KFC"],0],["ro/a1/4596-2129","A1","Services A1 (La Brasa Burger House)",45.96483,21.2878,"",["La Brasa Burger House"],0],["ro/a1/4584-2135","A1","Services A1 (KFC)",45.83923,21.3516,"Eastbound",["KFC"],0],["ro/a1/4588-2319","A1","Services A1 (KFC)",45.87779,23.18983,"Westbound",["KFC"],0],["ro/a2/4442-2633","A2","Services A2 (Km 19 Grill Cafe)",44.42288,26.32992,"Westbound",["Km 19 Grill Cafe"],0],["ro/a2/4440-2745","A2","Services A2 (Restaurant)",44.39885,27.45207,"Westbound",["Restaurant"],0],["ro/a2/4440-2745-2","A2","Services A2 (Restaurant)",44.39814,27.45256,"Eastbound",["Restaurant"],0],["ro/a3/4464-2619","A3","Services A3 (Arena)",44.64022,26.18516,"Southbound",["Arena"],0]].map(function (a) {

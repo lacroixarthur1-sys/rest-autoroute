@@ -461,6 +461,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
 }
 /* DA-GOLD:end */
 
+.w-tips { margin: 0; padding-left: 20px; line-height: 1.6; font-size: 15px; }
 .w-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .w-tools select, .w-tools a { box-sizing: border-box; min-height: 44px; padding: 10px 12px; border: 1px solid rgba(255,255,255,.45); border-radius: 10px; background: rgba(255,255,255,.12); color: #fff !important; font: 600 14px var(--font-body); text-decoration: none; }
 .w-tools a { display: inline-flex; align-items: center; }
@@ -891,7 +892,8 @@ footer.legal .w-links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 1
   function t(s, v) {
     s = TXT[s] || s;
     for (var k in v) s = s.split("{" + k + "}").join(v[k]);
-    return s;
+    // « l'A6 », mais « la M-30 »
+    return CFG.lang === "fr" ? s.replace(/([lL])'(?=[B-DF-HJ-NP-TV-Z][A-Z]*-?\d)/g, "$1a ") : s;
   }
   // [id, autoroute, nom, lat, lng, direction, restaurants, pizza (0/1)]
   var AIRES = [["dk/15/5615-1001","15","Services 15 (Pizza Master Harlev)",56.15056,10.00679,"Eastbound",["Pizza Master Harlev"],1],["dk/15/pedersminde","15","Pedersminde",56.17788,10.06578,"Westbound",["Info-teria Pedersminde"],0],["dk/15/blankh-j","15","Blankhøj",56.17616,10.06603,"Eastbound",["Info-Teria Blankhøj"],0],["dk/19/storkereden","19","Storkereden",55.79923,12.534,"Northbound",["Café"],0],["dk/21/torkilstrup-nord","21","Torkilstrup Nord",55.65176,11.89813,"Westbound",["Cafeteria Torkildstrup Nord"],0],["dk/21/torkilstrup-syd","21","Torkilstrup Syd",55.65118,11.90002,"Eastbound",["Restaurant"],0],["dk/e20/5552-859","E20","Services E20 (Korskro Cafeteria & Grill)",55.52458,8.58997,"Westbound",["Korskro Cafeteria & Grill"],0],["dk/e20/staurby","E20","Staurby",55.51271,9.76823,"Eastbound",["Burger King"],0],["dk/e20/lilleb-lt-nord","E20","Lillebælt Nord",55.48827,9.84384,"Westbound",["Enjoy by Lillebælt Nord"],0],["dk/e20/lilleb-lt-syd","E20","Lillebælt Syd",55.47786,9.87893,"Eastbound",["Infoteria Lillebælt Syd"],0],["dk/e20/halsskov-nord","E20","Halsskov Nord",55.35039,11.12416,"Westbound",["Den Gyldne Ko"],0],["dk/e20/kongsted-nord","E20","Kongsted Nord",55.45801,11.93439,"Westbound",["Hos Morfar Infoteria Kongsted N"],0],["dk/e20/karlslunde-vest","E20","Karlslunde Vest",55.56047,12.22926,"Westbound",["karlslunde V"],0],["dk/e20/karlslunde-st","E20","Karlslunde Øst",55.56014,12.23062,"Eastbound",["karlslunde ø"],0],["dk/e45/dall","E45","Dall",56.99397,9.90125,"Southbound",["Infoteria Dall"],0],["dk/e45/gudena-vest","E45","Gudenå Vest",56.44998,9.99891,"Southbound",["Infoteria Gudenå Vest"],0],["dk/e45/gudena-st","E45","Gudenå Øst",56.44925,10.0017,"Northbound",["Info-teria Gudenå Øst Café E45"],0],["dk/e45/hylkedal-vest","E45","Hylkedal Vest",55.47609,9.42405,"Southbound",["Info-Teria Hylkedal Vest"],0],["dk/e45/hylkedal-st","E45","Hylkedal Øst",55.47501,9.42715,"Northbound",["Info-Teria Hylkedal Ø"],0],["dk/e45/arslev-st","E45","Årslev Øst",55.02249,9.363,"Northbound",["Info-Teria Årslev Øst"],0],["dk/e47/piberhus-vest","E47","Piberhus Vest",55.32574,12.03521,"Southbound",["Café Piberhus"],0],["dk/e47/piberhus-st","E47","Piberhus Øst",55.31229,12.0307,"Northbound",["Info-teria Piberhus Øst"],0],["dk/e47/tappern-je-vest","E47","Tappernøje Vest",55.16883,11.95655,"Southbound",["tappernøje V"],0]].map(function (a) {

@@ -222,7 +222,7 @@ LOCAL = {"en": {"An Muileann gCearr": "Mullingar", "Droichead Nua": "Newbridge",
          "it": {"Padua": "Padova", "Syracuse": "Siracusa", "Mantua": "Mantova", "Leghorn": "Livorno"},
          "da": {"Copenhagen": "København", "Århus": "Aarhus"}, "sv": {"Gothenburg": "Göteborg"}, "cs": {"Prague": "Praha", "Pilsen": "Plzeň"},
          "ro": {"Bucharest": "București"}, "nl": {"Brussels": "Brussel", "The Hague": "Den Haag", "Antwerp": "Antwerpen", "Liège": "Luik", "Ghent": "Gent", "Bruges": "Brugge", "Namur": "Namen", "Mons": "Bergen", "Arlon": "Aarlen", "Tournai": "Doornik", "Mouscron": "Moeskroen", "Saint-Vith": "Sankt Vith"},
-         "fr": {"Brussels": "Bruxelles", "Antwerpen": "Anvers", "Antwerp": "Anvers", "Gent": "Gand", "Ghent": "Gand", "Brugge": "Bruges", "Leuven": "Louvain", "Mechelen": "Malines", "Kortrijk": "Courtrai", "Oostende": "Ostende", "Ostend": "Ostende", "Luxembourg": "Luxembourg", "Aalst": "Alost", "Koksijde": "Coxyde", "Hasselt": "Hasselt"}}
+         "fr": {"Brussels": "Bruxelles", "Antwerpen": "Anvers", "Antwerp": "Anvers", "Gent": "Gand", "Ghent": "Gand", "Brugge": "Bruges", "Leuven": "Louvain", "Mechelen": "Malines", "Kortrijk": "Courtrai", "Oostende": "Ostende", "Ostend": "Ostende", "Luxembourg": "Luxembourg", "Aalst": "Alost", "Koksijde": "Coxyde", "Padua": "Padoue", "Aosta": "Aoste", "Ventimiglia": "Vintimille", "Siena": "Sienne", "Aachen": "Aix-la-Chapelle", "Girona": "Gérone", "Figueres": "Figueras", "Bragança": "Bragance", "Castelló de la Plana": "Castellón de la Plana", "Castellón de la Plana": "Castellón de la Plana", "Trier": "Trèves", "Hasselt": "Hasselt"}}
 
 
 def load_cities(cities_txt, places):

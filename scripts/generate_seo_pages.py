@@ -21,6 +21,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 import jeu_page  # noqa: E402
+import voyageurs  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 INDEX_HTML = ROOT / "index.html"
@@ -1191,6 +1192,7 @@ def render_route_page(route, all_routes):
   </div>
   {forward_section}
   {reverse_section}
+  {voyageurs.suites_html(route["id"])}
 
   <div class="filters" style="margin-top:36px;">
     <span class="filters-label">Autres autoroutes :</span>
@@ -1283,6 +1285,7 @@ def render_hub_page(all_routes):
     </div>
   </div>
   <div class="hub-grid">{tiles}</div>
+  <div class="filters" style="margin-top:36px;"><span class="filters-label">Vous partez à l'étranger ? Les aires avec restaurant :</span> {voyageurs.liens_html()}</div>
   <footer class="legal"><a href="../">← Retour à Rest'Autoroute</a> · <a href="../aire-de-repos/">Aire de repos ou aire de service : la différence</a>{LEGAL_LINKS_HTML}</footer>
   {FEEDBACK_WIDGET_HTML}
 </div>
@@ -1762,7 +1765,7 @@ def render_game_page(all_routes):
                           f"direction {city}" if city else "", list(dict.fromkeys(r["n"] for r in a["restaurants"])),
                           int(any(r["t"] == "pizza" for r in a["restaurants"]))])
 
-    options = "".join(f'<option value="{jeu_page.game_url(c, jeu_page.PAYS[c][0])}">{jeu_page.country_name(c, "fr")}</option>' for c in jeu_page.PAYS)
+    options = "".join(f'<option value="{jeu_page.game_url(c, jeu_page.lang_for(c, "fr"))}">{jeu_page.country_name(c, "fr")}</option>' for c in jeu_page.PAYS)
     selector = f'<select class="j-pays" aria-label="Pays du jeu" onchange="location.href=this.value">{options}</select>'
     body = jeu_page.body("fr", "fr", aires, CLASSEMENT_URL, selector=selector)
     page = render_static_page(

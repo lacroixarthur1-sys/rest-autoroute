@@ -257,7 +257,8 @@ __PAYS__
   function t(s, v) {
     s = TXT[s] || s;
     for (var k in v) s = s.split("{" + k + "}").join(v[k]);
-    return s;
+    // « l'A6 », mais « la M-30 »
+    return CFG.lang === "fr" ? s.replace(/([lL])'(?=[B-DF-HJ-NP-TV-Z][A-Z]*-?\d)/g, "$1a ") : s;
   }
   // [id, autoroute, nom, lat, lng, direction, restaurants, pizza (0/1)]
   var AIRES = __AIRES__.map(function (a) {

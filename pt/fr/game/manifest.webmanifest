@@ -1,0 +1,31 @@
+{
+ "name": "Le jeu des aires d'autoroute",
+ "short_name": "Rest'Autoroute",
+ "description": "Validez les aires où vous vous arrêtez, gagnez des points pour chaque autoroute, des badges et une place au classement au Portugal. Gratuit, sans compte.",
+ "start_url": "/pt/fr/game/",
+ "scope": "/",
+ "display": "standalone",
+ "orientation": "portrait-primary",
+ "background_color": "#0d0e10",
+ "theme_color": "#0d0e10",
+ "lang": "fr",
+ "icons": [
+  {
+   "src": "/icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "/icons/maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "id": "/pt/fr/game/"
+}

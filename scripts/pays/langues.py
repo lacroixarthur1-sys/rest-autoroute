@@ -6,10 +6,10 @@ from pathlib import Path
 
 PAYS = {
     "fr": ("fr", "France", [], {"en": "in France"}),
-    "es": ("es", "España", ["Europe/Madrid", "Africa/Ceuta", "Atlantic/Canary"], {"es": "en España", "en": "in Spain"}),
-    "pt": ("pt", "Portugal", ["Europe/Lisbon", "Atlantic/Madeira", "Atlantic/Azores"], {"pt": "em Portugal", "en": "in Portugal"}),
-    "it": ("it", "Italia", ["Europe/Rome", "Europe/San_Marino", "Europe/Vatican"], {"it": "in Italia", "en": "in Italy"}),
-    "de": ("de", "Deutschland", ["Europe/Berlin", "Europe/Busingen"], {"de": "in Deutschland", "en": "in Germany"}),
+    "es": ("es", "España", ["Europe/Madrid", "Africa/Ceuta", "Atlantic/Canary"], {"es": "en España", "fr": "en Espagne", "en": "in Spain"}),
+    "pt": ("pt", "Portugal", ["Europe/Lisbon", "Atlantic/Madeira", "Atlantic/Azores"], {"pt": "em Portugal", "fr": "au Portugal", "en": "in Portugal"}),
+    "it": ("it", "Italia", ["Europe/Rome", "Europe/San_Marino", "Europe/Vatican"], {"it": "in Italia", "fr": "en Italie", "en": "in Italy"}),
+    "de": ("de", "Deutschland", ["Europe/Berlin", "Europe/Busingen"], {"de": "in Deutschland", "fr": "en Allemagne", "en": "in Germany"}),
     "uk": ("en", "United Kingdom", ["Europe/London", "Europe/Belfast"], {"en": "in the UK"}),
     "at": ("de", "Österreich", ["Europe/Vienna"], {"de": "in Österreich", "en": "in Austria"}),
     "pl": ("pl", "Polska", ["Europe/Warsaw", "Poland"], {"pl": "w Polsce", "en": "in Poland"}),
