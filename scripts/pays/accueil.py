@@ -95,6 +95,8 @@ def render(src, c, lang, L, routes, head, note, tabs, extra, footer, ad_label, g
     r("    return route.aires[route.aires.length - 1].pk;\n", "    return route.len || route.aires[route.aires.length - 1].pk;\n")
     # le pays n'a pas toujours des numéros simples (AP-7, A1(M), SPV) : ordre déjà fait à la génération
     if c != "fr":
+        # hors de France, le nom ne suffit pas toujours à trouver l'aire : on donne sa position
+        r('encodeURIComponent(a.name + " aire autoroute " + (routeId || ""))', 'a.lat + "," + a.lng')
         cut("  ROUTES.slice().sort(", ".forEach(function (r) {\n    var opt", "  ROUTES")
     r('opt.textContent = r.name + " (" + r.from + " → " + r.to + ")";', 'opt.textContent = r.name + " (" + (r.ring ? r.from : r.from + " → " + r.to) + ")";')
     r('resetChip.textContent = "Réinitialiser"', f'resetChip.textContent = {q("reinit")}')

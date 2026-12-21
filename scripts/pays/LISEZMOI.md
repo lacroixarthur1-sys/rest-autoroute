@@ -39,3 +39,5 @@ Deux jeux, une seule source, `../jeu.html` (parties `AIRES` et `EUROPE`), rempli
 
 - `data/autoroutes.json` et `/jeu/routes/` : autoroutes reconnues quand on roule dessus ; `/jeu/europe.json` : la carte
 - L'identifiant `id` de chaque aire dans `data/<pays>.json` sert à la progression des joueurs : ne pas le modifier.
+
+Partage : `../partage.py` ajoute le bouton « Partager » dans l'en-tête de chaque page écrite par les deux générateurs.

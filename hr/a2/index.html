@@ -611,6 +611,20 @@ footer.legal .w-links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 1
     <div><p class="brand-name">Rest'<span>Autoroute</span></p><p class="tagline">Odmorišta s restoranom u Hrvatskoj</p></div>
   </div>
   <div class="w-tools"><select aria-label="Zemlja" onchange="raCountry(this)"><option value="/at/">Austrija</option><option value="/be/">Belgija</option><option value="/bg/">Bugarska</option><option value="/dk/">Danska</option><option value="/fi/">Finska</option><option value="/">Francuska</option><option value="/gr/">Grčka</option><option value="/hr/" selected>Hrvatska</option><option value="/ie/">Irska</option><option value="/it/">Italija</option><option value="/lt/">Litva</option><option value="/lu/">Luksemburg</option><option value="/hu/">Mađarska</option><option value="/nl/">Nizozemska</option><option value="/de/">Njemačka</option><option value="/pl/">Poljska</option><option value="/pt/">Portugal</option><option value="/ro/">Rumunjska</option><option value="/sk/">Slovačka</option><option value="/si/">Slovenija</option><option value="/uk/">Ujedinjeno Kraljevstvo</option><option value="/cz/">Češka</option><option value="/es/">Španjolska</option><option value="/se/">Švedska</option></select><a href="/hr/en/a2/" hreflang="en" lang="en">English</a></div>
+  <!--partage--><style>
+.ra-share { flex: none; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 14px; border: 1px solid rgba(255,255,255,.45); border-radius: 10px; background: rgba(255,255,255,.12); color: #fff; font: 600 14px var(--font-body); cursor: pointer; touch-action: manipulation; }
+.ra-share svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 760px) { .hero { gap: 12px 16px; } }
+</style><script>
+function raShare(b){
+  var c=document.querySelector('link[rel="canonical"]'),u=c?c.href:location.href,l=b.querySelector('span'),avant=l.textContent;
+  if(window.gtag)gtag('event','share',{method:navigator.share?'menu':'lien'});
+  if(navigator.share){navigator.share({title:document.title,url:u}).catch(function(){});return}
+  var non=function(){window.prompt("Kopirajte ovaj tekst:",u)};
+  if(!navigator.clipboard){non();return}
+  navigator.clipboard.writeText(u).then(function(){if(b.dataset.ok)return;b.dataset.ok=1;l.textContent="Poveznica kopirana ✓";setTimeout(function(){l.textContent=avant;delete b.dataset.ok},2500)},non);
+}
+</script><button type="button" class="ra-share" onclick="raShare(this)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 7.5 12 3.5l4 4M7 11H5.5v9.5h13V11H17"/></svg><span>Podijeli</span></button><!--fin partage-->
 </div>
 <div class="page">
   <p><a href="../" style="color:var(--gold);font-weight:600;">← Sve autoceste</a></p>

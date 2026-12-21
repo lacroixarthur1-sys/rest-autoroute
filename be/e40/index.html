@@ -612,6 +612,20 @@ footer.legal .w-links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 1
     <div><p class="brand-name">Rest'<span>Autoroute</span></p><p class="tagline">Verzorgingsplaatsen met restaurant in België</p></div>
   </div>
   <div class="w-tools"><select aria-label="Land" onchange="raCountry(this)"><option value="/be/" selected>België</option><option value="/bg/">Bulgarije</option><option value="/dk/">Denemarken</option><option value="/de/">Duitsland</option><option value="/fi/">Finland</option><option value="/">Frankrijk</option><option value="/gr/">Griekenland</option><option value="/hu/">Hongarije</option><option value="/ie/">Ierland</option><option value="/it/">Italië</option><option value="/hr/">Kroatië</option><option value="/lt/">Litouwen</option><option value="/lu/">Luxemburg</option><option value="/nl/">Nederland</option><option value="/at/">Oostenrijk</option><option value="/pl/">Polen</option><option value="/pt/">Portugal</option><option value="/ro/">Roemenië</option><option value="/si/">Slovenië</option><option value="/sk/">Slowakije</option><option value="/es/">Spanje</option><option value="/cz/">Tsjechië</option><option value="/uk/">Verenigd Koninkrijk</option><option value="/se/">Zweden</option></select><a href="/be/fr/e40/" hreflang="fr" lang="fr">Français</a><a href="/be/en/e40/" hreflang="en" lang="en">English</a></div>
+  <!--partage--><style>
+.ra-share { flex: none; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 14px; border: 1px solid rgba(255,255,255,.45); border-radius: 10px; background: rgba(255,255,255,.12); color: #fff; font: 600 14px var(--font-body); cursor: pointer; touch-action: manipulation; }
+.ra-share svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 760px) { .hero { gap: 12px 16px; } }
+</style><script>
+function raShare(b){
+  var c=document.querySelector('link[rel="canonical"]'),u=c?c.href:location.href,l=b.querySelector('span'),avant=l.textContent;
+  if(window.gtag)gtag('event','share',{method:navigator.share?'menu':'lien'});
+  if(navigator.share){navigator.share({title:document.title,url:u}).catch(function(){});return}
+  var non=function(){window.prompt("Kopieer deze tekst:",u)};
+  if(!navigator.clipboard){non();return}
+  navigator.clipboard.writeText(u).then(function(){if(b.dataset.ok)return;b.dataset.ok=1;l.textContent="Link gekopieerd ✓";setTimeout(function(){l.textContent=avant;delete b.dataset.ok},2500)},non);
+}
+</script><button type="button" class="ra-share" onclick="raShare(this)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 7.5 12 3.5l4 4M7 11H5.5v9.5h13V11H17"/></svg><span>Delen</span></button><!--fin partage-->
 </div>
 <div class="page">
   <p><a href="../" style="color:var(--gold);font-weight:600;">← Alle snelwegen</a></p>

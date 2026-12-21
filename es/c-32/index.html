@@ -612,6 +612,20 @@ footer.legal .w-links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 1
     <div><p class="brand-name">Rest'<span>Autoroute</span></p><p class="tagline">Áreas de servicio con restaurante en España</p></div>
   </div>
   <div class="w-tools"><select aria-label="País" onchange="raCountry(this)"><option value="/de/">Alemania</option><option value="/at/">Austria</option><option value="/bg/">Bulgaria</option><option value="/be/">Bélgica</option><option value="/cz/">Chequia</option><option value="/hr/">Croacia</option><option value="/dk/">Dinamarca</option><option value="/sk/">Eslovaquia</option><option value="/si/">Eslovenia</option><option value="/es/" selected>España</option><option value="/fi/">Finlandia</option><option value="/">Francia</option><option value="/gr/">Grecia</option><option value="/hu/">Hungría</option><option value="/ie/">Irlanda</option><option value="/it/">Italia</option><option value="/lt/">Lituania</option><option value="/lu/">Luxemburgo</option><option value="/nl/">Países Bajos</option><option value="/pl/">Polonia</option><option value="/pt/">Portugal</option><option value="/uk/">Reino Unido</option><option value="/ro/">Rumanía</option><option value="/se/">Suecia</option></select><a href="/es/fr/c-32/" hreflang="fr" lang="fr">Français</a><a href="/es/en/c-32/" hreflang="en" lang="en">English</a></div>
+  <!--partage--><style>
+.ra-share { flex: none; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 14px; border: 1px solid rgba(255,255,255,.45); border-radius: 10px; background: rgba(255,255,255,.12); color: #fff; font: 600 14px var(--font-body); cursor: pointer; touch-action: manipulation; }
+.ra-share svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 760px) { .hero { gap: 12px 16px; } }
+</style><script>
+function raShare(b){
+  var c=document.querySelector('link[rel="canonical"]'),u=c?c.href:location.href,l=b.querySelector('span'),avant=l.textContent;
+  if(window.gtag)gtag('event','share',{method:navigator.share?'menu':'lien'});
+  if(navigator.share){navigator.share({title:document.title,url:u}).catch(function(){});return}
+  var non=function(){window.prompt("Copia este texto:",u)};
+  if(!navigator.clipboard){non();return}
+  navigator.clipboard.writeText(u).then(function(){if(b.dataset.ok)return;b.dataset.ok=1;l.textContent="Enlace copiado ✓";setTimeout(function(){l.textContent=avant;delete b.dataset.ok},2500)},non);
+}
+</script><button type="button" class="ra-share" onclick="raShare(this)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 7.5 12 3.5l4 4M7 11H5.5v9.5h13V11H17"/></svg><span>Compartir</span></button><!--fin partage-->
 </div>
 <div class="page">
   <p><a href="../" style="color:var(--gold);font-weight:600;">← Todas las autopistas</a></p>

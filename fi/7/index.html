@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>7: taukopaikat ja ravintolat (Herkkules, Burger King, Huili)</title>
-<meta name="description" content="Taukopaikat, joilla on ravintola, tiellä 7 Suomessa: Herkkules, Burger King, Huili, Kotipizza, Hesburger. Ajosuunta, ketjut ja palvelut.">
+<title>7: taukopaikat ja ravintolat (Herkkules, Burger King, Kotipizza)</title>
+<meta name="description" content="Taukopaikat, joilla on ravintola, tiellä 7 Suomessa: Herkkules, Burger King, Kotipizza, Huili, Hesburger. Ajosuunta, ketjut ja palvelut.">
 <link rel="canonical" href="https://restautoroute.fr/fi/7/">
 <link rel="alternate" hreflang="fi" href="https://restautoroute.fr/fi/7/">
 <link rel="alternate" hreflang="en" href="https://restautoroute.fr/fi/en/7/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="7: taukopaikat ja ravintolat (Herkkules, Burger King, Huili)">
-<meta property="og:description" content="Taukopaikat, joilla on ravintola, tiellä 7 Suomessa: Herkkules, Burger King, Huili, Kotipizza, Hesburger. Ajosuunta, ketjut ja palvelut.">
+<meta property="og:title" content="7: taukopaikat ja ravintolat (Herkkules, Burger King, Kotipizza)">
+<meta property="og:description" content="Taukopaikat, joilla on ravintola, tiellä 7 Suomessa: Herkkules, Burger King, Kotipizza, Huili, Hesburger. Ajosuunta, ketjut ja palvelut.">
 <meta property="og:url" content="https://restautoroute.fr/fi/7/">
 <meta property="og:image" content="https://restautoroute.fr/icons/icon-512.png">
 <meta name="theme-color" content="#24596e">
@@ -611,6 +611,20 @@ footer.legal .w-links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 1
     <div><p class="brand-name">Rest'<span>Autoroute</span></p><p class="tagline">Moottoritien taukopaikat ja ravintolat Suomessa</p></div>
   </div>
   <div class="w-tools"><select aria-label="Maa" onchange="raCountry(this)"><option value="/nl/">Alankomaat</option><option value="/be/">Belgia</option><option value="/bg/">Bulgaria</option><option value="/es/">Espanja</option><option value="/ie/">Irlanti</option><option value="/uk/">Iso-Britannia</option><option value="/it/">Italia</option><option value="/at/">Itävalta</option><option value="/gr/">Kreikka</option><option value="/hr/">Kroatia</option><option value="/lt/">Liettua</option><option value="/lu/">Luxemburg</option><option value="/pt/">Portugali</option><option value="/pl/">Puola</option><option value="/">Ranska</option><option value="/ro/">Romania</option><option value="/se/">Ruotsi</option><option value="/de/">Saksa</option><option value="/sk/">Slovakia</option><option value="/si/">Slovenia</option><option value="/fi/" selected>Suomi</option><option value="/dk/">Tanska</option><option value="/cz/">Tšekki</option><option value="/hu/">Unkari</option></select><a href="/fi/en/7/" hreflang="en" lang="en">English</a></div>
+  <!--partage--><style>
+.ra-share { flex: none; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 14px; border: 1px solid rgba(255,255,255,.45); border-radius: 10px; background: rgba(255,255,255,.12); color: #fff; font: 600 14px var(--font-body); cursor: pointer; touch-action: manipulation; }
+.ra-share svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 760px) { .hero { gap: 12px 16px; } }
+</style><script>
+function raShare(b){
+  var c=document.querySelector('link[rel="canonical"]'),u=c?c.href:location.href,l=b.querySelector('span'),avant=l.textContent;
+  if(window.gtag)gtag('event','share',{method:navigator.share?'menu':'lien'});
+  if(navigator.share){navigator.share({title:document.title,url:u}).catch(function(){});return}
+  var non=function(){window.prompt("Kopioi tämä teksti:",u)};
+  if(!navigator.clipboard){non();return}
+  navigator.clipboard.writeText(u).then(function(){if(b.dataset.ok)return;b.dataset.ok=1;l.textContent="Linkki kopioitu ✓";setTimeout(function(){l.textContent=avant;delete b.dataset.ok},2500)},non);
+}
+</script><button type="button" class="ra-share" onclick="raShare(this)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 7.5 12 3.5l4 4M7 11H5.5v9.5h13V11H17"/></svg><span>Jaa</span></button><!--fin partage-->
 </div>
 <div class="page">
   <p><a href="../" style="color:var(--gold);font-weight:600;">← Kaikki moottoritiet</a></p>
@@ -641,7 +655,7 @@ footer.legal .w-links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 1
       <div class="w-foot"><a href="https://www.google.com/maps/search/?api=1&amp;query=60.49369,26.66332" target="_blank" rel="noopener">Google Maps ↗</a><button type="button" data-aire="Taukopaikka 7 (7)">Ilmoita virheestä</button></div></div>
   </div>
   <h2>Ketjut tällä moottoritiellä</h2>
-  <p class="w-text">Herkkules, Burger King, Huili, Kotipizza, Hesburger, Aeronamnam Bar &amp; Bistro, Finlandia, Cafe Finlandia.</p>
+  <p class="w-text">Herkkules, Burger King, Kotipizza, Huili, Hesburger, Aeronamnam Bar &amp; Bistro, Finlandia, Cafe Finlandia.</p>
   <p><a href="../game/" style="color:var(--gold);font-weight:600;">Taukopaikkapeli →</a></p>
   <h2>Muut moottoritiet</h2>
   <div class="filters"><a class="chip" href="../1/">1</a><a class="chip" href="../3/">3</a><a class="chip" href="../4/">4</a><a class="chip" href="../5/">5</a><a class="chip" href="../8/">8</a><a class="chip" href="../9/">9</a><a class="chip" href="../45/">45</a></div>

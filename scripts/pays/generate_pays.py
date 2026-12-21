@@ -11,6 +11,7 @@ HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent)]
 import generate_seo_pages as G  # noqa: E402
 import jeu_page as J  # noqa: E402
+import partage  # noqa: E402
 import accueil as A  # noqa: E402
 from langues_accueil import accueil as mots  # noqa: E402
 import voyageurs as V
@@ -323,8 +324,8 @@ def game_page(c, lang, routes):
             if not a["n"]:
                 name += f" ({food[0]})"  # plusieurs aires sans nom sur la même autoroute : le restaurant les distingue
             aires.append([a["id"], r["ref"], name, a["lat"], a["lng"], direction(L, a["d"]), food, int(any(t == "pizza" for _, t in a["f"]))])
-    body = (f'  <h1 class="route-h1" style="font-size:20px !important;letter-spacing:.02em;text-transform:none;">{esc(textes(lang)["Le jeu des aires d\'autoroute"])}</h1>\n'
-            '  <div class="static-text">\n' + J.body(c, lang, aires, G.CLASSEMENT_URL, L["generic"].values(), home=base(c, lang)) + "\n  </div>")
+    body = (f'  <h1 class="route-h1" style="font-size:16px !important;letter-spacing:.02em;text-transform:none;">{esc(textes(lang)["Le jeu des aires d\'autoroute"])}</h1>\n'
+            '  <div class="static-text">\n' + J.body(c, lang, aires, G.CLASSEMENT_URL, L["generic"].values(), selector="<!--OUTILS-->", home=base(c, lang)) + "\n  </div>")
     # Pas de bannière ici, comme dans le jeu français : des boutons collés à une annonce provoquent des clics involontaires.
     h = page(c, lang, "game", title.format(c=where, n=len(aires)), desc.format(c=where), L["home_title"].format(c=where), body, ad=False)
     return game_shell(h, L)
@@ -332,6 +333,8 @@ def game_page(c, lang, routes):
 
 def game_shell(h, L):
     """Habillage noir et or, fenêtre de message traduite, installation sur le téléphone."""
+    tools = re.search(r'<div class="w-tools">.*?</div>', h)[0]  # choix du pays et de la langue : sous les onglets, comme en France
+    h = h.replace(tools, "", 1).replace("<!--OUTILS-->", tools.replace("w-tools", "w-tools j-tools", 1), 1)
     widgets = G.WIDGETS_JS
     for fr, k in (('">Annuler<', "cancel"), ('">Envoyer<', "send"), ('"Envoyer"', "send"), ('"Envoi..."', "sending"), ('"Merci, c\'est bien reçu ✓"', "thanks"), ('"Erreur d\'envoi, réessayez."', "err")):
         assert fr in widgets, fr
@@ -354,8 +357,8 @@ def europe_page(lang):
         links = "".join(f'<link rel="alternate" hreflang="{l}" href="{DOMAIN}{u}">\n' for l, u in alternates("fr", "game/europe"))
         return h.replace(G.THEME_CSS, G.GAME_THEME_CSS, 1).replace("</head>", links + '<link rel="manifest" href="manifest.webmanifest">\n<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">\n<meta name="theme-color" content="#0d0e10">\n' + f"<script>{G.WIDGETS_JS}</script>\n</head>", 1)
     L = T[lang]
-    body = (f'  <h1 class="route-h1" style="font-size:20px !important;letter-spacing:.02em;text-transform:none;">{esc(h1)}</h1>\n'
-            '  <div class="static-text">\n' + J.body("eu", lang, [], G.CLASSEMENT_URL, home=base(c, lang)) + "\n  </div>")
+    body = (f'  <h1 class="route-h1" style="font-size:16px !important;letter-spacing:.02em;text-transform:none;">{esc(h1)}</h1>\n'
+            '  <div class="static-text">\n' + J.body("eu", lang, [], G.CLASSEMENT_URL, selector="<!--OUTILS-->", home=base(c, lang)) + "\n  </div>")
     return game_shell(page(c, lang, "game/europe", title, desc, h1, body, ad=False), L)
 
 
@@ -389,7 +392,7 @@ def legal_pages(ed):
   <h2>Transfers outside the European Union</h2><p>Some providers (Google, Formspree, GitHub, Cloudflare) may process data in the United States, under the Data Privacy Framework or standard contractual clauses.</p>
   <h2>Your rights</h2><p>You can ask to access, correct, erase or restrict your data, or object to its use: {e('email')}. You can also contact the French authority (CNIL, cnil.fr) or the data protection authority of your country.</p>
   <h2>Game and leaderboard</h2><p>In the game, your position is only used on your device, to check that you are at a service area or driving on a motorway. It is not sent to us. During a trip, your phone downloads the motorway map of the surrounding area (a square about 100 km wide) and does the comparison itself; your route is not recorded. Your progress is stored in your browser, without an account. If you accepted audience measurement, Google Analytics counts check-ins, without the name of the place.</p>
-  <p>The leaderboard is optional. If you join, your nickname, score and numbers of service areas and motorways are public. To calculate the score, the lists of your service areas and motorways and your correction codes are sent to our server, hosted by Cloudflare (Cloudflare, Inc., United States; database in the European Union), and are not kept. Your IP address is used there to limit abuse and is not stored by us. “Leave the leaderboard” deletes your nickname and score immediately.</p>
+  <p>The leaderboard is optional. If you join, your nickname, score and numbers of service areas and motorways are public. To calculate the score, the lists of your service areas, motorways, rare cards and badges, the random code used to draw your cards and your correction codes are sent to our server, hosted by Cloudflare (Cloudflare, Inc., United States; database in the European Union), and are not kept. Your IP address is used there to limit abuse and is not stored by us. “Leave the leaderboard” deletes your nickname and score immediately.</p>
   <p>French version: <a href="/confidentialite/">politique de confidentialité</a>.</p></div>"""
     for slug, title, body in (("legal-notice", "Legal notice", notice), ("privacy", "Privacy policy", privacy)):
         h = page("fr", "en", slug, f"{title} | Rest'Autoroute", f"{title} of Rest'Autoroute, the guide to motorway services with restaurants.", title, body, ad=False)
@@ -399,6 +402,7 @@ def legal_pages(ed):
 
 def write(path, text):
     path.parent.mkdir(parents=True, exist_ok=True)
+    if path.name == "index.html": text = partage.ajouter(text, re.search(r'<html lang="(\w+)"', text)[1])
     path.write_text(text, encoding="utf-8")
 
 
@@ -410,7 +414,7 @@ def accueil_francais():
     s, a = re.subn(r"var p = \{.*?\}\[tz\];", lambda _: "var p = " + js(zones) + "[tz];", s)
     s, b = re.subn(r"<!--PAYS-->.*?<!--/PAYS-->", lambda _: f"<!--PAYS-->Autres pays : {links}<!--/PAYS-->", s)
     assert a == b == 1
-    p.write_text(s, encoding="utf-8")
+    write(p, s)
 
 
 def main():
@@ -440,6 +444,13 @@ def main():
     for slug, h in legal_pages(G.load_editeur()):
         write(ROOT / "en" / slug / "index.html", h); urls.append(f"/en/{slug}/")
     write(ROOT / "jeu" / "autoroutes.json", js(J.autoroutes()))
+    # nombre d'aires par enseigne, pour les points des badges « toutes les aires avec… » (lu par le serveur du classement)
+    enseignes = {}
+    for c in PAYS:
+        h = (ROOT / J.game_url(c, langues_de(c)[0] if c != "fr" else "fr").strip("/") / "index.html").read_text(encoding="utf-8")
+        aires = json.loads(re.search(r"AIRES = (\[.*?\])\.map", h)[1])
+        enseignes[c] = {k: sum(any(r.startswith(m) for r in a[6]) for a in aires) for k, m in (("mcdo", "McDonald's"), ("bk", "Burger King"))} | {"pizza": sum(1 for a in aires if a[7])}
+    write(ROOT / "jeu" / "badges.json", js(enseignes))
     for lang in J.europe_langs():
         u = J.europe_url(lang); d = ROOT / u.strip("/")
         write(d / "index.html", europe_page(lang)); urls.append(u)

@@ -48,12 +48,20 @@ def europe_langs():
 
 
 def tabs(c, lang, here, home, cls="version-switch"):
-    """Onglets communs à l'accueil et aux deux jeux."""
+    """Onglets « Trouver une aire / Le jeu » ; dans le jeu, une deuxième rangée choisit entre les aires et les autoroutes d'Europe."""
     w = textes(lang)
-    items = (("home", home, "Trouver une aire"), ("game", game_url(c, lang), "Le jeu"), ("europe", europe_url(lang), "Autoroutes d'Europe"))
     g = lambda k: escape(w.get(k, k), quote=False)
-    return f'<nav class="{cls}" aria-label="{g("Version du site")}">' + "".join(
-        f'<span aria-current="page">{g(n)}</span>' if k == here else f'<a href="{u}">{g(n)}</a>' for k, u, n in items) + "</nav>"
+
+    def nav(cls, label, items, on):
+        return f'<nav class="{cls}" aria-label="{g(label)}">' + "".join(
+            f'<span aria-current="page">{n}</span>' if k == on else f'<a href="{u}">{n}</a>' for k, u, n in items) + "</nav>"
+
+    aires, europe = ("Jeu des aires", "Jeu des autoroutes d'Europe") if lang == "fr" else (g("Le jeu des aires d'autoroute"), g("Autoroutes d'Europe"))
+    game = game_url(c, lang)
+    out = nav(cls, "Version du site", (("home", home, g("Trouver une aire")), ("game", game, g("Le jeu"))), "home" if here == "home" else "game")
+    if here != "home":
+        out += "\n" + nav("j-jeux", "Le jeu", (("game", game, aires), ("europe", europe_url(lang), europe)), here)
+    return out
 
 
 def body(c, lang, aires, api, generic=(), selector="", home="../"):
@@ -79,8 +87,10 @@ def body(c, lang, aires, api, generic=(), selector="", home="../"):
     used = {k: v for k, v in txt.items() if k != v and json.dumps(k, ensure_ascii=False) in code}
     cfg = {"cc": c, "lang": lang, "loc": LOCALE[lang], "url": europe_url(lang) if c == "eu" else game_url(c, lang), "aire": "../aires/" if c == lang == "fr" else "../", "api": api,
            "noms": {k: country_name(k, lang) for k in autoroutes()}, "generic": sorted(set(generic)), "txt": used}
+    if c != "eu": cfg["contour"] = json.loads((HERE / "pays" / "data" / "contours.json").read_text(encoding="utf-8"))[c]
+    if c != "eu": cfg["jeux"] = {k: game_url(k, lang_for(k, lang)) for k in PAYS}
     for a, b in (("__CFG__", js(cfg)), ("__AIRES__.map", js(aires) + ".map"), ("__AUTO__", js(autoroutes())), ("__ONGLETS__", tabs("fr" if c == "eu" and lang == "en" else home_country(lang) if c == "eu" else c, lang, "europe" if c == "eu" else "game", home, "j-switch")),
-                 ("__PAYS__", selector)) + ((("__EUROPE__", europe_url(lang)),) if c != "eu" else ()):
+                 ("__PAYS__", selector)):
         assert src.count(a) == 1, a
         src = src.replace(a, b)
     return src

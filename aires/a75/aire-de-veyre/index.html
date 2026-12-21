@@ -679,6 +679,20 @@ a.chip:hover, button.chip:hover { border-color: #aab2ba; }
     </div>
   </div>
   <div class="theme-note"><a href="../">← Toutes les aires de l'A75</a></div>
+  <!--partage--><style>
+.ra-share { flex: none; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 14px; border: 1px solid rgba(255,255,255,.45); border-radius: 10px; background: rgba(255,255,255,.12); color: #fff; font: 600 14px var(--font-body); cursor: pointer; touch-action: manipulation; }
+.ra-share svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 760px) { .hero { gap: 12px 16px; } }
+</style><script>
+function raShare(b){
+  var c=document.querySelector('link[rel="canonical"]'),u=c?c.href:location.href,l=b.querySelector('span'),avant=l.textContent;
+  if(window.gtag)gtag('event','share',{method:navigator.share?'menu':'lien'});
+  if(navigator.share){navigator.share({title:document.title,url:u}).catch(function(){});return}
+  var non=function(){window.prompt("Copiez ce texte :",u)};
+  if(!navigator.clipboard){non();return}
+  navigator.clipboard.writeText(u).then(function(){if(b.dataset.ok)return;b.dataset.ok=1;l.textContent="Lien copié ✓";setTimeout(function(){l.textContent=avant;delete b.dataset.ok},2500)},non);
+}
+</script><button type="button" class="ra-share" onclick="raShare(this)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 7.5 12 3.5l4 4M7 11H5.5v9.5h13V11H17"/></svg><span>Partager</span></button><!--fin partage-->
 </div>
 
 <div class="page">
@@ -721,7 +735,7 @@ a.chip:hover, button.chip:hover { border-color: #aab2ba; }
         <div class="restaurants"><span class="r-chip"><span class="icon-badge"><svg><use href="#i-bakery"/></svg></span>La Croissanterie</span></div>
         <div class="services">
           <span class="service"><svg><use href="#i-fuel"/></svg>Carburant</span><span class="service"><svg><use href="#i-play"/></svg>Aire de jeux</span><span class="service"><svg><use href="#i-shop"/></svg>Boutique</span><span class="service"><svg><use href="#i-wc"/></svg>Toilettes</span>
-          <a class="service maps-link" href="https://www.google.com/maps/search/?api=1&query=Aire%20de%20Veyre%20aire%20autoroute%20A75" target="_blank" rel="noopener">Avis Google Maps ↗</a>
+          <a class="service maps-link" href="https://www.google.com/maps/search/?api=1&query=Aire%20de%20Veyre%20aire%20autoroute%20A75" target="_blank" rel="noopener">Google Maps ↗</a>
         </div>
         <button class="report-btn" type="button" onclick='reportAireError(this, event, "Aire de Veyre", "A75", "https://restautoroute.fr/aires/a75/aire-de-veyre/")'>🚩 Signaler une erreur sur cette aire</button>
       </div></div>

@@ -21,6 +21,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 import jeu_page  # noqa: E402
+import partage  # noqa: E402
 import voyageurs  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -719,7 +720,7 @@ def render_card(aire, route, link=True, official_link=None):
         <div class="restaurants">{r_chips}</div>
         <div class="services">
           {svc_items}
-          <a class="service maps-link" href="{maps_link(aire["name"], route["id"])}" target="_blank" rel="noopener">Avis Google Maps ↗</a>
+          <a class="service maps-link" href="{maps_link(aire["name"], route["id"])}" target="_blank" rel="noopener">Google Maps ↗</a>
         </div>
         <button class="report-btn" type="button" onclick='{report_onclick}'>🚩 Signaler une erreur sur cette aire</button>
       </div>"""
@@ -1850,12 +1851,12 @@ def render_confidentialite(ed):
     <p>Dans le jeu, votre position sert uniquement à vérifier, sur votre appareil, que vous êtes sur une aire ou que vous
     roulez sur une autoroute : elle ne nous est pas envoyée. Pendant un trajet, votre téléphone télécharge le tracé des
     autoroutes du secteur (un carré d'environ 100 km de côté) et fait la comparaison lui-même ; votre itinéraire n'est pas
-    enregistré. Les aires validées, les autoroutes empruntées, leur date et vos corrections sont enregistrées dans le stockage local de votre
+    enregistré. Les aires validées, les autoroutes empruntées, leur date, vos cartes et vos corrections sont enregistrées dans le stockage local de votre
     navigateur, sans compte ; effacer les données du site les supprime. Une correction envoyée depuis le jeu contient aussi un
     code aléatoire, qui permet d'attribuer les points une fois la correction vérifiée. Si vous avez accepté la mesure
     d'audience, Google Analytics compte les validations, sans le nom de l'aire.</p>
     <p>Le classement est facultatif. Si vous y participez, votre pseudo, votre score, votre nombre d'aires et votre nombre
-    d'autoroutes sont publiés. Pour calculer le score, la liste de vos aires, de vos autoroutes et vos codes de correction sont envoyés à notre serveur, hébergé par
+    d'autoroutes sont publiés. Pour calculer le score, la liste de vos aires, de vos autoroutes et de vos cartes rares, vos badges, le code tiré au hasard qui sert au tirage des cartes et vos codes de correction sont envoyés à notre serveur, hébergé par
     Cloudflare (Cloudflare, Inc., États-Unis ; base de données dans l'Union européenne), sans être conservés. Votre adresse IP
     y sert à limiter les abus et n'est pas enregistrée par nous. « Quitter le classement », dans le jeu, efface votre pseudo
     et votre score immédiatement.</p>
@@ -1939,39 +1940,39 @@ def main():
     aires_dir = ROOT / "aires"
     aires_dir.mkdir(exist_ok=True)
 
-    (aires_dir / "index.html").write_text(render_hub_page(routes), encoding="utf-8")
+    (aires_dir / "index.html").write_text(partage.ajouter(render_hub_page(routes)), encoding="utf-8")
 
     glossary_dir = ROOT / "aire-de-repos"
     glossary_dir.mkdir(exist_ok=True)
-    (glossary_dir / "index.html").write_text(render_glossary_page(routes), encoding="utf-8")
+    (glossary_dir / "index.html").write_text(partage.ajouter(render_glossary_page(routes)), encoding="utf-8")
 
     trip_dir = ROOT / "aire-de-repos-sur-mon-trajet"
     trip_dir.mkdir(exist_ok=True)
-    (trip_dir / "index.html").write_text(render_trip_page(routes), encoding="utf-8")
+    (trip_dir / "index.html").write_text(partage.ajouter(render_trip_page(routes)), encoding="utf-8")
 
     game_dir = ROOT / "jeu"  # contient aussi corrections.json, tenu à la main
     game_dir.mkdir(exist_ok=True)
     (game_dir / "aires.json").write_text(json.dumps(
         {r["id"]: [f"{r['id'].lower()}/{a['_slug']}" for a in r["aires"]] for r in routes}, separators=(",", ":")), encoding="utf-8")
-    (game_dir / "index.html").write_text(render_game_page(routes), encoding="utf-8")
+    (game_dir / "index.html").write_text(partage.ajouter(render_game_page(routes)), encoding="utf-8")
 
     editeur = load_editeur()
     for slug, render in (("mentions-legales", render_mentions_legales), ("confidentialite", render_confidentialite)):
         page_dir = ROOT / slug
         page_dir.mkdir(exist_ok=True)
-        (page_dir / "index.html").write_text(render(editeur), encoding="utf-8")
+        (page_dir / "index.html").write_text(partage.ajouter(render(editeur)), encoding="utf-8")
 
     n_aire_pages = 0
     for route in routes:
         slug = route["id"].lower()
         route_dir = aires_dir / slug
         route_dir.mkdir(exist_ok=True)
-        (route_dir / "index.html").write_text(render_route_page(route, routes), encoding="utf-8")
+        (route_dir / "index.html").write_text(partage.ajouter(render_route_page(route, routes)), encoding="utf-8")
 
         for aire in route["aires"]:
             aire_dir = route_dir / aire["_slug"]
             aire_dir.mkdir(exist_ok=True)
-            (aire_dir / "index.html").write_text(render_aire_page(aire, route, routes), encoding="utf-8")
+            (aire_dir / "index.html").write_text(partage.ajouter(render_aire_page(aire, route, routes)), encoding="utf-8")
             n_aire_pages += 1
 
         cleanup_stale(route_dir, {a["_slug"] for a in route["aires"]})
@@ -1980,17 +1981,17 @@ def main():
     brands = build_brands(routes)
     restaurants_dir = ROOT / "restaurants"
     restaurants_dir.mkdir(exist_ok=True)
-    (restaurants_dir / "index.html").write_text(render_restaurants_hub_page(brands, routes), encoding="utf-8")
+    (restaurants_dir / "index.html").write_text(partage.ajouter(render_restaurants_hub_page(brands, routes)), encoding="utf-8")
 
     n_brand_pages = 0
     for brand in brands:
         brand_dir = restaurants_dir / brand["slug"]
         brand_dir.mkdir(exist_ok=True)
-        (brand_dir / "index.html").write_text(render_brand_page(brand, routes), encoding="utf-8")
+        (brand_dir / "index.html").write_text(partage.ajouter(render_brand_page(brand, routes)), encoding="utf-8")
         for route_id, entries in brand["routes_map"].items():
             route_dir = brand_dir / route_id.lower()
             route_dir.mkdir(exist_ok=True)
-            (route_dir / "index.html").write_text(render_brand_route_page(brand, route_id, entries, routes), encoding="utf-8")
+            (route_dir / "index.html").write_text(partage.ajouter(render_brand_route_page(brand, route_id, entries, routes)), encoding="utf-8")
             n_brand_pages += 1
         cleanup_stale(brand_dir, {rid.lower() for rid in brand["routes_map"]})
     cleanup_stale(restaurants_dir, {b["slug"] for b in brands})

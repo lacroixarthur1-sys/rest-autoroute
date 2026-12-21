@@ -593,6 +593,20 @@ footer.legal .w-links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 1
     <div><p class="brand-name">Rest'<span>Autoroute</span></p><p class="tagline">Privacy policy</p></div>
   </div>
   <div class="w-tools"><select aria-label="Country" onchange="raCountry(this)"><option value="/at/en/">Austria</option><option value="/be/en/">Belgium</option><option value="/bg/en/">Bulgaria</option><option value="/hr/en/">Croatia</option><option value="/cz/en/">Czechia</option><option value="/dk/en/">Denmark</option><option value="/fi/en/">Finland</option><option value="/en/" selected>France</option><option value="/de/en/">Germany</option><option value="/gr/en/">Greece</option><option value="/hu/en/">Hungary</option><option value="/ie/">Ireland</option><option value="/it/en/">Italy</option><option value="/lt/en/">Lithuania</option><option value="/lu/en/">Luxembourg</option><option value="/nl/en/">Netherlands</option><option value="/pl/en/">Poland</option><option value="/pt/en/">Portugal</option><option value="/ro/en/">Romania</option><option value="/sk/en/">Slovakia</option><option value="/si/en/">Slovenia</option><option value="/es/en/">Spain</option><option value="/se/en/">Sweden</option><option value="/uk/">United Kingdom</option></select><a href="/confidentialite/" hreflang="fr" lang="fr">Français</a></div>
+  <!--partage--><style>
+.ra-share { flex: none; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 14px; border: 1px solid rgba(255,255,255,.45); border-radius: 10px; background: rgba(255,255,255,.12); color: #fff; font: 600 14px var(--font-body); cursor: pointer; touch-action: manipulation; }
+.ra-share svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 760px) { .hero { gap: 12px 16px; } }
+</style><script>
+function raShare(b){
+  var c=document.querySelector('link[rel="canonical"]'),u=c?c.href:location.href,l=b.querySelector('span'),avant=l.textContent;
+  if(window.gtag)gtag('event','share',{method:navigator.share?'menu':'lien'});
+  if(navigator.share){navigator.share({title:document.title,url:u}).catch(function(){});return}
+  var non=function(){window.prompt("Copy this text:",u)};
+  if(!navigator.clipboard){non();return}
+  navigator.clipboard.writeText(u).then(function(){if(b.dataset.ok)return;b.dataset.ok=1;l.textContent="Link copied ✓";setTimeout(function(){l.textContent=avant;delete b.dataset.ok},2500)},non);
+}
+</script><button type="button" class="ra-share" onclick="raShare(this)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 7.5 12 3.5l4 4M7 11H5.5v9.5h13V11H17"/></svg><span>Share</span></button><!--fin partage-->
 </div>
 <div class="page">
   <div class="w-text"><h1 class="route-h1">Privacy policy</h1>
@@ -607,7 +621,7 @@ footer.legal .w-links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 1
   <h2>Transfers outside the European Union</h2><p>Some providers (Google, Formspree, GitHub, Cloudflare) may process data in the United States, under the Data Privacy Framework or standard contractual clauses.</p>
   <h2>Your rights</h2><p>You can ask to access, correct, erase or restrict your data, or object to its use: lacroix.arthur1@gmail.com. You can also contact the French authority (CNIL, cnil.fr) or the data protection authority of your country.</p>
   <h2>Game and leaderboard</h2><p>In the game, your position is only used on your device, to check that you are at a service area or driving on a motorway. It is not sent to us. During a trip, your phone downloads the motorway map of the surrounding area (a square about 100 km wide) and does the comparison itself; your route is not recorded. Your progress is stored in your browser, without an account. If you accepted audience measurement, Google Analytics counts check-ins, without the name of the place.</p>
-  <p>The leaderboard is optional. If you join, your nickname, score and numbers of service areas and motorways are public. To calculate the score, the lists of your service areas and motorways and your correction codes are sent to our server, hosted by Cloudflare (Cloudflare, Inc., United States; database in the European Union), and are not kept. Your IP address is used there to limit abuse and is not stored by us. “Leave the leaderboard” deletes your nickname and score immediately.</p>
+  <p>The leaderboard is optional. If you join, your nickname, score and numbers of service areas and motorways are public. To calculate the score, the lists of your service areas, motorways, rare cards and badges, the random code used to draw your cards and your correction codes are sent to our server, hosted by Cloudflare (Cloudflare, Inc., United States; database in the European Union), and are not kept. Your IP address is used there to limit abuse and is not stored by us. “Leave the leaderboard” deletes your nickname and score immediately.</p>
   <p>French version: <a href="/confidentialite/">politique de confidentialité</a>.</p></div>
   <footer class="legal"><p>Free, independent site. Information only: always follow the road signs. Area data: © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a> contributors.</p>
   <p class="w-links"><a href="/en/legal-notice/">Legal notice</a><a href="/en/privacy/">Privacy</a><a href="#" onclick="window.googlefc=window.googlefc||{};googlefc.callbackQueue=googlefc.callbackQueue||[];googlefc.callbackQueue.push(function(){googlefc.showRevocationMessage();});return false;">Manage cookies</a></p></footer>

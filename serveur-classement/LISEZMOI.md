@@ -20,3 +20,9 @@ Valider une correction : `python3 scripts/valider_correction.py CODE`
 
 Le score est recalculé ici à partir des aires et des autoroutes envoyées. Le passage réel est vérifié par le téléphone :
 un tricheur motivé peut donc mentir, dans la limite de `MAX_DEBUT` puis `MAX_JOUR` aires (et autant d'autoroutes).
+
+Cartes : une brillante (1 sur 10) compte ×2, une légendaire (1 sur 100) ×5. Le téléphone tire la carte à partir de sa graine
+(un code au hasard), du lieu et du jour ; `tirage` ici et dans `../scripts/jeu.html` doivent rester identiques. Une carte rare
+dont le tirage ne se vérifie pas compte comme une carte normale. Le bonus d'autoroute complète reste sur les points de base.
+Badges : leurs points (`PTS_BADGE`) sont aussi dans les deux fichiers.
+Si les deux changent, publier le serveur avant le site.

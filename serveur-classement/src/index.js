@@ -37,34 +37,88 @@ async function donnees(env, chemin) {
 const pays = (id) => (id.split("/").length === 3 ? id.slice(0, 2) : "fr");
 const autoroute = (id) => (id.split("/").length === 3 ? id : "fr/" + id).split("/").slice(0, 2).join("/");
 
-async function scores(env, aires, autoroutes, codes) {
+// Points des badges : mêmes valeurs que PTS_BADGE dans scripts/jeu.html. Ceux qui se comptent sont recalculés ici ;
+// pour les autres (heure, région, enseigne), le téléphone les annonce et on vérifie qu'il a assez d'aires : { nom: [points, minimum] }.
+const PALIERS = {
+  n: [[1, 10], [5, 20], [15, 50], [50, 150], [100, 300]], routes: [[5, 30], [15, 150]], full: [[1, 50]], corr: [[1, 30], [5, 150]],
+  autos: [[1, 10], [10, 60], [30, 200], [100, 800]], pays: [[2, 50], [5, 250], [8, 500]],
+};
+const ANNONCES = { sud: [40, 5], nord: [40, 5], ouest: [40, 5], est: [40, 5], alpes: [40, 5], traversee: [40, 2], soleil: [30, 3], retour: [30, 2], jour: [60, 4], nuit: [20, 1], enseignes: [80, 5] };
+const FR_SEUL = ["alpes", "soleil"];
+const paliers = (k, n, max = Infinity) => PALIERS[k].reduce((x, [but, pts]) => x + (n >= but && but < max ? pts : 0), 0);
+
+async function scores(env, aires, autoroutes, codes, niv, badges) {
+  const fois = (lieu) => MULT[Object.hasOwn(niv, lieu) ? niv[lieu] : 0];
   const utiles = PAYS.filter((p) => aires.some((id) => pays(id) === p));
-  const [liste, corr, ...parPays] = await Promise.all([
-    donnees(env, "jeu/autoroutes.json"), donnees(env, "jeu/corrections.json"),
+  const [liste, corr, enseignes, ...parPays] = await Promise.all([
+    donnees(env, "jeu/autoroutes.json"), donnees(env, "jeu/corrections.json"), donnees(env, "jeu/badges.json").catch(() => ({})),
     ...utiles.map((p) => donnees(env, p === "fr" ? "jeu/aires.json" : `${p}/game/aires.json`)),
   ]);
   const existe = (k) => { const [p, r] = k.split("/"); return PAYS_AUTOROUTES.includes(p) && Object.hasOwn(liste[p] || {}, r); };
   const a = new Set(aires), t = {}, roulees = new Set(autoroutes.filter(existe));
   const declarees = roulees.size;
-  const tableau = (p) => (t[p] ||= { points: 0, nombre: 0 });
+  const tableau = (p) => (t[p] ||= { points: 0, nombre: 0 }), finies = {}, tailles = {}, corrigees = {};
   utiles.forEach((p, i) => {
+    tailles[p] = Object.values(parPays[i]).reduce((n, ids) => n + ids.length, 0);
     for (const ids of Object.values(parPays[i])) {
       const ici = ids.filter((id) => a.has(id));
       if (!ici.length) continue;
       tableau(p).nombre += ici.length;
-      tableau(p).points += ici.length * PTS_AIRE * (ici.length === ids.length ? 2 : 1);
+      if (ici.length === ids.length) finies[p] = (finies[p] || 0) + 1;
+      tableau(p).points += ici.reduce((n, id) => n + PTS_AIRE * fois(id), 0) + (ici.length === ids.length ? ici.length * PTS_AIRE : 0);
       if (existe(autoroute(ici[0]))) roulees.add(autoroute(ici[0])); // s'arrêter sur une aire, c'est rouler sur son autoroute
     }
   });
-  for (const k of roulees) tableau(k.slice(0, 2)).points += PTS_AUTOROUTE;
-  if (roulees.size) t.autoroutes = { points: roulees.size * PTS_AUTOROUTE, nombre: roulees.size };
+  for (const k of roulees) tableau(k.slice(0, 2)).points += PTS_AUTOROUTE * fois(k);
+  if (roulees.size) t.autoroutes = { points: [...roulees].reduce((n, k) => n + PTS_AUTOROUTE * fois(k), 0), nombre: roulees.size };
   const ok = new Set(corr.validees), vus = new Set();
   for (const p of PAYS) for (const c of codes[p] || []) {
     if (vus.has(c)) continue;
     vus.add(c);
-    if (ok.has(await sha(c))) tableau(p).points += PTS_CORR;
+    if (ok.has(await sha(c))) { tableau(p).points += PTS_CORR; corrigees[p] = (corrigees[p] || 0) + 1; }
+  }
+  const annonces = (p) => (badges && Array.isArray(badges[p]) ? [...new Set(badges[p].slice(0, 30))] : []);
+  for (const p of PAYS) {
+    if (!t[p]) continue;
+    const n = t[p].nombre, taille = tailles[p] || Infinity;
+    t[p].points += paliers("n", n, taille) + (n >= taille ? 5 * taille : 0) + paliers("full", finies[p] || 0) + paliers("corr", corrigees[p] || 0)
+      + paliers("routes", [...roulees].filter((k) => k.startsWith(p + "/")).length);
+    for (const b of annonces(p)) {
+      const total = Object.hasOwn(enseignes[p] || {}, b) ? enseignes[p][b] : 0;
+      if (total && (p === "fr" || total >= 3) && n >= total) t[p].points += 10 * total;
+      else if (Object.hasOwn(ANNONCES, b) && n >= ANNONCES[b][1] && (p === "fr" || !FR_SEUL.includes(b))) t[p].points += ANNONCES[b][0];
+    }
+  }
+  if (roulees.size) {
+    t.autoroutes.points += paliers("autos", roulees.size) + paliers("pays", new Set([...roulees].map((k) => k.slice(0, 2))).size)
+      + (roulees.size >= 5 && annonces("autoroutes").includes("jourAuto") ? 60 : 0);
   }
   return { t, declarees };
+}
+
+// Cartes rares : le téléphone tire avec sa graine, le lieu et le jour ; on refait le même calcul. Même fonction dans scripts/jeu.html.
+const MULT = [1, 2, 5], JOUR_DEBUT = 20808; // 21 décembre 2026
+export function tirage(graine, lieu, jour) {
+  const s = `${graine}|${lieu}|${jour}`;
+  let h = 2166136261;
+  for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619);
+  h = Math.imul(h ^ (h >>> 16), 2246822507);
+  h = Math.imul(h ^ (h >>> 13), 3266489909);
+  const v = ((h ^ (h >>> 16)) >>> 0) % 100;
+  return v === 0 ? 2 : v <= 10 ? 1 : 0;
+}
+function niveaux(graine, rares, maintenant) {
+  const out = {}, graines = new Set([graine]);
+  if (!/^[0-9a-f]{32}$/.test(graine) || !Array.isArray(rares) || rares.length > 4000) return out;
+  for (const r of rares) {
+    if (!Array.isArray(r)) continue;
+    const [lieu, n, jour, g = graine] = r;
+    if (typeof lieu !== "string" || lieu.length > 140 || !/^[0-9a-f]{32}$/.test(g) || !Number.isInteger(jour) || jour < JOUR_DEBUT || jour > maintenant / 86400000 + 1) continue;
+    graines.add(g);
+    if (graines.size > 3) break; // un joueur qui a changé de téléphone a deux ou trois graines, pas plus
+    if (n > 0 && tirage(g, lieu, jour) === n) out[lieu] = n;
+  }
+  return out;
 }
 
 const chaines = (v, re, max) => Array.isArray(v) && v.length <= max && v.every((x) => typeof x === "string" && re.test(x));
@@ -110,7 +164,7 @@ export default {
           !codes || typeof codes !== "object" || !Object.entries(codes).every(([p, l]) => PAYS.includes(p) && chaines(l, /^[A-Z0-9]{8}$/, 200))) return rep({ erreur: "format" }, 400);
       const pseudo = pseudoValide(d.pseudo);
       if (!pseudo) return rep({ erreur: "pseudo" }, 400);
-      const { t, declarees } = await scores(env, d.aires, autoroutes, codes);
+      const { t, declarees } = await scores(env, d.aires, autoroutes, codes, niveaux(d.graine, d.rares, Date.now()), d.badges);
       const parPays = PAYS.filter((p) => t[p]);
       const n = parPays.reduce((x, p) => x + t[p].nombre, 0), points = parPays.reduce((x, p) => x + t[p].points, 0);
       const { results: lignes } = await env.DB.prepare("SELECT tableau, points, nombre FROM scores WHERE id = ?").bind(id).all();

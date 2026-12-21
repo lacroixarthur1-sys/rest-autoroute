@@ -662,10 +662,24 @@ footer.legal .w-links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 1
     <a href="/gr/" aria-label="Rest'Autoroute" style="text-decoration:none;"><div class="brand-mark"><svg viewBox="0 0 24 24"><use href="#i-road"/></svg></div></a>
     <div><p class="brand-name">Rest'<span>Autoroute</span></p><p class="tagline">Αυτοκινητόδρομοι Ευρώπης</p></div>
   </div>
-  <div class="w-tools"><select aria-label="Γλώσσα" onchange="location.href=this.value"><option value="/jeu/europe/">Français</option><option value="/en/game/europe/">English</option><option value="/es/game/europe/">Español</option><option value="/pt/game/europe/">Português</option><option value="/it/game/europe/">Italiano</option><option value="/de/game/europe/">Deutsch</option><option value="/pl/game/europe/">Polski</option><option value="/gr/game/europe/" selected>Ελληνικά</option><option value="/nl/game/europe/">Nederlands</option><option value="/dk/game/europe/">Dansk</option><option value="/se/game/europe/">Svenska</option><option value="/fi/game/europe/">Suomi</option><option value="/cz/game/europe/">Čeština</option><option value="/sk/game/europe/">Slovenčina</option><option value="/hu/game/europe/">Magyar</option><option value="/si/game/europe/">Slovenščina</option><option value="/hr/game/europe/">Hrvatski</option><option value="/ro/game/europe/">Română</option><option value="/bg/game/europe/">Български</option><option value="/lt/game/europe/">Lietuvių</option></select></div>
+  
+  <!--partage--><style>
+.ra-share { flex: none; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 14px; border: 1px solid rgba(255,255,255,.45); border-radius: 10px; background: rgba(255,255,255,.12); color: #fff; font: 600 14px var(--font-body); cursor: pointer; touch-action: manipulation; }
+.ra-share svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 760px) { .hero { gap: 12px 16px; } }
+</style><script>
+function raShare(b){
+  var c=document.querySelector('link[rel="canonical"]'),u=c?c.href:location.href,l=b.querySelector('span'),avant=l.textContent;
+  if(window.gtag)gtag('event','share',{method:navigator.share?'menu':'lien'});
+  if(navigator.share){navigator.share({title:document.title,url:u}).catch(function(){});return}
+  var non=function(){window.prompt("Αντιγράψτε αυτό το κείμενο:",u)};
+  if(!navigator.clipboard){non();return}
+  navigator.clipboard.writeText(u).then(function(){if(b.dataset.ok)return;b.dataset.ok=1;l.textContent="Ο σύνδεσμος αντιγράφηκε ✓";setTimeout(function(){l.textContent=avant;delete b.dataset.ok},2500)},non);
+}
+</script><button type="button" class="ra-share" onclick="raShare(this)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 7.5 12 3.5l4 4M7 11H5.5v9.5h13V11H17"/></svg><span>Κοινοποίηση</span></button><!--fin partage-->
 </div>
 <div class="page">
-  <h1 class="route-h1" style="font-size:20px !important;letter-spacing:.02em;text-transform:none;">Αυτοκινητόδρομοι Ευρώπης</h1>
+  <h1 class="route-h1" style="font-size:16px !important;letter-spacing:.02em;text-transform:none;">Αυτοκινητόδρομοι Ευρώπης</h1>
   <div class="static-text">
 <!-- Source des deux jeux : les aires (une page par pays) et les autoroutes d'Europe, remplie par scripts/jeu_page.py. Les parties AIRES et EUROPE ne vont que dans l'un des deux. Les textes entre {{…}} et t("…") sont traduits dans scripts/pays/langues_jeu.py. -->
 <style>
@@ -676,6 +690,10 @@ footer.legal .w-links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 1
   .page > .route-h1 { max-width: 620px; margin-left: auto !important; margin-right: auto !important; }
   .j-switch { display: flex; gap: 6px; margin: 0 0 14px; padding: 4px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface-1); }
   .j-switch > * { flex: 1; text-align: center; padding: 9px 6px; border-radius: 10px; font-size: 14px; font-weight: 600; text-decoration: none; color: var(--text-dim); }
+  .j-tools .w-tools, .w-tools.j-tools { margin: 0 0 14px; }
+  .j-jeux { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 0 14px; }
+  .j-jeux > * { display: grid; place-items: center; min-height: 52px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 12px; text-align: center; font-size: 14.5px; font-weight: 700; line-height: 1.25; text-decoration: none; color: var(--text); overflow-wrap: anywhere; }
+  .j-jeux > [aria-current] { border-color: var(--gold); background: var(--gold-soft); color: var(--gold); }
   .j-switch > [aria-current] { background: var(--gold-soft); color: var(--gold); }
   .j-score { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
   .j-score b { font-size: 34px; font-weight: 600; line-height: 1.1; color: var(--text); }
@@ -694,13 +712,60 @@ footer.legal .w-links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 1
   .j-map { display: block; width: 100%; max-height: 420px; margin: 18px auto 4px; }
   .j-map path { fill: none; stroke: #2e3035; stroke-width: 1; }
   .j-map circle { fill: #60636b; }
-  .j-map circle.on { fill: var(--gold); }
+  /* trois niveaux de carte, mêmes couleurs partout : turquoise, or, rose */
+  .n0 { --niv: #45d9e8; } .n1 { --niv: #d8b25a; } .n2 { --niv: #ff6fc4; }
+  .j-map circle.on { fill: var(--niv); }
+  .j-map path:not(.on):not(.land) { stroke: #5d636f; }
+  .j-map path.on { stroke: var(--niv); stroke-width: 1.6; }
+  .j-key { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 10px 0 4px; }
+  .j-key button { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 12px; background: none; color: var(--text); font: 600 13px var(--font-body); cursor: pointer; touch-action: manipulation; }
+  .j-key button::before { content: ""; width: 11px; height: 11px; border-radius: 50%; background: var(--niv); }
+  .j-key button[aria-pressed="true"] { border-color: var(--niv); background: var(--surface-1); }
+  .j-key b { color: var(--niv); }
+  .j-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 12px 0; }
+  @media (min-width: 560px) { .j-cards { grid-template-columns: repeat(5, 1fr); } }
+  .j-cards > button { min-width: 0; padding: 0; border: 0; border-radius: 9px; background: none; text-align: left; cursor: pointer; touch-action: manipulation; }
+  .j-cards .ct-info, .j-cards .ct-pied { display: none; }
+  .j-cards .ct-nom { padding-bottom: 4cqw; font-size: 10.4cqw; }
+  .j-cards .ct-top b { font-size: 12cqw; } .j-cards .ct-top span { font-size: 10.4cqw; }
+  .j-btn[hidden] { display: none; }
+  .j-autres { display: flex; flex-wrap: wrap; gap: 8px; }
+  .j-autres a { padding: 11px 14px; border: 1px solid var(--line); border-radius: 12px; color: var(--gold); font-size: 14px; font-weight: 600; text-decoration: none; }
+
+  /* carte à collectionner : toutes les tailles suivent la largeur de la carte */
+  .ct { position: relative; container-type: inline-size; width: 100%; aspect-ratio: 5 / 7; color: #f6f3ea; }
+  .ct-in { position: absolute; inset: 0; display: flex; flex-direction: column; box-sizing: border-box; padding: 4.2cqw; border-radius: 6cqw; overflow: hidden; background: linear-gradient(150deg, #a5eef6, #35a9b8 45%, #1d5f73); }
+  .n1 .ct-in { background: linear-gradient(150deg, #fff6d8, #e6bd55 30%, #96691a 60%, #ffe9a8); }
+  .n2 .ct-in { background: linear-gradient(150deg, #ffe08a, #ff6fc4 30%, #7b3fd1 60%, #ffcf5c); }
+  .ct-face { flex: 1; display: flex; flex-direction: column; min-height: 0; border-radius: 3.4cqw; overflow: hidden; background: #14161a; }
+  .n2 .ct-face { background: #1c1026; }
+  .ct-top { display: flex; align-items: center; justify-content: space-between; gap: 3cqw; padding: 3cqw 4cqw; }
+  .ct-top b { padding: .6cqw 3.4cqw; border-radius: 2cqw; background: var(--niv); color: #14110a; font-size: 9.5cqw; font-weight: 800; line-height: 1.3; }
+  .ct-top span { font-size: 7.4cqw; font-weight: 800; color: var(--niv); white-space: nowrap; }
+  .ct-art { position: relative; flex: 1; min-height: 0; margin: 0 3cqw; border-radius: 2cqw; overflow: hidden; }
+  .ct-art svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .ct-nom { padding: 3cqw 4cqw 0; font-size: 7.6cqw; font-weight: 700; line-height: 1.18; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; }
+  .ct-info { padding: 1cqw 4cqw 0; font-size: 5.6cqw; line-height: 1.3; color: #b9bcc4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ct-pied { padding: 1.8cqw 4cqw 3cqw; font-size: 5.6cqw; font-weight: 700; color: var(--niv); }
+  .rw .ct { transition: transform .15s ease-out; touch-action: none; }
+  .ct-foil { position: absolute; inset: 0; border-radius: 6cqw; pointer-events: none; mix-blend-mode: color-dodge; opacity: .34; background: linear-gradient(115deg, transparent 22%, #ffd45c 36%, #fff 44%, #ffb84a 52%, transparent 66%) 30% 0 / 260% 100%; }
+  .n2 .ct-foil { opacity: .5; background: linear-gradient(115deg, #ff5fa2 0%, #ffd45c 20%, #6dffc0 40%, #58b7ff 60%, #c86bff 80%, #ff5fa2 100%) 30% 0 / 260% 100%; }
+  .n0 .ct-foil { display: none; }
+  .rw-art.carte { width: min(236px, 34vh); aspect-ratio: 5 / 7; margin-bottom: 24px; }
+  .rw-art.carte .rw-rays { inset: -45% -70%; }
+  .ct-flip { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; }
+  .ct-flip > * { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+  .ct-dos { display: grid; place-items: center; transform: rotateY(180deg); border: 5px solid #b98f36; border-radius: 15px; background: repeating-linear-gradient(135deg, #17191d 0 9px, #1d2025 9px 18px); }
+  .ct-dos svg { width: 46%; fill: none; stroke: var(--gold); stroke-width: 1.6; stroke-linecap: round; }
+  .t-0c { --m1: #d6fbff; --m2: #45d9e8; } .t-1c { --m1: #fbe6ae; --m2: #d8b25a; } .t-2c { --m1: #ffd0ec; --m2: #ff6fc4; }
+  .rw .carte ~ p.rw-kick, .rw .carte ~ p.rw-pts { color: var(--niv); }
   .j-map circle.new { animation: j-pop .9s ease-out; transform-box: fill-box; transform-origin: center; }
   @keyframes j-pop { from { transform: scale(5); opacity: .2; } to { transform: none; opacity: 1; } }
   .j-badges { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
   .j-badge { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; padding: 12px 4px 10px; border: 1px solid var(--line); border-radius: 14px; background: none; color: var(--text-dim); font: 400 12px/1.3 var(--font-body); text-align: center; cursor: pointer; touch-action: manipulation; }
   .j-badge svg { width: 62px; height: 62px; }
   .j-badge b { max-width: 100%; font-size: 13px; font-weight: 600; overflow-wrap: break-word; }
+  .j-badge .j-bp { color: var(--text-dim); font-weight: 700; } .j-badge.on .j-bp { color: var(--gold); }
   .j-badge.on { background: var(--surface-1); color: var(--text); }
   @media (min-width: 560px) { .j-badges { grid-template-columns: repeat(4, 1fr); } }
 
@@ -757,11 +822,16 @@ footer.legal .w-links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 1
     .rw .rw-art.shake { animation: rw-shake .28s .64s linear; }
     .rw .medal { animation: rw-medal 1s cubic-bezier(.2, .9, .25, 1) both; }
     .rw .medal .shine { animation: rw-shine 1s .85s ease-in-out both; }
+    .rw .ct-flip { animation: ct-flip 1.15s .35s cubic-bezier(.3, .1, .2, 1) both; }
+    .rw .ct-foil { animation: ct-foil 4.5s ease-in-out infinite alternate; }
     .rw .rw-rays { animation: rw-turn 40s linear infinite, rw-rays .9s .3s ease-out both; }
+    .rw .carte .rw-rays { animation: rw-turn 40s linear infinite, rw-rays .8s 1.2s ease-out both; }
     .rw .sign { animation: rw-drop .7s cubic-bezier(.2, 1.2, .4, 1) both; }
     .rw .sign .lamp { animation: rw-lamp .3s ease-out both; animation-delay: calc(.6s + var(--n) * 55ms); }
     .rw .rise { animation: rw-rise .5s ease-out both; animation-delay: calc(.55s + var(--n) * 90ms); }
   }
+  @keyframes ct-flip { from { transform: translateY(30px) rotateY(180deg) scale(.8); } 35% { transform: rotateY(180deg) scale(1); } to { transform: none; } }
+  @keyframes ct-foil { from { background-position: 0 0; } to { background-position: 100% 0; } }
   @keyframes rw-fade { from { opacity: 0; } }
   @keyframes rw-stamp { 0% { transform: scale(2.6) rotate(8deg); opacity: 0; } 60% { opacity: 1; } 100% { transform: scale(1) rotate(-9deg); opacity: 1; } }
   @keyframes rw-hit { 0% { transform: scale(.8); opacity: 0; } 1% { opacity: .8; } 100% { transform: scale(1.35); opacity: 0; } }
@@ -786,7 +856,7 @@ footer.legal .w-links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 1
   .j-aire { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 4px 0 4px 2px; min-height: 44px; }
   .j-aire a { color: var(--text-dim); text-decoration: none; padding: 8px 0; }
   .j-aire.on a { color: var(--text); font-weight: 600; }
-  .j-aire.on a::before { content: "✓ "; color: var(--gold); }
+  .j-aire.on a::before { content: "✓ "; color: var(--niv); }
   .j-aire button { flex: none; min-height: 40px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 10px; background: none; color: var(--gold); font: 600 13px var(--font-body); cursor: pointer; }
   .j-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; margin-top: 12px; }
   .j-links a { padding: 10px 2px; color: var(--gold); font-size: 14px; font-weight: 600; text-decoration: none; }
@@ -813,20 +883,23 @@ footer.legal .w-links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 1
   .j-done { margin: 0 0 12px; }
   
   .j-done span { display: inline-block; margin: 0 6px 6px 0; padding: 5px 9px; border: 1px solid var(--line); border-radius: 8px; color: var(--text-dim); font-size: 13px; }
-  .j-done span.on { border-color: var(--gold); background: var(--gold); color: #17130a; font-weight: 700; }
+  .j-done span.on { border-color: var(--niv); background: var(--niv); color: #17130a; font-weight: 700; }
   .j-land > summary b { width: 122px; font-size: 14px; }
   .j-zoom { display: flex; align-items: center; gap: 12px; margin: 18px 0 0; font-size: 14px; font-weight: 600; }
   .j-map.j-eu { max-height: min(74vh, 640px); margin: 10px auto 0; border-radius: 14px; background: #0b1115; cursor: pointer; }
   .j-eu path { vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; }
-  .j-eu .land { fill: #17191d; stroke: #0b1115; stroke-width: 1; }
-  .j-eu .land.in { fill: #22252b; }
+  .j-map { border-radius: 14px; background: #0b1115; }
+  .j-map path.land { fill: #22252b; stroke: #434954; stroke-width: 1; stroke-linejoin: round; }
+  .j-map.j-eu .land { fill: #17191d; stroke: #0b1115; stroke-width: 1; }
+  .j-map.j-eu .land.in { fill: #22252b; }
   .j-eu .road { stroke: #6d727d; stroke-width: 1; }
-  .j-eu .road.on { stroke: var(--gold); stroke-width: 3; }
+  .j-eu .road.on { stroke: var(--niv); stroke-width: 3; }
   .j-eu .road.pick { stroke: #fff; stroke-width: 3; }
   a.j-btn { box-sizing: border-box; text-decoration: none; }
 </style>
-<nav class="j-switch" aria-label="Έκδοση του ιστότοπου"><a href="/gr/">Εύρεση σταθμού</a><a href="/gr/game/">Το παιχνίδι</a><span aria-current="page">Αυτοκινητόδρομοι Ευρώπης</span></nav>
-
+<nav class="j-switch" aria-label="Έκδοση του ιστότοπου"><a href="/gr/">Εύρεση σταθμού</a><span aria-current="page">Το παιχνίδι</span></nav>
+<nav class="j-jeux" aria-label="Το παιχνίδι"><a href="/gr/game/">Το παιχνίδι των σταθμών</a><span aria-current="page">Αυτοκινητόδρομοι Ευρώπης</span></nav>
+<div class="w-tools j-tools"><select aria-label="Γλώσσα" onchange="location.href=this.value"><option value="/jeu/europe/">Français</option><option value="/en/game/europe/">English</option><option value="/es/game/europe/">Español</option><option value="/pt/game/europe/">Português</option><option value="/it/game/europe/">Italiano</option><option value="/de/game/europe/">Deutsch</option><option value="/pl/game/europe/">Polski</option><option value="/gr/game/europe/" selected>Ελληνικά</option><option value="/nl/game/europe/">Nederlands</option><option value="/dk/game/europe/">Dansk</option><option value="/se/game/europe/">Svenska</option><option value="/fi/game/europe/">Suomi</option><option value="/cz/game/europe/">Čeština</option><option value="/sk/game/europe/">Slovenčina</option><option value="/hu/game/europe/">Magyar</option><option value="/si/game/europe/">Slovenščina</option><option value="/hr/game/europe/">Hrvatski</option><option value="/ro/game/europe/">Română</option><option value="/bg/game/europe/">Български</option><option value="/lt/game/europe/">Lietuvių</option></select></div>
 
 <div class="j-score"><div><b id="jPts">0</b> <span>πόντοι</span></div><span><strong id="jN">0</strong> / <span id="jTotal"></span> αυτοκινητόδρομοι</span></div>
 <div class="j-bar"><i id="jBar" style="width:0"></i></div>
@@ -836,13 +909,15 @@ footer.legal .w-links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 1
 <div class="j-trip" id="jTrip" role="status" hidden><b id="jTripRef"></b><p id="jTripMsg"></p></div>
 
 <div id="jOut" role="status" aria-live="polite"></div>
-<nav class="j-links" aria-label="Ενότητες του παιχνιδιού"><a href="#classement" id="jRankLink">Κατάταξη</a><a href="#badges">Μετάλλια</a><a href="#autoroutes">Αυτοκινητόδρομοι</a></nav>
+<nav class="j-links" aria-label="Ενότητες του παιχνιδιού"><a href="#classement" id="jRankLink">Κατάταξη</a><a href="#cartes">Κάρτες</a><a href="#badges">Μετάλλια</a><a href="#autoroutes">Αυτοκινητόδρομοι</a></nav>
 
 
-<label class="j-zoom"><span>Χάρτης</span><select class="j-select" id="jZoom"><option value="">Όλη η Ευρώπη</option></select></label>
-<svg class="j-map j-eu" id="jMap" role="img" aria-label="Χάρτης αυτοκινητοδρόμων της Ευρώπης: όσοι κερδίσατε είναι χρυσοί"></svg>
+<label class="j-zoom"><span>Κάρτα</span><select class="j-select" id="jZoom"><option value="">Όλη η Ευρώπη</option></select></label>
+<svg class="j-map j-eu" id="jMap" role="img" aria-label="Αυτοκινητόδρομοι Ευρώπης"></svg>
 <p class="j-hint" id="jMapMsg" role="status">Αγγίξτε έναν αυτοκινητόδρομο για να δείτε το όνομά του.</p>
 
+
+<div class="j-key" id="jKey"></div>
 
 <div id="jInstall" hidden>
   <button class="j-btn center" id="jInstallBtn" type="button">Εγκατάσταση στο κινητό μου<small>Δωρεάν, το παιχνίδι ανοίγει σαν εφαρμογή</small></button>
@@ -859,6 +934,20 @@ footer.legal .w-links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 1
   </form>
   <p class="j-hint" id="jJoinHint">Το ψευδώνυμο και οι πόντοι σας θα είναι ορατά σε όλους. Μη χρησιμοποιήσετε το πραγματικό σας όνομα.</p>
   <button class="j-text" id="jLeave" type="button" hidden>Έξοδος από την κατάταξη και διαγραφή ψευδωνύμου</button>
+</section>
+
+<section id="cartes">
+  <h2>Οι κάρτες μου</h2>
+  <ul class="j-rules">
+    <li>Κάθε σταθμός που επισκέπτεστε και κάθε αυτοκινητόδρομος που οδηγείτε σάς δίνει την κάρτα του.</li>
+    <li><strong>Πιθανότητα 1 στις 10</strong>: λαμπερή κάρτα, πόντοι ×2.</li>
+    <li><strong>Πιθανότητα 1 στις 100</strong>: θρυλική κάρτα, πόντοι ×5.</li>
+    <li>Επιστρέψτε στο ίδιο μέρος 24 ώρες αργότερα για νέα κάρτα. Η καλύτερη διατηρείται πάντα.</li>
+  </ul>
+  <p id="jCardsMsg"></p>
+  <div class="j-key" id="jFiltre"></div>
+  <div class="j-cards" id="jCards"></div>
+  <button class="j-btn center" id="jCardsMore" type="button" hidden>Περισσότερες κάρτες</button>
 </section>
 
 <h2 id="badges">Μετάλλια</h2>
@@ -887,6 +976,7 @@ footer.legal .w-links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 1
 
   <li><strong>10 πόντοι</strong> για κάθε διαφορετικό αυτοκινητόδρομο, σε όλες τις χώρες: οδηγώντας σε αυτόν ή επισκεπτόμενοι έναν σταθμό του.</li>
   <li>Αυτή η κατάταξη μετρά μόνο αυτοκινητοδρόμους. Οι σταθμοί έχουν το δικό τους παιχνίδι ανά χώρα.</li>
+  <li>Και τα σήματα δίνουν πόντους: όσο πιο δύσκολα, τόσο περισσότερους.</li>
   <li>Πρέπει να ακολουθήσετε τον αυτοκινητόδρομο για ένα χιλιόμετρο για να μετρήσει.</li>
 
 </ul>
@@ -901,7 +991,7 @@ footer.legal .w-links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 1
 (function () {
   "use strict";
   // cc : pays de la page ; loc : langue des dates ; url : adresse du jeu ; aire : adresse d'une aire ; api : classement (vide = masqué)
-  var CFG = {"cc":"eu","lang":"el","loc":"el-GR","url":"/gr/game/europe/","aire":"../","api":"https://restautoroute-classement.restautoroute.workers.dev","noms":{"fr":"Γαλλία","es":"Ισπανία","pt":"Πορτογαλία","it":"Ιταλία","de":"Γερμανία","uk":"Ηνωμένο Βασίλειο","at":"Αυστρία","pl":"Πολωνία","gr":"Ελλάδα","nl":"Κάτω Χώρες","be":"Βέλγιο","lu":"Λουξεμβούργο","dk":"Δανία","se":"Σουηδία","fi":"Φινλανδία","ie":"Ιρλανδία","cz":"Τσεχία","sk":"Σλοβακία","hu":"Ουγγαρία","si":"Σλοβενία","hr":"Κροατία","ro":"Ρουμανία","bg":"Βουλγαρία","lt":"Λιθουανία","lv":"Λετονία","cy":"Κύπρος"},"generic":[],"txt":{"points":"πόντοι","Je prends l'autoroute":"Μπαίνω στον αυτοκινητόδρομο","Premier arrêt":"Πρώτη στάση","Valider 1 aire":"1 σταθμός","Bonne pause":"Καλό διάλειμμα","Valider 5 aires":"5 σταθμοί","Habitué":"Θαμώνας","Valider 15 aires":"15 σταθμοί","Grand rouleur":"Μεγάλος ταξιδευτής","Valider 50 aires":"50 σταθμοί","Centurion":"Εκατόνταρχος","Valider 100 aires":"100 σταθμοί","Légende":"Θρύλος","Valider toutes les aires":"Όλοι οι σταθμοί","Explorateur":"Εξερευνητής","5 autoroutes différentes":"5 διαφορετικοί αυτοκινητόδρομοι","Tour du pays":"Γύρος της χώρας","15 autoroutes différentes":"15 διαφορετικοί αυτοκινητόδρομοι","Sans-faute":"Πλήρες","Terminer 1 autoroute":"Ολοκληρώστε 1 αυτοκινητόδρομο","Cap au sud":"Προς νότο","5 aires dans le sud du pays":"5 σταθμοί στα νότια της χώρας","Cap au nord":"Προς βορρά","5 aires dans le nord du pays":"5 σταθμοί στα βόρεια της χώρας","Cap à l'ouest":"Προς δύση","5 aires dans l'ouest du pays":"5 σταθμοί στα δυτικά της χώρας","Cap à l'est":"Προς ανατολή","5 aires dans l'est du pays":"5 σταθμοί στα ανατολικά της χώρας","Grande traversée":"Μεγάλη διαδρομή","1 aire dans le Nord et 1 dans le Sud":"1 σταθμός στα βόρεια και 1 στα νότια","Aller-retour":"Μετ' επιστροφής","Les deux côtés d'une même autoroute, au même endroit":"Και οι δύο πλευρές του ίδιου αυτοκινητοδρόμου, στο ίδιο σημείο","Marathonien":"Μαραθωνοδρόμος","4 aires le même jour":"4 σταθμοί την ίδια μέρα","Noctambule":"Νυχτοπούλι","1 aire entre 22 h et 5 h":"1 σταθμός μεταξύ 22:00 και 5:00","Fine fourchette":"Καλοφαγάς","20 enseignes différentes":"20 διαφορετικές μάρκες","McDo Master":"Μάστερ McDonald's","Toutes les aires avec un McDonald's":"Όλοι οι σταθμοί με McDonald's","Burger Royal":"Βασιλικό μπέργκερ","Toutes les aires avec un Burger King":"Όλοι οι σταθμοί με Burger King","Pizzaiolo":"Πιτσαγιόλο","Toutes les aires avec une pizzeria":"Όλοι οι σταθμοί με πιτσαρία","Inspecteur":"Επιθεωρητής","1 correction vérifiée":"1 επαληθευμένη διόρθωση","Inspecteur en chef":"Αρχιεπιθεωρητής","5 corrections vérifiées":"5 επαληθευμένες διορθώσεις","En route":"Στον δρόμο","Rouler sur 1 autoroute":"Οδηγήστε σε 1 αυτοκινητόδρομο","Avaleur de bitume":"Καταβροχθιστής ασφάλτου","10 autoroutes, tous pays":"10 αυτοκινητόδρομοι, όλες οι χώρες","Roi de l'asphalte":"Βασιλιάς της ασφάλτου","30 autoroutes, tous pays":"30 αυτοκινητόδρομοι, όλες οι χώρες","Passe-frontière":"Πέρα από τα σύνορα","Des autoroutes dans 2 pays":"Αυτοκινητόδρομοι σε 2 χώρες","Européen":"Ευρωπαίος","Des autoroutes dans 5 pays":"Αυτοκινητόδρομοι σε 5 χώρες","Gagné":"Κερδήθηκε","{n} sur {t} gagnés.":"Κερδισμένα: {n} από {t}.","Badge de bronze":"Χάλκινο μετάλλιο","Badge d'argent":"Ασημένιο μετάλλιο","Badge d'or":"Χρυσό μετάλλιο","AIRE VALIDÉE":"ΕΠΙΣΚΕΨΗ","Badge à gagner":"Μετάλλιο προς κατάκτηση","J'ai gagné le badge « {b} » au jeu des aires d'autoroute !":"Κέρδισα το μετάλλιο «{b}» στο παιχνίδι των σταθμών!","Prochain badge : {b}":"Επόμενο μετάλλιο: {b}","Le jeu des aires d'autoroute":"Το παιχνίδι των σταθμών","Texte copié ✓":"Αντιγράφηκε ✓","Copiez ce texte :":"Αντιγράψτε αυτό το κείμενο:","Partager":"Κοινοποίηση","Suivant":"Επόμενο","Continuer":"Συνέχεια","Nouvelle autoroute":"Νέος αυτοκινητόδρομος","Trajet en cours. J'attends que vous soyez sur l'autoroute.":"Διαδρομή σε εξέλιξη. Αναμονή μέχρι να μπείτε στον αυτοκινητόδρομο.","Autoroute en vue, encore un instant…":"Εντοπίστηκε αυτοκινητόδρομος, μια στιγμή…","Gagnée : +{n} points. Récompense à la fin du trajet.":"Κερδήθηκε: +{n} πόντοι. Η επιβράβευση στο τέλος της διαδρομής.","Déjà dans votre collection.":"Υπάρχει ήδη στη συλλογή σας.","Pas de réseau : je réessaie.":"Δεν υπάρχει δίκτυο: νέα προσπάθεια.","Trajet terminé":"Τέλος διαδρομής","Pas de nouvelle autoroute cette fois.":"Κανένας νέος αυτοκινητόδρομος αυτή τη φορά.","Position indisponible":"Η τοποθεσία δεν είναι διαθέσιμη","Ce navigateur ne permet pas la localisation.":"Αυτός ο περιηγητής δεν υποστηρίζει εντοπισμό θέσης.","Localisation refusée":"Η πρόσβαση στην τοποθεσία απορρίφθηκε","Autorisez la position pour ce site dans les réglages de votre navigateur, puis réessayez.":"Επιτρέψτε την τοποθεσία για αυτόν τον ιστότοπο στις ρυθμίσεις του περιηγητή και δοκιμάστε ξανά.","Le GPS ne répond pas. Réessayez dans un instant.":"Το GPS δεν ανταποκρίνεται. Δοκιμάστε ξανά σε λίγο.","Terminer le trajet":"Τέλος διαδρομής","Pseudo refusé : 3 à 16 lettres ou chiffres, sans gros mot.":"Μη αποδεκτό ψευδώνυμο: 3 έως 16 λατινικά ή ελληνικά γράμματα ή αριθμοί, χωρίς βρισιές.","Ce pseudo est déjà pris.":"Αυτό το ψευδώνυμο χρησιμοποιείται ήδη.","Trop d'aires d'un coup : le classement se mettra à jour dans quelques jours.":"Πάρα πολλοί μαζί: η κατάταξη θα ενημερωθεί σε λίγες μέρες.","Trop d'essais. Réessayez dans une minute.":"Πάρα πολλές προσπάθειες. Δοκιμάστε ξανά σε ένα λεπτό.","Classement indisponible pour le moment. Votre progression est bien gardée.":"Η κατάταξη δεν είναι διαθέσιμη τώρα. Η πρόοδός σας έχει αποθηκευτεί.","Pas encore de points dans ce classement.":"Δεν έχετε ακόμη πόντους σε αυτή την κατάταξη.","{p} : 1er avec {n} points":"{p}: θέση 1, {n} πόντοι","{p} : {r}e avec {n} points":"{p}: θέση {r}, {n} πόντοι","Personne pour l'instant : la première place est à prendre !":"Κανείς προς το παρόν: η πρώτη θέση είναι ελεύθερη!","pts":"π.","{n} autoroutes":"{n} αυτοκινητόδρομοι","{n} autoroute":"{n} αυτοκινητόδρομος","{n} aires":"{n} σταθμοί","{n} aire":"{n} σταθμός","Voir plus de joueurs":"Περισσότεροι παίκτες","Effacer votre pseudo et votre score du classement ? Votre progression reste sur ce téléphone.":"Διαγραφή ψευδωνύμου και πόντων από την κατάταξη; Η πρόοδός σας μένει σε αυτό το κινητό.","Votre pseudo a été effacé du classement.":"Το ψευδώνυμό σας διαγράφηκε από την κατάταξη.","Votre avis sur le jeu":"Η γνώμη σας για το παιχνίδι","N'indiquez pas de données personnelles.":"Μη συμπεριλάβετε προσωπικά δεδομένα.","ex : ajoutez un badge pour les aires de Bretagne":"π.χ. προσθέστε ένα μετάλλιο για παραθαλάσσιους σταθμούς","Copiez ce code :":"Αντιγράψτε αυτόν τον κωδικό:","Code copié. Collez-le dans vos notes.":"Ο κωδικός αντιγράφηκε. Επικολλήστε τον στις σημειώσεις σας.","Collez votre code de sauvegarde :":"Επικολλήστε τον κωδικό σας:","Progression récupérée ✓":"Η πρόοδος ανακτήθηκε ✓","Ce code n'est pas valide. Copiez-le en entier.":"Ο κωδικός δεν είναι έγκυρος. Αντιγράψτε τον ολόκληρο.","Touchez le bouton Partager, puis « Sur l'écran d'accueil ». Déjà des aires validées ? Copiez d'abord votre code de sauvegarde (en bas de page) : l'application démarre à zéro.":"Πατήστε Κοινοποίηση και μετά «Προσθήκη στην οθόνη Αφετηρίας». Έχετε ήδη πρόοδο; Αντιγράψτε πρώτα τον κωδικό σας (στο κάτω μέρος): η εφαρμογή ξεκινά από το μηδέν.","Autoroutes d'Europe":"Αυτοκινητόδρομοι Ευρώπης","autoroutes":"αυτοκινητόδρομοι","Touchez une autoroute pour voir son nom.":"Αγγίξτε έναν αυτοκινητόδρομο για να δείτε το όνομά του.","Cent bornes":"Εκατοντάδα","100 autoroutes, tous pays":"100 αυτοκινητόδρομοι, όλες οι χώρες","Grand voyageur":"Μεγάλος ταξιδιώτης","Des autoroutes dans 8 pays":"Αυτοκινητόδρομοι σε 8 χώρες","Longue journée":"Μεγάλη μέρα","5 autoroutes le même jour":"5 αυτοκινητόδρομοι την ίδια μέρα","Carte indisponible pour le moment.":"Ο χάρτης δεν είναι διαθέσιμος αυτή τη στιγμή.","gagnée ✓":"κερδήθηκε ✓","pas encore gagnée":"δεν κερδήθηκε ακόμη","J'ai gagné le badge « {b} » en collectionnant les autoroutes d'Europe !":"Κέρδισα το μετάλλιο «{b}» συλλέγοντας τους αυτοκινητοδρόμους της Ευρώπης!","J'ai roulé sur l'{r} : je collectionne les autoroutes d'Europe !":"Οδήγησα στον {r}: συλλέγω τους αυτοκινητοδρόμους της Ευρώπης!"}}, TXT = CFG.txt, EU = CFG.cc === "eu";
+  var CFG = {"cc":"eu","lang":"el","loc":"el-GR","url":"/gr/game/europe/","aire":"../","api":"https://restautoroute-classement.restautoroute.workers.dev","noms":{"fr":"Γαλλία","es":"Ισπανία","pt":"Πορτογαλία","it":"Ιταλία","de":"Γερμανία","uk":"Ηνωμένο Βασίλειο","at":"Αυστρία","pl":"Πολωνία","gr":"Ελλάδα","nl":"Κάτω Χώρες","be":"Βέλγιο","lu":"Λουξεμβούργο","dk":"Δανία","se":"Σουηδία","fi":"Φινλανδία","ie":"Ιρλανδία","cz":"Τσεχία","sk":"Σλοβακία","hu":"Ουγγαρία","si":"Σλοβενία","hr":"Κροατία","ro":"Ρουμανία","bg":"Βουλγαρία","lt":"Λιθουανία","lv":"Λετονία","cy":"Κύπρος"},"generic":[],"txt":{"points":"πόντοι","Je prends l'autoroute":"Μπαίνω στον αυτοκινητόδρομο","Premier arrêt":"Πρώτη στάση","Valider 1 aire":"1 σταθμός","Bonne pause":"Καλό διάλειμμα","Valider 5 aires":"5 σταθμοί","Habitué":"Θαμώνας","Valider 15 aires":"15 σταθμοί","Grand rouleur":"Μεγάλος ταξιδευτής","Valider 50 aires":"50 σταθμοί","Centurion":"Εκατόνταρχος","Valider 100 aires":"100 σταθμοί","Légende":"Θρύλος","Valider toutes les aires":"Όλοι οι σταθμοί","Explorateur":"Εξερευνητής","5 autoroutes différentes":"5 διαφορετικοί αυτοκινητόδρομοι","Tour du pays":"Γύρος της χώρας","15 autoroutes différentes":"15 διαφορετικοί αυτοκινητόδρομοι","Sans-faute":"Πλήρες","Terminer 1 autoroute":"Ολοκληρώστε 1 αυτοκινητόδρομο","Cap au sud":"Προς νότο","5 aires dans le sud du pays":"5 σταθμοί στα νότια της χώρας","Cap au nord":"Προς βορρά","5 aires dans le nord du pays":"5 σταθμοί στα βόρεια της χώρας","Cap à l'ouest":"Προς δύση","5 aires dans l'ouest du pays":"5 σταθμοί στα δυτικά της χώρας","Cap à l'est":"Προς ανατολή","5 aires dans l'est du pays":"5 σταθμοί στα ανατολικά της χώρας","Grande traversée":"Μεγάλη διαδρομή","1 aire dans le Nord et 1 dans le Sud":"1 σταθμός στα βόρεια και 1 στα νότια","Aller-retour":"Μετ' επιστροφής","Les deux côtés d'une même autoroute, au même endroit":"Και οι δύο πλευρές του ίδιου αυτοκινητοδρόμου, στο ίδιο σημείο","Marathonien":"Μαραθωνοδρόμος","4 aires le même jour":"4 σταθμοί την ίδια μέρα","Noctambule":"Νυχτοπούλι","1 aire entre 22 h et 5 h":"1 σταθμός μεταξύ 22:00 και 5:00","Fine fourchette":"Καλοφαγάς","20 enseignes différentes":"20 διαφορετικές μάρκες","McDo Master":"Μάστερ McDonald's","Toutes les aires avec un McDonald's":"Όλοι οι σταθμοί με McDonald's","Burger Royal":"Βασιλικό μπέργκερ","Toutes les aires avec un Burger King":"Όλοι οι σταθμοί με Burger King","Pizzaiolo":"Πιτσαγιόλο","Toutes les aires avec une pizzeria":"Όλοι οι σταθμοί με πιτσαρία","Inspecteur":"Επιθεωρητής","1 correction vérifiée":"1 επαληθευμένη διόρθωση","Inspecteur en chef":"Αρχιεπιθεωρητής","5 corrections vérifiées":"5 επαληθευμένες διορθώσεις","En route":"Στον δρόμο","Rouler sur 1 autoroute":"Οδηγήστε σε 1 αυτοκινητόδρομο","Avaleur de bitume":"Καταβροχθιστής ασφάλτου","10 autoroutes, tous pays":"10 αυτοκινητόδρομοι, όλες οι χώρες","Roi de l'asphalte":"Βασιλιάς της ασφάλτου","30 autoroutes, tous pays":"30 αυτοκινητόδρομοι, όλες οι χώρες","Passe-frontière":"Πέρα από τα σύνορα","Des autoroutes dans 2 pays":"Αυτοκινητόδρομοι σε 2 χώρες","Européen":"Ευρωπαίος","Des autoroutes dans 5 pays":"Αυτοκινητόδρομοι σε 5 χώρες","Gagné":"Κερδήθηκε","{n} sur {t} gagnés.":"Κερδισμένα: {n} από {t}.","Badge de bronze":"Χάλκινο μετάλλιο","Badge d'argent":"Ασημένιο μετάλλιο","Badge d'or":"Χρυσό μετάλλιο","AIRE VALIDÉE":"ΕΠΙΣΚΕΨΗ","Badge à gagner":"Μετάλλιο προς κατάκτηση","J'ai gagné le badge « {b} » au jeu des aires d'autoroute !":"Κέρδισα το μετάλλιο «{b}» στο παιχνίδι των σταθμών!","Prochain badge : {b}":"Επόμενο μετάλλιο: {b}","Le jeu des aires d'autoroute":"Το παιχνίδι των σταθμών","Texte copié ✓":"Αντιγράφηκε ✓","Copiez ce texte :":"Αντιγράψτε αυτό το κείμενο:","Partager":"Κοινοποίηση","Suivant":"Επόμενο","Continuer":"Συνέχεια","Nouvelle autoroute":"Νέος αυτοκινητόδρομος","Trajet en cours. J'attends que vous soyez sur l'autoroute.":"Διαδρομή σε εξέλιξη. Αναμονή μέχρι να μπείτε στον αυτοκινητόδρομο.","Autoroute en vue, encore un instant…":"Εντοπίστηκε αυτοκινητόδρομος, μια στιγμή…","Déjà dans votre collection.":"Υπάρχει ήδη στη συλλογή σας.","Pas de réseau : je réessaie.":"Δεν υπάρχει δίκτυο: νέα προσπάθεια.","Trajet terminé":"Τέλος διαδρομής","Position indisponible":"Η τοποθεσία δεν είναι διαθέσιμη","Ce navigateur ne permet pas la localisation.":"Αυτός ο περιηγητής δεν υποστηρίζει εντοπισμό θέσης.","Localisation refusée":"Η πρόσβαση στην τοποθεσία απορρίφθηκε","Autorisez la position pour ce site dans les réglages de votre navigateur, puis réessayez.":"Επιτρέψτε την τοποθεσία για αυτόν τον ιστότοπο στις ρυθμίσεις του περιηγητή και δοκιμάστε ξανά.","Le GPS ne répond pas. Réessayez dans un instant.":"Το GPS δεν ανταποκρίνεται. Δοκιμάστε ξανά σε λίγο.","Terminer le trajet":"Τέλος διαδρομής","Pseudo refusé : 3 à 16 lettres ou chiffres, sans gros mot.":"Μη αποδεκτό ψευδώνυμο: 3 έως 16 λατινικά ή ελληνικά γράμματα ή αριθμοί, χωρίς βρισιές.","Ce pseudo est déjà pris.":"Αυτό το ψευδώνυμο χρησιμοποιείται ήδη.","Trop d'aires d'un coup : le classement se mettra à jour dans quelques jours.":"Πάρα πολλοί μαζί: η κατάταξη θα ενημερωθεί σε λίγες μέρες.","Trop d'essais. Réessayez dans une minute.":"Πάρα πολλές προσπάθειες. Δοκιμάστε ξανά σε ένα λεπτό.","Classement indisponible pour le moment. Votre progression est bien gardée.":"Η κατάταξη δεν είναι διαθέσιμη τώρα. Η πρόοδός σας έχει αποθηκευτεί.","Pas encore de points dans ce classement.":"Δεν έχετε ακόμη πόντους σε αυτή την κατάταξη.","{p} : 1er avec {n} points":"{p}: θέση 1, {n} πόντοι","{p} : {r}e avec {n} points":"{p}: θέση {r}, {n} πόντοι","Personne pour l'instant : la première place est à prendre !":"Κανείς προς το παρόν: η πρώτη θέση είναι ελεύθερη!","pts":"π.","{n} autoroutes":"{n} αυτοκινητόδρομοι","{n} autoroute":"{n} αυτοκινητόδρομος","{n} aires":"{n} σταθμοί","{n} aire":"{n} σταθμός","Voir plus de joueurs":"Περισσότεροι παίκτες","Effacer votre pseudo et votre score du classement ? Votre progression reste sur ce téléphone.":"Διαγραφή ψευδωνύμου και πόντων από την κατάταξη; Η πρόοδός σας μένει σε αυτό το κινητό.","Votre pseudo a été effacé du classement.":"Το ψευδώνυμό σας διαγράφηκε από την κατάταξη.","Votre avis sur le jeu":"Η γνώμη σας για το παιχνίδι","N'indiquez pas de données personnelles.":"Μη συμπεριλάβετε προσωπικά δεδομένα.","ex : ajoutez un badge pour les aires de Bretagne":"π.χ. προσθέστε ένα μετάλλιο για παραθαλάσσιους σταθμούς","Copiez ce code :":"Αντιγράψτε αυτόν τον κωδικό:","Code copié. Collez-le dans vos notes.":"Ο κωδικός αντιγράφηκε. Επικολλήστε τον στις σημειώσεις σας.","Collez votre code de sauvegarde :":"Επικολλήστε τον κωδικό σας:","Progression récupérée ✓":"Η πρόοδος ανακτήθηκε ✓","Ce code n'est pas valide. Copiez-le en entier.":"Ο κωδικός δεν είναι έγκυρος. Αντιγράψτε τον ολόκληρο.","Touchez le bouton Partager, puis « Sur l'écran d'accueil ». Déjà des aires validées ? Copiez d'abord votre code de sauvegarde (en bas de page) : l'application démarre à zéro.":"Πατήστε Κοινοποίηση και μετά «Προσθήκη στην οθόνη Αφετηρίας». Έχετε ήδη πρόοδο; Αντιγράψτε πρώτα τον κωδικό σας (στο κάτω μέρος): η εφαρμογή ξεκινά από το μηδέν.","Autoroutes d'Europe":"Αυτοκινητόδρομοι Ευρώπης","autoroutes":"αυτοκινητόδρομοι","Carte":"Κάρτα","Touchez une autoroute pour voir son nom.":"Αγγίξτε έναν αυτοκινητόδρομο για να δείτε το όνομά του.","Cent bornes":"Εκατοντάδα","100 autoroutes, tous pays":"100 αυτοκινητόδρομοι, όλες οι χώρες","Grand voyageur":"Μεγάλος ταξιδιώτης","Des autoroutes dans 8 pays":"Αυτοκινητόδρομοι σε 8 χώρες","Longue journée":"Μεγάλη μέρα","5 autoroutes le même jour":"5 αυτοκινητόδρομοι την ίδια μέρα","Carte indisponible pour le moment.":"Ο χάρτης δεν είναι διαθέσιμος αυτή τη στιγμή.","pas encore gagnée":"δεν κερδήθηκε ακόμη","J'ai gagné le badge « {b} » en collectionnant les autoroutes d'Europe !":"Κέρδισα το μετάλλιο «{b}» συλλέγοντας τους αυτοκινητοδρόμους της Ευρώπης!","Carte brillante":"Λαμπερή κάρτα","Carte légendaire":"Θρυλική κάρτα","Touchez une carte pour la voir en grand.":"Πατήστε μια κάρτα για να τη δείτε μεγάλη.","Aucune carte pour l'instant : la première vous attend sur l'autoroute.":"Καμία κάρτα ακόμη: η πρώτη σας περιμένει στον αυτοκινητόδρομο.","Nouveau tirage":"Νέα κλήρωση","Carte améliorée !":"Η κάρτα αναβαθμίστηκε!","Vous avez déjà cette carte. La meilleure est gardée.":"Έχετε ήδη αυτή την κάρτα. Κρατάμε την καλύτερη.","Nouvelle carte ! Vous la découvrirez à la fin du trajet.":"Νέα κάρτα! Θα τη δείτε στο τέλος της διαδρομής.","Pas de nouvelle carte cette fois : une par autoroute toutes les 24 heures.":"Καμία νέα κάρτα αυτή τη φορά: μία ανά αυτοκινητόδρομο κάθε 24 ώρες.","J'ai gagné une carte au jeu Rest'Autoroute : {a} ({c})":"Κέρδισα μια κάρτα στο παιχνίδι Rest'Autoroute: {a} ({c})"}}, TXT = CFG.txt, EU = CFG.cc === "eu";
   function t(s, v) {
     s = TXT[s] || s;
     for (var k in v) s = s.split("{" + k + "}").join(v[k]);
@@ -921,6 +1011,7 @@ footer.legal .w-links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 1
   var byId = {};
   AIRES.forEach(function (a) { byId[a.id] = a; });
   var $ = function (id) { return document.getElementById(id); };
+  var calm = matchMedia("(prefers-reduced-motion: reduce)");
   var approved = {}, justAdded = null, installEvent = null, storageOk = true;
 
   // Une aire française s'écrit a6/nom, une aire étrangère es/a-2/nom ; une autoroute, toujours fr/a6 ou es/a-2.
@@ -928,15 +1019,43 @@ footer.legal .w-links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 1
   function autoOf(id) { var p = id.split("/"); return p.length === 3 ? p[0] + "/" + p[1] : "fr/" + p[0]; }
   function ccOf(id) { return autoOf(id).slice(0, 2); }
   function refOf(k) { return AUTO[k.slice(0, 2)][k.slice(3)]; }
+  // Cartes : { clé de l'aire ou de l'autoroute : { n: niveau (0 normale, 1 brillante, 2 légendaire), t: dernier tirage, j: jour de la meilleure } }
+  // Le tirage est calculé à partir d'une graine propre au téléphone, du lieu et du jour : le serveur du classement refait le même calcul.
+  var MULT = [1, 2, 5], JOUR = 86400000, NIV = [t("Carte"), t("Carte brillante"), t("Carte légendaire")];
+  function hex16() {
+    var h = "";
+    crypto.getRandomValues(new Uint8Array(16)).forEach(function (v) { h += (v < 16 ? "0" : "") + v.toString(16); });
+    return h;
+  }
+  function melange(s) {
+    for (var h = 2166136261, i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619);
+    h = Math.imul(h ^ h >>> 16, 2246822507);
+    h = Math.imul(h ^ h >>> 13, 3266489909);
+    return (h ^ h >>> 16) >>> 0;
+  }
+  // Même fonction dans serveur-classement/src/index.js.
+  function tirage(graine, cle, jour) { var v = melange(graine + "|" + cle + "|" + jour) % 100; return v === 0 ? 2 : v <= 10 ? 1 : 0; }
   function clean(s) {
-    var out = { v: 1, aires: {}, routes: {}, trajet: [], corr: [] };
+    var out = { v: 1, aires: {}, routes: {}, trajet: [], corr: [], cartes: {}, badges: {}, graine: hex16() };
     if (!s || typeof s !== "object") return out;
+    if (/^[0-9a-f]{32}$/.test(s.graine)) out.graine = s.graine;
+    Object.keys(s.badges || {}).forEach(function (k) {
+      if (/^([a-z]{2}|autoroutes)$/.test(k) && Array.isArray(s.badges[k])) out.badges[k] = s.badges[k].filter(function (b) { return /^[a-zA-Z]{2,12}$/.test(b); });
+    });
+    Object.keys(s.cartes || {}).forEach(function (k) {
+      var c = s.cartes[k];
+      if (!/^[a-z0-9-]+(\/[a-z0-9-]+){1,2}$/.test(k) || !c || [0, 1, 2].indexOf(c.n) < 0) return;
+      out.cartes[k] = { n: c.n, t: Number(c.t) || 0, j: Number(c.j) || 0 };
+      if (/^[0-9a-f]{32}$/.test(c.g)) out.cartes[k].g = c.g;
+    });
     Object.keys(s.aires || {}).forEach(function (k) {
       if (/^([a-z]{2}\/)?[a-z0-9-]+\/[a-z0-9-]+$/.test(k)) out.aires[k] = Number(s.aires[k]) || 0;
     });
     Object.keys(s.routes || {}).forEach(function (k) { if (known(k)) out.routes[k] = Number(s.routes[k]) || 0; });
-    // autoroutes gagnées pendant un trajet, dont la récompense n'a pas encore été montrée
-    if (Array.isArray(s.trajet)) out.trajet = s.trajet.filter(function (k) { return k in out.routes; });
+    // cartes tirées pendant un trajet, pas encore montrées : { k: autoroute, n: niveau tiré, a: niveau d'avant (-1 : nouvelle autoroute) }
+    if (Array.isArray(s.trajet)) out.trajet = s.trajet.map(function (o) { return typeof o === "string" ? { k: o, n: 0, a: -1 } : o; }).filter(function (o) {
+      return o && o.k in out.routes && [0, 1, 2].indexOf(o.n) >= 0 && [-1, 0, 1, 2].indexOf(o.a) >= 0;
+    });
     (Array.isArray(s.corr) ? s.corr : []).forEach(function (c) {
       if (c && /^[A-Z0-9]{8}$/.test(c.code)) out.corr.push({ code: c.code, aire: String(c.aire), vu: !!c.vu });
     });
@@ -971,6 +1090,18 @@ footer.legal .w-links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 1
     var r = Math.PI / 180, s1 = Math.sin((lat - a.lat) * r / 2), s2 = Math.sin((lng - a.lng) * r / 2);
     return 12742 * Math.asin(Math.sqrt(s1 * s1 + Math.cos(a.lat * r) * Math.cos(lat * r) * s2 * s2));
   }
+  function niveau(k) { return state.cartes[k] ? state.cartes[k].n : 0; }
+  function vuLe(k) { return Math.max(state.cartes[k] ? state.cartes[k].t : 0, state.aires[k] || 0); }
+  // Tire la carte d'un lieu. acquis : le joueur avait déjà ce lieu. Une carte toutes les 24 heures au même endroit.
+  function tirer(k, acquis, now) {
+    var c = state.cartes[k], j = Math.floor(now / JOUR), n = tirage(state.graine, k, j), avant = acquis ? niveau(k) : -1;
+    if (c && now - c.t < JOUR) return { k: k, n: c.n, a: avant };
+    if (!c) c = state.cartes[k] = { n: n, t: now, j: j };
+    c.t = now;
+    if (n > c.n) { c.n = n; c.j = j; delete c.g; }
+    if (window.gtag) gtag("event", "jeu_carte", { niveau: n });
+    return { k: k, n: n, a: avant };
+  }
   function has(a) { return Object.prototype.hasOwnProperty.call(state.aires, a.id); }
 
   // Autoroutes gagnées, tous pays : celles où on a roulé, et celles dont on a validé une aire.
@@ -986,7 +1117,7 @@ footer.legal .w-links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 1
     s.autos = mine.length;
     s.pays = mine.map(function (k) { return k.slice(0, 2); }).filter(function (c, i, l) { return l.indexOf(c) === i; }).length;
     s.routes = mine.filter(function (k) { return k.slice(0, 2) === CFG.cc; }).length;
-    s.pts = (EU ? s.autos : s.routes) * PTS_AUTO;
+    s.pts = mine.reduce(function (n, k) { return n + (EU || k.slice(0, 2) === CFG.cc ? PTS_AUTO * MULT[niveau(k)] : 0); }, 0);
     var perDay = {};
     Object.keys(state.routes).forEach(function (k) { var d = new Date(state.routes[k]).toDateString(); perDay[d] = (perDay[d] || 0) + 1; });
     s.jourAuto = Object.keys(perDay).reduce(function (m, d) { return Math.max(m, perDay[d]); }, 0);
@@ -994,7 +1125,7 @@ footer.legal .w-links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 1
       var list = AIRES.filter(function (a) { return a.route === r; });
       var n = list.filter(has).length;
       s.n += n;
-      s.pts += n * PTS_AIRE;
+      list.filter(has).forEach(function (a) { s.pts += PTS_AIRE * MULT[niveau(a.id)]; });
       if (n === list.length) { s.full++; s.pts += n * PTS_AIRE; }
     });
     var got = AIRES.filter(has), brands = {}, days = {};
@@ -1014,10 +1145,10 @@ footer.legal .w-links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 1
     });
     s.enseignes = Object.keys(brands).length;
     s.jour = Object.keys(days).reduce(function (m, d) { return Math.max(m, days[d]); }, 0);
-    var ok = state.corr.filter(function (c) { return approved[c.code]; });
+    var ok = state.corr.filter(function (c) { return approved[c.code] && ccOf(c.aire) === CFG.cc; });
     s.corr = ok.length;
-    if (EU) return s; // ici, seules les autoroutes comptent
-    s.pts += ok.filter(function (c) { return ccOf(c.aire) === CFG.cc; }).length * PTS_CORR;
+    if (!EU) s.pts += ok.length * PTS_CORR; // chez les autoroutes d'Europe, les corrections ne comptent pas
+    BADGES.forEach(function (b) { if (s[b[2]] >= b[3]) s.pts += badgePts(b); });
     return s;
   }
 
@@ -1082,6 +1213,18 @@ footer.legal .w-links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 1
     [t("Grand voyageur"), t("Des autoroutes dans 8 pays"), "pays", 8, "g", '<path d="M4.5 8.5h15v11h-15zM9 8.5v-3a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 5.5v3M8 8.5v11M16 8.5v11"/>'],
     [t("Longue journée"), t("5 autoroutes le même jour"), "jourAuto", 5, "s", '<circle cx="12" cy="10" r="4"/><path d="M12 2.5v1.5M4.5 10H6M18 10h1.5M6.7 4.7l1 1M17.3 4.7l-1 1M3.5 17h17M7 20.5h10"/>']
   ];
+  // Points des badges, selon la difficulté. Mêmes valeurs dans serveur-classement/src/index.js.
+  var PTS_BADGE = { n1: 10, n5: 20, n15: 50, n50: 150, n100: 300, routes5: 30, routes15: 150, full1: 50, sud: 40, nord: 40, ouest: 40, est: 40, alpes: 40, traversee: 40, soleil: 30,
+    retour: 30, jour: 60, nuit: 20, enseignes: 80, corr1: 30, corr5: 150, autos1: 10, autos10: 60, autos30: 200, autos100: 800, pays2: 50, pays5: 250, pays8: 500, jourAuto: 60 };
+  function badgePts(b) {
+    if (b[2] === "n" && b[3] === AIRES.length) return 5 * b[3];
+    if (/^(mcdo|bk|pizza)$/.test(b[2])) return 10 * b[3];
+    return PTS_BADGE[b[2]] || PTS_BADGE[b[2] + b[3]];
+  }
+  // Badges que le serveur ne peut pas recalculer seul (heure, région, enseigne) : on lui en donne la liste, par pays.
+  function annonces(s) {
+    return BADGES.filter(function (b) { return !/^(n|routes|full|corr|autos|pays)$/.test(b[2]) && s[b[2]] >= b[3]; }).map(function (b) { return b[2]; });
+  }
   // On retire les badges impossibles dans ce pays (pas assez d'aires, enseigne presque absente).
   var ROAD = { autos: 1, pays: 1, jourAuto: 1 };
   BADGES = BADGES.filter(function (b) {
@@ -1125,17 +1268,17 @@ footer.legal .w-links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 1
   }
   function renderMap() {
     if (!geo) return;
-    var got = autos(), won = "", rest = "", pick = "", c = $("jZoom").value, xs = [], ys = [];
+    var got = autos(), won = ["", "", ""], rest = "", pick = "", c = $("jZoom").value, xs = [], ys = [];
     lines.forEach(function (l) {
       var d = l.p.map(path).join("");
       if (l.k === picked) pick = d;
-      if (got.indexOf(l.k) >= 0) won += d; else rest += d;
+      if (got.indexOf(l.k) >= 0) won[niveau(l.k)] += d; else rest += d;
       if (!c || l.k.slice(0, 2) === c) l.p.forEach(function (q) { q.forEach(function (v) { xs.push(v[0]); ys.push(v[1]); }); });
     });
     var lo = function (v) { return v.reduce(function (a, b) { return Math.min(a, b); }); }, hi = function (v) { return v.reduce(function (a, b) { return Math.max(a, b); }); };
     var x = lo(xs), y = lo(ys), w = hi(xs) - x, h = hi(ys) - y, m = Math.max(w, h) * .04 + 1;
     $("jMap").setAttribute("viewBox", [x - m, y - m, w + 2 * m, h + 2 * m].map(function (v) { return v.toFixed(2); }).join(" "));
-    $("jMap").innerHTML = geo + '<path class="road" d="' + rest + '"/><path class="road on" d="' + won + '"/>' + (pick ? '<path class="road pick" d="' + pick + '"/>' : "");
+    $("jMap").innerHTML = geo + '<path class="road" d="' + rest + '"/>' + won.map(function (d, n) { return d && '<path class="road on n' + n + '" d="' + d + '"/>'; }).join("") + (pick ? '<path class="road pick" d="' + pick + '"/>' : "");
   }
   // Le doigt est plus large qu'un trait : on prend l'autoroute la plus proche.
   $("jMap").addEventListener("click", function (e) {
@@ -1151,7 +1294,7 @@ footer.legal .w-links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 1
       });
     });
     picked = key;
-    $("jMapMsg").textContent = key ? refOf(key) + " · " + CFG.noms[key.slice(0, 2)] + " · " + (autos().indexOf(key) >= 0 ? t("gagnée ✓") : t("pas encore gagnée")) : t("Touchez une autoroute pour voir son nom.");
+    $("jMapMsg").textContent = key ? refOf(key) + " · " + CFG.noms[key.slice(0, 2)] + " · " + (autos().indexOf(key) >= 0 ? NIV[niveau(key)] + " ✓" : t("pas encore gagnée")) : t("Touchez une autoroute pour voir son nom.");
     renderMap();
   });
   Object.keys(AUTO).forEach(function (c) { var o = el("option", "", CFG.noms[c]); o.value = c; $("jZoom").appendChild(o); });
@@ -1178,16 +1321,104 @@ footer.legal .w-links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 1
       bar.appendChild(fill); s.appendChild(bar);
       s.appendChild(el("span", "", o.n + " / " + o.l.length));
       d.appendChild(s);
-      o.l.forEach(function (r) { chips.appendChild(el("span", mine.indexOf(o.c + "/" + r) >= 0 ? "on" : "", AUTO[o.c][r])); });
+      o.l.forEach(function (r) { chips.appendChild(el("span", mine.indexOf(o.c + "/" + r) >= 0 ? "on n" + niveau(o.c + "/" + r) : "", AUTO[o.c][r])); });
       d.appendChild(chips);
       box.appendChild(d);
     });
   }
 
 
+  // ---------- Cartes ----------
+  function esc(x) { return String(x).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  // Décor : ciel, collines, arbres et astre changent d'un lieu à l'autre, toujours pareils pour un même lieu.
+  var CIELS = [["#f7b267", "#f4845f", "#7d4f6b", "#4a3350", "#ffe9b8"], ["#8fd3f4", "#d8f1ff", "#4f8f6b", "#2f6150", "#fff4c2"], ["#2b3a67", "#6b5b95", "#33416b", "#1d2543", "#f6e7c1"],
+    ["#5fb3b3", "#ffe5b4", "#3c7a6e", "#22504d", "#ffd27a"], ["#a7c7e7", "#f6d6e0", "#6d7fa8", "#42527c", "#ffffff"], ["#ef946c", "#ffd9a0", "#8b5e4a", "#573a35", "#fff0c4"]];
+  function scene(k, nuit, devant) {
+    var h = melange(k), c = nuit ? ["#1b0f33", "#6b2f86", "#3b1f5c", "#1a0d2b", "#ffe08a"] : CIELS[h % CIELS.length], bit = function (n, m) { return (h >>> n) % m; }, out = "", i;
+    var sx = 18 + bit(3, 64), sy = 14 + bit(9, 14), a = 44 + bit(5, 14), b = 40 + bit(12, 16);
+    if (nuit) for (i = 0; i < 26; i++) out += '<circle cx="' + melange(k + i) % 100 + '" cy="' + melange(i + k) % 44 + '" r="' + (i % 4 ? .5 : 1) + '" fill="#fff" opacity=".85"/>';
+    out += '<circle cx="' + sx + '" cy="' + sy + '" r="' + (6 + bit(16, 4)) + '" fill="' + c[4] + '"/>'
+      + '<path d="M0 ' + a + 'Q' + (18 + bit(7, 16)) + " " + (a - 22) + " 46 " + (a + 2) + "T100 " + (b - 4) + 'V100H0z" fill="' + c[2] + '"/><path d="M0 ' + (b + 16) + "Q30 " + (b + 4) + " 58 " + (b + 14) + "T100 " + (b + 12) + 'V100H0z" fill="' + c[3] + '"/>';
+    for (i = 0; i < 2 + bit(20, 4); i++) { var x = 5 + melange(k + "a" + i) % 90, y = b + 15 + i % 2 * 2; out += '<path d="M' + x + " " + (y - 13) + "l4.5 11h-9zM" + x + " " + (y - 3) + 'v5" fill="' + c[3] + '" stroke="' + c[3] + '" stroke-width="1.2"/>'; }
+    return '<div class="ct-art" style="background:linear-gradient(' + c[0] + "," + c[1] + ' 62%)"><svg viewBox="0 0 100 84" preserveAspectRatio="xMidYMax slice" aria-hidden="true">' + out + devant + "</svg></div>";
+  }
+  var ROUTE = '<path d="M41 60 14 84h72L59 60z" fill="#2b2e35"/><path d="M50 62v4M50 69v5M50 77v7" stroke="#f3e9c8" stroke-width="1.6"/><path d="M41 60 14 84M59 60l27 24" stroke="#f3e9c8" stroke-width="1"/>';
+  function aireDevant(a) {
+    var r = a.restos.join(" "), ic = a.pizza || /pizz/i.test(r) ? '<path d="M-6-5h12L0 7z"/><circle r=".9" cx="-1.6" cy="-2"/><circle r=".9" cx="2" cy="-1.4"/>'
+      : /mcdo|burger|kfc|quick|fast/i.test(r) ? '<path d="M-6-1a6 4.6 0 0 1 12 0zM-6.4 1.6H6.4M-6 4H6a1.5 1.5 0 0 1-1.6 2.4h-8.8A1.5 1.5 0 0 1-6 4z"/>'
+      : /caf|coffee|starbucks|costa|columbus|bonjour/i.test(r) ? '<path d="M-6-3H3.5V2A4 4 0 0 1-.5 6h-1.6A4 4 0 0 1-6 2zM3.5-1.6H5a2 2 0 0 1 0 4H3.5M-3.5-7v2M0-7v2"/>'
+      : '<path d="M-3-6.5V6.5M-5-6.5v3a2 2 0 0 0 4 0v-3M4 6.5v-13C2.2-5.6 1.4-3.6 1.4-1.2 1.4.4 2.2 1 4 1"/>';
+    return '<path d="M0 74h100v10H0z" fill="#2b2e35"/><path d="M4 79h9M21 79h9M38 79h9M55 79h9M72 79h9M89 79h9" stroke="#f3e9c8" stroke-width="1.3"/>'
+      + '<path d="M22 74V58h56v16z" fill="#efe7d6"/><path d="M18 59 24 50h52l6 9z" fill="#b5533c"/><path d="M28 63h9v6h-9zM42 63h9v6h-9zM63 62h9v12h-9z" fill="#ffd27a" stroke="#6b5a45" stroke-width=".8"/>'
+      + '<path d="M50 52V38" stroke="#d9d9d9" stroke-width="2"/><circle cx="50" cy="29" r="12.5" fill="#1d4f8f" stroke="#fff" stroke-width="1.6"/><g transform="translate(50 29)" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">' + ic + "</g>";
+  }
+  // Une aire ou une autoroute, sous la même forme.
+  function lieu(k) {
+    var a = byId[k];
+    if (a) return { k: k, ref: a.route, nom: a.name, info: a.restos.join(", ") || a.dir, art: aireDevant(a), t: vuLe(k) };
+    return { k: k, ref: refOf(k), nom: CFG.noms[k.slice(0, 2)], info: "", art: ROUTE + '<path d="M29 60V38M71 60V38" stroke="#c9ccd2" stroke-width="2"/><rect x="24" y="24" width="52" height="20" rx="3" fill="#1d6b4a" stroke="#fff" stroke-width="1.4"/><text x="50" y="' + (refOf(k).length > 5 ? 37.6 : 38.8) + '" text-anchor="middle" fill="#fff" font-weight="800" font-size="' + (refOf(k).length > 5 ? 10 : 13) + '" style="font-family:var(--font-body)">' + esc(refOf(k)) + "</text>", t: Math.max(vuLe(k), state.routes[k] || 0) };
+  }
+  function carte(k, n) {
+    var l = lieu(k);
+    return '<div class="ct n' + n + '"><div class="ct-in"><div class="ct-face"><div class="ct-top"><b>' + esc(l.ref) + "</b><span>" + (n ? "×" + MULT[n] : "") + "</span></div>"
+      + scene(k, n === 2, l.art) + '<div class="ct-nom">' + esc(l.nom) + "</div>" + (l.info ? '<div class="ct-info">' + esc(l.info) + "</div>" : "") + '<div class="ct-pied">' + esc(NIV[n]) + '</div></div></div><div class="ct-foil"></div></div>';
+  }
+  function carteStep(k, n) {
+    return { art: '<div class="ct-flip"><div class="ct-dos"><svg viewBox="0 0 24 24"><path d="M4 20 9 4M20 20 15 4M12 6v3M12 12.5v3"/></svg></div>' + carte(k, n) + "</div>", carte: n, tier: n + "c", rays: n > 0, confetti: n > 0,
+      kick: NIV[n], title: lieu(k).nom + (byId[k] ? "" : " · " + lieu(k).ref), buzz: n === 2 ? [0, 900, 80, 60, 80, 60, 300] : n ? [0, 900, 80, 60, 140] : null,
+      share: t("J'ai gagné une carte au jeu Rest'Autoroute : {a} ({c})", { a: lieu(k).ref + ", " + lieu(k).nom, c: NIV[n] }) };
+  }
+  // Récompense d'un tirage : premier passage, meilleure carte qu'avant, ou carte déjà en poche.
+  function tirageStep(o, pts, neuf) {
+    var s = carteStep(o.k, o.n);
+    s.kick = (o.a < 0 ? neuf : t("Nouveau tirage")) + " · " + NIV[o.n];
+    if (o.a < 0) s.points = pts * MULT[o.n];
+    else if (o.n > o.a) { s.points = pts * (MULT[o.n] - MULT[o.a]); s.text = t("Carte améliorée !"); }
+    else { s.text = t("Vous avez déjà cette carte. La meilleure est gardée."); s.confetti = false; }
+    return s;
+  }
+  var filtre = null, montrees = 12;
+  function renderCards() {
+    var keys = autos().filter(function (k) { return EU || k.slice(0, 2) === CFG.cc; }).concat(AIRES.filter(has).map(function (a) { return a.id; }));
+    var nb = [0, 0, 0];
+    keys.forEach(function (k) { nb[niveau(k)]++; });
+    if (filtre !== null && !nb[filtre]) filtre = null;
+    // les mêmes boutons servent de légende sous le plan et de filtre dans l'album
+    ["jKey", "jFiltre"].forEach(function (id) {
+      $(id).textContent = "";
+      NIV.forEach(function (nom, n) {
+        var b = el("button", "n" + n, nom + " ");
+        b.type = "button";
+        b.setAttribute("aria-pressed", String(filtre === n));
+        b.appendChild(el("b", "", nb[n]));
+        b.addEventListener("click", function () {
+          filtre = id === "jFiltre" && filtre === n || !nb[n] ? null : n; montrees = 12; renderCards();
+          if (id === "jKey") $("cartes").scrollIntoView({ behavior: calm.matches ? "auto" : "smooth" });
+        });
+        $(id).appendChild(b);
+      });
+    });
+    $("jCardsMsg").textContent = keys.length ? t("Touchez une carte pour la voir en grand.") : t("Aucune carte pour l'instant : la première vous attend sur l'autoroute.");
+    var list = keys.filter(function (k) { return filtre === null || niveau(k) === filtre; }).map(function (k) { return { k: k, n: niveau(k), t: lieu(k).t }; })
+      .sort(function (a, b) { return b.n - a.n || b.t - a.t; });
+    $("jCards").textContent = "";
+    list.slice(0, montrees).forEach(function (o) {
+      var b = el("button");
+      b.type = "button";
+      b.innerHTML = carte(o.k, o.n);
+      b.setAttribute("aria-label", lieu(o.k).ref + ", " + lieu(o.k).nom + ", " + NIV[o.n]);
+      b.addEventListener("click", function () { reward([carteStep(o.k, o.n)]); });
+      $("jCards").appendChild(b);
+    });
+    $("jCardsMore").hidden = list.length <= montrees;
+  }
+  $("jCardsMore").addEventListener("click", function () { montrees += 24; renderCards(); });
+
   function render() {
     var s = stats();
     $("jPts").textContent = s.pts;
+    var liste = annonces(s), ici = EU ? "autoroutes" : CFG.cc;
+    if (String(state.badges[ici] || "") !== String(liste)) { state.badges[ici] = liste; save(); }
     $("jN").textContent = EU ? s.autos : s.n;
     $("jTotal").textContent = EU ? ALL : AIRES.length;
     $("jBar").style.width = 100 * (EU ? s.autos / ALL : s.n / AIRES.length) + "%";
@@ -1200,10 +1431,12 @@ footer.legal .w-links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 1
       c.innerHTML = medal(b, on);
       c.appendChild(el("b", "", b[0]));
       c.appendChild(document.createTextNode(on ? t("Gagné") : Math.min(s[b[2]], b[3]) + "\u00a0/\u00a0" + b[3]));
+      c.appendChild(el("span", "j-bp", "+" + badgePts(b) + " " + t("points")));
       c.addEventListener("click", function () { reward([badgeStep(b, on, s)]); });
       $("jBadges").appendChild(c);
     });
     $("jBadgeN").textContent = t("{n} sur {t} gagnés.", { n: won, t: BADGES.length });
+    renderCards();
     renderMap();
 
     renderDone();
@@ -1247,7 +1480,7 @@ footer.legal .w-links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 1
   function badgeStep(b, on, s) {
     var n = Math.min(s[b[2]], b[3]);
     return {
-      art: medal(b, on), tier: on ? b[4] : "0", rays: on, confetti: on, kick: on ? TIERS[b[4]] : t("Badge à gagner"), title: b[0], text: b[1],
+      art: medal(b, on), tier: on ? b[4] : "0", rays: on, confetti: on, kick: on ? TIERS[b[4]] : t("Badge à gagner"), title: b[0], text: b[1] + (on ? "" : " · +" + badgePts(b) + " " + t("points")), points: on ? badgePts(b) : 0,
       bar: on ? null : { label: n + " / " + b[3], from: 0, to: n / b[3] },
       share: on ? t(EU ? "J'ai gagné le badge « {b} » en collectionnant les autoroutes d'Europe !" : "J'ai gagné le badge « {b} » au jeu des aires d'autoroute !", { b: b[0] }) : null
     };
@@ -1264,10 +1497,9 @@ footer.legal .w-links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 1
   function newBadges(before, after) {
     return BADGES.filter(function (b) { return before[b[2]] < b[3] && after[b[2]] >= b[3]; }).map(function (b) { return badgeStep(b, true, after); });
   }
-  var calm = matchMedia("(prefers-reduced-motion: reduce)");
   function confetti(box, tier) {
     if (calm.matches || !box.animate) return;
-    var tones = { b: ["#f0c39c", "#b87a4b"], s: ["#f4f6f8", "#aab2bc"], g: ["#fbe6ae", "#d8b25a"] }[tier].concat("#f2f2f0");
+    var tones = { b: ["#f0c39c", "#b87a4b"], s: ["#f4f6f8", "#aab2bc"], g: ["#fbe6ae", "#d8b25a"], "1c": ["#fbe6ae", "#d8b25a"], "2c": ["#ffe08a", "#ff6fc4"] }[tier].concat("#f2f2f0");
     for (var i = 0; i < 46; i++) {
       var p = el("i"), w = 5 + Math.random() * 6, a = Math.random() * Math.PI * 2, v = 90 + Math.random() * 170;
       p.style.cssText = "width:" + w + "px;height:" + (i % 3 ? w * .5 : w) + "px;border-radius:" + (i % 3 ? 1 : 50) + "px;opacity:0;background:" + tones[i % 3];
@@ -1277,13 +1509,13 @@ footer.legal .w-links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 1
         { transform: "translate(0,0) rotate(0deg)", opacity: 1 },
         { transform: "translate(" + x + "px," + y + "px) rotate(" + turn / 2 + "deg)", opacity: 1, offset: .35, easing: "ease-in" },
         { transform: "translate(" + x * 1.25 + "px," + (y + 380) + "px) rotate(" + turn + "deg)", opacity: 0 }
-      ], { duration: 1700 + Math.random() * 900, delay: 380, easing: "cubic-bezier(.1,.8,.3,1)" });
+      ], { duration: 1700 + Math.random() * 900, delay: /c$/.test(tier) ? 1150 : 380, easing: "cubic-bezier(.1,.8,.3,1)" });
     }
   }
-  function countUp(node, to) {
+  function countUp(node, to, wait) {
     var out = function (v) { node.firstChild.data = "+" + v; };
     if (calm.matches) { out(to); return; }
-    var t0 = performance.now() + 700;
+    var t0 = performance.now() + 700 + wait;
     (function tick(t) {
       var k = Math.min(1, Math.max(0, (t - t0) / 700));
       out(Math.round(to * (1 - Math.pow(1 - k, 3))));
@@ -1296,6 +1528,17 @@ footer.legal .w-links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 1
     var done = function () { button.textContent = t("Texte copié ✓"); };
     if (navigator.clipboard) navigator.clipboard.writeText(text + " " + url).then(done, function () { window.prompt(t("Copiez ce texte :"), text + " " + url); });
     else window.prompt(t("Copiez ce texte :"), text + " " + url);
+  }
+  // Le reflet des cartes rares suit le doigt.
+  function incliner(art) {
+    var c = art.querySelector(".ct"), f = art.querySelector(".ct-foil");
+    if (calm.matches) return;
+    art.addEventListener("pointermove", function (e) {
+      var r = art.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      c.style.transform = "rotateY(" + (x - .5) * 26 + "deg) rotateX(" + (.5 - y) * 20 + "deg)";
+      f.style.animation = "none"; f.style.backgroundPosition = x * 100 + "% 0";
+    });
+    ["pointerleave", "pointerup", "pointercancel"].forEach(function (n) { art.addEventListener(n, function () { c.style.transform = f.style.animation = ""; }); });
   }
   var box = $("jReward"), steps = [], at = 0, shownAt = 0;
   function reward(list) {
@@ -1314,7 +1557,8 @@ footer.legal .w-links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 1
     var dots = el("div", "rw-dots");
     if (steps.length > 1) steps.forEach(function (_, i) { dots.appendChild(el("i", i <= at ? "on" : "")); });
     wrap.appendChild(dots);
-    var body = el("div", "rw-body"), art = el("div", "rw-art t-" + (s.tier || "g") + (s.shake ? " shake" : ""));
+    var body = el("div", "rw-body"), art = el("div", "rw-art t-" + (s.tier || "g") + (s.shake ? " shake" : "") + (s.carte >= 0 ? " carte n" + s.carte : ""));
+    if (s.carte >= 0) { n = 8; body.classList.add("n" + s.carte); } // le texte attend que la carte se retourne
     if (s.flat) art.style.aspectRatio = "200 / 140";
     art.innerHTML = (s.rays ? '<div class="rw-rays"></div>' : "") + s.art;
     body.appendChild(art);
@@ -1352,7 +1596,8 @@ footer.legal .w-links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 1
     box.textContent = "";
     box.appendChild(wrap);
     // Une fois la fenêtre en place seulement : ces animations ont besoin d'éléments affichés.
-    if (pts) countUp(pts, s.points);
+    if (pts) countUp(pts, s.points, s.carte >= 0 ? 700 : 0);
+    if (s.carte > 0) incliner(art);
     if (s.confetti) { var c = el("div", "rw-conf"); box.appendChild(c); confetti(c, s.tier || "g"); }
     ok.focus({ preventScroll: true });
     if (navigator.vibrate && s.buzz) navigator.vibrate(s.buzz);
@@ -1368,10 +1613,6 @@ footer.legal .w-links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 1
     return p;
   }
 
-  function roadStep(k) {
-    return { art: sign(refOf(k), 0), flat: true, confetti: true, kick: t("Nouvelle autoroute"), title: refOf(k), text: CFG.noms[k.slice(0, 2)], points: PTS_AUTO, buzz: [60, 60, 160],
-      share: t("J'ai roulé sur l'{r} : je collectionne les autoroutes d'Europe !", { r: refOf(k) }) };
-  }
 
   // ---------- Trajet : autoroutes empruntées ----------
   // Le tracé des autoroutes est chargé par carrés d'un degré, seulement là où on se trouve ; la comparaison se fait sur le téléphone.
@@ -1427,15 +1668,15 @@ footer.legal .w-links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 1
       T.on = on;
       var sure = here.filter(function (k) { return on[k] >= ROLL_DIST && known(k); });
       if (!sure.length) { tripSay("", here.length ? t("Autoroute en vue, encore un instant…") : t("Trajet en cours. J'attends que vous soyez sur l'autoroute.")); return; }
-      var had = autos(), fresh = sure.filter(function (k) { return had.indexOf(k) < 0; });
-      sure.forEach(function (k) { if (!(k in state.routes)) state.routes[k] = Date.now(); });
+      var had = autos(), at = Date.now(), fresh = sure.filter(function (k) { return had.indexOf(k) < 0 || at - Math.max(vuLe(k), state.routes[k] || 0) >= JOUR; });
       if (fresh.length) {
-        state.trajet = state.trajet.concat(fresh);
+        state.trajet = state.trajet.concat(fresh.map(function (k) { return tirer(k, had.indexOf(k) >= 0, at); }));
+        fresh.forEach(function (k) { if (!(k in state.routes)) state.routes[k] = at; });
         save(); render(); sync();
         if (navigator.vibrate) navigator.vibrate([60, 60, 160]);
         if (window.gtag) gtag("event", "jeu_autoroute");
       }
-      tripSay(sure.map(refOf).join(" · "), sure.some(function (k) { return state.trajet.indexOf(k) >= 0; }) ? t("Gagnée : +{n} points. Récompense à la fin du trajet.", { n: PTS_AUTO }) : t("Déjà dans votre collection."));
+      tripSay(sure.map(refOf).join(" · "), sure.some(function (k) { return state.trajet.some(function (o) { return o.k === k; }); }) ? t("Nouvelle carte ! Vous la découvrirez à la fin du trajet.") : t("Déjà dans votre collection."));
     }).catch(function () { if (trip === T) tripSay("", t("Pas de réseau : je réessaie.")); });
   }
   function awake() {
@@ -1444,17 +1685,17 @@ footer.legal .w-links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 1
   document.addEventListener("visibilitychange", awake);
   // Les récompenses attendent la fin du trajet, pour ne pas distraire le conducteur.
   function celebrate() {
-    var keys = state.trajet;
-    if (!keys.length) return false;
+    var won = state.trajet;
+    if (!won.length) return false;
     var after = stats(), kept = state.routes, less = {};
-    Object.keys(kept).forEach(function (k) { if (keys.indexOf(k) < 0) less[k] = kept[k]; });
+    Object.keys(kept).forEach(function (k) { if (!won.some(function (o) { return o.k === k && o.a < 0; })) less[k] = kept[k]; });
     state.routes = less;
     var before = stats();
     state.routes = kept; state.trajet = [];
     save();
     var fresh = newBadges(before, after);
     fresh.forEach(function (f) { f.buzz = [40, 60, 120]; });
-    var list = keys.map(roadStep);
+    var list = won.map(function (o) { return tirageStep(o, PTS_AUTO, t("Nouvelle autoroute")); });
     list[list.length - 1].bar = nextGoal(before, after);
     reward(list.concat(fresh));
     return true;
@@ -1468,7 +1709,7 @@ footer.legal .w-links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 1
     $("jRoll").setAttribute("aria-pressed", "false");
     $("jRoll").textContent = t("Je prends l'autoroute");
     if (why) panel(why[0], why[1]);
-    else if (!celebrate()) panel(t("Trajet terminé"), t("Pas de nouvelle autoroute cette fois."));
+    else if (!celebrate()) panel(t("Trajet terminé"), t("Pas de nouvelle carte cette fois : une par autoroute toutes les 24 heures."));
   }
   $("jRoll").addEventListener("click", function () {
     if (trip) { tripStop(); return; }
@@ -1503,7 +1744,9 @@ footer.legal .w-links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 1
   function sendScore(player) {
     var codes = {};
     state.corr.forEach(function (c) { var p = ccOf(c.aire); (codes[p] = codes[p] || []).push(c.code); });
-    return post("/score", { cle: player.cle, pseudo: player.pseudo, pays: CFG.cc, aires: Object.keys(state.aires), autoroutes: Object.keys(state.routes), codes: codes });
+    // seules les cartes rares comptent plus ; le serveur vérifie leur tirage
+    var rares = Object.keys(state.cartes).filter(function (k) { return state.cartes[k].n; }).map(function (k) { var c = state.cartes[k]; return [k, c.n, c.j].concat(c.g || []); });
+    return post("/score", { badges: state.badges, graine: state.graine, rares: rares, cle: player.cle, pseudo: player.pseudo, pays: CFG.cc, aires: Object.keys(state.aires), autoroutes: Object.keys(state.routes), codes: codes });
   }
   function rankMsg(e) { $("jRankMsg").textContent = (e && ERR[e.erreur]) || t("Classement indisponible pour le moment. Votre progression est bien gardée."); }
   var tab = EU ? "autoroutes" : CFG.cc, mine = null; // tableau de cette page ; mes deux rangs
@@ -1554,8 +1797,7 @@ footer.legal .w-links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 1
   if (!API) { $("classement").hidden = $("jRankLink").hidden = true; }
   $("jJoin").addEventListener("submit", function (e) {
     e.preventDefault();
-    var hex = "", b = $("jJoinBtn");
-    crypto.getRandomValues(new Uint8Array(16)).forEach(function (v) { hex += (v < 16 ? "0" : "") + v.toString(16); });
+    var hex = hex16(), b = $("jJoinBtn");
     var player = { cle: hex, pseudo: $("jPseudo").value };
     b.disabled = true;
     sendScore(player).then(function (me) {
@@ -1601,6 +1843,13 @@ footer.legal .w-links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 1
       // On ajoute à la progression actuelle, sans rien effacer.
       Object.keys(s.aires).forEach(function (k) { if (!(k in state.aires)) state.aires[k] = s.aires[k]; });
       Object.keys(s.routes).forEach(function (k) { if (!(k in state.routes)) state.routes[k] = s.routes[k]; });
+      Object.keys(s.cartes).forEach(function (k) {
+        var c = s.cartes[k], moi = state.cartes[k];
+        if (!c.g && s.graine !== state.graine) c.g = s.graine;
+        if (moi) c.t = moi.t = Math.max(c.t, moi.t);
+        if (!moi || c.n > moi.n) state.cartes[k] = c;
+      });
+      Object.keys(s.badges).forEach(function (k) { if (!state.badges[k]) state.badges[k] = s.badges[k]; });
       state.corr.forEach(function (c) { seen[c.code] = 1; });
       s.corr.forEach(function (c) { if (!seen[c.code]) state.corr.push(c); });
       if (!state.joueur && s.joueur) state.joueur = s.joueur;
@@ -1629,6 +1878,13 @@ footer.legal .w-links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 1
   loadMap();
   celebrate(); // trajet interrompu : la récompense est montrée à la visite suivante
 
+  // D'un jeu à l'autre, on revient au pays d'où l'on vient.
+  try {
+
+    var venu = JSON.parse(sessionStorage.getItem("ra-jeu"));
+    if (venu && venu[0] === CFG.lang) { document.querySelector(".j-jeux a").href = venu[1]; document.querySelector(".j-switch a").href = venu[2]; }
+
+  } catch (e) {}
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(function () {});
 })();
 </script>

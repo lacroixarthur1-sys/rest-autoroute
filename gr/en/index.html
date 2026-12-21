@@ -828,7 +828,7 @@ a.card:hover, .hub-tile:hover { border-color: var(--gold-line); box-shadow: var(
 .r-chip .icon-badge { background: var(--gold-soft); }
 .r-chip .icon-badge svg { stroke: var(--gold); }
 .services { border-top: 1px solid var(--line); }
-.maps-link { color: var(--gold); }
+.maps-link { margin-left: auto; color: var(--sign-blue); font-weight: 600; text-decoration: none; }
 .route-badge {
   font-family: var(--font-display);
   background: transparent;
@@ -1046,6 +1046,20 @@ footer.legal .w-links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 1
     <a href="#tripPanel" onclick="document.getElementById('modeTripBtn').click();return false" style="color:var(--sign-blue); text-decoration:none; font-weight:600; font-size:13px;">Services on my route →</a>
     <div class="w-tools"><select aria-label="Country" onchange="raCountry(this)"><option value="/at/en/">Austria</option><option value="/be/en/">Belgium</option><option value="/bg/en/">Bulgaria</option><option value="/hr/en/">Croatia</option><option value="/cz/en/">Czechia</option><option value="/dk/en/">Denmark</option><option value="/fi/en/">Finland</option><option value="/en/">France</option><option value="/de/en/">Germany</option><option value="/gr/en/" selected>Greece</option><option value="/hu/en/">Hungary</option><option value="/ie/">Ireland</option><option value="/it/en/">Italy</option><option value="/lt/en/">Lithuania</option><option value="/lu/en/">Luxembourg</option><option value="/nl/en/">Netherlands</option><option value="/pl/en/">Poland</option><option value="/pt/en/">Portugal</option><option value="/ro/en/">Romania</option><option value="/sk/en/">Slovakia</option><option value="/si/en/">Slovenia</option><option value="/es/en/">Spain</option><option value="/se/en/">Sweden</option><option value="/uk/">United Kingdom</option></select><a href="/gr/" hreflang="el" lang="el">Ελληνικά</a></div>
   </div>
+  <!--partage--><style>
+.ra-share { flex: none; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 14px; border: 1px solid rgba(255,255,255,.45); border-radius: 10px; background: rgba(255,255,255,.12); color: #fff; font: 600 14px var(--font-body); cursor: pointer; touch-action: manipulation; }
+.ra-share svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 760px) { .hero { gap: 12px 16px; } }
+</style><script>
+function raShare(b){
+  var c=document.querySelector('link[rel="canonical"]'),u=c?c.href:location.href,l=b.querySelector('span'),avant=l.textContent;
+  if(window.gtag)gtag('event','share',{method:navigator.share?'menu':'lien'});
+  if(navigator.share){navigator.share({title:document.title,url:u}).catch(function(){});return}
+  var non=function(){window.prompt("Copy this text:",u)};
+  if(!navigator.clipboard){non();return}
+  navigator.clipboard.writeText(u).then(function(){if(b.dataset.ok)return;b.dataset.ok=1;l.textContent="Link copied ✓";setTimeout(function(){l.textContent=avant;delete b.dataset.ok},2500)},non);
+}
+</script><button type="button" class="ra-share" onclick="raShare(this)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 7.5 12 3.5l4 4M7 11H5.5v9.5h13V11H17"/></svg><span>Share</span></button><!--fin partage-->
 </div>
 
 <div class="page">
@@ -1060,7 +1074,7 @@ footer.legal .w-links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 1
     .ruler-caption > :nth-child(2) { text-align: center; } .ruler-caption > :last-child { text-align: right; }
     .version-switch > [aria-current] { background: var(--surface-3); color: var(--text); }
   </style>
-  <nav class="version-switch" aria-label="Site version"><span aria-current="page">Find services</span><a href="/gr/en/game/">The game</a><a href="/en/game/europe/">Motorways of Europe</a></nav>
+  <nav class="version-switch" aria-label="Site version"><span aria-current="page">Find services</span><a href="/gr/en/game/">The game</a></nav>
 
   <div class="mode-tabs" role="tablist">
     <button class="mode-tab active" id="modeRouteBtn" type="button" role="tab" aria-selected="true">By motorway</button>
@@ -1955,6 +1969,12 @@ footer.legal .w-links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 1
       svc.innerHTML = '<svg viewBox="0 0 24 24"><use href="#' + meta.icon + '"/></svg>' + meta.label;
       svcWrap.appendChild(svc);
     });
+    var maps = document.createElement("a");
+    maps.className = "service maps-link";
+    maps.href = "https://www.google.com/maps/search/?api=1&query=" + a.lat + "," + a.lng;
+    maps.target = "_blank"; maps.rel = "noopener";
+    maps.textContent = "Google Maps ↗";
+    svcWrap.appendChild(maps);
     card.appendChild(svcWrap);
 
     var reportBtn = document.createElement("button");
