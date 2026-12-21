@@ -1734,8 +1734,14 @@ function raShare(b){
       var ref = normalizeRef(step.ref);
       var coords = (step.geometry && step.geometry.coordinates) || [];
       var segDist = step.distance;
+      // Longueur réelle jusqu'à chaque point : ils sont bien plus serrés dans les virages que dans les lignes droites.
+      var along = [0];
+      for (var k = 1; k < coords.length; k++) {
+        along.push(along[k - 1] + haversineKm(coords[k - 1][1], coords[k - 1][0], coords[k][1], coords[k][0]));
+      }
+      var total = along[along.length - 1];
       for (var i = 0; i < coords.length; i++) {
-        var frac = coords.length > 1 ? i / (coords.length - 1) : 0;
+        var frac = total ? along[i] / total : 0;
         points.push({
           lon: coords[i][0], lat: coords[i][1],
           cumKm: (cumDist + segDist * frac) / 1000,
@@ -1754,7 +1760,7 @@ function raShare(b){
 
   function formatClockTime(departureHHMM, etaMinutes) {
     var parts = departureHHMM.split(":");
-    var totalMin = parseInt(parts[0], 10) * 60 + parseInt(parts[1], 10) + etaMinutes;
+    var totalMin = parseInt(parts[0], 10) * 60 + parseInt(parts[1], 10) + Math.round(etaMinutes);
     var dayOffset = Math.floor(totalMin / 1440);
     var minInDay = Math.round(((totalMin % 1440) + 1440) % 1440);
     var hh = Math.floor(minInDay / 60) % 24;
@@ -2001,7 +2007,8 @@ function raShare(b){
   function withUnit(km) { return formatKm(km) + " km"; }
   function formatEta(minutes) {
     if (minutes < 60) return Math.round(minutes) + " min";
-    var h = Math.floor(minutes / 60), m = Math.round(minutes % 60);
+    minutes = Math.round(minutes);
+    var h = Math.floor(minutes / 60), m = minutes % 60;
     return h + " h" + (m ? " " + (m < 10 ? "0" + m : m) : "");
   }
 

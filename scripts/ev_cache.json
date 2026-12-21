@@ -2,7 +2,7 @@
   "42.57993,2.84613": {
     "all_free": false,
     "any_free": false,
-    "cb_payment": true,
+    "cb_payment": false,
     "connectors": [
       "CHAdeMO",
       "Combo CCS",
@@ -11,12 +11,11 @@
     "hours_247": true,
     "max_power_kw": 350,
     "n_open": 2,
-    "n_points": 30,
-    "n_reserved": 16,
-    "n_stations": 18,
+    "n_points": 2,
+    "n_reserved": 0,
+    "n_stations": 2,
     "operators": [
-      "IONITY",
-      "Ionity"
+      "IONITY"
     ],
     "pmr": "accessible",
     "reservation": false
@@ -32,14 +31,13 @@
     ],
     "hours_247": true,
     "max_power_kw": 300,
-    "n_open": 2,
-    "n_points": 64,
+    "n_open": 1,
+    "n_points": 32,
     "n_reserved": 1,
-    "n_stations": 3,
+    "n_stations": 2,
     "operators": [
       "SPIE CITYNETWORKS",
-      "TotalEnergies Charging Services",
-      "TotalEnergies Marketing France"
+      "TotalEnergies Charging Services"
     ],
     "pmr": "accessible",
     "reservation": false
@@ -55,14 +53,13 @@
     ],
     "hours_247": true,
     "max_power_kw": 300,
-    "n_open": 2,
-    "n_points": 64,
+    "n_open": 1,
+    "n_points": 32,
     "n_reserved": 1,
-    "n_stations": 3,
+    "n_stations": 2,
     "operators": [
       "SPIE CITYNETWORKS",
-      "TotalEnergies Charging Services",
-      "TotalEnergies Marketing France"
+      "TotalEnergies Charging Services"
     ],
     "pmr": "accessible",
     "reservation": false
@@ -98,17 +95,17 @@
       "EF",
       "Type 2"
     ],
-    "hours_247": false,
+    "hours_247": true,
     "max_power_kw": 200,
-    "n_open": 18,
-    "n_points": 96,
-    "n_reserved": 15,
-    "n_stations": 33,
+    "n_open": 13,
+    "n_points": 60,
+    "n_reserved": 0,
+    "n_stations": 13,
     "operators": [
-      "ALDI MARCHE CAVAILLON (ALDI MARCHE)",
-      "Allego",
+      "ALDI SARL",
+      "EASYCHARGE",
       "ELECTRA",
-      "EVzen"
+      "Freshmile | FR*FR1"
     ],
     "pmr": "accessible",
     "reservation": true
@@ -116,7 +113,7 @@
   "43.17872,2.54269": {
     "all_free": false,
     "any_free": false,
-    "cb_payment": true,
+    "cb_payment": false,
     "connectors": [
       "CHAdeMO",
       "Combo CCS",
@@ -125,12 +122,11 @@
     "hours_247": true,
     "max_power_kw": 350,
     "n_open": 2,
-    "n_points": 60,
-    "n_reserved": 31,
-    "n_stations": 33,
+    "n_points": 2,
+    "n_reserved": 0,
+    "n_stations": 2,
     "operators": [
-      "IONITY",
-      "Ionity"
+      "IONITY"
     ],
     "pmr": "accessible",
     "reservation": false
@@ -147,7 +143,7 @@
     "hours_247": true,
     "max_power_kw": 300,
     "n_open": 2,
-    "n_points": 64,
+    "n_points": 32,
     "n_reserved": 0,
     "n_stations": 2,
     "operators": [
@@ -168,7 +164,7 @@
     "hours_247": true,
     "max_power_kw": 300,
     "n_open": 2,
-    "n_points": 64,
+    "n_points": 32,
     "n_reserved": 0,
     "n_stations": 2,
     "operators": [
@@ -180,7 +176,7 @@
   "43.21460,3.08907": {
     "all_free": false,
     "any_free": false,
-    "cb_payment": true,
+    "cb_payment": false,
     "connectors": [
       "CHAdeMO",
       "Combo CCS",
@@ -189,15 +185,13 @@
     ],
     "hours_247": true,
     "max_power_kw": 350,
-    "n_open": 2,
-    "n_points": 39,
-    "n_reserved": 14,
-    "n_stations": 16,
+    "n_open": 1,
+    "n_points": 9,
+    "n_reserved": 2,
+    "n_stations": 3,
     "operators": [
       "IONITY",
-      "Ionity",
-      "TotalEnergies Charging Services",
-      "TotalEnergies Marketing France"
+      "TotalEnergies Charging Services"
     ],
     "pmr": "accessible",
     "reservation": false
@@ -205,7 +199,7 @@
   "43.21557,3.09308": {
     "all_free": false,
     "any_free": false,
-    "cb_payment": true,
+    "cb_payment": false,
     "connectors": [
       "CHAdeMO",
       "Combo CCS",
@@ -214,15 +208,13 @@
     ],
     "hours_247": true,
     "max_power_kw": 350,
-    "n_open": 2,
-    "n_points": 39,
-    "n_reserved": 14,
-    "n_stations": 16,
+    "n_open": 1,
+    "n_points": 9,
+    "n_reserved": 2,
+    "n_stations": 3,
     "operators": [
       "IONITY",
-      "Ionity",
-      "TotalEnergies Charging Services",
-      "TotalEnergies Marketing France"
+      "TotalEnergies Charging Services"
     ],
     "pmr": "accessible",
     "reservation": false
@@ -232,19 +224,16 @@
     "any_free": false,
     "cb_payment": true,
     "connectors": [
-      "CHAdeMO",
-      "Combo CCS",
-      "Type 2"
+      "Combo CCS"
     ],
     "hours_247": true,
     "max_power_kw": 300,
     "n_open": 2,
-    "n_points": 112,
-    "n_reserved": 42,
-    "n_stations": 44,
+    "n_points": 32,
+    "n_reserved": 0,
+    "n_stations": 2,
     "operators": [
-      "ELECTRA",
-      "Electra"
+      "ELECTRA"
     ],
     "pmr": "unknown",
     "reservation": true
@@ -254,19 +243,16 @@
     "any_free": false,
     "cb_payment": true,
     "connectors": [
-      "CHAdeMO",
-      "Combo CCS",
-      "Type 2"
+      "Combo CCS"
     ],
     "hours_247": true,
     "max_power_kw": 300,
     "n_open": 2,
-    "n_points": 112,
-    "n_reserved": 42,
-    "n_stations": 44,
+    "n_points": 32,
+    "n_reserved": 0,
+    "n_stations": 2,
     "operators": [
-      "ELECTRA",
-      "Electra"
+      "ELECTRA"
     ],
     "pmr": "unknown",
     "reservation": true
@@ -282,13 +268,12 @@
     ],
     "hours_247": true,
     "max_power_kw": 175,
-    "n_open": 1,
-    "n_points": 16,
+    "n_open": 0,
+    "n_points": 8,
     "n_reserved": 1,
-    "n_stations": 2,
+    "n_stations": 1,
     "operators": [
-      "TotalEnergies Charging Services",
-      "TotalEnergies Marketing France"
+      "TotalEnergies Charging Services"
     ],
     "pmr": "unknown",
     "reservation": false
@@ -305,15 +290,15 @@
     ],
     "hours_247": true,
     "max_power_kw": 300,
-    "n_open": 7,
-    "n_points": 36,
+    "n_open": 6,
+    "n_points": 32,
     "n_reserved": 10,
-    "n_stations": 17,
+    "n_stations": 16,
     "operators": [
-      "ChargeGuru",
       "ChargePoint Austria GmbH | FR*CG0",
       "EVzen (SMEG Développement)",
-      "RAIDEN"
+      "RAIDEN",
+      "Tohmo"
     ],
     "pmr": "unknown",
     "reservation": true
@@ -330,60 +315,19 @@
     ],
     "hours_247": true,
     "max_power_kw": 300,
-    "n_open": 2,
-    "n_points": 54,
+    "n_open": 1,
+    "n_points": 27,
     "n_reserved": 1,
-    "n_stations": 3,
+    "n_stations": 2,
     "operators": [
       "Greenflux",
-      "TotalEnergies Charging Services",
-      "TotalEnergies Marketing France"
+      "TotalEnergies Charging Services"
     ],
     "pmr": "unknown",
     "reservation": false
   },
-  "43.35908,3.34635": {
-    "all_free": false,
-    "any_free": false,
-    "cb_payment": true,
-    "connectors": [
-      "CHAdeMO",
-      "Combo CCS",
-      "Type 2"
-    ],
-    "hours_247": true,
-    "max_power_kw": 300,
-    "n_open": 0,
-    "n_points": 64,
-    "n_reserved": 16,
-    "n_stations": 16,
-    "operators": [
-      "Shell Recharge"
-    ],
-    "pmr": "unknown",
-    "reservation": false
-  },
-  "43.36031,3.34460": {
-    "all_free": false,
-    "any_free": false,
-    "cb_payment": true,
-    "connectors": [
-      "CHAdeMO",
-      "Combo CCS",
-      "Type 2"
-    ],
-    "hours_247": true,
-    "max_power_kw": 300,
-    "n_open": 0,
-    "n_points": 64,
-    "n_reserved": 16,
-    "n_stations": 16,
-    "operators": [
-      "Shell Recharge"
-    ],
-    "pmr": "unknown",
-    "reservation": false
-  },
+  "43.35908,3.34635": null,
+  "43.36031,3.34460": null,
   "43.41442,6.45334": {
     "all_free": false,
     "any_free": false,
@@ -395,14 +339,13 @@
     ],
     "hours_247": true,
     "max_power_kw": 350,
-    "n_open": 3,
-    "n_points": 85,
-    "n_reserved": 11,
-    "n_stations": 14,
+    "n_open": 2,
+    "n_points": 34,
+    "n_reserved": 1,
+    "n_stations": 3,
     "operators": [
       "IONITY",
-      "Ionity",
-      "Tesla",
+      "TESLA France SARL",
       "TotalEnergies Charging Services"
     ],
     "pmr": "accessible",
@@ -419,14 +362,13 @@
     ],
     "hours_247": true,
     "max_power_kw": 350,
-    "n_open": 3,
-    "n_points": 85,
-    "n_reserved": 11,
-    "n_stations": 14,
+    "n_open": 2,
+    "n_points": 34,
+    "n_reserved": 1,
+    "n_stations": 3,
     "operators": [
       "IONITY",
-      "Ionity",
-      "Tesla",
+      "TESLA France SARL",
       "TotalEnergies Charging Services"
     ],
     "pmr": "accessible",
@@ -435,7 +377,7 @@
   "43.42154,-0.59876": {
     "all_free": false,
     "any_free": false,
-    "cb_payment": true,
+    "cb_payment": false,
     "connectors": [
       "CHAdeMO",
       "Combo CCS",
@@ -444,12 +386,11 @@
     "hours_247": true,
     "max_power_kw": 350,
     "n_open": 1,
-    "n_points": 15,
-    "n_reserved": 8,
-    "n_stations": 9,
+    "n_points": 1,
+    "n_reserved": 0,
+    "n_stations": 1,
     "operators": [
-      "IONITY",
-      "Ionity"
+      "IONITY"
     ],
     "pmr": "accessible",
     "reservation": false
@@ -466,18 +407,18 @@
     ],
     "hours_247": true,
     "max_power_kw": 175,
-    "n_open": 9,
-    "n_points": 28,
+    "n_open": 5,
+    "n_points": 14,
     "n_reserved": 2,
-    "n_stations": 11,
+    "n_stations": 7,
     "operators": [
-      "Citeos Mobilité Electrique Paris - Cogelum IDF",
       "Izivia",
       "NVH",
-      "SPIE CityNetworks"
+      "STATIONS-E",
+      "TotalEnergies Charging Services"
     ],
     "pmr": "accessible",
-    "reservation": true
+    "reservation": false
   },
   "43.42236,5.99188": {
     "all_free": false,
@@ -491,14 +432,13 @@
     ],
     "hours_247": true,
     "max_power_kw": 350,
-    "n_open": 3,
-    "n_points": 72,
-    "n_reserved": 9,
-    "n_stations": 12,
+    "n_open": 2,
+    "n_points": 29,
+    "n_reserved": 1,
+    "n_stations": 3,
     "operators": [
       "IONITY",
-      "Ionity",
-      "Tesla",
+      "TESLA France SARL",
       "TotalEnergies Charging Services"
     ],
     "pmr": "accessible",
@@ -516,18 +456,18 @@
     ],
     "hours_247": true,
     "max_power_kw": 175,
-    "n_open": 9,
-    "n_points": 28,
+    "n_open": 5,
+    "n_points": 14,
     "n_reserved": 2,
-    "n_stations": 11,
+    "n_stations": 7,
     "operators": [
-      "Citeos Mobilité Electrique Paris - Cogelum IDF",
       "Izivia",
       "NVH",
-      "SPIE CityNetworks"
+      "STATIONS-E",
+      "TotalEnergies Charging Services"
     ],
     "pmr": "accessible",
-    "reservation": true
+    "reservation": false
   },
   "43.42371,5.99140": {
     "all_free": false,
@@ -541,14 +481,13 @@
     ],
     "hours_247": true,
     "max_power_kw": 350,
-    "n_open": 3,
-    "n_points": 72,
-    "n_reserved": 9,
-    "n_stations": 12,
+    "n_open": 2,
+    "n_points": 29,
+    "n_reserved": 1,
+    "n_stations": 3,
     "operators": [
       "IONITY",
-      "Ionity",
-      "Tesla",
+      "TESLA France SARL",
       "TotalEnergies Charging Services"
     ],
     "pmr": "accessible",
@@ -567,7 +506,7 @@
     "hours_247": true,
     "max_power_kw": 300,
     "n_open": 4,
-    "n_points": 82,
+    "n_points": 43,
     "n_reserved": 0,
     "n_stations": 4,
     "operators": [
@@ -590,7 +529,7 @@
     "hours_247": true,
     "max_power_kw": 300,
     "n_open": 2,
-    "n_points": 78,
+    "n_points": 39,
     "n_reserved": 0,
     "n_stations": 2,
     "operators": [
@@ -612,15 +551,15 @@
     ],
     "hours_247": false,
     "max_power_kw": 300,
-    "n_open": 17,
-    "n_points": 150,
-    "n_reserved": 24,
-    "n_stations": 41,
+    "n_open": 16,
+    "n_points": 97,
+    "n_reserved": 22,
+    "n_stations": 38,
     "operators": [
       "Bouygues Energies & Services",
-      "ChargeGuru",
       "ChargePoint Austria GmbH | FR*CG0",
-      "DREAM ENERGY"
+      "DREAM ENERGY",
+      "E-TOTEM"
     ],
     "pmr": "accessible",
     "reservation": true
@@ -636,63 +575,21 @@
     ],
     "hours_247": true,
     "max_power_kw": 150,
-    "n_open": 3,
-    "n_points": 23,
+    "n_open": 4,
+    "n_points": 16,
     "n_reserved": 1,
-    "n_stations": 4,
+    "n_stations": 5,
     "operators": [
       "ChargeFacile | FR*LUM",
       "TotalEnergies Charging Services",
-      "TotalEnergies Marketing France",
+      "YES55",
       "YES55 | FR*Y55"
     ],
     "pmr": "unknown",
     "reservation": false
   },
-  "43.46872,5.65459": {
-    "all_free": false,
-    "any_free": false,
-    "cb_payment": true,
-    "connectors": [
-      "CHAdeMO",
-      "Combo CCS",
-      "Type 2"
-    ],
-    "hours_247": true,
-    "max_power_kw": 300,
-    "n_open": 0,
-    "n_points": 30,
-    "n_reserved": 7,
-    "n_stations": 7,
-    "operators": [
-      "Shell Recharge"
-    ],
-    "pmr": "unknown",
-    "reservation": false
-  },
-  "43.47162,5.64423": {
-    "all_free": false,
-    "any_free": false,
-    "cb_payment": true,
-    "connectors": [
-      "CHAdeMO",
-      "Combo CCS",
-      "Type 2"
-    ],
-    "hours_247": true,
-    "max_power_kw": 350,
-    "n_open": 0,
-    "n_points": 82,
-    "n_reserved": 34,
-    "n_stations": 34,
-    "operators": [
-      "IONITY",
-      "Ionity",
-      "Shell Recharge"
-    ],
-    "pmr": "unknown",
-    "reservation": false
-  },
+  "43.46872,5.65459": null,
+  "43.47162,5.64423": null,
   "43.48341,1.54953": {
     "all_free": false,
     "any_free": false,
@@ -705,10 +602,10 @@
     ],
     "hours_247": true,
     "max_power_kw": 300,
-    "n_open": 4,
-    "n_points": 112,
-    "n_reserved": 14,
-    "n_stations": 18,
+    "n_open": 3,
+    "n_points": 69,
+    "n_reserved": 0,
+    "n_stations": 3,
     "operators": [
       "Allego",
       "SPIE CITYNETWORKS"
@@ -728,10 +625,10 @@
     ],
     "hours_247": true,
     "max_power_kw": 300,
-    "n_open": 4,
-    "n_points": 112,
-    "n_reserved": 14,
-    "n_stations": 18,
+    "n_open": 3,
+    "n_points": 69,
+    "n_reserved": 0,
+    "n_stations": 3,
     "operators": [
       "Allego",
       "SPIE CITYNETWORKS"
@@ -739,28 +636,7 @@
     "pmr": "accessible",
     "reservation": false
   },
-  "43.52923,-1.15157": {
-    "all_free": false,
-    "any_free": false,
-    "cb_payment": true,
-    "connectors": [
-      "CHAdeMO",
-      "Combo CCS",
-      "Type 2"
-    ],
-    "hours_247": true,
-    "max_power_kw": 350,
-    "n_open": 0,
-    "n_points": 80,
-    "n_reserved": 42,
-    "n_stations": 42,
-    "operators": [
-      "IONITY",
-      "Ionity"
-    ],
-    "pmr": "unknown",
-    "reservation": false
-  },
+  "43.52923,-1.15157": null,
   "43.54223,6.78638": {
     "all_free": false,
     "any_free": false,
@@ -771,14 +647,13 @@
       "Type 2"
     ],
     "hours_247": true,
-    "max_power_kw": 300,
-    "n_open": 1,
-    "n_points": 36,
+    "max_power_kw": 150,
+    "n_open": 0,
+    "n_points": 18,
     "n_reserved": 1,
-    "n_stations": 2,
+    "n_stations": 1,
     "operators": [
-      "TotalEnergies Charging Services",
-      "TotalEnergies Marketing France"
+      "TotalEnergies Charging Services"
     ],
     "pmr": "unknown",
     "reservation": false
@@ -793,15 +668,14 @@
       "Type 2"
     ],
     "hours_247": true,
-    "max_power_kw": 300,
-    "n_open": 2,
-    "n_points": 86,
+    "max_power_kw": 175,
+    "n_open": 1,
+    "n_points": 43,
     "n_reserved": 1,
-    "n_stations": 3,
+    "n_stations": 2,
     "operators": [
       "SPIE CITYNETWORKS",
-      "TotalEnergies Charging Services",
-      "TotalEnergies Marketing France"
+      "TotalEnergies Charging Services"
     ],
     "pmr": "accessible",
     "reservation": false
@@ -809,7 +683,7 @@
   "43.58587,-1.42034": {
     "all_free": false,
     "any_free": false,
-    "cb_payment": true,
+    "cb_payment": false,
     "connectors": [
       "CHAdeMO",
       "Combo CCS",
@@ -818,13 +692,12 @@
     "hours_247": true,
     "max_power_kw": 350,
     "n_open": 3,
-    "n_points": 32,
-    "n_reserved": 16,
-    "n_stations": 19,
+    "n_points": 4,
+    "n_reserved": 0,
+    "n_stations": 3,
     "operators": [
       "IONITY",
-      "IZIVIA",
-      "Ionity"
+      "IZIVIA"
     ],
     "pmr": "accessible",
     "reservation": false
@@ -841,13 +714,12 @@
     ],
     "hours_247": true,
     "max_power_kw": 300,
-    "n_open": 2,
-    "n_points": 64,
+    "n_open": 0,
+    "n_points": 32,
     "n_reserved": 2,
-    "n_stations": 4,
+    "n_stations": 2,
     "operators": [
-      "TotalEnergies Charging Services",
-      "TotalEnergies Marketing France"
+      "TotalEnergies Charging Services"
     ],
     "pmr": "unknown",
     "reservation": false
@@ -855,23 +727,22 @@
   "43.58913,7.03480": {
     "all_free": false,
     "any_free": false,
-    "cb_payment": true,
+    "cb_payment": false,
     "connectors": [
       "CHAdeMO",
       "Combo CCS",
       "Type 2"
     ],
-    "hours_247": false,
+    "hours_247": true,
     "max_power_kw": 350,
-    "n_open": 3,
-    "n_points": 60,
-    "n_reserved": 12,
-    "n_stations": 15,
+    "n_open": 4,
+    "n_points": 25,
+    "n_reserved": 1,
+    "n_stations": 5,
     "operators": [
+      "Evzen",
       "IONITY",
-      "Ionity",
-      "QOVOLTIS",
-      "TotalEnergies Marketing France"
+      "TotalEnergies Charging Services"
     ],
     "pmr": "accessible",
     "reservation": false
@@ -888,13 +759,12 @@
     ],
     "hours_247": true,
     "max_power_kw": 300,
-    "n_open": 2,
-    "n_points": 64,
+    "n_open": 0,
+    "n_points": 32,
     "n_reserved": 2,
-    "n_stations": 4,
+    "n_stations": 2,
     "operators": [
-      "TotalEnergies Charging Services",
-      "TotalEnergies Marketing France"
+      "TotalEnergies Charging Services"
     ],
     "pmr": "unknown",
     "reservation": false
@@ -902,7 +772,7 @@
   "43.59142,7.03495": {
     "all_free": false,
     "any_free": false,
-    "cb_payment": true,
+    "cb_payment": false,
     "connectors": [
       "CHAdeMO",
       "Combo CCS",
@@ -910,14 +780,14 @@
     ],
     "hours_247": true,
     "max_power_kw": 350,
-    "n_open": 2,
-    "n_points": 59,
-    "n_reserved": 12,
-    "n_stations": 14,
+    "n_open": 3,
+    "n_points": 23,
+    "n_reserved": 1,
+    "n_stations": 4,
     "operators": [
+      "Evzen",
       "IONITY",
-      "Ionity",
-      "TotalEnergies Marketing France"
+      "TotalEnergies Charging Services"
     ],
     "pmr": "accessible",
     "reservation": false
@@ -934,15 +804,15 @@
     ],
     "hours_247": true,
     "max_power_kw": 300,
-    "n_open": 10,
-    "n_points": 52,
-    "n_reserved": 0,
-    "n_stations": 10,
+    "n_open": 9,
+    "n_points": 36,
+    "n_reserved": 2,
+    "n_stations": 11,
     "operators": [
+      "GROUPE INDIGO",
       "IZIVIA",
       "LIDL France",
-      "SOLVEO ENERGIES",
-      "TotalEnergies Marketing France"
+      "SOLVEO ENERGIES"
     ],
     "pmr": "accessible",
     "reservation": false
@@ -957,43 +827,22 @@
       "EF",
       "Type 2"
     ],
-    "hours_247": false,
+    "hours_247": true,
     "max_power_kw": 300,
-    "n_open": 24,
-    "n_points": 129,
-    "n_reserved": 6,
-    "n_stations": 30,
+    "n_open": 16,
+    "n_points": 98,
+    "n_reserved": 4,
+    "n_stations": 20,
     "operators": [
       "Allego",
-      "Bouygues Energies & Services",
       "ELECTRA",
-      "EVzen"
+      "GROUPE INDIGO",
+      "GreenFlux Assets B.V. | FR*EVZ"
     ],
     "pmr": "accessible",
     "reservation": true
   },
-  "43.63265,5.49322": {
-    "all_free": false,
-    "any_free": false,
-    "cb_payment": true,
-    "connectors": [
-      "CHAdeMO",
-      "Combo CCS",
-      "Type 2"
-    ],
-    "hours_247": true,
-    "max_power_kw": 350,
-    "n_open": 0,
-    "n_points": 36,
-    "n_reserved": 19,
-    "n_stations": 19,
-    "operators": [
-      "IONITY",
-      "Ionity"
-    ],
-    "pmr": "unknown",
-    "reservation": false
-  },
+  "43.63265,5.49322": null,
   "43.64769,1.51000": {
     "all_free": false,
     "any_free": false,
@@ -1007,7 +856,7 @@
     "hours_247": true,
     "max_power_kw": 100,
     "n_open": 2,
-    "n_points": 26,
+    "n_points": 17,
     "n_reserved": 0,
     "n_stations": 2,
     "operators": [
@@ -1020,47 +869,43 @@
   "43.71243,4.13190": {
     "all_free": false,
     "any_free": false,
-    "cb_payment": true,
+    "cb_payment": false,
     "connectors": [
       "CHAdeMO",
       "Combo CCS",
       "Type 2"
     ],
     "hours_247": true,
-    "max_power_kw": 300,
-    "n_open": 3,
-    "n_points": 34,
+    "max_power_kw": 150,
+    "n_open": 0,
+    "n_points": 9,
     "n_reserved": 1,
-    "n_stations": 4,
+    "n_stations": 1,
     "operators": [
-      "Fastned France",
-      "TotalEnergies Charging Services",
-      "TotalEnergies Marketing France"
+      "TotalEnergies Charging Services"
     ],
-    "pmr": "accessible",
+    "pmr": "unknown",
     "reservation": false
   },
   "43.71500,4.13286": {
     "all_free": false,
     "any_free": false,
-    "cb_payment": true,
+    "cb_payment": false,
     "connectors": [
       "CHAdeMO",
       "Combo CCS",
       "Type 2"
     ],
     "hours_247": true,
-    "max_power_kw": 300,
-    "n_open": 3,
-    "n_points": 34,
+    "max_power_kw": 150,
+    "n_open": 0,
+    "n_points": 9,
     "n_reserved": 1,
-    "n_stations": 4,
+    "n_stations": 1,
     "operators": [
-      "Fastned France",
-      "TotalEnergies Charging Services",
-      "TotalEnergies Marketing France"
+      "TotalEnergies Charging Services"
     ],
-    "pmr": "accessible",
+    "pmr": "unknown",
     "reservation": false
   },
   "43.75211,1.65630": {
@@ -1074,13 +919,13 @@
       "Type 2"
     ],
     "hours_247": true,
-    "max_power_kw": 300,
-    "n_open": 1,
-    "n_points": 14,
-    "n_reserved": 0,
+    "max_power_kw": 175,
+    "n_open": 0,
+    "n_points": 2,
+    "n_reserved": 1,
     "n_stations": 1,
     "operators": [
-      "TotalEnergies Marketing France"
+      "TotalEnergies Charging Services"
     ],
     "pmr": "unknown",
     "reservation": false
@@ -1096,9 +941,9 @@
       "Type 2"
     ],
     "hours_247": true,
-    "max_power_kw": 300,
+    "max_power_kw": 150,
     "n_open": 3,
-    "n_points": 42,
+    "n_points": 23,
     "n_reserved": 0,
     "n_stations": 3,
     "operators": [
@@ -1121,7 +966,7 @@
     "hours_247": true,
     "max_power_kw": 300,
     "n_open": 3,
-    "n_points": 45,
+    "n_points": 24,
     "n_reserved": 0,
     "n_stations": 3,
     "operators": [
@@ -1144,7 +989,7 @@
     "hours_247": true,
     "max_power_kw": 300,
     "n_open": 2,
-    "n_points": 94,
+    "n_points": 47,
     "n_reserved": 0,
     "n_stations": 2,
     "operators": [
@@ -1156,7 +1001,7 @@
   "43.86376,3.31263": {
     "all_free": false,
     "any_free": false,
-    "cb_payment": false,
+    "cb_payment": true,
     "connectors": [
       "CHAdeMO",
       "Combo CCS",
@@ -1165,14 +1010,13 @@
     ],
     "hours_247": true,
     "max_power_kw": 250,
-    "n_open": 2,
-    "n_points": 44,
+    "n_open": 1,
+    "n_points": 22,
     "n_reserved": 1,
-    "n_stations": 3,
+    "n_stations": 2,
     "operators": [
-      "Tesla",
-      "TotalEnergies Charging Services",
-      "TotalEnergies Marketing France"
+      "TESLA France SARL",
+      "TotalEnergies Charging Services"
     ],
     "pmr": "accessible",
     "reservation": false
@@ -1189,15 +1033,15 @@
     ],
     "hours_247": false,
     "max_power_kw": 300,
-    "n_open": 7,
-    "n_points": 100,
+    "n_open": 6,
+    "n_points": 51,
     "n_reserved": 0,
-    "n_stations": 7,
+    "n_stations": 6,
     "operators": [
-      "Atlante France",
       "Atlante | FR*ATL",
       "Bouygues Energies & Services",
-      "Bump"
+      "Bump",
+      "LIDL France"
     ],
     "pmr": "accessible",
     "reservation": true
@@ -1214,13 +1058,12 @@
     ],
     "hours_247": true,
     "max_power_kw": 175,
-    "n_open": 1,
-    "n_points": 16,
+    "n_open": 0,
+    "n_points": 8,
     "n_reserved": 1,
-    "n_stations": 2,
+    "n_stations": 1,
     "operators": [
-      "TotalEnergies Charging Services",
-      "TotalEnergies Marketing France"
+      "TotalEnergies Charging Services"
     ],
     "pmr": "unknown",
     "reservation": false
@@ -1228,7 +1071,7 @@
   "43.92313,4.91235": {
     "all_free": false,
     "any_free": false,
-    "cb_payment": true,
+    "cb_payment": false,
     "connectors": [
       "CHAdeMO",
       "Combo CCS",
@@ -1237,12 +1080,11 @@
     "hours_247": true,
     "max_power_kw": 350,
     "n_open": 1,
-    "n_points": 27,
-    "n_reserved": 14,
-    "n_stations": 15,
+    "n_points": 1,
+    "n_reserved": 0,
+    "n_stations": 1,
     "operators": [
-      "IONITY",
-      "Ionity"
+      "IONITY"
     ],
     "pmr": "accessible",
     "reservation": false
@@ -1250,7 +1092,7 @@
   "44.00056,4.70143": {
     "all_free": false,
     "any_free": false,
-    "cb_payment": true,
+    "cb_payment": false,
     "connectors": [
       "CHAdeMO",
       "Combo CCS",
@@ -1259,12 +1101,11 @@
     "hours_247": true,
     "max_power_kw": 350,
     "n_open": 2,
-    "n_points": 30,
-    "n_reserved": 16,
-    "n_stations": 18,
+    "n_points": 2,
+    "n_reserved": 0,
+    "n_stations": 2,
     "operators": [
-      "IONITY",
-      "Ionity"
+      "IONITY"
     ],
     "pmr": "accessible",
     "reservation": false
@@ -1272,7 +1113,7 @@
   "44.00316,4.70204": {
     "all_free": false,
     "any_free": false,
-    "cb_payment": true,
+    "cb_payment": false,
     "connectors": [
       "CHAdeMO",
       "Combo CCS",
@@ -1281,12 +1122,11 @@
     "hours_247": true,
     "max_power_kw": 350,
     "n_open": 2,
-    "n_points": 30,
-    "n_reserved": 16,
-    "n_stations": 18,
+    "n_points": 2,
+    "n_reserved": 0,
+    "n_stations": 2,
     "operators": [
-      "IONITY",
-      "Ionity"
+      "IONITY"
     ],
     "pmr": "accessible",
     "reservation": false
@@ -1301,16 +1141,15 @@
       "Type 2"
     ],
     "hours_247": true,
-    "max_power_kw": 600,
-    "n_open": 6,
-    "n_points": 43,
-    "n_reserved": 16,
-    "n_stations": 22,
+    "max_power_kw": 350,
+    "n_open": 4,
+    "n_points": 6,
+    "n_reserved": 0,
+    "n_stations": 4,
     "operators": [
-      "Bump",
       "ChargeFacile | FR*LUM",
-      "EASYCHARGE",
-      "IONITY"
+      "IONITY",
+      "LUMI'IN"
     ],
     "pmr": "accessible",
     "reservation": true
@@ -1320,70 +1159,21 @@
     "any_free": false,
     "cb_payment": true,
     "connectors": [
-      "CHAdeMO",
-      "Combo CCS",
-      "Type 2"
+      "Combo CCS"
     ],
     "hours_247": true,
     "max_power_kw": 300,
     "n_open": 2,
-    "n_points": 88,
-    "n_reserved": 34,
-    "n_stations": 36,
+    "n_points": 24,
+    "n_reserved": 0,
+    "n_stations": 2,
     "operators": [
-      "ELECTRA",
-      "Electra"
+      "ELECTRA"
     ],
     "pmr": "unknown",
     "reservation": true
   },
   "44.19557,4.73200": {
-    "all_free": false,
-    "any_free": false,
-    "cb_payment": true,
-    "connectors": [
-      "CHAdeMO",
-      "Combo CCS",
-      "EF",
-      "Type 2"
-    ],
-    "hours_247": false,
-    "max_power_kw": 350,
-    "n_open": 2,
-    "n_points": 51,
-    "n_reserved": 24,
-    "n_stations": 26,
-    "operators": [
-      "CPO CITEOS Vaucluse",
-      "IONITY",
-      "Ionity"
-    ],
-    "pmr": "accessible",
-    "reservation": true
-  },
-  "44.21512,4.72324": {
-    "all_free": false,
-    "any_free": false,
-    "cb_payment": true,
-    "connectors": [
-      "CHAdeMO",
-      "Combo CCS",
-      "Type 2"
-    ],
-    "hours_247": true,
-    "max_power_kw": 350,
-    "n_open": 1,
-    "n_points": 39,
-    "n_reserved": 20,
-    "n_stations": 21,
-    "operators": [
-      "IONITY",
-      "Ionity"
-    ],
-    "pmr": "accessible",
-    "reservation": false
-  },
-  "44.33086,3.07976": {
     "all_free": false,
     "any_free": false,
     "cb_payment": false,
@@ -1393,15 +1183,98 @@
       "Type 2"
     ],
     "hours_247": true,
-    "max_power_kw": 250,
-    "n_open": 2,
-    "n_points": 56,
-    "n_reserved": 1,
-    "n_stations": 3,
+    "max_power_kw": 350,
+    "n_open": 1,
+    "n_points": 1,
+    "n_reserved": 0,
+    "n_stations": 1,
     "operators": [
-      "Tesla",
-      "TotalEnergies Charging Services",
-      "TotalEnergies Marketing France"
+      "IONITY"
+    ],
+    "pmr": "accessible",
+    "reservation": false
+  },
+  "44.19835,0.50745": {
+    "all_free": false,
+    "any_free": false,
+    "cb_payment": false,
+    "connectors": [
+      "CHAdeMO",
+      "Combo CCS",
+      "Type 2"
+    ],
+    "hours_247": true,
+    "max_power_kw": 300,
+    "n_open": 0,
+    "n_points": 20,
+    "n_reserved": 1,
+    "n_stations": 1,
+    "operators": [
+      "TotalEnergies Charging Services"
+    ],
+    "pmr": "unknown",
+    "reservation": false
+  },
+  "44.21512,4.72324": {
+    "all_free": false,
+    "any_free": false,
+    "cb_payment": false,
+    "connectors": [
+      "CHAdeMO",
+      "Combo CCS",
+      "Type 2"
+    ],
+    "hours_247": true,
+    "max_power_kw": 350,
+    "n_open": 1,
+    "n_points": 1,
+    "n_reserved": 0,
+    "n_stations": 1,
+    "operators": [
+      "IONITY"
+    ],
+    "pmr": "accessible",
+    "reservation": false
+  },
+  "44.23210,1.52875": {
+    "all_free": false,
+    "any_free": false,
+    "cb_payment": false,
+    "connectors": [
+      "CHAdeMO",
+      "Combo CCS",
+      "Type 2"
+    ],
+    "hours_247": true,
+    "max_power_kw": 175,
+    "n_open": 0,
+    "n_points": 8,
+    "n_reserved": 1,
+    "n_stations": 1,
+    "operators": [
+      "TotalEnergies Charging Services"
+    ],
+    "pmr": "unknown",
+    "reservation": false
+  },
+  "44.33086,3.07976": {
+    "all_free": false,
+    "any_free": false,
+    "cb_payment": true,
+    "connectors": [
+      "CHAdeMO",
+      "Combo CCS",
+      "Type 2"
+    ],
+    "hours_247": true,
+    "max_power_kw": 250,
+    "n_open": 1,
+    "n_points": 28,
+    "n_reserved": 1,
+    "n_stations": 2,
+    "operators": [
+      "TESLA France SARL",
+      "TotalEnergies Charging Services"
     ],
     "pmr": "accessible",
     "reservation": false
@@ -1418,12 +1291,11 @@
     ],
     "hours_247": true,
     "max_power_kw": 400,
-    "n_open": 4,
-    "n_points": 92,
+    "n_open": 2,
+    "n_points": 46,
     "n_reserved": 0,
-    "n_stations": 4,
+    "n_stations": 2,
     "operators": [
-      "Zunder",
       "Zunder | ES*ZUN"
     ],
     "pmr": "unknown",
@@ -1441,12 +1313,11 @@
     ],
     "hours_247": true,
     "max_power_kw": 400,
-    "n_open": 4,
-    "n_points": 92,
+    "n_open": 2,
+    "n_points": 46,
     "n_reserved": 0,
-    "n_stations": 4,
+    "n_stations": 2,
     "operators": [
-      "Zunder",
       "Zunder | ES*ZUN"
     ],
     "pmr": "unknown",
@@ -1455,7 +1326,7 @@
   "44.40500,0.18680": {
     "all_free": false,
     "any_free": false,
-    "cb_payment": true,
+    "cb_payment": false,
     "connectors": [
       "CHAdeMO",
       "Combo CCS",
@@ -1464,12 +1335,11 @@
     "hours_247": true,
     "max_power_kw": 350,
     "n_open": 1,
-    "n_points": 23,
-    "n_reserved": 12,
-    "n_stations": 13,
+    "n_points": 1,
+    "n_reserved": 0,
+    "n_stations": 1,
     "operators": [
-      "IONITY",
-      "Ionity"
+      "IONITY"
     ],
     "pmr": "accessible",
     "reservation": false
@@ -1477,21 +1347,20 @@
   "44.51447,4.78262": {
     "all_free": false,
     "any_free": false,
-    "cb_payment": true,
+    "cb_payment": false,
     "connectors": [
       "CHAdeMO",
       "Combo CCS",
       "Type 2"
     ],
     "hours_247": true,
-    "max_power_kw": 400,
+    "max_power_kw": 350,
     "n_open": 2,
-    "n_points": 98,
-    "n_reserved": 52,
-    "n_stations": 54,
+    "n_points": 2,
+    "n_reserved": 0,
+    "n_stations": 2,
     "operators": [
-      "IONITY",
-      "Ionity"
+      "IONITY"
     ],
     "pmr": "accessible",
     "reservation": false
@@ -1499,67 +1368,49 @@
   "44.51567,4.78082": {
     "all_free": false,
     "any_free": false,
-    "cb_payment": true,
+    "cb_payment": false,
     "connectors": [
       "CHAdeMO",
       "Combo CCS",
       "Type 2"
     ],
     "hours_247": true,
-    "max_power_kw": 400,
+    "max_power_kw": 350,
     "n_open": 2,
-    "n_points": 98,
-    "n_reserved": 52,
-    "n_stations": 54,
-    "operators": [
-      "IONITY",
-      "Ionity"
-    ],
-    "pmr": "accessible",
-    "reservation": false
-  },
-  "44.65795,1.56828": {
-    "all_free": false,
-    "any_free": false,
-    "cb_payment": true,
-    "connectors": [
-      "CHAdeMO",
-      "Combo CCS",
-      "Type 2"
-    ],
-    "hours_247": true,
-    "max_power_kw": 300,
-    "n_open": 2,
-    "n_points": 16,
+    "n_points": 2,
     "n_reserved": 0,
     "n_stations": 2,
     "operators": [
-      "Fastned France"
+      "IONITY"
     ],
     "pmr": "accessible",
     "reservation": false
   },
-  "44.72171,4.78719": {
+  "44.64555,-0.43579": {
     "all_free": false,
     "any_free": false,
-    "cb_payment": true,
+    "cb_payment": false,
     "connectors": [
       "CHAdeMO",
       "Combo CCS",
       "Type 2"
     ],
     "hours_247": true,
-    "max_power_kw": 300,
-    "n_open": 2,
-    "n_points": 34,
-    "n_reserved": 0,
+    "max_power_kw": 175,
+    "n_open": 0,
+    "n_points": 9,
+    "n_reserved": 2,
     "n_stations": 2,
     "operators": [
-      "Fastned France"
+      "TotalEnergies Charging Services"
     ],
-    "pmr": "accessible",
+    "pmr": "unknown",
     "reservation": false
   },
+  "44.65795,1.56828": null,
+  "44.72171,4.78719": null,
+  "44.74260,-0.70598": null,
+  "44.74335,-0.70452": null,
   "44.86577,4.86507": {
     "all_free": false,
     "any_free": false,
@@ -1571,18 +1422,16 @@
     ],
     "hours_247": true,
     "max_power_kw": 250,
-    "n_open": 3,
-    "n_points": 56,
+    "n_open": 1,
+    "n_points": 25,
     "n_reserved": 1,
-    "n_stations": 4,
+    "n_stations": 2,
     "operators": [
-      "EASYCHARGE",
-      "Tesla",
-      "TotalEnergies Charging Services",
-      "TotalEnergies Marketing France"
+      "TESLA France SARL",
+      "TotalEnergies Charging Services"
     ],
     "pmr": "accessible",
-    "reservation": true
+    "reservation": false
   },
   "44.86615,4.86665": {
     "all_free": false,
@@ -1595,18 +1444,16 @@
     ],
     "hours_247": true,
     "max_power_kw": 250,
-    "n_open": 3,
-    "n_points": 56,
+    "n_open": 1,
+    "n_points": 25,
     "n_reserved": 1,
-    "n_stations": 4,
+    "n_stations": 2,
     "operators": [
-      "EASYCHARGE",
-      "Tesla",
-      "TotalEnergies Charging Services",
-      "TotalEnergies Marketing France"
+      "TESLA France SARL",
+      "TotalEnergies Charging Services"
     ],
     "pmr": "accessible",
-    "reservation": true
+    "reservation": false
   },
   "44.86998,3.24822": {
     "all_free": false,
@@ -1618,18 +1465,40 @@
       "Type 2"
     ],
     "hours_247": true,
-    "max_power_kw": 360,
-    "n_open": 5,
-    "n_points": 101,
-    "n_reserved": 10,
-    "n_stations": 15,
+    "max_power_kw": 350,
+    "n_open": 3,
+    "n_points": 37,
+    "n_reserved": 0,
+    "n_stations": 3,
     "operators": [
-      "Atlante France",
       "Atlante | FR*ATL",
       "IONITY",
-      "IZIVIA"
+      "TESLA France SARL"
     ],
     "pmr": "accessible",
+    "reservation": false
+  },
+  "44.97512,-0.43253": {
+    "all_free": false,
+    "any_free": false,
+    "cb_payment": true,
+    "connectors": [
+      "CHAdeMO",
+      "Combo CCS",
+      "EF",
+      "Type 2"
+    ],
+    "hours_247": true,
+    "max_power_kw": 300,
+    "n_open": 1,
+    "n_points": 27,
+    "n_reserved": 1,
+    "n_stations": 2,
+    "operators": [
+      "Atlante | FR*ATL",
+      "TotalEnergies Charging Services"
+    ],
+    "pmr": "unknown",
     "reservation": false
   },
   "44.97851,-0.43242": {
@@ -1644,16 +1513,15 @@
     ],
     "hours_247": true,
     "max_power_kw": 300,
-    "n_open": 3,
-    "n_points": 54,
-    "n_reserved": 0,
-    "n_stations": 3,
+    "n_open": 1,
+    "n_points": 27,
+    "n_reserved": 1,
+    "n_stations": 2,
     "operators": [
-      "Atlante France",
       "Atlante | FR*ATL",
-      "TotalEnergies Marketing France"
+      "TotalEnergies Charging Services"
     ],
-    "pmr": "accessible",
+    "pmr": "unknown",
     "reservation": false
   },
   "45.00192,0.03474": {
@@ -1666,14 +1534,13 @@
       "Type 2"
     ],
     "hours_247": true,
-    "max_power_kw": 400,
-    "n_open": 2,
-    "n_points": 22,
-    "n_reserved": 1,
-    "n_stations": 3,
+    "max_power_kw": 300,
+    "n_open": 0,
+    "n_points": 3,
+    "n_reserved": 2,
+    "n_stations": 2,
     "operators": [
-      "TotalEnergies Charging Services",
-      "TotalEnergies Marketing France"
+      "TotalEnergies Charging Services"
     ],
     "pmr": "unknown",
     "reservation": false
@@ -1690,13 +1557,12 @@
     ],
     "hours_247": false,
     "max_power_kw": 300,
-    "n_open": 3,
-    "n_points": 109,
-    "n_reserved": 34,
-    "n_stations": 37,
+    "n_open": 2,
+    "n_points": 37,
+    "n_reserved": 1,
+    "n_stations": 3,
     "operators": [
       "ELECTRA",
-      "Electra",
       "Freshmile | FR*FR1",
       "TotalEnergies Charging Services"
     ],
@@ -1715,15 +1581,13 @@
     ],
     "hours_247": true,
     "max_power_kw": 300,
-    "n_open": 2,
-    "n_points": 108,
-    "n_reserved": 34,
-    "n_stations": 36,
+    "n_open": 1,
+    "n_points": 36,
+    "n_reserved": 1,
+    "n_stations": 2,
     "operators": [
       "ELECTRA",
-      "Electra",
-      "TotalEnergies Charging Services",
-      "TotalEnergies Marketing France"
+      "TotalEnergies Charging Services"
     ],
     "pmr": "unknown",
     "reservation": true
@@ -1731,7 +1595,7 @@
   "45.03252,1.52598": {
     "all_free": false,
     "any_free": false,
-    "cb_payment": true,
+    "cb_payment": false,
     "connectors": [
       "CHAdeMO",
       "Combo CCS",
@@ -1740,12 +1604,11 @@
     "hours_247": true,
     "max_power_kw": 350,
     "n_open": 2,
-    "n_points": 30,
-    "n_reserved": 15,
-    "n_stations": 17,
+    "n_points": 2,
+    "n_reserved": 0,
+    "n_stations": 2,
     "operators": [
-      "IONITY",
-      "Ionity"
+      "IONITY"
     ],
     "pmr": "accessible",
     "reservation": false
@@ -1762,7 +1625,7 @@
     "hours_247": true,
     "max_power_kw": 300,
     "n_open": 2,
-    "n_points": 56,
+    "n_points": 24,
     "n_reserved": 0,
     "n_stations": 2,
     "operators": [
@@ -1783,7 +1646,7 @@
     "hours_247": true,
     "max_power_kw": 300,
     "n_open": 2,
-    "n_points": 56,
+    "n_points": 24,
     "n_reserved": 0,
     "n_stations": 2,
     "operators": [
@@ -1797,47 +1660,24 @@
     "any_free": false,
     "cb_payment": true,
     "connectors": [
-      "CHAdeMO",
       "Combo CCS",
       "EF",
       "Type 2"
     ],
     "hours_247": true,
-    "max_power_kw": 300,
-    "n_open": 5,
-    "n_points": 36,
+    "max_power_kw": 250,
+    "n_open": 3,
+    "n_points": 12,
     "n_reserved": 0,
-    "n_stations": 5,
+    "n_stations": 3,
     "operators": [
       "Citeos Mobilité Electrique Paris - Cogelum IDF",
-      "Fastned France",
-      "Tesla"
+      "TESLA France SARL"
     ],
     "pmr": "accessible",
     "reservation": true
   },
-  "45.16134,1.44068": {
-    "all_free": false,
-    "any_free": false,
-    "cb_payment": true,
-    "connectors": [
-      "CHAdeMO",
-      "Combo CCS",
-      "Type 2"
-    ],
-    "hours_247": true,
-    "max_power_kw": 350,
-    "n_open": 0,
-    "n_points": 64,
-    "n_reserved": 34,
-    "n_stations": 34,
-    "operators": [
-      "IONITY",
-      "Ionity"
-    ],
-    "pmr": "unknown",
-    "reservation": false
-  },
+  "45.16134,1.44068": null,
   "45.18859,-0.49040": {
     "all_free": false,
     "any_free": false,
@@ -1848,14 +1688,12 @@
       "Type 2"
     ],
     "hours_247": true,
-    "max_power_kw": 350,
+    "max_power_kw": 150,
     "n_open": 1,
-    "n_points": 58,
-    "n_reserved": 8,
-    "n_stations": 9,
+    "n_points": 22,
+    "n_reserved": 0,
+    "n_stations": 1,
     "operators": [
-      "IONITY",
-      "Ionity",
       "SPIE CITYNETWORKS"
     ],
     "pmr": "accessible",
@@ -1871,14 +1709,12 @@
       "Type 2"
     ],
     "hours_247": true,
-    "max_power_kw": 350,
+    "max_power_kw": 150,
     "n_open": 1,
-    "n_points": 58,
-    "n_reserved": 8,
-    "n_stations": 9,
+    "n_points": 22,
+    "n_reserved": 0,
+    "n_stations": 1,
     "operators": [
-      "IONITY",
-      "Ionity",
       "SPIE CITYNETWORKS"
     ],
     "pmr": "accessible",
@@ -1895,42 +1731,21 @@
     ],
     "hours_247": true,
     "max_power_kw": 300,
-    "n_open": 3,
-    "n_points": 40,
+    "n_open": 1,
+    "n_points": 12,
     "n_reserved": 0,
-    "n_stations": 3,
+    "n_stations": 1,
     "operators": [
-      "Fastned France",
       "Greenflux"
     ],
-    "pmr": "accessible",
+    "pmr": "unknown",
     "reservation": false
   },
-  "45.24629,6.42362": {
-    "all_free": false,
-    "any_free": false,
-    "cb_payment": true,
-    "connectors": [
-      "CHAdeMO",
-      "Combo CCS",
-      "Type 2"
-    ],
-    "hours_247": true,
-    "max_power_kw": 300,
-    "n_open": 2,
-    "n_points": 8,
-    "n_reserved": 0,
-    "n_stations": 2,
-    "operators": [
-      "Fastned France"
-    ],
-    "pmr": "accessible",
-    "reservation": false
-  },
+  "45.24629,6.42362": null,
   "45.27623,4.82600": {
     "all_free": false,
     "any_free": false,
-    "cb_payment": true,
+    "cb_payment": false,
     "connectors": [
       "CHAdeMO",
       "Combo CCS",
@@ -1938,14 +1753,13 @@
       "Type 2"
     ],
     "hours_247": true,
-    "max_power_kw": 400,
+    "max_power_kw": 350,
     "n_open": 3,
-    "n_points": 54,
-    "n_reserved": 24,
-    "n_stations": 27,
+    "n_points": 6,
+    "n_reserved": 0,
+    "n_stations": 3,
     "operators": [
       "IONITY",
-      "Ionity",
       "LIDL France"
     ],
     "pmr": "accessible",
@@ -1954,7 +1768,7 @@
   "45.27640,5.62329": {
     "all_free": false,
     "any_free": false,
-    "cb_payment": true,
+    "cb_payment": false,
     "connectors": [
       "CHAdeMO",
       "Combo CCS",
@@ -1962,14 +1776,13 @@
     ],
     "hours_247": false,
     "max_power_kw": 350,
-    "n_open": 3,
-    "n_points": 45,
-    "n_reserved": 17,
-    "n_stations": 20,
+    "n_open": 2,
+    "n_points": 9,
+    "n_reserved": 1,
+    "n_stations": 3,
     "operators": [
       "Bouygues Energies & Services",
       "IONITY",
-      "Ionity",
       "TotalEnergies Charging Services"
     ],
     "pmr": "accessible",
@@ -1978,7 +1791,7 @@
   "45.27649,4.82814": {
     "all_free": false,
     "any_free": false,
-    "cb_payment": true,
+    "cb_payment": false,
     "connectors": [
       "CHAdeMO",
       "Combo CCS",
@@ -1986,14 +1799,13 @@
       "Type 2"
     ],
     "hours_247": true,
-    "max_power_kw": 400,
+    "max_power_kw": 350,
     "n_open": 3,
-    "n_points": 54,
-    "n_reserved": 24,
-    "n_stations": 27,
+    "n_points": 6,
+    "n_reserved": 0,
+    "n_stations": 3,
     "operators": [
       "IONITY",
-      "Ionity",
       "LIDL France"
     ],
     "pmr": "accessible",
@@ -2002,7 +1814,7 @@
   "45.27837,5.62398": {
     "all_free": false,
     "any_free": false,
-    "cb_payment": true,
+    "cb_payment": false,
     "connectors": [
       "CHAdeMO",
       "Combo CCS",
@@ -2010,15 +1822,13 @@
     ],
     "hours_247": true,
     "max_power_kw": 350,
-    "n_open": 2,
-    "n_points": 43,
-    "n_reserved": 17,
-    "n_stations": 19,
+    "n_open": 1,
+    "n_points": 7,
+    "n_reserved": 1,
+    "n_stations": 2,
     "operators": [
       "IONITY",
-      "Ionity",
-      "TotalEnergies Charging Services",
-      "TotalEnergies Marketing France"
+      "TotalEnergies Charging Services"
     ],
     "pmr": "accessible",
     "reservation": false
@@ -2026,23 +1836,22 @@
   "45.33648,3.27299": {
     "all_free": false,
     "any_free": false,
-    "cb_payment": true,
+    "cb_payment": false,
     "connectors": [
       "CHAdeMO",
       "Combo CCS",
       "Type 2"
     ],
     "hours_247": true,
-    "max_power_kw": 250,
-    "n_open": 2,
-    "n_points": 25,
+    "max_power_kw": 50,
+    "n_open": 1,
+    "n_points": 3,
     "n_reserved": 0,
-    "n_stations": 2,
+    "n_stations": 1,
     "operators": [
-      "EASYCHARGE",
-      "Tesla"
+      "Bump"
     ],
-    "pmr": "accessible",
+    "pmr": "unknown",
     "reservation": true
   },
   "45.35941,1.93745": {
@@ -2057,7 +1866,7 @@
     "hours_247": true,
     "max_power_kw": 300,
     "n_open": 1,
-    "n_points": 38,
+    "n_points": 19,
     "n_reserved": 0,
     "n_stations": 1,
     "operators": [
@@ -2069,18 +1878,18 @@
   "45.52640,5.97424": {
     "all_free": false,
     "any_free": false,
-    "cb_payment": false,
+    "cb_payment": true,
     "connectors": [
       "Combo CCS"
     ],
     "hours_247": true,
     "max_power_kw": 250,
     "n_open": 2,
-    "n_points": 113,
+    "n_points": 56,
     "n_reserved": 0,
     "n_stations": 2,
     "operators": [
-      "Tesla"
+      "TESLA France SARL"
     ],
     "pmr": "accessible",
     "reservation": false
@@ -2097,13 +1906,13 @@
     ],
     "hours_247": true,
     "max_power_kw": 175,
-    "n_open": 2,
-    "n_points": 18,
-    "n_reserved": 0,
+    "n_open": 1,
+    "n_points": 10,
+    "n_reserved": 1,
     "n_stations": 2,
     "operators": [
       "Citeos Mobilité Electrique Paris - Cogelum IDF",
-      "TotalEnergies Marketing France"
+      "TotalEnergies Charging Services"
     ],
     "pmr": "unknown",
     "reservation": true
@@ -2111,21 +1920,20 @@
   "45.54768,6.15671": {
     "all_free": false,
     "any_free": false,
-    "cb_payment": true,
+    "cb_payment": false,
     "connectors": [
       "CHAdeMO",
       "Combo CCS",
       "Type 2"
     ],
     "hours_247": true,
-    "max_power_kw": 400,
+    "max_power_kw": 350,
     "n_open": 2,
-    "n_points": 38,
-    "n_reserved": 20,
-    "n_stations": 22,
+    "n_points": 2,
+    "n_reserved": 0,
+    "n_stations": 2,
     "operators": [
-      "IONITY",
-      "Ionity"
+      "IONITY"
     ],
     "pmr": "accessible",
     "reservation": false
@@ -2141,15 +1949,14 @@
     ],
     "hours_247": true,
     "max_power_kw": 300,
-    "n_open": 3,
-    "n_points": 40,
+    "n_open": 1,
+    "n_points": 12,
     "n_reserved": 0,
-    "n_stations": 3,
+    "n_stations": 1,
     "operators": [
-      "Fastned France",
       "Greenflux"
     ],
-    "pmr": "accessible",
+    "pmr": "unknown",
     "reservation": false
   },
   "45.59096,4.82673": {
@@ -2163,15 +1970,36 @@
     ],
     "hours_247": true,
     "max_power_kw": 175,
-    "n_open": 2,
-    "n_points": 24,
-    "n_reserved": 1,
-    "n_stations": 3,
+    "n_open": 0,
+    "n_points": 12,
+    "n_reserved": 2,
+    "n_stations": 2,
     "operators": [
-      "TotalEnergies Charging Services",
-      "TotalEnergies Marketing France"
+      "TotalEnergies Charging Services"
     ],
     "pmr": "unknown",
+    "reservation": false
+  },
+  "45.61122,-0.60110": {
+    "all_free": false,
+    "any_free": false,
+    "cb_payment": true,
+    "connectors": [
+      "CHAdeMO",
+      "Combo CCS",
+      "Type 2"
+    ],
+    "hours_247": true,
+    "max_power_kw": 350,
+    "n_open": 2,
+    "n_points": 40,
+    "n_reserved": 0,
+    "n_stations": 2,
+    "operators": [
+      "Atlante | FR*ATL",
+      "IONITY"
+    ],
+    "pmr": "accessible",
     "reservation": false
   },
   "45.61170,-0.60021": {
@@ -2185,15 +2013,13 @@
     ],
     "hours_247": true,
     "max_power_kw": 350,
-    "n_open": 3,
-    "n_points": 93,
-    "n_reserved": 8,
-    "n_stations": 11,
+    "n_open": 2,
+    "n_points": 40,
+    "n_reserved": 0,
+    "n_stations": 2,
     "operators": [
-      "Atlante France",
       "Atlante | FR*ATL",
-      "IONITY",
-      "Ionity"
+      "IONITY"
     ],
     "pmr": "accessible",
     "reservation": false
@@ -2201,7 +2027,7 @@
   "45.61209,5.20982": {
     "all_free": false,
     "any_free": false,
-    "cb_payment": true,
+    "cb_payment": false,
     "connectors": [
       "CHAdeMO",
       "Combo CCS",
@@ -2209,15 +2035,13 @@
     ],
     "hours_247": true,
     "max_power_kw": 350,
-    "n_open": 2,
-    "n_points": 47,
-    "n_reserved": 17,
-    "n_stations": 19,
+    "n_open": 1,
+    "n_points": 9,
+    "n_reserved": 1,
+    "n_stations": 2,
     "operators": [
       "IONITY",
-      "Ionity",
-      "TotalEnergies Charging Services",
-      "TotalEnergies Marketing France"
+      "TotalEnergies Charging Services"
     ],
     "pmr": "accessible",
     "reservation": false
@@ -2233,43 +2057,21 @@
     ],
     "hours_247": true,
     "max_power_kw": 300,
-    "n_open": 2,
-    "n_points": 84,
+    "n_open": 1,
+    "n_points": 42,
     "n_reserved": 0,
-    "n_stations": 2,
+    "n_stations": 1,
     "operators": [
-      "Atlante France",
       "Atlante | FR*ATL"
-    ],
-    "pmr": "accessible",
-    "reservation": false
-  },
-  "45.64236,3.18420": {
-    "all_free": false,
-    "any_free": false,
-    "cb_payment": true,
-    "connectors": [
-      "CHAdeMO",
-      "Combo CCS",
-      "Type 2"
-    ],
-    "hours_247": true,
-    "max_power_kw": 350,
-    "n_open": 0,
-    "n_points": 30,
-    "n_reserved": 16,
-    "n_stations": 16,
-    "operators": [
-      "IONITY",
-      "Ionity"
     ],
     "pmr": "unknown",
     "reservation": false
   },
+  "45.64236,3.18420": null,
   "45.66016,3.15292": {
     "all_free": false,
     "any_free": false,
-    "cb_payment": true,
+    "cb_payment": false,
     "connectors": [
       "CHAdeMO",
       "Combo CCS",
@@ -2278,64 +2080,21 @@
     "hours_247": true,
     "max_power_kw": 350,
     "n_open": 1,
-    "n_points": 19,
-    "n_reserved": 10,
-    "n_stations": 11,
+    "n_points": 1,
+    "n_reserved": 0,
+    "n_stations": 1,
     "operators": [
-      "IONITY",
-      "Ionity"
+      "IONITY"
     ],
     "pmr": "accessible",
     "reservation": false
   },
-  "45.68038,4.15659": {
-    "all_free": false,
-    "any_free": false,
-    "cb_payment": true,
-    "connectors": [
-      "CHAdeMO",
-      "Combo CCS",
-      "Type 2"
-    ],
-    "hours_247": true,
-    "max_power_kw": 300,
-    "n_open": 2,
-    "n_points": 32,
-    "n_reserved": 4,
-    "n_stations": 6,
-    "operators": [
-      "Fastned France",
-      "Shell Recharge"
-    ],
-    "pmr": "accessible",
-    "reservation": false
-  },
-  "45.68200,4.15453": {
-    "all_free": false,
-    "any_free": false,
-    "cb_payment": true,
-    "connectors": [
-      "CHAdeMO",
-      "Combo CCS",
-      "Type 2"
-    ],
-    "hours_247": true,
-    "max_power_kw": 300,
-    "n_open": 2,
-    "n_points": 32,
-    "n_reserved": 4,
-    "n_stations": 6,
-    "operators": [
-      "Fastned France",
-      "Shell Recharge"
-    ],
-    "pmr": "accessible",
-    "reservation": false
-  },
+  "45.68038,4.15659": null,
+  "45.68200,4.15453": null,
   "45.69835,4.97667": {
     "all_free": false,
     "any_free": false,
-    "cb_payment": false,
+    "cb_payment": true,
     "connectors": [
       "Combo CCS",
       "EF",
@@ -2344,40 +2103,15 @@
     "hours_247": true,
     "max_power_kw": 250,
     "n_open": 3,
-    "n_points": 52,
+    "n_points": 28,
     "n_reserved": 0,
     "n_stations": 3,
     "operators": [
       "Freshmile | FR*FR1",
-      "Tesla"
+      "TESLA France SARL"
     ],
     "pmr": "accessible",
     "reservation": false
-  },
-  "45.80350,4.77055": {
-    "all_free": false,
-    "any_free": false,
-    "cb_payment": true,
-    "connectors": [
-      "CHAdeMO",
-      "Combo CCS",
-      "EF",
-      "Type 2"
-    ],
-    "hours_247": false,
-    "max_power_kw": 400,
-    "n_open": 19,
-    "n_points": 104,
-    "n_reserved": 4,
-    "n_stations": 23,
-    "operators": [
-      "Bump",
-      "DRIVECO Partner Network",
-      "EVzen",
-      "GreenFlux Assets B.V. | FR*EVZ"
-    ],
-    "pmr": "accessible",
-    "reservation": true
   },
   "45.80898,4.76952": {
     "all_free": false,
@@ -2391,14 +2125,14 @@
     ],
     "hours_247": false,
     "max_power_kw": 400,
-    "n_open": 18,
-    "n_points": 92,
-    "n_reserved": 4,
-    "n_stations": 22,
+    "n_open": 24,
+    "n_points": 113,
+    "n_reserved": 31,
+    "n_stations": 55,
     "operators": [
+      "50five",
       "Bump",
       "DRIVECO Partner Network",
-      "EVzen",
       "GreenFlux Assets B.V. | FR*EVZ"
     ],
     "pmr": "accessible",
@@ -2416,15 +2150,15 @@
     ],
     "hours_247": false,
     "max_power_kw": 350,
-    "n_open": 8,
-    "n_points": 62,
-    "n_reserved": 8,
-    "n_stations": 16,
+    "n_open": 6,
+    "n_points": 25,
+    "n_reserved": 1,
+    "n_stations": 7,
     "operators": [
       "Greenflux",
       "IONITY",
-      "Ionity",
-      "SIVAM BY AUTOSPHERE - MONTLUEL"
+      "SIVAM BY AUTOSPHERE - MONTLUEL",
+      "TotalEnergies Charging Services"
     ],
     "pmr": "accessible",
     "reservation": true
@@ -2441,15 +2175,15 @@
     ],
     "hours_247": false,
     "max_power_kw": 350,
-    "n_open": 8,
-    "n_points": 62,
-    "n_reserved": 8,
-    "n_stations": 16,
+    "n_open": 6,
+    "n_points": 25,
+    "n_reserved": 1,
+    "n_stations": 7,
     "operators": [
       "Greenflux",
       "IONITY",
-      "Ionity",
-      "SIVAM BY AUTOSPHERE - MONTLUEL"
+      "SIVAM BY AUTOSPHERE - MONTLUEL",
+      "TotalEnergies Charging Services"
     ],
     "pmr": "accessible",
     "reservation": true
@@ -2465,64 +2199,22 @@
     ],
     "hours_247": true,
     "max_power_kw": 175,
-    "n_open": 1,
-    "n_points": 16,
-    "n_reserved": 0,
+    "n_open": 0,
+    "n_points": 8,
+    "n_reserved": 1,
     "n_stations": 1,
     "operators": [
-      "TotalEnergies Marketing France"
+      "TotalEnergies Charging Services"
     ],
     "pmr": "unknown",
     "reservation": false
   },
-  "45.85444,3.81102": {
-    "all_free": false,
-    "any_free": false,
-    "cb_payment": true,
-    "connectors": [
-      "CHAdeMO",
-      "Combo CCS",
-      "Type 2"
-    ],
-    "hours_247": false,
-    "max_power_kw": 400,
-    "n_open": 0,
-    "n_points": 150,
-    "n_reserved": 28,
-    "n_stations": 28,
-    "operators": [
-      "Plenitude On The Road",
-      "Shell Recharge"
-    ],
-    "pmr": "unknown",
-    "reservation": false
-  },
-  "45.85611,3.81231": {
-    "all_free": false,
-    "any_free": false,
-    "cb_payment": true,
-    "connectors": [
-      "CHAdeMO",
-      "Combo CCS",
-      "Type 2"
-    ],
-    "hours_247": false,
-    "max_power_kw": 400,
-    "n_open": 0,
-    "n_points": 150,
-    "n_reserved": 28,
-    "n_stations": 28,
-    "operators": [
-      "Plenitude On The Road",
-      "Shell Recharge"
-    ],
-    "pmr": "unknown",
-    "reservation": false
-  },
+  "45.85444,3.81102": null,
+  "45.85611,3.81231": null,
   "45.88802,4.89442": {
     "all_free": false,
     "any_free": false,
-    "cb_payment": true,
+    "cb_payment": false,
     "connectors": [
       "CHAdeMO",
       "Combo CCS",
@@ -2531,17 +2223,37 @@
     "hours_247": true,
     "max_power_kw": 350,
     "n_open": 2,
-    "n_points": 38,
-    "n_reserved": 20,
-    "n_stations": 22,
+    "n_points": 2,
+    "n_reserved": 0,
+    "n_stations": 2,
     "operators": [
-      "IONITY",
-      "Ionity"
+      "IONITY"
     ],
     "pmr": "accessible",
     "reservation": false
   },
   "45.89341,-0.60335": {
+    "all_free": false,
+    "any_free": false,
+    "cb_payment": false,
+    "connectors": [
+      "CHAdeMO",
+      "Combo CCS",
+      "Type 2"
+    ],
+    "hours_247": true,
+    "max_power_kw": 300,
+    "n_open": 0,
+    "n_points": 12,
+    "n_reserved": 1,
+    "n_stations": 1,
+    "operators": [
+      "TotalEnergies Charging Services"
+    ],
+    "pmr": "unknown",
+    "reservation": false
+  },
+  "45.90328,4.73011": {
     "all_free": false,
     "any_free": false,
     "cb_payment": true,
@@ -2552,14 +2264,12 @@
     ],
     "hours_247": true,
     "max_power_kw": 300,
-    "n_open": 1,
-    "n_points": 40,
-    "n_reserved": 4,
-    "n_stations": 5,
+    "n_open": 2,
+    "n_points": 24,
+    "n_reserved": 0,
+    "n_stations": 2,
     "operators": [
-      "Shell Recharge",
-      "TotalEnergies Charging Services",
-      "TotalEnergies Marketing France"
+      "Greenflux"
     ],
     "pmr": "unknown",
     "reservation": false
@@ -2571,19 +2281,16 @@
     "any_free": false,
     "cb_payment": true,
     "connectors": [
-      "CHAdeMO",
-      "Combo CCS",
-      "Type 2"
+      "Combo CCS"
     ],
     "hours_247": true,
     "max_power_kw": 300,
     "n_open": 1,
-    "n_points": 44,
-    "n_reserved": 17,
-    "n_stations": 18,
+    "n_points": 12,
+    "n_reserved": 0,
+    "n_stations": 1,
     "operators": [
-      "ELECTRA",
-      "Electra"
+      "ELECTRA"
     ],
     "pmr": "unknown",
     "reservation": true
@@ -2600,13 +2307,12 @@
     ],
     "hours_247": true,
     "max_power_kw": 300,
-    "n_open": 2,
-    "n_points": 48,
+    "n_open": 0,
+    "n_points": 24,
     "n_reserved": 2,
-    "n_stations": 4,
+    "n_stations": 2,
     "operators": [
-      "TotalEnergies Charging Services",
-      "TotalEnergies Marketing France"
+      "TotalEnergies Charging Services"
     ],
     "pmr": "unknown",
     "reservation": false
@@ -2614,7 +2320,7 @@
   "46.09614,5.96299": {
     "all_free": false,
     "any_free": false,
-    "cb_payment": true,
+    "cb_payment": false,
     "connectors": [
       "CHAdeMO",
       "Combo CCS",
@@ -2622,14 +2328,13 @@
     ],
     "hours_247": true,
     "max_power_kw": 350,
-    "n_open": 2,
-    "n_points": 27,
-    "n_reserved": 8,
-    "n_stations": 10,
+    "n_open": 1,
+    "n_points": 7,
+    "n_reserved": 1,
+    "n_stations": 2,
     "operators": [
       "IONITY",
-      "Ionity",
-      "TotalEnergies Marketing France"
+      "TotalEnergies Charging Services"
     ],
     "pmr": "accessible",
     "reservation": false
@@ -2637,7 +2342,7 @@
   "46.09730,5.96277": {
     "all_free": false,
     "any_free": false,
-    "cb_payment": true,
+    "cb_payment": false,
     "connectors": [
       "CHAdeMO",
       "Combo CCS",
@@ -2645,14 +2350,13 @@
     ],
     "hours_247": true,
     "max_power_kw": 350,
-    "n_open": 2,
-    "n_points": 27,
-    "n_reserved": 8,
-    "n_stations": 10,
+    "n_open": 1,
+    "n_points": 7,
+    "n_reserved": 1,
+    "n_stations": 2,
     "operators": [
       "IONITY",
-      "Ionity",
-      "TotalEnergies Marketing France"
+      "TotalEnergies Charging Services"
     ],
     "pmr": "accessible",
     "reservation": false
@@ -2660,7 +2364,7 @@
   "46.11662,5.49182": {
     "all_free": false,
     "any_free": false,
-    "cb_payment": true,
+    "cb_payment": false,
     "connectors": [
       "CHAdeMO",
       "Combo CCS",
@@ -2668,15 +2372,13 @@
     ],
     "hours_247": true,
     "max_power_kw": 350,
-    "n_open": 2,
-    "n_points": 31,
-    "n_reserved": 9,
-    "n_stations": 11,
+    "n_open": 1,
+    "n_points": 9,
+    "n_reserved": 1,
+    "n_stations": 2,
     "operators": [
       "IONITY",
-      "Ionity",
-      "TotalEnergies Charging Services",
-      "TotalEnergies Marketing France"
+      "TotalEnergies Charging Services"
     ],
     "pmr": "accessible",
     "reservation": false
@@ -2684,7 +2386,7 @@
   "46.11808,5.49032": {
     "all_free": false,
     "any_free": false,
-    "cb_payment": true,
+    "cb_payment": false,
     "connectors": [
       "CHAdeMO",
       "Combo CCS",
@@ -2692,15 +2394,13 @@
     ],
     "hours_247": true,
     "max_power_kw": 350,
-    "n_open": 2,
-    "n_points": 31,
-    "n_reserved": 9,
-    "n_stations": 11,
+    "n_open": 1,
+    "n_points": 9,
+    "n_reserved": 1,
+    "n_stations": 2,
     "operators": [
       "IONITY",
-      "Ionity",
-      "TotalEnergies Charging Services",
-      "TotalEnergies Marketing France"
+      "TotalEnergies Charging Services"
     ],
     "pmr": "accessible",
     "reservation": false
@@ -2708,7 +2408,7 @@
   "46.13595,4.76758": {
     "all_free": false,
     "any_free": false,
-    "cb_payment": true,
+    "cb_payment": false,
     "connectors": [
       "CHAdeMO",
       "Combo CCS",
@@ -2716,14 +2416,12 @@
     ],
     "hours_247": true,
     "max_power_kw": 350,
-    "n_open": 3,
-    "n_points": 47,
-    "n_reserved": 16,
-    "n_stations": 19,
+    "n_open": 1,
+    "n_points": 1,
+    "n_reserved": 0,
+    "n_stations": 1,
     "operators": [
-      "Fastned France",
-      "IONITY",
-      "Ionity"
+      "IONITY"
     ],
     "pmr": "accessible",
     "reservation": false
@@ -2731,7 +2429,7 @@
   "46.14238,4.76711": {
     "all_free": false,
     "any_free": false,
-    "cb_payment": true,
+    "cb_payment": false,
     "connectors": [
       "CHAdeMO",
       "Combo CCS",
@@ -2739,14 +2437,12 @@
     ],
     "hours_247": true,
     "max_power_kw": 350,
-    "n_open": 3,
-    "n_points": 47,
-    "n_reserved": 16,
-    "n_stations": 19,
+    "n_open": 1,
+    "n_points": 1,
+    "n_reserved": 0,
+    "n_stations": 1,
     "operators": [
-      "Fastned France",
-      "IONITY",
-      "Ionity"
+      "IONITY"
     ],
     "pmr": "accessible",
     "reservation": false
@@ -2762,14 +2458,13 @@
     ],
     "hours_247": true,
     "max_power_kw": 300,
-    "n_open": 2,
-    "n_points": 42,
+    "n_open": 1,
+    "n_points": 20,
     "n_reserved": 1,
-    "n_stations": 3,
+    "n_stations": 2,
     "operators": [
       "SPIE CITYNETWORKS",
-      "TotalEnergies Charging Services",
-      "TotalEnergies Marketing France"
+      "TotalEnergies Charging Services"
     ],
     "pmr": "accessible",
     "reservation": false
@@ -2785,14 +2480,13 @@
     ],
     "hours_247": true,
     "max_power_kw": 300,
-    "n_open": 2,
-    "n_points": 42,
+    "n_open": 1,
+    "n_points": 20,
     "n_reserved": 1,
-    "n_stations": 3,
+    "n_stations": 2,
     "operators": [
       "SPIE CITYNETWORKS",
-      "TotalEnergies Charging Services",
-      "TotalEnergies Marketing France"
+      "TotalEnergies Charging Services"
     ],
     "pmr": "accessible",
     "reservation": false
@@ -2808,15 +2502,14 @@
       "Type 2"
     ],
     "hours_247": true,
-    "max_power_kw": 400,
-    "n_open": 3,
-    "n_points": 59,
-    "n_reserved": 11,
-    "n_stations": 14,
+    "max_power_kw": 350,
+    "n_open": 2,
+    "n_points": 21,
+    "n_reserved": 1,
+    "n_stations": 3,
     "operators": [
       "IONITY",
-      "Ionity",
-      "Tesla",
+      "TESLA France SARL",
       "TotalEnergies Charging Services"
     ],
     "pmr": "accessible",
@@ -2833,15 +2526,14 @@
       "Type 2"
     ],
     "hours_247": true,
-    "max_power_kw": 400,
-    "n_open": 3,
-    "n_points": 59,
-    "n_reserved": 11,
-    "n_stations": 14,
+    "max_power_kw": 350,
+    "n_open": 2,
+    "n_points": 21,
+    "n_reserved": 1,
+    "n_stations": 3,
     "operators": [
       "IONITY",
-      "Ionity",
-      "Tesla",
+      "TESLA France SARL",
       "TotalEnergies Charging Services"
     ],
     "pmr": "accessible",
@@ -2850,7 +2542,7 @@
   "46.31397,1.41989": {
     "all_free": false,
     "any_free": false,
-    "cb_payment": true,
+    "cb_payment": false,
     "connectors": [
       "CHAdeMO",
       "Combo CCS",
@@ -2859,12 +2551,11 @@
     "hours_247": true,
     "max_power_kw": 350,
     "n_open": 2,
-    "n_points": 30,
-    "n_reserved": 16,
-    "n_stations": 18,
+    "n_points": 2,
+    "n_reserved": 0,
+    "n_stations": 2,
     "operators": [
-      "IONITY",
-      "Ionity"
+      "IONITY"
     ],
     "pmr": "accessible",
     "reservation": false
@@ -2880,13 +2571,54 @@
     ],
     "hours_247": true,
     "max_power_kw": 300,
-    "n_open": 3,
-    "n_points": 59,
+    "n_open": 2,
+    "n_points": 28,
     "n_reserved": 0,
-    "n_stations": 3,
+    "n_stations": 2,
     "operators": [
-      "EASYCHARGE",
       "Greenflux"
+    ],
+    "pmr": "unknown",
+    "reservation": false
+  },
+  "46.35604,2.80425": {
+    "all_free": false,
+    "any_free": false,
+    "cb_payment": true,
+    "connectors": [
+      "CHAdeMO",
+      "Combo CCS",
+      "Type 2"
+    ],
+    "hours_247": true,
+    "max_power_kw": 300,
+    "n_open": 2,
+    "n_points": 28,
+    "n_reserved": 0,
+    "n_stations": 2,
+    "operators": [
+      "Greenflux"
+    ],
+    "pmr": "unknown",
+    "reservation": false
+  },
+  "46.40766,-0.53699": {
+    "all_free": false,
+    "any_free": false,
+    "cb_payment": false,
+    "connectors": [
+      "EF",
+      "Type 2"
+    ],
+    "hours_247": true,
+    "max_power_kw": 18,
+    "n_open": 1,
+    "n_points": 6,
+    "n_reserved": 1,
+    "n_stations": 2,
+    "operators": [
+      "SEOLIS",
+      "Séolis"
     ],
     "pmr": "unknown",
     "reservation": true
@@ -2894,7 +2626,7 @@
   "46.41964,4.86639": {
     "all_free": false,
     "any_free": false,
-    "cb_payment": true,
+    "cb_payment": false,
     "connectors": [
       "CHAdeMO",
       "Combo CCS",
@@ -2902,15 +2634,13 @@
     ],
     "hours_247": true,
     "max_power_kw": 350,
-    "n_open": 2,
-    "n_points": 63,
-    "n_reserved": 17,
-    "n_stations": 19,
+    "n_open": 1,
+    "n_points": 17,
+    "n_reserved": 1,
+    "n_stations": 2,
     "operators": [
       "IONITY",
-      "Ionity",
-      "TotalEnergies Charging Services",
-      "TotalEnergies Marketing France"
+      "TotalEnergies Charging Services"
     ],
     "pmr": "accessible",
     "reservation": false
@@ -2918,7 +2648,7 @@
   "46.41993,4.86426": {
     "all_free": false,
     "any_free": false,
-    "cb_payment": true,
+    "cb_payment": false,
     "connectors": [
       "CHAdeMO",
       "Combo CCS",
@@ -2926,15 +2656,13 @@
     ],
     "hours_247": true,
     "max_power_kw": 350,
-    "n_open": 2,
-    "n_points": 63,
-    "n_reserved": 17,
-    "n_stations": 19,
+    "n_open": 1,
+    "n_points": 17,
+    "n_reserved": 1,
+    "n_stations": 2,
     "operators": [
       "IONITY",
-      "Ionity",
-      "TotalEnergies Charging Services",
-      "TotalEnergies Marketing France"
+      "TotalEnergies Charging Services"
     ],
     "pmr": "accessible",
     "reservation": false
@@ -2950,15 +2678,13 @@
       "Type 2"
     ],
     "hours_247": true,
-    "max_power_kw": 350,
-    "n_open": 3,
-    "n_points": 89,
-    "n_reserved": 33,
-    "n_stations": 36,
+    "max_power_kw": 300,
+    "n_open": 2,
+    "n_points": 37,
+    "n_reserved": 0,
+    "n_stations": 2,
     "operators": [
-      "Allego",
-      "IONITY",
-      "Ionity"
+      "Allego"
     ],
     "pmr": "accessible",
     "reservation": false
@@ -2974,15 +2700,37 @@
       "Type 2"
     ],
     "hours_247": true,
-    "max_power_kw": 350,
-    "n_open": 3,
-    "n_points": 89,
-    "n_reserved": 33,
-    "n_stations": 36,
+    "max_power_kw": 300,
+    "n_open": 2,
+    "n_points": 37,
+    "n_reserved": 0,
+    "n_stations": 2,
     "operators": [
-      "Allego",
-      "IONITY",
-      "Ionity"
+      "Allego"
+    ],
+    "pmr": "accessible",
+    "reservation": false
+  },
+  "46.49571,5.31383": {
+    "all_free": false,
+    "any_free": false,
+    "cb_payment": true,
+    "connectors": [
+      "CHAdeMO",
+      "Combo CCS",
+      "EF",
+      "Type 2"
+    ],
+    "hours_247": true,
+    "max_power_kw": 300,
+    "n_open": 2,
+    "n_points": 32,
+    "n_reserved": 1,
+    "n_stations": 3,
+    "operators": [
+      "Freshmile | FR*FR1",
+      "TESLA France SARL",
+      "TotalEnergies Charging Services"
     ],
     "pmr": "accessible",
     "reservation": false
@@ -2999,13 +2747,12 @@
     "hours_247": true,
     "max_power_kw": 350,
     "n_open": 2,
-    "n_points": 37,
-    "n_reserved": 10,
-    "n_stations": 12,
+    "n_points": 10,
+    "n_reserved": 0,
+    "n_stations": 2,
     "operators": [
       "IONITY",
-      "Ionity",
-      "Tesla"
+      "TESLA France SARL"
     ],
     "pmr": "accessible",
     "reservation": false
@@ -3013,7 +2760,7 @@
   "46.69176,4.84274": {
     "all_free": false,
     "any_free": false,
-    "cb_payment": true,
+    "cb_payment": false,
     "connectors": [
       "CHAdeMO",
       "Combo CCS",
@@ -3021,22 +2768,20 @@
     ],
     "hours_247": true,
     "max_power_kw": 300,
-    "n_open": 3,
-    "n_points": 40,
+    "n_open": 0,
+    "n_points": 8,
     "n_reserved": 1,
-    "n_stations": 4,
+    "n_stations": 1,
     "operators": [
-      "Fastned France",
-      "TotalEnergies Charging Services",
-      "TotalEnergies Marketing France"
+      "TotalEnergies Charging Services"
     ],
-    "pmr": "accessible",
+    "pmr": "unknown",
     "reservation": false
   },
   "46.69244,4.84469": {
     "all_free": false,
     "any_free": false,
-    "cb_payment": true,
+    "cb_payment": false,
     "connectors": [
       "CHAdeMO",
       "Combo CCS",
@@ -3044,22 +2789,20 @@
     ],
     "hours_247": true,
     "max_power_kw": 300,
-    "n_open": 3,
-    "n_points": 40,
+    "n_open": 0,
+    "n_points": 8,
     "n_reserved": 1,
-    "n_stations": 4,
+    "n_stations": 1,
     "operators": [
-      "Fastned France",
-      "TotalEnergies Charging Services",
-      "TotalEnergies Marketing France"
+      "TotalEnergies Charging Services"
     ],
-    "pmr": "accessible",
+    "pmr": "unknown",
     "reservation": false
   },
   "46.70153,0.36665": {
     "all_free": false,
     "any_free": false,
-    "cb_payment": true,
+    "cb_payment": false,
     "connectors": [
       "CHAdeMO",
       "Combo CCS",
@@ -3068,12 +2811,11 @@
     "hours_247": true,
     "max_power_kw": 350,
     "n_open": 2,
-    "n_points": 30,
-    "n_reserved": 16,
-    "n_stations": 18,
+    "n_points": 2,
+    "n_reserved": 0,
+    "n_stations": 2,
     "operators": [
-      "IONITY",
-      "Ionity"
+      "IONITY"
     ],
     "pmr": "accessible",
     "reservation": false
@@ -3081,7 +2823,7 @@
   "46.70213,0.37155": {
     "all_free": false,
     "any_free": false,
-    "cb_payment": true,
+    "cb_payment": false,
     "connectors": [
       "CHAdeMO",
       "Combo CCS",
@@ -3090,17 +2832,37 @@
     "hours_247": true,
     "max_power_kw": 350,
     "n_open": 2,
-    "n_points": 30,
-    "n_reserved": 16,
-    "n_stations": 18,
+    "n_points": 2,
+    "n_reserved": 0,
+    "n_stations": 2,
     "operators": [
-      "IONITY",
-      "Ionity"
+      "IONITY"
     ],
     "pmr": "accessible",
     "reservation": false
   },
-  "46.90459,-1.04818": {
+  "46.75275,2.41707": {
+    "all_free": false,
+    "any_free": false,
+    "cb_payment": false,
+    "connectors": [
+      "CHAdeMO",
+      "Combo CCS",
+      "Type 2"
+    ],
+    "hours_247": true,
+    "max_power_kw": 350,
+    "n_open": 2,
+    "n_points": 2,
+    "n_reserved": 0,
+    "n_stations": 2,
+    "operators": [
+      "IONITY"
+    ],
+    "pmr": "accessible",
+    "reservation": false
+  },
+  "46.77448,5.52059": {
     "all_free": false,
     "any_free": false,
     "cb_payment": true,
@@ -3111,17 +2873,19 @@
     ],
     "hours_247": true,
     "max_power_kw": 350,
-    "n_open": 0,
-    "n_points": 44,
-    "n_reserved": 23,
-    "n_stations": 23,
+    "n_open": 2,
+    "n_points": 13,
+    "n_reserved": 0,
+    "n_stations": 2,
     "operators": [
       "IONITY",
-      "Ionity"
+      "TESLA France SARL"
     ],
-    "pmr": "unknown",
+    "pmr": "accessible",
     "reservation": false
   },
+  "46.88694,-1.32132": null,
+  "46.90459,-1.04818": null,
   "46.90587,0.52392": {
     "all_free": false,
     "any_free": false,
@@ -3134,7 +2898,7 @@
     "hours_247": true,
     "max_power_kw": 300,
     "n_open": 2,
-    "n_points": 36,
+    "n_points": 24,
     "n_reserved": 0,
     "n_stations": 2,
     "operators": [
@@ -3156,12 +2920,36 @@
     "hours_247": true,
     "max_power_kw": 300,
     "n_open": 2,
-    "n_points": 36,
+    "n_points": 24,
     "n_reserved": 0,
     "n_stations": 2,
     "operators": [
       "Greenflux",
       "Picoty | FR*PY2"
+    ],
+    "pmr": "unknown",
+    "reservation": false
+  },
+  "46.96226,4.83584": {
+    "all_free": false,
+    "any_free": false,
+    "cb_payment": true,
+    "connectors": [
+      "CHAdeMO",
+      "Combo CCS",
+      "EF",
+      "Type 2"
+    ],
+    "hours_247": true,
+    "max_power_kw": 400,
+    "n_open": 6,
+    "n_points": 35,
+    "n_reserved": 2,
+    "n_stations": 8,
+    "operators": [
+      "Greenflux",
+      "Izivia",
+      "TotalEnergies Charging Services"
     ],
     "pmr": "unknown",
     "reservation": false
@@ -3178,15 +2966,14 @@
     ],
     "hours_247": true,
     "max_power_kw": 400,
-    "n_open": 8,
-    "n_points": 66,
-    "n_reserved": 1,
-    "n_stations": 9,
+    "n_open": 6,
+    "n_points": 35,
+    "n_reserved": 2,
+    "n_stations": 8,
     "operators": [
       "Greenflux",
       "Izivia",
-      "TotalEnergies Charging Services",
-      "TotalEnergies Marketing France"
+      "TotalEnergies Charging Services"
     ],
     "pmr": "unknown",
     "reservation": false
@@ -3194,7 +2981,7 @@
   "47.03219,5.10917": {
     "all_free": false,
     "any_free": false,
-    "cb_payment": true,
+    "cb_payment": false,
     "connectors": [
       "CHAdeMO",
       "Combo CCS",
@@ -3203,12 +2990,11 @@
     "hours_247": true,
     "max_power_kw": 350,
     "n_open": 2,
-    "n_points": 30,
-    "n_reserved": 16,
-    "n_stations": 18,
+    "n_points": 2,
+    "n_reserved": 0,
+    "n_stations": 2,
     "operators": [
-      "IONITY",
-      "Ionity"
+      "IONITY"
     ],
     "pmr": "accessible",
     "reservation": false
@@ -3225,14 +3011,12 @@
     ],
     "hours_247": true,
     "max_power_kw": 400,
-    "n_open": 3,
-    "n_points": 79,
-    "n_reserved": 10,
-    "n_stations": 13,
+    "n_open": 2,
+    "n_points": 32,
+    "n_reserved": 0,
+    "n_stations": 2,
     "operators": [
       "IONITY",
-      "Ionity",
-      "Zunder",
       "Zunder | ES*ZUN"
     ],
     "pmr": "accessible",
@@ -3249,14 +3033,12 @@
     ],
     "hours_247": true,
     "max_power_kw": 400,
-    "n_open": 3,
-    "n_points": 79,
-    "n_reserved": 10,
-    "n_stations": 13,
+    "n_open": 2,
+    "n_points": 32,
+    "n_reserved": 0,
+    "n_stations": 2,
     "operators": [
       "IONITY",
-      "Ionity",
-      "Zunder",
       "Zunder | ES*ZUN"
     ],
     "pmr": "accessible",
@@ -3273,14 +3055,13 @@
     ],
     "hours_247": true,
     "max_power_kw": 400,
-    "n_open": 3,
-    "n_points": 48,
+    "n_open": 2,
+    "n_points": 24,
     "n_reserved": 1,
-    "n_stations": 4,
+    "n_stations": 3,
     "operators": [
       "Greenflux",
-      "TotalEnergies Charging Services",
-      "TotalEnergies Marketing France"
+      "TotalEnergies Charging Services"
     ],
     "pmr": "unknown",
     "reservation": false
@@ -3296,14 +3077,13 @@
     ],
     "hours_247": true,
     "max_power_kw": 400,
-    "n_open": 3,
-    "n_points": 48,
+    "n_open": 2,
+    "n_points": 24,
     "n_reserved": 1,
-    "n_stations": 4,
+    "n_stations": 3,
     "operators": [
       "Greenflux",
-      "TotalEnergies Charging Services",
-      "TotalEnergies Marketing France"
+      "TotalEnergies Charging Services"
     ],
     "pmr": "unknown",
     "reservation": false
@@ -3317,16 +3097,14 @@
       "Combo CCS",
       "Type 2"
     ],
-    "hours_247": false,
-    "max_power_kw": 400,
-    "n_open": 1,
-    "n_points": 52,
-    "n_reserved": 6,
-    "n_stations": 7,
+    "hours_247": true,
+    "max_power_kw": 300,
+    "n_open": 0,
+    "n_points": 14,
+    "n_reserved": 1,
+    "n_stations": 1,
     "operators": [
-      "Plenitude On The Road",
-      "TotalEnergies Charging Services",
-      "TotalEnergies Marketing France"
+      "TotalEnergies Charging Services"
     ],
     "pmr": "unknown",
     "reservation": false
@@ -3343,7 +3121,7 @@
     "hours_247": true,
     "max_power_kw": 300,
     "n_open": 2,
-    "n_points": 40,
+    "n_points": 20,
     "n_reserved": 0,
     "n_stations": 2,
     "operators": [
@@ -3364,7 +3142,7 @@
     "hours_247": true,
     "max_power_kw": 300,
     "n_open": 2,
-    "n_points": 40,
+    "n_points": 20,
     "n_reserved": 0,
     "n_stations": 2,
     "operators": [
@@ -3376,7 +3154,7 @@
   "47.16563,0.63191": {
     "all_free": false,
     "any_free": false,
-    "cb_payment": true,
+    "cb_payment": false,
     "connectors": [
       "CHAdeMO",
       "Combo CCS",
@@ -3384,15 +3162,13 @@
     ],
     "hours_247": true,
     "max_power_kw": 350,
-    "n_open": 2,
-    "n_points": 35,
-    "n_reserved": 11,
-    "n_stations": 13,
+    "n_open": 1,
+    "n_points": 9,
+    "n_reserved": 1,
+    "n_stations": 2,
     "operators": [
       "IONITY",
-      "Ionity",
-      "TotalEnergies Charging Services",
-      "TotalEnergies Marketing France"
+      "TotalEnergies Charging Services"
     ],
     "pmr": "accessible",
     "reservation": false
@@ -3400,7 +3176,7 @@
   "47.16689,0.63074": {
     "all_free": false,
     "any_free": false,
-    "cb_payment": true,
+    "cb_payment": false,
     "connectors": [
       "CHAdeMO",
       "Combo CCS",
@@ -3408,65 +3184,23 @@
     ],
     "hours_247": true,
     "max_power_kw": 350,
-    "n_open": 2,
-    "n_points": 35,
-    "n_reserved": 11,
-    "n_stations": 13,
+    "n_open": 1,
+    "n_points": 9,
+    "n_reserved": 1,
+    "n_stations": 2,
     "operators": [
       "IONITY",
-      "Ionity",
-      "TotalEnergies Charging Services",
-      "TotalEnergies Marketing France"
+      "TotalEnergies Charging Services"
     ],
     "pmr": "accessible",
     "reservation": false
   },
-  "47.18033,5.33377": {
-    "all_free": false,
-    "any_free": false,
-    "cb_payment": true,
-    "connectors": [
-      "CHAdeMO",
-      "Combo CCS",
-      "Type 2"
-    ],
-    "hours_247": true,
-    "max_power_kw": 400,
-    "n_open": 4,
-    "n_points": 32,
-    "n_reserved": 0,
-    "n_stations": 4,
-    "operators": [
-      "Fastned France"
-    ],
-    "pmr": "accessible",
-    "reservation": false
-  },
-  "47.18463,5.33262": {
-    "all_free": false,
-    "any_free": false,
-    "cb_payment": true,
-    "connectors": [
-      "CHAdeMO",
-      "Combo CCS",
-      "Type 2"
-    ],
-    "hours_247": true,
-    "max_power_kw": 400,
-    "n_open": 4,
-    "n_points": 32,
-    "n_reserved": 0,
-    "n_stations": 4,
-    "operators": [
-      "Fastned France"
-    ],
-    "pmr": "accessible",
-    "reservation": false
-  },
+  "47.18033,5.33377": null,
+  "47.18463,5.33262": null,
   "47.21717,5.00232": {
     "all_free": false,
     "any_free": false,
-    "cb_payment": true,
+    "cb_payment": false,
     "connectors": [
       "CHAdeMO",
       "Combo CCS",
@@ -3474,15 +3208,14 @@
       "Type 2"
     ],
     "hours_247": true,
-    "max_power_kw": 400,
-    "n_open": 4,
-    "n_points": 66,
-    "n_reserved": 23,
-    "n_stations": 27,
+    "max_power_kw": 350,
+    "n_open": 2,
+    "n_points": 6,
+    "n_reserved": 1,
+    "n_stations": 3,
     "operators": [
       "CENTAURE",
       "DRIVECO Partner Network",
-      "Fastned France",
       "IONITY"
     ],
     "pmr": "accessible",
@@ -3491,7 +3224,7 @@
   "47.22291,5.01026": {
     "all_free": false,
     "any_free": false,
-    "cb_payment": true,
+    "cb_payment": false,
     "connectors": [
       "CHAdeMO",
       "Combo CCS",
@@ -3499,16 +3232,14 @@
       "Type 2"
     ],
     "hours_247": true,
-    "max_power_kw": 400,
-    "n_open": 3,
-    "n_points": 62,
-    "n_reserved": 23,
-    "n_stations": 26,
+    "max_power_kw": 350,
+    "n_open": 1,
+    "n_points": 2,
+    "n_reserved": 1,
+    "n_stations": 2,
     "operators": [
       "CENTAURE",
-      "Fastned France",
-      "IONITY",
-      "Ionity"
+      "IONITY"
     ],
     "pmr": "accessible",
     "reservation": true
@@ -3525,12 +3256,11 @@
     ],
     "hours_247": true,
     "max_power_kw": 400,
-    "n_open": 2,
-    "n_points": 76,
+    "n_open": 1,
+    "n_points": 39,
     "n_reserved": 0,
-    "n_stations": 2,
+    "n_stations": 1,
     "operators": [
-      "Zunder",
       "Zunder | ES*ZUN"
     ],
     "pmr": "unknown",
@@ -3546,9 +3276,9 @@
       "Type 2"
     ],
     "hours_247": true,
-    "max_power_kw": 300,
+    "max_power_kw": 150,
     "n_open": 1,
-    "n_points": 66,
+    "n_points": 33,
     "n_reserved": 0,
     "n_stations": 1,
     "operators": [
@@ -3569,12 +3299,11 @@
     "hours_247": true,
     "max_power_kw": 350,
     "n_open": 2,
-    "n_points": 63,
-    "n_reserved": 10,
-    "n_stations": 12,
+    "n_points": 23,
+    "n_reserved": 0,
+    "n_stations": 2,
     "operators": [
       "IONITY",
-      "Ionity",
       "SPIE CITYNETWORKS"
     ],
     "pmr": "accessible",
@@ -3592,12 +3321,11 @@
     "hours_247": true,
     "max_power_kw": 350,
     "n_open": 2,
-    "n_points": 63,
-    "n_reserved": 10,
-    "n_stations": 12,
+    "n_points": 23,
+    "n_reserved": 0,
+    "n_stations": 2,
     "operators": [
       "IONITY",
-      "Ionity",
       "SPIE CITYNETWORKS"
     ],
     "pmr": "accessible",
@@ -3615,15 +3343,15 @@
     ],
     "hours_247": true,
     "max_power_kw": 300,
-    "n_open": 9,
-    "n_points": 80,
-    "n_reserved": 0,
+    "n_open": 8,
+    "n_points": 43,
+    "n_reserved": 1,
     "n_stations": 9,
     "operators": [
       "EASYCHARGE",
       "Easy Charge | FR*ECH",
       "SPIE CITYNETWORKS",
-      "SPIE CityNetworks"
+      "TotalEnergies Charging Services"
     ],
     "pmr": "accessible",
     "reservation": true
@@ -3640,15 +3368,15 @@
     ],
     "hours_247": true,
     "max_power_kw": 300,
-    "n_open": 9,
-    "n_points": 80,
-    "n_reserved": 0,
+    "n_open": 8,
+    "n_points": 43,
+    "n_reserved": 1,
     "n_stations": 9,
     "operators": [
       "EASYCHARGE",
       "Easy Charge | FR*ECH",
       "SPIE CITYNETWORKS",
-      "SPIE CityNetworks"
+      "TotalEnergies Charging Services"
     ],
     "pmr": "accessible",
     "reservation": true
@@ -3664,12 +3392,12 @@
     ],
     "hours_247": true,
     "max_power_kw": 175,
-    "n_open": 1,
-    "n_points": 16,
-    "n_reserved": 0,
+    "n_open": 0,
+    "n_points": 8,
+    "n_reserved": 1,
     "n_stations": 1,
     "operators": [
-      "TotalEnergies Marketing France"
+      "TotalEnergies Charging Services"
     ],
     "pmr": "unknown",
     "reservation": false
@@ -3686,13 +3414,12 @@
     ],
     "hours_247": true,
     "max_power_kw": 175,
-    "n_open": 1,
-    "n_points": 16,
+    "n_open": 0,
+    "n_points": 8,
     "n_reserved": 1,
-    "n_stations": 2,
+    "n_stations": 1,
     "operators": [
-      "TotalEnergies Charging Services",
-      "TotalEnergies Marketing France"
+      "TotalEnergies Charging Services"
     ],
     "pmr": "unknown",
     "reservation": false
@@ -3750,15 +3477,35 @@
     ],
     "hours_247": true,
     "max_power_kw": 175,
-    "n_open": 2,
-    "n_points": 24,
+    "n_open": 0,
+    "n_points": 12,
     "n_reserved": 2,
-    "n_stations": 4,
+    "n_stations": 2,
     "operators": [
-      "TotalEnergies Charging Services",
-      "TotalEnergies Marketing France"
+      "TotalEnergies Charging Services"
     ],
     "pmr": "unknown",
+    "reservation": false
+  },
+  "47.41885,-0.13272": {
+    "all_free": false,
+    "any_free": false,
+    "cb_payment": false,
+    "connectors": [
+      "CHAdeMO",
+      "Combo CCS",
+      "Type 2"
+    ],
+    "hours_247": true,
+    "max_power_kw": 350,
+    "n_open": 2,
+    "n_points": 2,
+    "n_reserved": 0,
+    "n_stations": 2,
+    "operators": [
+      "IONITY"
+    ],
+    "pmr": "accessible",
     "reservation": false
   },
   "47.42249,5.17045": {
@@ -3773,22 +3520,22 @@
     ],
     "hours_247": true,
     "max_power_kw": 300,
-    "n_open": 3,
-    "n_points": 85,
-    "n_reserved": 0,
+    "n_open": 2,
+    "n_points": 37,
+    "n_reserved": 1,
     "n_stations": 3,
     "operators": [
       "SPIE CITYNETWORKS",
-      "SPIE CityNetworks",
-      "TotalEnergies Marketing France"
+      "TotalEnergies Charging Services"
     ],
     "pmr": "accessible",
     "reservation": false
   },
+  "47.44136,6.72969": null,
   "47.47379,0.77660": {
     "all_free": false,
     "any_free": false,
-    "cb_payment": true,
+    "cb_payment": false,
     "connectors": [
       "CHAdeMO",
       "Combo CCS",
@@ -3796,15 +3543,13 @@
     ],
     "hours_247": true,
     "max_power_kw": 350,
-    "n_open": 2,
-    "n_points": 29,
-    "n_reserved": 8,
-    "n_stations": 10,
+    "n_open": 1,
+    "n_points": 9,
+    "n_reserved": 1,
+    "n_stations": 2,
     "operators": [
       "IONITY",
-      "Ionity",
-      "TotalEnergies Charging Services",
-      "TotalEnergies Marketing France"
+      "TotalEnergies Charging Services"
     ],
     "pmr": "accessible",
     "reservation": false
@@ -3812,7 +3557,7 @@
   "47.47540,0.77560": {
     "all_free": false,
     "any_free": false,
-    "cb_payment": true,
+    "cb_payment": false,
     "connectors": [
       "CHAdeMO",
       "Combo CCS",
@@ -3820,15 +3565,13 @@
     ],
     "hours_247": true,
     "max_power_kw": 350,
-    "n_open": 2,
-    "n_points": 29,
-    "n_reserved": 8,
-    "n_stations": 10,
+    "n_open": 1,
+    "n_points": 9,
+    "n_reserved": 1,
+    "n_stations": 2,
     "operators": [
       "IONITY",
-      "Ionity",
-      "TotalEnergies Charging Services",
-      "TotalEnergies Marketing France"
+      "TotalEnergies Charging Services"
     ],
     "pmr": "accessible",
     "reservation": false
@@ -3840,19 +3583,20 @@
     "connectors": [
       "CHAdeMO",
       "Combo CCS",
+      "EF",
       "Type 2"
     ],
-    "hours_247": true,
+    "hours_247": false,
     "max_power_kw": 350,
-    "n_open": 3,
-    "n_points": 65,
-    "n_reserved": 7,
-    "n_stations": 10,
+    "n_open": 5,
+    "n_points": 37,
+    "n_reserved": 0,
+    "n_stations": 5,
     "operators": [
+      "Bouygues Energies & Services",
       "IONITY",
-      "Ionity",
       "Picoty | FR*PY2",
-      "Tesla"
+      "TESLA France SARL"
     ],
     "pmr": "accessible",
     "reservation": false
@@ -3860,23 +3604,21 @@
   "47.50278,4.03608": {
     "all_free": false,
     "any_free": false,
-    "cb_payment": true,
+    "cb_payment": false,
     "connectors": [
       "CHAdeMO",
       "Combo CCS",
       "Type 2"
     ],
     "hours_247": true,
-    "max_power_kw": 600,
-    "n_open": 2,
-    "n_points": 48,
-    "n_reserved": 17,
-    "n_stations": 19,
+    "max_power_kw": 350,
+    "n_open": 1,
+    "n_points": 9,
+    "n_reserved": 1,
+    "n_stations": 2,
     "operators": [
       "IONITY",
-      "Ionity",
-      "TotalEnergies Charging Services",
-      "TotalEnergies Marketing France"
+      "TotalEnergies Charging Services"
     ],
     "pmr": "accessible",
     "reservation": false
@@ -3884,45 +3626,23 @@
   "47.50450,4.03571": {
     "all_free": false,
     "any_free": false,
-    "cb_payment": true,
+    "cb_payment": false,
     "connectors": [
       "CHAdeMO",
       "Combo CCS",
       "Type 2"
     ],
     "hours_247": true,
-    "max_power_kw": 600,
-    "n_open": 2,
-    "n_points": 48,
-    "n_reserved": 17,
-    "n_stations": 19,
-    "operators": [
-      "IONITY",
-      "Ionity",
-      "TotalEnergies Charging Services",
-      "TotalEnergies Marketing France"
-    ],
-    "pmr": "accessible",
-    "reservation": false
-  },
-  "47.65105,0.46896": {
-    "all_free": false,
-    "any_free": false,
-    "cb_payment": true,
-    "connectors": [
-      "Combo CCS",
-      "Type 2"
-    ],
-    "hours_247": true,
-    "max_power_kw": 200,
+    "max_power_kw": 350,
     "n_open": 1,
     "n_points": 9,
-    "n_reserved": 0,
-    "n_stations": 1,
+    "n_reserved": 1,
+    "n_stations": 2,
     "operators": [
-      "Picoty | FR*PY2"
+      "IONITY",
+      "TotalEnergies Charging Services"
     ],
-    "pmr": "unknown",
+    "pmr": "accessible",
     "reservation": false
   },
   "47.66350,1.92910": {
@@ -3934,15 +3654,14 @@
       "Combo CCS",
       "Type 2"
     ],
-    "hours_247": false,
+    "hours_247": true,
     "max_power_kw": 300,
     "n_open": 1,
-    "n_points": 86,
-    "n_reserved": 9,
-    "n_stations": 10,
+    "n_points": 16,
+    "n_reserved": 0,
+    "n_stations": 1,
     "operators": [
-      "Greenflux",
-      "Plenitude On The Road"
+      "Greenflux"
     ],
     "pmr": "unknown",
     "reservation": false
@@ -3950,21 +3669,20 @@
   "47.66376,1.38806": {
     "all_free": false,
     "any_free": false,
-    "cb_payment": true,
+    "cb_payment": false,
     "connectors": [
       "CHAdeMO",
       "Combo CCS",
       "Type 2"
     ],
     "hours_247": true,
-    "max_power_kw": 400,
+    "max_power_kw": 350,
     "n_open": 2,
-    "n_points": 46,
-    "n_reserved": 24,
-    "n_stations": 26,
+    "n_points": 2,
+    "n_reserved": 0,
+    "n_stations": 2,
     "operators": [
-      "IONITY",
-      "Ionity"
+      "IONITY"
     ],
     "pmr": "accessible",
     "reservation": false
@@ -3972,21 +3690,20 @@
   "47.66489,1.38675": {
     "all_free": false,
     "any_free": false,
-    "cb_payment": true,
+    "cb_payment": false,
     "connectors": [
       "CHAdeMO",
       "Combo CCS",
       "Type 2"
     ],
     "hours_247": true,
-    "max_power_kw": 400,
+    "max_power_kw": 350,
     "n_open": 2,
-    "n_points": 46,
-    "n_reserved": 24,
-    "n_stations": 26,
+    "n_points": 2,
+    "n_reserved": 0,
+    "n_stations": 2,
     "operators": [
-      "IONITY",
-      "Ionity"
+      "IONITY"
     ],
     "pmr": "accessible",
     "reservation": false
@@ -4000,15 +3717,36 @@
       "Combo CCS",
       "Type 2"
     ],
-    "hours_247": false,
+    "hours_247": true,
     "max_power_kw": 300,
     "n_open": 1,
-    "n_points": 86,
-    "n_reserved": 9,
-    "n_stations": 10,
+    "n_points": 16,
+    "n_reserved": 0,
+    "n_stations": 1,
+    "operators": [
+      "Greenflux"
+    ],
+    "pmr": "unknown",
+    "reservation": false
+  },
+  "47.78840,3.67061": {
+    "all_free": false,
+    "any_free": false,
+    "cb_payment": true,
+    "connectors": [
+      "CHAdeMO",
+      "Combo CCS",
+      "Type 2"
+    ],
+    "hours_247": true,
+    "max_power_kw": 400,
+    "n_open": 2,
+    "n_points": 30,
+    "n_reserved": 1,
+    "n_stations": 3,
     "operators": [
       "Greenflux",
-      "Plenitude On The Road"
+      "TotalEnergies Charging Services"
     ],
     "pmr": "unknown",
     "reservation": false
@@ -4024,20 +3762,147 @@
     ],
     "hours_247": true,
     "max_power_kw": 400,
-    "n_open": 4,
-    "n_points": 72,
+    "n_open": 2,
+    "n_points": 30,
     "n_reserved": 1,
-    "n_stations": 5,
+    "n_stations": 3,
     "operators": [
       "Greenflux",
-      "TotalEnergies Charging Services",
-      "TotalEnergies Marketing France"
+      "TotalEnergies Charging Services"
+    ],
+    "pmr": "unknown",
+    "reservation": false
+  },
+  "47.81413,5.22180": {
+    "all_free": false,
+    "any_free": false,
+    "cb_payment": false,
+    "connectors": [
+      "CHAdeMO",
+      "Combo CCS",
+      "Type 2"
+    ],
+    "hours_247": true,
+    "max_power_kw": 350,
+    "n_open": 2,
+    "n_points": 2,
+    "n_reserved": 0,
+    "n_stations": 2,
+    "operators": [
+      "IONITY"
+    ],
+    "pmr": "accessible",
+    "reservation": false
+  },
+  "47.81467,5.22584": {
+    "all_free": false,
+    "any_free": false,
+    "cb_payment": false,
+    "connectors": [
+      "CHAdeMO",
+      "Combo CCS",
+      "Type 2"
+    ],
+    "hours_247": true,
+    "max_power_kw": 350,
+    "n_open": 2,
+    "n_points": 2,
+    "n_reserved": 0,
+    "n_stations": 2,
+    "operators": [
+      "IONITY"
+    ],
+    "pmr": "accessible",
+    "reservation": false
+  },
+  "47.82031,1.64052": {
+    "all_free": false,
+    "any_free": false,
+    "cb_payment": false,
+    "connectors": [
+      "CHAdeMO",
+      "Combo CCS",
+      "Type 2"
+    ],
+    "hours_247": true,
+    "max_power_kw": 300,
+    "n_open": 0,
+    "n_points": 34,
+    "n_reserved": 2,
+    "n_stations": 2,
+    "operators": [
+      "TotalEnergies Charging Services"
     ],
     "pmr": "unknown",
     "reservation": false
   },
   "47.83653,7.39506": null,
   "47.85152,2.68539": {
+    "all_free": false,
+    "any_free": false,
+    "cb_payment": false,
+    "connectors": [
+      "CHAdeMO",
+      "Combo CCS",
+      "Type 2"
+    ],
+    "hours_247": true,
+    "max_power_kw": 350,
+    "n_open": 1,
+    "n_points": 1,
+    "n_reserved": 0,
+    "n_stations": 1,
+    "operators": [
+      "IONITY"
+    ],
+    "pmr": "accessible",
+    "reservation": false
+  },
+  "47.97356,3.19788": {
+    "all_free": false,
+    "any_free": false,
+    "cb_payment": false,
+    "connectors": [
+      "CHAdeMO",
+      "Combo CCS",
+      "Type 2"
+    ],
+    "hours_247": true,
+    "max_power_kw": 350,
+    "n_open": 1,
+    "n_points": 9,
+    "n_reserved": 1,
+    "n_stations": 2,
+    "operators": [
+      "IONITY",
+      "TotalEnergies Charging Services"
+    ],
+    "pmr": "accessible",
+    "reservation": false
+  },
+  "47.97489,3.19866": {
+    "all_free": false,
+    "any_free": false,
+    "cb_payment": false,
+    "connectors": [
+      "CHAdeMO",
+      "Combo CCS",
+      "Type 2"
+    ],
+    "hours_247": true,
+    "max_power_kw": 350,
+    "n_open": 1,
+    "n_points": 9,
+    "n_reserved": 1,
+    "n_stations": 2,
+    "operators": [
+      "IONITY",
+      "TotalEnergies Charging Services"
+    ],
+    "pmr": "accessible",
+    "reservation": false
+  },
+  "47.97519,5.49885": {
     "all_free": false,
     "any_free": false,
     "cb_payment": true,
@@ -4047,16 +3912,78 @@
       "Type 2"
     ],
     "hours_247": true,
-    "max_power_kw": 350,
-    "n_open": 1,
-    "n_points": 15,
-    "n_reserved": 8,
-    "n_stations": 9,
+    "max_power_kw": 300,
+    "n_open": 2,
+    "n_points": 22,
+    "n_reserved": 0,
+    "n_stations": 2,
     "operators": [
-      "IONITY",
-      "Ionity"
+      "Greenflux"
     ],
-    "pmr": "accessible",
+    "pmr": "unknown",
+    "reservation": false
+  },
+  "47.97588,1.86043": {
+    "all_free": false,
+    "any_free": false,
+    "cb_payment": false,
+    "connectors": [
+      "CHAdeMO",
+      "Combo CCS",
+      "Type 2"
+    ],
+    "hours_247": true,
+    "max_power_kw": 175,
+    "n_open": 0,
+    "n_points": 16,
+    "n_reserved": 2,
+    "n_stations": 2,
+    "operators": [
+      "TotalEnergies Charging Services"
+    ],
+    "pmr": "unknown",
+    "reservation": false
+  },
+  "47.97712,5.49790": {
+    "all_free": false,
+    "any_free": false,
+    "cb_payment": true,
+    "connectors": [
+      "CHAdeMO",
+      "Combo CCS",
+      "Type 2"
+    ],
+    "hours_247": true,
+    "max_power_kw": 300,
+    "n_open": 2,
+    "n_points": 22,
+    "n_reserved": 0,
+    "n_stations": 2,
+    "operators": [
+      "Greenflux"
+    ],
+    "pmr": "unknown",
+    "reservation": false
+  },
+  "47.97774,1.85726": {
+    "all_free": false,
+    "any_free": false,
+    "cb_payment": false,
+    "connectors": [
+      "CHAdeMO",
+      "Combo CCS",
+      "Type 2"
+    ],
+    "hours_247": true,
+    "max_power_kw": 175,
+    "n_open": 0,
+    "n_points": 16,
+    "n_reserved": 2,
+    "n_stations": 2,
+    "operators": [
+      "TotalEnergies Charging Services"
+    ],
+    "pmr": "unknown",
     "reservation": false
   },
   "48.02348,-0.32549": {
@@ -4071,7 +3998,7 @@
     "hours_247": true,
     "max_power_kw": 300,
     "n_open": 1,
-    "n_points": 24,
+    "n_points": 12,
     "n_reserved": 0,
     "n_stations": 1,
     "operators": [
@@ -4091,41 +4018,81 @@
     ],
     "hours_247": true,
     "max_power_kw": 300,
-    "n_open": 1,
-    "n_points": 16,
+    "n_open": 0,
+    "n_points": 8,
     "n_reserved": 2,
-    "n_stations": 3,
+    "n_stations": 2,
     "operators": [
-      "TotalEnergies Charging Services",
-      "TotalEnergies Marketing France"
+      "TotalEnergies Charging Services"
     ],
     "pmr": "unknown",
     "reservation": false
   },
-  "48.05132,0.17421": {
+  "48.05480,0.25315": {
     "all_free": false,
     "any_free": false,
-    "cb_payment": true,
+    "cb_payment": false,
     "connectors": [
       "CHAdeMO",
       "Combo CCS",
       "EF",
       "Type 2"
     ],
-    "hours_247": false,
-    "max_power_kw": 500,
-    "n_open": 14,
-    "n_points": 289,
-    "n_reserved": 35,
-    "n_stations": 49,
+    "hours_247": true,
+    "max_power_kw": 175,
+    "n_open": 0,
+    "n_points": 16,
+    "n_reserved": 2,
+    "n_stations": 2,
     "operators": [
-      "Allego",
-      "Atlante France",
-      "Atlante | FR*ATL",
-      "DRIVECO Partner Network"
+      "TotalEnergies Charging Services"
+    ],
+    "pmr": "unknown",
+    "reservation": false
+  },
+  "48.05643,0.25379": {
+    "all_free": false,
+    "any_free": false,
+    "cb_payment": false,
+    "connectors": [
+      "CHAdeMO",
+      "Combo CCS",
+      "EF",
+      "Type 2"
+    ],
+    "hours_247": true,
+    "max_power_kw": 175,
+    "n_open": 0,
+    "n_points": 16,
+    "n_reserved": 2,
+    "n_stations": 2,
+    "operators": [
+      "TotalEnergies Charging Services"
+    ],
+    "pmr": "unknown",
+    "reservation": false
+  },
+  "48.05677,4.95879": {
+    "all_free": false,
+    "any_free": false,
+    "cb_payment": true,
+    "connectors": [
+      "CHAdeMO",
+      "Combo CCS",
+      "Type 2"
+    ],
+    "hours_247": true,
+    "max_power_kw": 300,
+    "n_open": 4,
+    "n_points": 56,
+    "n_reserved": 0,
+    "n_stations": 4,
+    "operators": [
+      "Greenflux",
+      "TESLA France SARL"
     ],
     "pmr": "accessible",
-    "reservation": true
+    "reservation": false
   },
   "48.08408,2.47129": {
     "all_free": false,
@@ -4139,7 +4106,7 @@
     "hours_247": true,
     "max_power_kw": 560,
     "n_open": 2,
-    "n_points": 31,
+    "n_points": 17,
     "n_reserved": 0,
     "n_stations": 2,
     "operators": [
@@ -4152,7 +4119,7 @@
   "48.09570,-0.69679": {
     "all_free": false,
     "any_free": false,
-    "cb_payment": true,
+    "cb_payment": false,
     "connectors": [
       "CHAdeMO",
       "Combo CCS",
@@ -4161,12 +4128,53 @@
     "hours_247": true,
     "max_power_kw": 350,
     "n_open": 1,
-    "n_points": 31,
-    "n_reserved": 16,
-    "n_stations": 17,
+    "n_points": 1,
+    "n_reserved": 0,
+    "n_stations": 1,
     "operators": [
-      "IONITY",
-      "Ionity"
+      "IONITY"
+    ],
+    "pmr": "accessible",
+    "reservation": false
+  },
+  "48.12533,0.62245": {
+    "all_free": false,
+    "any_free": false,
+    "cb_payment": false,
+    "connectors": [
+      "CHAdeMO",
+      "Combo CCS",
+      "Type 2"
+    ],
+    "hours_247": true,
+    "max_power_kw": 350,
+    "n_open": 2,
+    "n_points": 2,
+    "n_reserved": 0,
+    "n_stations": 2,
+    "operators": [
+      "IONITY"
+    ],
+    "pmr": "accessible",
+    "reservation": false
+  },
+  "48.12680,0.62276": {
+    "all_free": false,
+    "any_free": false,
+    "cb_payment": false,
+    "connectors": [
+      "CHAdeMO",
+      "Combo CCS",
+      "Type 2"
+    ],
+    "hours_247": true,
+    "max_power_kw": 350,
+    "n_open": 2,
+    "n_points": 2,
+    "n_reserved": 0,
+    "n_stations": 2,
+    "operators": [
+      "IONITY"
     ],
     "pmr": "accessible",
     "reservation": false
@@ -4183,7 +4191,7 @@
     "hours_247": true,
     "max_power_kw": 300,
     "n_open": 1,
-    "n_points": 24,
+    "n_points": 12,
     "n_reserved": 0,
     "n_stations": 1,
     "operators": [
@@ -4203,18 +4211,38 @@
     ],
     "hours_247": true,
     "max_power_kw": 175,
-    "n_open": 2,
-    "n_points": 24,
+    "n_open": 0,
+    "n_points": 8,
     "n_reserved": 2,
-    "n_stations": 4,
+    "n_stations": 2,
     "operators": [
-      "TotalEnergies Charging Services",
-      "TotalEnergies Marketing France"
+      "TotalEnergies Charging Services"
     ],
     "pmr": "unknown",
     "reservation": false
   },
-  "48.24389,3.55473": {
+  "48.23215,7.40562": {
+    "all_free": false,
+    "any_free": false,
+    "cb_payment": false,
+    "connectors": [
+      "CHAdeMO",
+      "Combo CCS",
+      "Type 2"
+    ],
+    "hours_247": true,
+    "max_power_kw": 350,
+    "n_open": 1,
+    "n_points": 1,
+    "n_reserved": 0,
+    "n_stations": 1,
+    "operators": [
+      "IONITY"
+    ],
+    "pmr": "accessible",
+    "reservation": false
+  },
+  "48.23931,1.08234": {
     "all_free": false,
     "any_free": false,
     "cb_payment": true,
@@ -4226,7 +4254,28 @@
     "hours_247": true,
     "max_power_kw": 300,
     "n_open": 2,
-    "n_points": 56,
+    "n_points": 30,
+    "n_reserved": 0,
+    "n_stations": 2,
+    "operators": [
+      "Greenflux"
+    ],
+    "pmr": "unknown",
+    "reservation": false
+  },
+  "48.24099,1.08475": {
+    "all_free": false,
+    "any_free": false,
+    "cb_payment": true,
+    "connectors": [
+      "CHAdeMO",
+      "Combo CCS",
+      "Type 2"
+    ],
+    "hours_247": true,
+    "max_power_kw": 300,
+    "n_open": 2,
+    "n_points": 30,
     "n_reserved": 0,
     "n_stations": 2,
     "operators": [
@@ -4247,7 +4296,7 @@
     "hours_247": true,
     "max_power_kw": 300,
     "n_open": 2,
-    "n_points": 56,
+    "n_points": 28,
     "n_reserved": 0,
     "n_stations": 2,
     "operators": [
@@ -4256,7 +4305,58 @@
     "pmr": "unknown",
     "reservation": false
   },
-  "48.42689,2.92914": {
+  "48.26302,2.72130": {
+    "all_free": false,
+    "any_free": false,
+    "cb_payment": true,
+    "connectors": [
+      "CHAdeMO",
+      "Combo CCS",
+      "EF",
+      "Type 2"
+    ],
+    "hours_247": false,
+    "max_power_kw": 350,
+    "n_open": 7,
+    "n_points": 24,
+    "n_reserved": 0,
+    "n_stations": 7,
+    "operators": [
+      "Allego",
+      "E-TOTEM",
+      "IONITY",
+      "QOVOLTIS"
+    ],
+    "pmr": "accessible",
+    "reservation": false
+  },
+  "48.26306,2.72332": {
+    "all_free": false,
+    "any_free": false,
+    "cb_payment": true,
+    "connectors": [
+      "CHAdeMO",
+      "Combo CCS",
+      "EF",
+      "Type 2"
+    ],
+    "hours_247": false,
+    "max_power_kw": 350,
+    "n_open": 7,
+    "n_points": 24,
+    "n_reserved": 0,
+    "n_stations": 7,
+    "operators": [
+      "Allego",
+      "E-TOTEM",
+      "IONITY",
+      "QOVOLTIS"
+    ],
+    "pmr": "accessible",
+    "reservation": false
+  },
+  "48.27550,1.85529": null,
+  "48.36176,2.57304": {
     "all_free": false,
     "any_free": false,
     "cb_payment": true,
@@ -4266,17 +4366,39 @@
       "Type 2"
     ],
     "hours_247": true,
-    "max_power_kw": 300,
-    "n_open": 4,
-    "n_points": 16,
+    "max_power_kw": 400,
+    "n_open": 2,
+    "n_points": 18,
     "n_reserved": 0,
-    "n_stations": 4,
+    "n_stations": 2,
     "operators": [
-      "Fastned France"
+      "Greenflux"
     ],
-    "pmr": "accessible",
+    "pmr": "unknown",
     "reservation": false
   },
+  "48.36239,2.57368": {
+    "all_free": false,
+    "any_free": false,
+    "cb_payment": true,
+    "connectors": [
+      "CHAdeMO",
+      "Combo CCS",
+      "Type 2"
+    ],
+    "hours_247": true,
+    "max_power_kw": 400,
+    "n_open": 2,
+    "n_points": 18,
+    "n_reserved": 0,
+    "n_stations": 2,
+    "operators": [
+      "Greenflux"
+    ],
+    "pmr": "unknown",
+    "reservation": false
+  },
+  "48.42689,2.92914": null,
   "48.45668,0.12579": {
     "all_free": false,
     "any_free": false,
@@ -4288,19 +4410,61 @@
       "Type 2"
     ],
     "hours_247": true,
-    "max_power_kw": 320,
-    "n_open": 8,
-    "n_points": 39,
+    "max_power_kw": 232,
+    "n_open": 4,
+    "n_points": 29,
     "n_reserved": 10,
-    "n_stations": 18,
+    "n_stations": 14,
     "operators": [
-      "ChargeGuru",
       "ChargePoint Austria GmbH | FR*CG0",
-      "Plug Inn fast charge",
-      "RAIDEN"
+      "RAIDEN",
+      "Tohmo",
+      "TotalEnergies Charging Services"
     ],
     "pmr": "unknown",
     "reservation": true
+  },
+  "48.46690,1.57935": {
+    "all_free": false,
+    "any_free": false,
+    "cb_payment": false,
+    "connectors": [
+      "CHAdeMO",
+      "Combo CCS",
+      "Type 2"
+    ],
+    "hours_247": true,
+    "max_power_kw": 350,
+    "n_open": 2,
+    "n_points": 2,
+    "n_reserved": 0,
+    "n_stations": 2,
+    "operators": [
+      "IONITY"
+    ],
+    "pmr": "accessible",
+    "reservation": false
+  },
+  "48.46838,1.57876": {
+    "all_free": false,
+    "any_free": false,
+    "cb_payment": false,
+    "connectors": [
+      "CHAdeMO",
+      "Combo CCS",
+      "Type 2"
+    ],
+    "hours_247": true,
+    "max_power_kw": 350,
+    "n_open": 2,
+    "n_points": 2,
+    "n_reserved": 0,
+    "n_stations": 2,
+    "operators": [
+      "IONITY"
+    ],
+    "pmr": "accessible",
+    "reservation": false
   },
   "48.58568,-1.32670": {
     "all_free": false,
@@ -4313,12 +4477,102 @@
     ],
     "hours_247": true,
     "max_power_kw": 175,
-    "n_open": 1,
-    "n_points": 16,
-    "n_reserved": 0,
+    "n_open": 0,
+    "n_points": 8,
+    "n_reserved": 1,
     "n_stations": 1,
     "operators": [
-      "TotalEnergies Marketing France"
+      "TotalEnergies Charging Services"
+    ],
+    "pmr": "unknown",
+    "reservation": false
+  },
+  "48.59523,2.44338": {
+    "all_free": false,
+    "any_free": false,
+    "cb_payment": true,
+    "connectors": [
+      "CHAdeMO",
+      "Combo CCS",
+      "EF",
+      "Type 2"
+    ],
+    "hours_247": false,
+    "max_power_kw": 300,
+    "n_open": 12,
+    "n_points": 115,
+    "n_reserved": 2,
+    "n_stations": 14,
+    "operators": [
+      "Bump",
+      "CPO CITEOS SMOYS",
+      "DRIVECO Partner Network",
+      "Greenflux"
+    ],
+    "pmr": "unknown",
+    "reservation": true
+  },
+  "48.63546,2.14892": {
+    "all_free": false,
+    "any_free": false,
+    "cb_payment": false,
+    "connectors": [
+      "CHAdeMO",
+      "Combo CCS",
+      "EF",
+      "Type 2"
+    ],
+    "hours_247": true,
+    "max_power_kw": 300,
+    "n_open": 0,
+    "n_points": 39,
+    "n_reserved": 2,
+    "n_stations": 2,
+    "operators": [
+      "TotalEnergies Charging Services"
+    ],
+    "pmr": "unknown",
+    "reservation": false
+  },
+  "48.63607,2.14763": {
+    "all_free": false,
+    "any_free": false,
+    "cb_payment": false,
+    "connectors": [
+      "CHAdeMO",
+      "Combo CCS",
+      "EF",
+      "Type 2"
+    ],
+    "hours_247": true,
+    "max_power_kw": 300,
+    "n_open": 0,
+    "n_points": 39,
+    "n_reserved": 2,
+    "n_stations": 2,
+    "operators": [
+      "TotalEnergies Charging Services"
+    ],
+    "pmr": "unknown",
+    "reservation": false
+  },
+  "48.66066,5.90943": {
+    "all_free": false,
+    "any_free": false,
+    "cb_payment": false,
+    "connectors": [
+      "CHAdeMO",
+      "Combo CCS",
+      "Type 2"
+    ],
+    "hours_247": true,
+    "max_power_kw": 300,
+    "n_open": 0,
+    "n_points": 17,
+    "n_reserved": 1,
+    "n_stations": 1,
+    "operators": [
+      "TotalEnergies Charging Services"
     ],
     "pmr": "unknown",
     "reservation": false
@@ -4326,19 +4580,18 @@
   "48.72206,-0.05707": {
     "all_free": false,
     "any_free": false,
-    "cb_payment": false,
+    "cb_payment": true,
     "connectors": [
       "Combo CCS",
       "Type 2"
     ],
     "hours_247": true,
-    "max_power_kw": 300,
-    "n_open": 2,
-    "n_points": 24,
+    "max_power_kw": 400,
+    "n_open": 1,
+    "n_points": 14,
     "n_reserved": 0,
-    "n_stations": 2,
+    "n_stations": 1,
     "operators": [
-      "Zunder",
       "Zunder | ES*ZUN"
     ],
     "pmr": "unknown",
@@ -4349,19 +4602,37 @@
     "any_free": false,
     "cb_payment": true,
     "connectors": [
+      "Combo CCS"
+    ],
+    "hours_247": true,
+    "max_power_kw": 400,
+    "n_open": 1,
+    "n_points": 4,
+    "n_reserved": 0,
+    "n_stations": 1,
+    "operators": [
+      "Greenflux"
+    ],
+    "pmr": "unknown",
+    "reservation": false
+  },
+  "48.76054,7.36390": {
+    "all_free": false,
+    "any_free": false,
+    "cb_payment": false,
+    "connectors": [
       "CHAdeMO",
       "Combo CCS",
       "Type 2"
     ],
     "hours_247": true,
-    "max_power_kw": 400,
-    "n_open": 1,
-    "n_points": 58,
-    "n_reserved": 10,
-    "n_stations": 11,
+    "max_power_kw": 300,
+    "n_open": 0,
+    "n_points": 16,
+    "n_reserved": 2,
+    "n_stations": 2,
     "operators": [
-      "Greenflux",
-      "Shell Recharge"
+      "TotalEnergies Charging Services"
     ],
     "pmr": "unknown",
     "reservation": false
@@ -4377,13 +4648,12 @@
     ],
     "hours_247": true,
     "max_power_kw": 300,
-    "n_open": 2,
-    "n_points": 32,
+    "n_open": 0,
+    "n_points": 16,
     "n_reserved": 2,
-    "n_stations": 4,
+    "n_stations": 2,
     "operators": [
-      "TotalEnergies Charging Services",
-      "TotalEnergies Marketing France"
+      "TotalEnergies Charging Services"
     ],
     "pmr": "unknown",
     "reservation": false
@@ -4398,14 +4668,13 @@
       "Type 2"
     ],
     "hours_247": true,
-    "max_power_kw": 400,
-    "n_open": 3,
-    "n_points": 72,
+    "max_power_kw": 300,
+    "n_open": 0,
+    "n_points": 32,
     "n_reserved": 2,
-    "n_stations": 5,
+    "n_stations": 2,
     "operators": [
-      "TotalEnergies Charging Services",
-      "TotalEnergies Marketing France"
+      "TotalEnergies Charging Services"
     ],
     "pmr": "unknown",
     "reservation": false
@@ -4420,14 +4689,13 @@
       "Type 2"
     ],
     "hours_247": true,
-    "max_power_kw": 400,
-    "n_open": 3,
-    "n_points": 72,
+    "max_power_kw": 300,
+    "n_open": 0,
+    "n_points": 32,
     "n_reserved": 2,
-    "n_stations": 5,
+    "n_stations": 2,
     "operators": [
-      "TotalEnergies Charging Services",
-      "TotalEnergies Marketing France"
+      "TotalEnergies Charging Services"
     ],
     "pmr": "unknown",
     "reservation": false
@@ -4435,7 +4703,7 @@
   "48.90753,-1.10492": {
     "all_free": false,
     "any_free": false,
-    "cb_payment": true,
+    "cb_payment": false,
     "connectors": [
       "CHAdeMO",
       "Combo CCS",
@@ -4444,12 +4712,11 @@
     "hours_247": true,
     "max_power_kw": 350,
     "n_open": 1,
-    "n_points": 19,
-    "n_reserved": 10,
-    "n_stations": 11,
+    "n_points": 1,
+    "n_reserved": 0,
+    "n_stations": 1,
     "operators": [
-      "IONITY",
-      "Ionity"
+      "IONITY"
     ],
     "pmr": "accessible",
     "reservation": false
@@ -4457,49 +4724,43 @@
   "48.93378,2.39178": {
     "all_free": false,
     "any_free": false,
-    "cb_payment": true,
+    "cb_payment": false,
     "connectors": [
       "CHAdeMO",
       "Combo CCS",
-      "EF",
       "Type 2"
     ],
     "hours_247": true,
     "max_power_kw": 150,
-    "n_open": 3,
-    "n_points": 37,
-    "n_reserved": 1,
-    "n_stations": 4,
+    "n_open": 0,
+    "n_points": 16,
+    "n_reserved": 2,
+    "n_stations": 2,
     "operators": [
-      "SPIE CityNetworks",
-      "TotalEnergies Charging Services",
-      "TotalEnergies Marketing France"
+      "TotalEnergies Charging Services"
     ],
-    "pmr": "accessible",
+    "pmr": "unknown",
     "reservation": false
   },
   "48.93460,2.39397": {
     "all_free": false,
     "any_free": false,
-    "cb_payment": true,
+    "cb_payment": false,
     "connectors": [
       "CHAdeMO",
       "Combo CCS",
-      "EF",
       "Type 2"
     ],
     "hours_247": true,
     "max_power_kw": 150,
-    "n_open": 3,
-    "n_points": 37,
-    "n_reserved": 1,
-    "n_stations": 4,
+    "n_open": 0,
+    "n_points": 16,
+    "n_reserved": 2,
+    "n_stations": 2,
     "operators": [
-      "SPIE CityNetworks",
-      "TotalEnergies Charging Services",
-      "TotalEnergies Marketing France"
+      "TotalEnergies Charging Services"
     ],
-    "pmr": "accessible",
+    "pmr": "unknown",
     "reservation": false
   },
   "48.94170,1.95367": {
@@ -4514,7 +4775,7 @@
     "hours_247": false,
     "max_power_kw": 300,
     "n_open": 3,
-    "n_points": 54,
+    "n_points": 28,
     "n_reserved": 0,
     "n_stations": 3,
     "operators": [
@@ -4536,7 +4797,7 @@
     "hours_247": false,
     "max_power_kw": 300,
     "n_open": 3,
-    "n_points": 54,
+    "n_points": 28,
     "n_reserved": 0,
     "n_stations": 3,
     "operators": [
@@ -4549,7 +4810,7 @@
   "48.97224,7.06867": {
     "all_free": false,
     "any_free": false,
-    "cb_payment": true,
+    "cb_payment": false,
     "connectors": [
       "CHAdeMO",
       "Combo CCS",
@@ -4557,39 +4818,37 @@
       "Type 2"
     ],
     "hours_247": true,
-    "max_power_kw": 300,
-    "n_open": 3,
-    "n_points": 12,
+    "max_power_kw": 240,
+    "n_open": 2,
+    "n_points": 7,
     "n_reserved": 1,
-    "n_stations": 4,
+    "n_stations": 3,
     "operators": [
-      "Fastned France",
-      "TotalEnergies Charging Services",
-      "TotalEnergies Marketing France"
+      "Bump",
+      "TotalEnergies Charging Services"
     ],
-    "pmr": "accessible",
-    "reservation": false
+    "pmr": "unknown",
+    "reservation": true
   },
   "48.99216,1.63302": {
     "all_free": false,
     "any_free": false,
-    "cb_payment": true,
+    "cb_payment": false,
     "connectors": [
       "CHAdeMO",
       "Combo CCS",
+      "EF",
       "Type 2"
     ],
     "hours_247": false,
     "max_power_kw": 350,
-    "n_open": 6,
-    "n_points": 37,
-    "n_reserved": 8,
-    "n_stations": 14,
+    "n_open": 4,
+    "n_points": 7,
+    "n_reserved": 0,
+    "n_stations": 4,
     "operators": [
       "Bouygues Energies & Services",
-      "Fastned France",
-      "IONITY",
-      "Ionity"
+      "IONITY"
     ],
     "pmr": "accessible",
     "reservation": false
@@ -4601,23 +4860,21 @@
     "cb_payment": true,
     "connectors": [
       "CHAdeMO",
-      "Combo CCS",
       "EF",
       "Type 2"
     ],
     "hours_247": true,
-    "max_power_kw": 300,
-    "n_open": 7,
-    "n_points": 70,
-    "n_reserved": 2,
-    "n_stations": 9,
+    "max_power_kw": 50,
+    "n_open": 2,
+    "n_points": 5,
+    "n_reserved": 3,
+    "n_stations": 5,
     "operators": [
-      "ChargeGuru",
       "ChargePoint Austria GmbH | FR*CG0",
-      "Fastned France",
-      "TotalEnergies Marketing France"
+      "Tohmo",
+      "TotalEnergies Charging Services"
     ],
-    "pmr": "accessible",
+    "pmr": "unknown",
     "reservation": false
   },
   "49.07232,2.55060": {
@@ -4626,71 +4883,29 @@
     "cb_payment": true,
     "connectors": [
       "CHAdeMO",
-      "Combo CCS",
       "EF",
       "Type 2"
     ],
     "hours_247": true,
-    "max_power_kw": 300,
-    "n_open": 7,
-    "n_points": 70,
-    "n_reserved": 2,
-    "n_stations": 9,
+    "max_power_kw": 50,
+    "n_open": 2,
+    "n_points": 5,
+    "n_reserved": 3,
+    "n_stations": 5,
     "operators": [
-      "ChargeGuru",
       "ChargePoint Austria GmbH | FR*CG0",
-      "Fastned France",
-      "TotalEnergies Marketing France"
+      "Tohmo",
+      "TotalEnergies Charging Services"
     ],
-    "pmr": "accessible",
+    "pmr": "unknown",
     "reservation": false
   },
-  "49.07241,4.78821": {
-    "all_free": false,
-    "any_free": false,
-    "cb_payment": true,
-    "connectors": [
-      "CHAdeMO",
-      "Combo CCS",
-      "Type 2"
-    ],
-    "hours_247": true,
-    "max_power_kw": 300,
-    "n_open": 4,
-    "n_points": 16,
-    "n_reserved": 0,
-    "n_stations": 4,
-    "operators": [
-      "Fastned France"
-    ],
-    "pmr": "accessible",
-    "reservation": false
-  },
-  "49.07397,4.79047": {
-    "all_free": false,
-    "any_free": false,
-    "cb_payment": true,
-    "connectors": [
-      "CHAdeMO",
-      "Combo CCS",
-      "Type 2"
-    ],
-    "hours_247": true,
-    "max_power_kw": 300,
-    "n_open": 4,
-    "n_points": 16,
-    "n_reserved": 0,
-    "n_stations": 4,
-    "operators": [
-      "Fastned France"
-    ],
-    "pmr": "accessible",
-    "reservation": false
-  },
+  "49.07241,4.78821": null,
+  "49.07397,4.79047": null,
   "49.11830,5.50916": {
     "all_free": false,
     "any_free": false,
-    "cb_payment": true,
+    "cb_payment": false,
     "connectors": [
       "CHAdeMO",
       "Combo CCS",
@@ -4699,12 +4914,11 @@
     "hours_247": true,
     "max_power_kw": 350,
     "n_open": 2,
-    "n_points": 38,
-    "n_reserved": 20,
-    "n_stations": 22,
+    "n_points": 2,
+    "n_reserved": 0,
+    "n_stations": 2,
     "operators": [
-      "IONITY",
-      "Ionity"
+      "IONITY"
     ],
     "pmr": "accessible",
     "reservation": false
@@ -4721,13 +4935,13 @@
     ],
     "hours_247": true,
     "max_power_kw": 300,
-    "n_open": 4,
-    "n_points": 82,
-    "n_reserved": 0,
+    "n_open": 2,
+    "n_points": 46,
+    "n_reserved": 2,
     "n_stations": 4,
     "operators": [
       "TESLA France SARL",
-      "TotalEnergies Marketing France"
+      "TotalEnergies Charging Services"
     ],
     "pmr": "accessible",
     "reservation": false
@@ -4735,7 +4949,7 @@
   "49.12002,5.50886": {
     "all_free": false,
     "any_free": false,
-    "cb_payment": true,
+    "cb_payment": false,
     "connectors": [
       "CHAdeMO",
       "Combo CCS",
@@ -4744,12 +4958,11 @@
     "hours_247": true,
     "max_power_kw": 350,
     "n_open": 2,
-    "n_points": 38,
-    "n_reserved": 20,
-    "n_stations": 22,
+    "n_points": 2,
+    "n_reserved": 0,
+    "n_stations": 2,
     "operators": [
-      "IONITY",
-      "Ionity"
+      "IONITY"
     ],
     "pmr": "accessible",
     "reservation": false
@@ -4765,13 +4978,12 @@
     ],
     "hours_247": true,
     "max_power_kw": 300,
-    "n_open": 2,
-    "n_points": 16,
+    "n_open": 0,
+    "n_points": 8,
     "n_reserved": 2,
-    "n_stations": 4,
+    "n_stations": 2,
     "operators": [
-      "TotalEnergies Charging Services",
-      "TotalEnergies Marketing France"
+      "TotalEnergies Charging Services"
     ],
     "pmr": "unknown",
     "reservation": false
@@ -4788,28 +5000,7 @@
     "hours_247": true,
     "max_power_kw": 300,
     "n_open": 2,
-    "n_points": 36,
-    "n_reserved": 0,
-    "n_stations": 2,
-    "operators": [
-      "Greenflux"
-    ],
-    "pmr": "unknown",
-    "reservation": false
-  },
-  "49.13415,6.65765": {
-    "all_free": false,
-    "any_free": false,
-    "cb_payment": true,
-    "connectors": [
-      "CHAdeMO",
-      "Combo CCS",
-      "Type 2"
-    ],
-    "hours_247": true,
-    "max_power_kw": 300,
-    "n_open": 2,
-    "n_points": 36,
+    "n_points": 18,
     "n_reserved": 0,
     "n_stations": 2,
     "operators": [
@@ -4828,20 +5019,18 @@
       "EF",
       "Type 2"
     ],
-    "hours_247": false,
-    "max_power_kw": 400,
-    "n_open": 6,
-    "n_points": 60,
-    "n_reserved": 27,
-    "n_stations": 33,
+    "hours_247": true,
+    "max_power_kw": 350,
+    "n_open": 5,
+    "n_points": 5,
+    "n_reserved": 0,
+    "n_stations": 5,
     "operators": [
-      "Bump",
       "IONITY",
-      "Ionity",
-      "Plenitude On The Road"
+      "SEVDEC"
     ],
     "pmr": "accessible",
-    "reservation": true
+    "reservation": false
   },
   "49.17965,6.05428": {
     "all_free": false,
@@ -4854,13 +5043,12 @@
     ],
     "hours_247": true,
     "max_power_kw": 300,
-    "n_open": 1,
-    "n_points": 32,
+    "n_open": 0,
+    "n_points": 16,
     "n_reserved": 1,
-    "n_stations": 2,
+    "n_stations": 1,
     "operators": [
-      "TotalEnergies Charging Services",
-      "TotalEnergies Marketing France"
+      "TotalEnergies Charging Services"
     ],
     "pmr": "unknown",
     "reservation": false
@@ -4876,13 +5064,12 @@
     ],
     "hours_247": true,
     "max_power_kw": 300,
-    "n_open": 2,
-    "n_points": 64,
+    "n_open": 0,
+    "n_points": 32,
     "n_reserved": 2,
-    "n_stations": 4,
+    "n_stations": 2,
     "operators": [
-      "TotalEnergies Charging Services",
-      "TotalEnergies Marketing France"
+      "TotalEnergies Charging Services"
     ],
     "pmr": "unknown",
     "reservation": false
@@ -4898,14 +5085,15 @@
       "Type 2"
     ],
     "hours_247": true,
-    "max_power_kw": 300,
+    "max_power_kw": 400,
     "n_open": 3,
-    "n_points": 38,
-    "n_reserved": 0,
-    "n_stations": 3,
+    "n_points": 23,
+    "n_reserved": 1,
+    "n_stations": 4,
     "operators": [
       "Greenflux",
-      "TotalEnergies Marketing France"
+      "TotalEnergies Charging Services",
+      "Zunder | ES*ZUN"
     ],
     "pmr": "unknown",
     "reservation": false
@@ -4913,45 +5101,43 @@
   "49.36049,0.86112": {
     "all_free": false,
     "any_free": false,
-    "cb_payment": true,
+    "cb_payment": false,
     "connectors": [
       "CHAdeMO",
       "Combo CCS",
       "Type 2"
     ],
     "hours_247": true,
-    "max_power_kw": 300,
-    "n_open": 3,
-    "n_points": 32,
-    "n_reserved": 0,
-    "n_stations": 3,
+    "max_power_kw": 175,
+    "n_open": 0,
+    "n_points": 8,
+    "n_reserved": 1,
+    "n_stations": 1,
     "operators": [
-      "Fastned France",
-      "TotalEnergies Marketing France"
+      "TotalEnergies Charging Services"
     ],
-    "pmr": "accessible",
+    "pmr": "unknown",
     "reservation": false
   },
   "49.36157,0.86267": {
     "all_free": false,
     "any_free": false,
-    "cb_payment": true,
+    "cb_payment": false,
     "connectors": [
       "CHAdeMO",
       "Combo CCS",
       "Type 2"
     ],
     "hours_247": true,
-    "max_power_kw": 300,
-    "n_open": 3,
-    "n_points": 32,
-    "n_reserved": 0,
-    "n_stations": 3,
+    "max_power_kw": 175,
+    "n_open": 0,
+    "n_points": 8,
+    "n_reserved": 1,
+    "n_stations": 1,
     "operators": [
-      "Fastned France",
-      "TotalEnergies Marketing France"
+      "TotalEnergies Charging Services"
     ],
-    "pmr": "accessible",
+    "pmr": "unknown",
     "reservation": false
   },
   "49.44939,3.92525": {
@@ -4966,7 +5152,7 @@
     "hours_247": true,
     "max_power_kw": 300,
     "n_open": 2,
-    "n_points": 36,
+    "n_points": 18,
     "n_reserved": 0,
     "n_stations": 2,
     "operators": [
@@ -4987,14 +5173,13 @@
     ],
     "hours_247": true,
     "max_power_kw": 300,
-    "n_open": 3,
-    "n_points": 71,
-    "n_reserved": 1,
-    "n_stations": 4,
+    "n_open": 1,
+    "n_points": 34,
+    "n_reserved": 2,
+    "n_stations": 3,
     "operators": [
       "Greenflux",
-      "TotalEnergies Charging Services",
-      "TotalEnergies Marketing France"
+      "TotalEnergies Charging Services"
     ],
     "pmr": "unknown",
     "reservation": false
@@ -5011,14 +5196,13 @@
     ],
     "hours_247": true,
     "max_power_kw": 300,
-    "n_open": 3,
-    "n_points": 71,
-    "n_reserved": 1,
-    "n_stations": 4,
+    "n_open": 1,
+    "n_points": 34,
+    "n_reserved": 2,
+    "n_stations": 3,
     "operators": [
       "Greenflux",
-      "TotalEnergies Charging Services",
-      "TotalEnergies Marketing France"
+      "TotalEnergies Charging Services"
     ],
     "pmr": "unknown",
     "reservation": false
@@ -5034,13 +5218,12 @@
     ],
     "hours_247": true,
     "max_power_kw": 175,
-    "n_open": 2,
-    "n_points": 17,
-    "n_reserved": 0,
-    "n_stations": 2,
+    "n_open": 0,
+    "n_points": 8,
+    "n_reserved": 1,
+    "n_stations": 1,
     "operators": [
-      "IZIVIA",
-      "TotalEnergies Marketing France"
+      "TotalEnergies Charging Services"
     ],
     "pmr": "unknown",
     "reservation": false
@@ -5057,40 +5240,17 @@
     ],
     "hours_247": true,
     "max_power_kw": 150,
-    "n_open": 1,
-    "n_points": 17,
+    "n_open": 0,
+    "n_points": 8,
     "n_reserved": 1,
-    "n_stations": 2,
+    "n_stations": 1,
     "operators": [
-      "TotalEnergies Charging Services",
-      "TotalEnergies Marketing France"
+      "TotalEnergies Charging Services"
     ],
     "pmr": "unknown",
     "reservation": false
   },
   "49.61379,0.54551": {
-    "all_free": false,
-    "any_free": false,
-    "cb_payment": true,
-    "connectors": [
-      "CHAdeMO",
-      "Combo CCS",
-      "Type 2"
-    ],
-    "hours_247": true,
-    "max_power_kw": 350,
-    "n_open": 2,
-    "n_points": 22,
-    "n_reserved": 12,
-    "n_stations": 14,
-    "operators": [
-      "IONITY",
-      "Ionity"
-    ],
-    "pmr": "accessible",
-    "reservation": false
-  },
-  "49.78569,3.33445": {
     "all_free": false,
     "any_free": false,
     "cb_payment": false,
@@ -5100,15 +5260,35 @@
       "Type 2"
     ],
     "hours_247": true,
-    "max_power_kw": 250,
+    "max_power_kw": 350,
     "n_open": 2,
-    "n_points": 40,
-    "n_reserved": 1,
-    "n_stations": 3,
+    "n_points": 2,
+    "n_reserved": 0,
+    "n_stations": 2,
     "operators": [
-      "Tesla",
-      "TotalEnergies Charging Services",
-      "TotalEnergies Marketing France"
+      "IONITY"
+    ],
+    "pmr": "accessible",
+    "reservation": false
+  },
+  "49.78569,3.33445": {
+    "all_free": false,
+    "any_free": false,
+    "cb_payment": true,
+    "connectors": [
+      "CHAdeMO",
+      "Combo CCS",
+      "Type 2"
+    ],
+    "hours_247": true,
+    "max_power_kw": 250,
+    "n_open": 1,
+    "n_points": 20,
+    "n_reserved": 1,
+    "n_stations": 2,
+    "operators": [
+      "TESLA France SARL",
+      "TotalEnergies Charging Services"
     ],
     "pmr": "accessible",
     "reservation": false
@@ -5124,7 +5304,7 @@
     "hours_247": true,
     "max_power_kw": 300,
     "n_open": 1,
-    "n_points": 22,
+    "n_points": 9,
     "n_reserved": 0,
     "n_stations": 1,
     "operators": [
@@ -5136,23 +5316,21 @@
   "49.85470,2.52088": {
     "all_free": false,
     "any_free": false,
-    "cb_payment": true,
+    "cb_payment": false,
     "connectors": [
-      "CHAdeMO",
       "Combo CCS",
       "Type 2"
     ],
     "hours_247": true,
-    "max_power_kw": 300,
-    "n_open": 4,
-    "n_points": 34,
+    "max_power_kw": 100,
+    "n_open": 1,
+    "n_points": 9,
     "n_reserved": 0,
-    "n_stations": 4,
+    "n_stations": 1,
     "operators": [
-      "Fastned France",
       "Power Dot France"
     ],
-    "pmr": "accessible",
+    "pmr": "unknown",
     "reservation": false
   },
   "49.88678,2.83646": {
@@ -5166,14 +5344,13 @@
     ],
     "hours_247": true,
     "max_power_kw": 400,
-    "n_open": 2,
-    "n_points": 80,
+    "n_open": 1,
+    "n_points": 40,
     "n_reserved": 1,
-    "n_stations": 3,
+    "n_stations": 2,
     "operators": [
       "Greenflux",
-      "TotalEnergies Charging Services",
-      "TotalEnergies Marketing France"
+      "TotalEnergies Charging Services"
     ],
     "pmr": "unknown",
     "reservation": false
@@ -5189,14 +5366,34 @@
     ],
     "hours_247": true,
     "max_power_kw": 400,
-    "n_open": 2,
-    "n_points": 80,
+    "n_open": 1,
+    "n_points": 40,
     "n_reserved": 1,
-    "n_stations": 3,
+    "n_stations": 2,
     "operators": [
       "Greenflux",
-      "TotalEnergies Charging Services",
-      "TotalEnergies Marketing France"
+      "TotalEnergies Charging Services"
+    ],
+    "pmr": "unknown",
+    "reservation": false
+  },
+  "50.12295,3.08993": {
+    "all_free": false,
+    "any_free": false,
+    "cb_payment": false,
+    "connectors": [
+      "CHAdeMO",
+      "Combo CCS",
+      "Type 2"
+    ],
+    "hours_247": true,
+    "max_power_kw": 300,
+    "n_open": 0,
+    "n_points": 8,
+    "n_reserved": 2,
+    "n_stations": 2,
+    "operators": [
+      "TotalEnergies Charging Services"
     ],
     "pmr": "unknown",
     "reservation": false
@@ -5213,34 +5410,12 @@
     "hours_247": true,
     "max_power_kw": 350,
     "n_open": 2,
-    "n_points": 69,
-    "n_reserved": 10,
-    "n_stations": 12,
-    "operators": [
-      "IONITY",
-      "Ionity",
-      "Tesla"
-    ],
-    "pmr": "accessible",
-    "reservation": false
-  },
-  "50.26223,2.86336": {
-    "all_free": false,
-    "any_free": false,
-    "cb_payment": true,
-    "connectors": [
-      "CHAdeMO",
-      "Combo CCS",
-      "Type 2"
-    ],
-    "hours_247": true,
-    "max_power_kw": 300,
-    "n_open": 2,
-    "n_points": 16,
+    "n_points": 26,
     "n_reserved": 0,
     "n_stations": 2,
     "operators": [
-      "Fastned France"
+      "IONITY",
+      "TESLA France SARL"
     ],
     "pmr": "accessible",
     "reservation": false
@@ -5250,18 +5425,42 @@
     "any_free": false,
     "cb_payment": true,
     "connectors": [
-      "CHAdeMO",
       "Combo CCS",
       "Type 2"
     ],
     "hours_247": true,
-    "max_power_kw": 300,
-    "n_open": 2,
-    "n_points": 16,
+    "max_power_kw": 200,
+    "n_open": 1,
+    "n_points": 6,
     "n_reserved": 0,
-    "n_stations": 2,
+    "n_stations": 1,
     "operators": [
-      "Fastned France"
+      "Freshmile | FR*FR1"
+    ],
+    "pmr": "unknown",
+    "reservation": false
+  },
+  "50.34063,3.46737": {
+    "all_free": false,
+    "any_free": false,
+    "cb_payment": true,
+    "connectors": [
+      "CHAdeMO",
+      "Combo CCS",
+      "EF",
+      "Type 2"
+    ],
+    "hours_247": true,
+    "max_power_kw": 400,
+    "n_open": 7,
+    "n_points": 54,
+    "n_reserved": 0,
+    "n_stations": 7,
+    "operators": [
+      "E-TOTEM",
+      "Greenflux",
+      "RossiniEnergy",
+      "Zunder | ES*ZUN"
     ],
     "pmr": "accessible",
     "reservation": false
@@ -5275,16 +5474,14 @@
       "Combo CCS",
       "Type 2"
     ],
-    "hours_247": false,
+    "hours_247": true,
     "max_power_kw": 300,
-    "n_open": 2,
-    "n_points": 24,
-    "n_reserved": 5,
-    "n_stations": 7,
+    "n_open": 0,
+    "n_points": 6,
+    "n_reserved": 2,
+    "n_stations": 2,
     "operators": [
-      "Plenitude On The Road",
-      "TotalEnergies Charging Services",
-      "TotalEnergies Marketing France"
+      "TotalEnergies Charging Services"
     ],
     "pmr": "unknown",
     "reservation": false
@@ -5301,22 +5498,22 @@
     ],
     "hours_247": true,
     "max_power_kw": 300,
-    "n_open": 4,
-    "n_points": 48,
-    "n_reserved": 0,
+    "n_open": 3,
+    "n_points": 25,
+    "n_reserved": 1,
     "n_stations": 4,
     "operators": [
       "Greenflux",
       "RossiniEnergy",
-      "TotalEnergies Marketing France"
+      "TotalEnergies Charging Services"
     ],
     "pmr": "accessible",
     "reservation": false
   },
-  "50.57240,2.37995": {
+  "50.57239,2.37818": {
     "all_free": false,
     "any_free": false,
-    "cb_payment": true,
+    "cb_payment": false,
     "connectors": [
       "CHAdeMO",
       "Combo CCS",
@@ -5324,14 +5521,33 @@
     ],
     "hours_247": true,
     "max_power_kw": 350,
-    "n_open": 3,
-    "n_points": 23,
-    "n_reserved": 8,
-    "n_stations": 11,
+    "n_open": 1,
+    "n_points": 1,
+    "n_reserved": 0,
+    "n_stations": 1,
     "operators": [
-      "Fastned France",
-      "IONITY",
-      "Ionity"
+      "IONITY"
+    ],
+    "pmr": "accessible",
+    "reservation": false
+  },
+  "50.57240,2.37995": {
+    "all_free": false,
+    "any_free": false,
+    "cb_payment": false,
+    "connectors": [
+      "CHAdeMO",
+      "Combo CCS",
+      "Type 2"
+    ],
+    "hours_247": true,
+    "max_power_kw": 350,
+    "n_open": 1,
+    "n_points": 1,
+    "n_reserved": 0,
+    "n_stations": 1,
+    "operators": [
+      "IONITY"
     ],
     "pmr": "accessible",
     "reservation": false

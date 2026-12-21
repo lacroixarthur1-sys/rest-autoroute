@@ -307,7 +307,7 @@ def brand_page_head(title, description, canonical, depth, ld_jsons):
 # Grandes villes indiquées sur les panneaux : (sens « forward », sens « reverse »).
 # Les gens cherchent « A20 direction Paris », pas « Cœur de Causse → Issoudun ».
 DIRECTIONS = {
-    "A1": ("Lille", "Paris"), "A4": ("Strasbourg", "Paris"), "A5": ("Troyes", "Paris"),
+    "A1": ("Lille", "Paris"), "A2": ("Valenciennes", "Cambrai"), "A35": ("Strasbourg", "Mulhouse"), "A4": ("Strasbourg", "Paris"), "A5": ("Troyes", "Paris"),
     "A6": ("Paris", "Lyon"), "A7": ("Lyon", "Marseille"), "A8": ("Nice", "Aix-en-Provence"),
     "A9": ("Nîmes", "Perpignan"), "A10": ("Paris", "Bordeaux"), "A11": ("Paris", "Nantes"),
     "A13": ("Paris", "Caen"), "A16": ("Calais", "Paris"), "A19": ("Sens", "Orléans"),
@@ -319,7 +319,7 @@ DIRECTIONS = {
     "A63": ("Bordeaux", "Espagne"), "A64": ("Bayonne", "Toulouse"), "A68": ("Albi", "Toulouse"),
     "A71": ("Paris", "Clermont-Ferrand"), "A72": ("Saint-Étienne", "Clermont-Ferrand"),
     "A75": ("Clermont-Ferrand", "Montpellier"), "A77": ("Paris", "Nevers"), "A81": ("Rennes", "Le Mans"),
-    "A83": ("Niort", "Nantes"), "A84": ("Caen", "Rennes"), "A85": ("Vierzon", "Tours"),
+    "A83": ("Niort", "Nantes"), "A84": ("Caen", "Rennes"), "A85": ("Vierzon", "Angers"),
     "A87": ("La Roche-sur-Yon", "Angers"), "A89": ("Lyon", "Bordeaux"),
 }
 # Sens à vérifier (incohérent avec le côté indiqué dans le nom) : pas de direction affichée.
@@ -1471,7 +1471,7 @@ def render_glossary_page(all_routes):
     title = "Aire de repos ou aire de service : quelle différence ?"
     description = (
         "Qu'est-ce qu'une aire de repos ? Différence avec une aire de service, comment trouver "
-        "l'aire de repos avec restaurant la plus proche de vous, sur les 48 autoroutes couvertes "
+        "l'aire de repos avec restaurant la plus proche de vous, sur les 49 autoroutes couvertes "
         "par Rest'Autoroute."
     )
     route_chips = "".join(
@@ -1504,7 +1504,7 @@ def render_glossary_page(all_routes):
             "Toutes les aires de repos ont-elles un restaurant ?",
             "Non. Certaines aires de repos ne proposent que des toilettes et un parking, sans aucun "
             "commerce. Rest'Autoroute référence uniquement les aires qui ont au moins un restaurant, sur "
-            "48 autoroutes françaises.",
+            "49 autoroutes françaises.",
         ),
         (
             "Comment trouver une aire de repos sur mon trajet d'autoroute ?",
@@ -1597,7 +1597,7 @@ def render_glossary_page(all_routes):
     parking, sanitaires, parfois des tables de pique-nique. Dans le langage courant, on appelle souvent
     « aire de repos » n'importe quelle aire d'autoroute — y compris celles qui ont un restaurant, une
     station-service ou une boutique, techniquement appelées <strong>aires de service</strong>.
-    Rest'Autoroute référence uniquement les aires avec au moins un restaurant, sur 48 autoroutes
+    Rest'Autoroute référence uniquement les aires avec au moins un restaurant, sur 49 autoroutes
     françaises.
   </p>
 

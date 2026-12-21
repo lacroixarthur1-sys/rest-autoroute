@@ -294,10 +294,20 @@
     "department": "Vaucluse",
     "town": "Carpentras"
   },
+  "44.19835,0.50745": {
+    "commune": "Sainte-Colombe-en-Bruilhois",
+    "department": "Lot-et-Garonne",
+    "town": "Agen"
+  },
   "44.21512,4.72324": {
     "commune": "Mornas",
     "department": "Vaucluse",
     "town": "Carpentras"
+  },
+  "44.23210,1.52875": {
+    "commune": "Montalzat",
+    "department": "Tarn-et-Garonne",
+    "town": "Montauban"
   },
   "44.33086,3.07976": {
     "commune": "Sévérac-le-Château",
@@ -329,6 +339,11 @@
     "department": "Drôme",
     "town": "Nyons"
   },
+  "44.64555,-0.43579": {
+    "commune": "Saint-Michel-de-Rieufret",
+    "department": "Gironde",
+    "town": "Langon"
+  },
   "44.65795,1.56828": {
     "commune": "Cœur de Causse",
     "department": "Lot",
@@ -338,6 +353,16 @@
     "commune": "Saulce-sur-Rhône",
     "department": "Drôme",
     "town": "Nyons"
+  },
+  "44.74260,-0.70598": {
+    "commune": "Cestas",
+    "department": "Gironde",
+    "town": "Bordeaux"
+  },
+  "44.74335,-0.70452": {
+    "commune": "Cestas",
+    "department": "Gironde",
+    "town": "Bordeaux"
   },
   "44.86577,4.86507": {
     "commune": "Portes-lès-Valence",
@@ -353,6 +378,11 @@
     "commune": "Arcomie",
     "department": "Lozère",
     "town": "Mende"
+  },
+  "44.97512,-0.43253": {
+    "commune": "Cubzac-les-Ponts",
+    "department": "Gironde",
+    "town": "Blaye"
   },
   "44.97851,-0.43242": {
     "commune": "Saint-André-de-Cubzac",
@@ -474,6 +504,11 @@
     "department": "Rhône",
     "town": "Lyon"
   },
+  "45.61122,-0.60110": {
+    "commune": "Saint-Léger",
+    "department": "Charente-Maritime",
+    "town": "Jonzac"
+  },
   "45.61170,-0.60021": {
     "commune": "Saint-Léger",
     "department": "Charente-Maritime",
@@ -559,6 +594,11 @@
     "department": "Charente-Maritime",
     "town": "Saint-Jean-d'Angély"
   },
+  "45.90328,4.73011": {
+    "commune": "Les Chères",
+    "department": "Rhône",
+    "town": "Villefranche-sur-Saône"
+  },
   "45.90849,1.29280": {
     "commune": "Limoges",
     "department": "Haute-Vienne",
@@ -639,6 +679,11 @@
     "department": "Allier",
     "town": "Montluçon"
   },
+  "46.35604,2.80425": {
+    "commune": "Doyet",
+    "department": "Allier",
+    "town": "Montluçon"
+  },
   "46.40766,-0.53699": {
     "commune": "Villiers-en-Plaine",
     "department": "Deux-Sèvres",
@@ -664,6 +709,11 @@
     "department": "Vienne",
     "town": "Poitiers"
   },
+  "46.49571,5.31383": {
+    "commune": "Dommartin-lès-Cuiseaux",
+    "department": "Saône-et-Loire",
+    "town": "Louhans-Châteaurenaud"
+  },
   "46.57237,-1.11479": {
     "commune": "Saint-Jean-d'Hermine",
     "department": "Vendée",
@@ -688,6 +738,16 @@
     "commune": "Jaunay-Marigny",
     "department": "Vienne",
     "town": "Poitiers"
+  },
+  "46.75275,2.41707": {
+    "commune": "Farges-Allichamps",
+    "department": "Cher",
+    "town": "Saint-Amand-Montrond"
+  },
+  "46.77448,5.52059": {
+    "commune": "Arlay",
+    "department": "Jura",
+    "town": "Lons-le-Saunier"
   },
   "46.88694,-1.32132": {
     "commune": "Les Brouzils",
@@ -854,10 +914,20 @@
     "department": "Loire-Atlantique",
     "town": "Loireauxence"
   },
+  "47.41885,-0.13272": {
+    "commune": "Longué-Jumelles",
+    "department": "Maine-et-Loire",
+    "town": "Saumur"
+  },
   "47.42249,5.17045": {
     "commune": "Brognon",
     "department": "Côte-d'Or",
     "town": "Dijon"
+  },
+  "47.44136,6.72969": {
+    "commune": "Écot",
+    "department": "Doubs",
+    "town": "Montbéliard"
   },
   "47.47379,0.77660": {
     "commune": "Monnaie",
@@ -909,10 +979,30 @@
     "department": "Loir-et-Cher",
     "town": "Romorantin-Lanthenay"
   },
+  "47.78840,3.67061": {
+    "commune": "Venoy",
+    "department": "Yonne",
+    "town": "Auxerre"
+  },
   "47.78931,3.67153": {
     "commune": "Venoy",
     "department": "Yonne",
     "town": "Auxerre"
+  },
+  "47.81413,5.22180": {
+    "commune": "Perrogney-les-Fontaines",
+    "department": "Haute-Marne",
+    "town": "Langres"
+  },
+  "47.81467,5.22584": {
+    "commune": "Perrogney-les-Fontaines",
+    "department": "Haute-Marne",
+    "town": "Langres"
+  },
+  "47.82031,1.64052": {
+    "commune": "Messas",
+    "department": "Loiret",
+    "town": "Orléans"
   },
   "47.83653,7.39506": {
     "commune": "Ensisheim",
@@ -923,6 +1013,36 @@
     "commune": "Varennes-Changy",
     "department": "Loiret",
     "town": "Montargis"
+  },
+  "47.97356,3.19788": {
+    "commune": "Précy-sur-Vrin",
+    "department": "Yonne",
+    "town": "Sens"
+  },
+  "47.97489,3.19866": {
+    "commune": "Précy-sur-Vrin",
+    "department": "Yonne",
+    "town": "Sens"
+  },
+  "47.97519,5.49885": {
+    "commune": "Val-de-Meuse",
+    "department": "Haute-Marne",
+    "town": "Langres"
+  },
+  "47.97588,1.86043": {
+    "commune": "Gidy",
+    "department": "Loiret",
+    "town": "Orléans"
+  },
+  "47.97712,5.49790": {
+    "commune": "Val-de-Meuse",
+    "department": "Haute-Marne",
+    "town": "Langres"
+  },
+  "47.97774,1.85726": {
+    "commune": "Gidy",
+    "department": "Loiret",
+    "town": "Orléans"
   },
   "48.02348,-0.32549": {
     "commune": "Saint-Denis-d'Orques",
@@ -939,6 +1059,21 @@
     "department": "Sarthe",
     "town": "Le Mans"
   },
+  "48.05480,0.25315": {
+    "commune": "Sargé-lès-le-Mans",
+    "department": "Sarthe",
+    "town": "Le Mans"
+  },
+  "48.05643,0.25379": {
+    "commune": "Sargé-lès-le-Mans",
+    "department": "Sarthe",
+    "town": "Le Mans"
+  },
+  "48.05677,4.95879": {
+    "commune": "Châteauvillain",
+    "department": "Haute-Marne",
+    "town": "Chaumont"
+  },
   "48.08408,2.47129": {
     "commune": "Beaune-la-Rolande",
     "department": "Loiret",
@@ -948,6 +1083,16 @@
     "commune": "Bonchamp-lès-Laval",
     "department": "Mayenne",
     "town": "Laval"
+  },
+  "48.12533,0.62245": {
+    "commune": "Villaines-la-Gonais",
+    "department": "Sarthe",
+    "town": "Mamers"
+  },
+  "48.12680,0.62276": {
+    "commune": "Villaines-la-Gonais",
+    "department": "Sarthe",
+    "town": "Mamers"
   },
   "48.16716,3.17250": {
     "commune": "Villeroy",
@@ -959,6 +1104,21 @@
     "department": "Aube",
     "town": "Troyes"
   },
+  "48.23215,7.40562": {
+    "commune": "Orschwiller",
+    "department": "Bas-Rhin",
+    "town": "Sélestat-Erstein"
+  },
+  "48.23931,1.08234": {
+    "commune": "Dampierre-sous-Brou",
+    "department": "Eure-et-Loir",
+    "town": "Châteaudun"
+  },
+  "48.24099,1.08475": {
+    "commune": "Frazé",
+    "department": "Eure-et-Loir",
+    "town": "Nogent-le-Rotrou"
+  },
   "48.24389,3.55473": {
     "commune": "Villeneuve-l'Archevêque",
     "department": "Yonne",
@@ -968,6 +1128,31 @@
     "commune": "Villeneuve-l'Archevêque",
     "department": "Yonne",
     "town": "Sens"
+  },
+  "48.26302,2.72130": {
+    "commune": "Nemours",
+    "department": "Seine-et-Marne",
+    "town": "Fontainebleau"
+  },
+  "48.26306,2.72332": {
+    "commune": "Darvault",
+    "department": "Seine-et-Marne",
+    "town": "Fontainebleau"
+  },
+  "48.27550,1.85529": {
+    "commune": "Fresnay-l'Évêque",
+    "department": "Eure-et-Loir",
+    "town": "Chartres"
+  },
+  "48.36176,2.57304": {
+    "commune": "Achères-la-Forêt",
+    "department": "Seine-et-Marne",
+    "town": "Fontainebleau"
+  },
+  "48.36239,2.57368": {
+    "commune": "Achères-la-Forêt",
+    "department": "Seine-et-Marne",
+    "town": "Fontainebleau"
   },
   "48.42689,2.92914": {
     "commune": "Forges",
@@ -979,10 +1164,40 @@
     "department": "Orne",
     "town": "Alençon"
   },
+  "48.46690,1.57935": {
+    "commune": "Gasville",
+    "department": "Eure-et-Loir",
+    "town": "Chartres"
+  },
+  "48.46838,1.57876": {
+    "commune": "Gasville",
+    "department": "Eure-et-Loir",
+    "town": "Chartres"
+  },
   "48.58568,-1.32670": {
     "commune": "Saint-Aubin-de-Terregatte",
     "department": "Manche",
     "town": "Avranches"
+  },
+  "48.59523,2.44338": {
+    "commune": "Villabé",
+    "department": "Essonne",
+    "town": "Évry"
+  },
+  "48.63546,2.14892": {
+    "commune": "Briis-sous-Forges",
+    "department": "Essonne",
+    "town": "Palaiseau"
+  },
+  "48.63607,2.14763": {
+    "commune": "Janvry",
+    "department": "Essonne",
+    "town": "Palaiseau"
+  },
+  "48.66066,5.90943": {
+    "commune": "Chaudeney-sur-Moselle",
+    "department": "Meurthe-et-Moselle",
+    "town": "Toul"
   },
   "48.72206,-0.05707": {
     "commune": "Fontenai-sur-Orne",
@@ -993,6 +1208,11 @@
     "commune": "Sommesous",
     "department": "Marne",
     "town": "Châlons-en-Champagne"
+  },
+  "48.76054,7.36390": {
+    "commune": "Eckartswiller",
+    "department": "Bas-Rhin",
+    "town": "Saverne"
   },
   "48.76170,7.36416": {
     "commune": "Eckartswiller",
@@ -1184,6 +1404,11 @@
     "department": "Somme",
     "town": "Péronne"
   },
+  "50.12295,3.08993": {
+    "commune": "Havrincourt",
+    "department": "Pas-de-Calais",
+    "town": "Arras"
+  },
   "50.16862,1.75470": {
     "commune": "Sailly-Flibeaucourt",
     "department": "Somme",
@@ -1199,6 +1424,11 @@
     "department": "Pas-de-Calais",
     "town": "Arras"
   },
+  "50.34063,3.46737": {
+    "commune": "La Sentinelle",
+    "department": "Nord",
+    "town": "Valenciennes"
+  },
   "50.40386,2.74411": {
     "commune": "Souchez",
     "department": "Pas-de-Calais",
@@ -1208,6 +1438,11 @@
     "commune": "Seclin",
     "department": "Nord",
     "town": "Lille"
+  },
+  "50.57239,2.37818": {
+    "commune": "Saint-Hilaire-Cottes",
+    "department": "Pas-de-Calais",
+    "town": "Béthune"
   },
   "50.57240,2.37995": {
     "commune": "Saint-Hilaire-Cottes",
