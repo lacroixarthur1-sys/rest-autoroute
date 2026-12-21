@@ -280,6 +280,7 @@ def brand_page_head(title, description, canonical, depth, ld_jsons):
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{description}">
 <meta property="og:url" content="{canonical}">
+<meta property="og:image" content="{DOMAIN}/icons/icon-512.png">
 <link rel="icon" href="{icon_prefix}icons/favicon-32.png" sizes="32x32">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8743184001828384" crossorigin="anonymous"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-HBTCYGW0FW"></script>
@@ -967,6 +968,7 @@ def render_aire_page(aire, route, all_routes):
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{description}">
 <meta property="og:url" content="{DOMAIN}/aires/{route_slug}/{aire_slug}/">
+<meta property="og:image" content="{DOMAIN}/icons/icon-512.png">
 <link rel="icon" href="../../../icons/favicon-32.png" sizes="32x32">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8743184001828384" crossorigin="anonymous"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-HBTCYGW0FW"></script>
@@ -1030,6 +1032,8 @@ def render_aire_page(aire, route, all_routes):
   <p class="lead">{lead_text}</p>
 
   <div class="grid">{render_card(aire, route, link=False, official_link=aire["official"])}</div>
+
+  <p class="game-link"><a class="cta-link" href="../../../jeu/">Vous êtes ici ? Validez cette aire dans le jeu</a></p>
 
   {ev_html}
 
@@ -1119,6 +1123,7 @@ def render_route_page(route, all_routes):
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{description}">
 <meta property="og:url" content="{DOMAIN}/aires/{slug}/">
+<meta property="og:image" content="{DOMAIN}/icons/icon-512.png">
 <link rel="icon" href="../../icons/favicon-32.png" sizes="32x32">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8743184001828384" crossorigin="anonymous"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-HBTCYGW0FW"></script>
@@ -1228,6 +1233,7 @@ def render_hub_page(all_routes):
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{description}">
 <meta property="og:url" content="{DOMAIN}/aires/">
+<meta property="og:image" content="{DOMAIN}/icons/icon-512.png">
 <link rel="icon" href="../icons/favicon-32.png" sizes="32x32">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8743184001828384" crossorigin="anonymous"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-HBTCYGW0FW"></script>
@@ -1528,6 +1534,7 @@ def render_glossary_page(all_routes):
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{description}">
 <meta property="og:url" content="{DOMAIN}/aire-de-repos/">
+<meta property="og:image" content="{DOMAIN}/icons/icon-512.png">
 <link rel="icon" href="../icons/favicon-32.png" sizes="32x32">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8743184001828384" crossorigin="anonymous"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-HBTCYGW0FW"></script>
@@ -1625,6 +1632,11 @@ def render_static_page(slug, title, description, h1, body_html):
 <title>{title}</title>
 <meta name="description" content="{description}">
 <link rel="canonical" href="{DOMAIN}/{slug}/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{description}">
+<meta property="og:url" content="{DOMAIN}/{slug}/">
+<meta property="og:image" content="{DOMAIN}/icons/icon-512.png">
 <link rel="icon" href="../icons/favicon-32.png" sizes="32x32">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8743184001828384" crossorigin="anonymous"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-HBTCYGW0FW"></script>
