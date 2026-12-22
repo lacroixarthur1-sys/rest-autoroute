@@ -85,6 +85,9 @@ function raCountry(sel){
 """.replace("__FORM__", G.FORMSPREE_URL)
 
 HOME_SRC = (ROOT / "index.html").read_text(encoding="utf-8")
+# tracé des autoroutes de chaque pays (build_axes.py), dessiné sur la carte du jeu des aires
+LIGNES = json.loads((HERE / "data" / "lignes.json").read_text()) if (HERE / "data" / "lignes.json").exists() else {}
+if "fr" in LIGNES: (ROOT / "jeu" / "lignes.json").write_text(json.dumps(LIGNES["fr"], separators=(",", ":")))
 RA_COUNTRY = COMMON_JS[COMMON_JS.index("function raCountry"):]
 # styles de l'accueil français absents de sa feuille : liste des autoroutes, sélecteur de pays, questions
 HOME_CSS = """
@@ -406,8 +409,26 @@ def legal_pages(ed):
         yield slug, h.replace(f"/aires/{slug}/", fr)
 
 
+# En Amérique du Nord et en Australie, on dit « highway » (ou freeway) : « motorway » est britannique.
+HIGHWAY = ("us", "ca", "au")
+
+
+def highway(text):
+    keep = re.compile(r"(Motorways of Europe|motorways of Europe|Motorways in \d+ countries|motorways, all countries)")
+    parts = keep.split(text)
+    for i in range(0, len(parts), 2):
+        t = parts[i]
+        for a, b in (("Motorway services", "Highway service areas"), ("motorway services", "highway service areas"), ("motorway service area", "highway service area"),
+                     ("Motorway", "Highway"), ("motorway", "highway")):
+            t = re.sub(r"(?<![\w/.-])" + a, b, t)
+        parts[i] = t
+    return "".join(parts)
+
+
 def write(path, text):
     path.parent.mkdir(parents=True, exist_ok=True)
+    rel = path.resolve().relative_to(ROOT.resolve()).parts if path.resolve().is_relative_to(ROOT.resolve()) else ()
+    if rel and rel[0] in HIGHWAY and '<html lang="en"' in text: text = highway(text)
     if path.name == "index.html": text = partage.ajouter(text, re.search(r'<html lang="(\w+)"', text)[1])
     if path.name == "index.html" and '<html lang="ko"' in text: text = text.replace("</head>", "<style>body{word-break:keep-all;overflow-wrap:anywhere}</style>\n</head>", 1)  # le coréen se coupe entre les mots
     path.write_text(text, encoding="utf-8")
@@ -448,6 +469,7 @@ def main():
         write(top / "data.json", js([[r["ref"], r["slug"], a["n"], a["lat"], a["lng"], a["d"], a["f"], a["s"], a.get("e", "")] for r in routes for a in r["areas"]]))
         if c != "fr":  # listes lues par le serveur du classement
             write(top / "game" / "aires.json", js({r["slug"]: [a["id"] for a in r["areas"]] for r in routes}))
+            if c in LIGNES: write(top / "game" / "lignes.json", json.dumps(LIGNES[c], separators=(",", ":")))
         langs = langues_de(c)
         locales = routes
         for lang in langs:

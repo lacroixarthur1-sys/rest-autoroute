@@ -35,7 +35,7 @@ def route_data(c, lang, routes, axes, area_name, L, nom):
 
 def render(src, c, lang, L, routes, head, note, tabs, extra, footer, ad_label, generic):
     """src : index.html. head, note, tabs, extra, footer : morceaux propres au pays, préparés par generate_pays.py."""
-    A, uk = accueil(lang), c == "uk"
+    A, uk = accueil(lang), c in ("uk", "us")
     s = src
 
     def r(a, b, n=1):

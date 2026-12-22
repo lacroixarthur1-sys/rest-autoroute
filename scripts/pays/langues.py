@@ -29,20 +29,29 @@ PAYS = {
     "ro": ("ro", "România", ["Europe/Bucharest"], {"ro": "în România", "en": "in Romania"}),
     "bg": ("bg", "България", ["Europe/Sofia"], {"bg": "в България", "en": "in Bulgaria"}),
     "lt": ("lt", "Lietuva", ["Europe/Vilnius"], {"lt": "Lietuvoje", "en": "in Lithuania"}),
+    "rs": ("sr", "Srbija", ["Europe/Belgrade"], {"sr": "u Srbiji", "en": "in Serbia"}),
+    "no": ("nb", "Norge", ["Europe/Oslo", "Arctic/Longyearbyen"], {"nb": "i Norge", "en": "in Norway"}),
     "ch": ("de", "Schweiz", ["Europe/Zurich"], {"de": "in der Schweiz", "fr": "en Suisse", "it": "in Svizzera", "en": "in Switzerland"}),
     "ma": ("fr", "Maroc", ["Africa/Casablanca"], {"fr": "au Maroc", "en": "in Morocco"}),
     "tr": ("tr", "Türkiye", ["Europe/Istanbul", "Asia/Istanbul", "Turkey"], {"tr": "Türkiye'deki", "en": "in Turkey"}),
     "jp": ("ja", "日本", ["Asia/Tokyo", "Japan"], {"ja": "日本", "en": "in Japan"}),
     "kr": ("ko", "대한민국", ["Asia/Seoul", "ROK"], {"ko": "전국", "en": "in South Korea"}),
+    "us": ("en", "United States", ["America/New_York", "America/Chicago", "America/Denver", "America/Los_Angeles", "America/Phoenix", "America/Detroit", "America/Boise",
+           "America/Indiana/Indianapolis", "America/Kentucky/Louisville", "America/Anchorage", "Pacific/Honolulu", "US/Eastern", "US/Central", "US/Mountain", "US/Pacific"],
+           {"en": "in the US"}),
+    "ca": ("en", "Canada", ["America/Toronto", "America/Montreal", "America/Vancouver", "America/Edmonton", "America/Winnipeg", "America/Halifax", "America/Regina",
+           "America/Moncton", "America/St_Johns", "Canada/Eastern", "Canada/Pacific"], {"en": "in Canada", "fr": "au Canada"}),
+    "au": ("en", "Australia", ["Australia/Sydney", "Australia/Melbourne", "Australia/Brisbane", "Australia/Perth", "Australia/Adelaide", "Australia/Hobart",
+           "Australia/Darwin", "Australia/Canberra", "Australia/ACT", "Australia/NSW", "Australia/Victoria", "Australia/Queensland"], {"en": "in Australia"}),
 }
 # Pays qui ont leurs aires et leur jeu des aires, mais ne sont pas dans le jeu « Autoroutes d'Europe » (aussi dans serveur-classement/src/index.js).
-HORS_EUROPE = ("tr", "jp", "kr")
+HORS_EUROPE = ("tr", "jp", "kr", "us", "ca", "au")
 # Autoroutes sans aucune aire avec restaurant dans OpenStreetMap : ces pays ne sont que dans le jeu « Autoroutes d'Europe ».
 # (Malte et l'Estonie n'ont pas d'autoroute.)
 JEU_SEUL = ("cy", "lv")
 NOM_LANGUE = {"en": "English", "es": "Español", "pt": "Português", "it": "Italiano", "de": "Deutsch", "pl": "Polski", "el": "Ελληνικά", "fr": "Français",
               "nl": "Nederlands", "da": "Dansk", "sv": "Svenska", "fi": "Suomi", "cs": "Čeština", "sk": "Slovenčina", "hu": "Magyar", "sl": "Slovenščina",
-              "hr": "Hrvatski", "ro": "Română", "bg": "Български", "lt": "Lietuvių", "ja": "日本語", "ko": "한국어", "tr": "Türkçe"}
+              "hr": "Hrvatski", "ro": "Română", "bg": "Български", "lt": "Lietuvių", "ja": "日本語", "ko": "한국어", "tr": "Türkçe", "sr": "Srpski", "nb": "Norsk"}
 NOMS = json.loads((Path(__file__).parent / "data" / "noms.json").read_text(encoding="utf-8"))  # nom de chaque pays dans chaque langue
 
 

@@ -50,3 +50,24 @@ Partage : `../partage.py` ajoute le bouton « Partager » dans l'en-tête de cha
   aires seulement. Leurs autoroutes comptent dans leur propre pays, pas sur la carte ni dans le classement d'Europe.
 - Japon et Corée : les autoroutes ont un nom (`noms` dans `data/jp.json` et `data/kr.json`), et `data/enseignes_<pays>.json`
   donne le nom anglais des enseignes pour les pages en anglais. Le Japon roule à gauche (`LEFT_DRIVING`).
+
+## États-Unis, Canada, Australie
+
+- Aussi dans `HORS_EUROPE` : jeu des aires seulement. L'Australie roule à gauche.
+- Beaucoup d'aires sont des « truck stops » à une sortie, ouverts aux deux sens : un sens n'est affiché que si le nom en donne un (`SENS_NOM` dans `build_data.py`).
+- Numéros : I10 → I-10, NB2 → NB-2 (`norm_ref`). Pages en anglais : « highway » au lieu de « motorway » (`highway()` dans `generate_pays.py`).
+- Cartes : extraits Geofabrik us-northeast, us-midwest, us-south, us-west fusionnés en un seul `us.json`.
+- Australie : extrait avec `extract_osm.py australia-latest.osm.pbf brut/au.json routes`, qui garde aussi les grandes routes
+  nationales (« trunk » numérotées M, A ou B, comme la Highway 1 ou la Stuart Highway) et les relais routiers (« roadhouses »).
+
+## Serbie, Norvège
+
+- Textes : `textes/sr.json` (serbe en alphabet latin ; les noms d'aires en cyrillique sont translittérés par `latin_sr`) et `textes/nb.json`.
+- Norvège : autoroutes connues par leur numéro européen (E6, E18), d'où `"no"` dans `E_ROUTES`. Carte sans le Svalbard.
+- Pas ajoutés, faute d'aires avec restaurant dans OpenStreetMap : Albanie (8, la moitié sans nom), Kosovo (3), Bosnie (2),
+  Macédoine du Nord, Monténégro, Ukraine et Moldavie (aucune). Russie et Biélorussie : non prévues.
+
+## Cartes du jeu des aires
+
+- Le vrai tracé des autoroutes vient de `data/lignes.json` (écrit par `build_axes.py`), copié en `<pays>/game/lignes.json`.
+- Zoom à la molette ou à deux doigts ; deux touchers rapprochés reviennent à la carte entière.

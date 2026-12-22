@@ -84,8 +84,10 @@ VILLES = {
     "bg": {"bg": ("София", "Бургас"), "en": ("Sofia", "Burgas")}, "lt": {"lt": ("Vilnius", "Kaunas"), "en": ("Vilnius", "Kaunas")},
     "ch": {"de": ("Zürich", "Bern"), "fr": ("Genève", "Lausanne"), "it": ("Lugano", "Zurigo"), "en": ("Zurich", "Geneva")}, "ma": {"fr": ("Casablanca", "Marrakech"), "en": ("Casablanca", "Marrakesh")},
     "tr": {"tr": ("İstanbul", "Ankara"), "en": ("Istanbul", "Ankara")}, "jp": {"ja": ("東京", "名古屋"), "en": ("Tokyo", "Nagoya")}, "kr": {"ko": ("서울", "부산"), "en": ("Seoul", "Busan")},
+    "rs": {"sr": ("Beograd", "Novi Sad"), "en": ("Belgrade", "Novi Sad")}, "no": {"nb": ("Oslo", "Drammen"), "en": ("Oslo", "Drammen")},
+    "us": {"en": ("Chicago", "Indianapolis")}, "ca": {"en": ("Toronto", "London, Ontario"), "fr": ("Montréal", "Trois-Rivières")}, "au": {"en": ("Sydney", "Newcastle")},
 }
-VITESSE = {"uk": 105, "es": 115, "pt": 115, "gr": 120, "nl": 100, "be": 112, "lu": 118, "dk": 118, "se": 108, "fi": 110, "ie": 112, "ch": 110, "ma": 112, "tr": 112, "jp": 88, "kr": 98}  # km/h, pour estimer les temps ; 125 ailleurs, comme en France
+VITESSE = {"rs": 115, "no": 95, "uk": 105, "es": 115, "pt": 115, "gr": 120, "nl": 100, "be": 112, "lu": 118, "dk": 118, "se": 108, "fi": 110, "ie": 112, "ch": 110, "ma": 112, "tr": 112, "jp": 88, "kr": 98, "us": 108, "ca": 100, "au": 100}  # km/h, pour estimer les temps ; 125 ailleurs, comme en France
 CODE_NOMINATIM = {"uk": "gb"}
 
 

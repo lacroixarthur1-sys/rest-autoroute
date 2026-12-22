@@ -30,7 +30,12 @@
 "ma": "Maroc",
 "tr": "Turquie",
 "jp": "Japon",
-"kr": "Corée du Sud"
+"kr": "Corée du Sud",
+"us": "États-Unis",
+"ca": "Canada",
+"au": "Australie",
+"rs": "Serbie",
+"no": "Norvège"
 },
 "en": {
 "fr": "France",
@@ -63,7 +68,12 @@
 "ma": "Morocco",
 "tr": "Turkey",
 "jp": "Japan",
-"kr": "South Korea"
+"kr": "South Korea",
+"us": "United States",
+"ca": "Canada",
+"au": "Australia",
+"rs": "Serbia",
+"no": "Norway"
 },
 "es": {
 "fr": "Francia",
@@ -96,7 +106,12 @@
 "ma": "Marruecos",
 "tr": "Turquía",
 "jp": "Japón",
-"kr": "Corea del Sur"
+"kr": "Corea del Sur",
+"us": "Estados Unidos",
+"ca": "Canadá",
+"au": "Australia",
+"rs": "Serbia",
+"no": "Noruega"
 },
 "pt": {
 "fr": "França",
@@ -129,7 +144,12 @@
 "ma": "Marrocos",
 "tr": "Turquia",
 "jp": "Japão",
-"kr": "Coreia do Sul"
+"kr": "Coreia do Sul",
+"us": "Estados Unidos",
+"ca": "Canadá",
+"au": "Austrália",
+"rs": "Sérvia",
+"no": "Noruega"
 },
 "it": {
 "fr": "Francia",
@@ -162,7 +182,12 @@
 "ma": "Marocco",
 "tr": "Turchia",
 "jp": "Giappone",
-"kr": "Corea del Sud"
+"kr": "Corea del Sud",
+"us": "Stati Uniti",
+"ca": "Canada",
+"au": "Australia",
+"rs": "Serbia",
+"no": "Norvegia"
 },
 "de": {
 "fr": "Frankreich",
@@ -195,7 +220,12 @@
 "ma": "Marokko",
 "tr": "Türkei",
 "jp": "Japan",
-"kr": "Südkorea"
+"kr": "Südkorea",
+"us": "USA",
+"ca": "Kanada",
+"au": "Australien",
+"rs": "Serbien",
+"no": "Norwegen"
 },
 "pl": {
 "fr": "Francja",
@@ -228,7 +258,12 @@
 "ma": "Maroko",
 "tr": "Turcja",
 "jp": "Japonia",
-"kr": "Korea Południowa"
+"kr": "Korea Południowa",
+"us": "Stany Zjednoczone",
+"ca": "Kanada",
+"au": "Australia",
+"rs": "Serbia",
+"no": "Norwegia"
 },
 "el": {
 "fr": "Γαλλία",
@@ -261,7 +296,12 @@
 "ma": "Μαρόκο",
 "tr": "Τουρκία",
 "jp": "Ιαπωνία",
-"kr": "Νότια Κορέα"
+"kr": "Νότια Κορέα",
+"us": "Ηνωμένες Πολιτείες",
+"ca": "Καναδάς",
+"au": "Αυστραλία",
+"rs": "Σερβία",
+"no": "Νορβηγία"
 },
 "nl": {
 "fr": "Frankrijk",
@@ -294,7 +334,12 @@
 "ma": "Marokko",
 "tr": "Turkije",
 "jp": "Japan",
-"kr": "Zuid-Korea"
+"kr": "Zuid-Korea",
+"us": "Verenigde Staten",
+"ca": "Canada",
+"au": "Australië",
+"rs": "Servië",
+"no": "Noorwegen"
 },
 "da": {
 "fr": "Frankrig",
@@ -327,7 +372,12 @@
 "ma": "Marokko",
 "tr": "Tyrkiet",
 "jp": "Japan",
-"kr": "Sydkorea"
+"kr": "Sydkorea",
+"us": "USA",
+"ca": "Canada",
+"au": "Australien",
+"rs": "Serbien",
+"no": "Norge"
 },
 "sv": {
 "fr": "Frankrike",
@@ -360,7 +410,12 @@
 "ma": "Marocko",
 "tr": "Turkiet",
 "jp": "Japan",
-"kr": "Sydkorea"
+"kr": "Sydkorea",
+"us": "USA",
+"ca": "Kanada",
+"au": "Australien",
+"rs": "Serbien",
+"no": "Norge"
 },
 "fi": {
 "fr": "Ranska",
@@ -393,7 +448,12 @@
 "ma": "Marokko",
 "tr": "Turkki",
 "jp": "Japani",
-"kr": "Etelä-Korea"
+"kr": "Etelä-Korea",
+"us": "Yhdysvallat",
+"ca": "Kanada",
+"au": "Australia",
+"rs": "Serbia",
+"no": "Norja"
 },
 "cs": {
 "fr": "Francie",
@@ -426,7 +486,12 @@
 "ma": "Maroko",
 "tr": "Turecko",
 "jp": "Japonsko",
-"kr": "Jižní Korea"
+"kr": "Jižní Korea",
+"us": "Spojené státy",
+"ca": "Kanada",
+"au": "Austrálie",
+"rs": "Srbsko",
+"no": "Norsko"
 },
 "sk": {
 "fr": "Francúzsko",
@@ -459,7 +524,12 @@
 "ma": "Maroko",
 "tr": "Turecko",
 "jp": "Japonsko",
-"kr": "Južná Kórea"
+"kr": "Južná Kórea",
+"us": "Spojené štáty",
+"ca": "Kanada",
+"au": "Austrália",
+"rs": "Srbsko",
+"no": "Nórsko"
 },
 "hu": {
 "fr": "Franciaország",
@@ -492,7 +562,12 @@
 "ma": "Marokkó",
 "tr": "Törökország",
 "jp": "Japán",
-"kr": "Dél-Korea"
+"kr": "Dél-Korea",
+"us": "Egyesült Államok",
+"ca": "Kanada",
+"au": "Ausztrália",
+"rs": "Szerbia",
+"no": "Norvégia"
 },
 "sl": {
 "fr": "Francija",
@@ -525,7 +600,12 @@
 "ma": "Maroko",
 "tr": "Turčija",
 "jp": "Japonska",
-"kr": "Južna Koreja"
+"kr": "Južna Koreja",
+"us": "Združene države",
+"ca": "Kanada",
+"au": "Avstralija",
+"rs": "Srbija",
+"no": "Norveška"
 },
 "hr": {
 "fr": "Francuska",
@@ -558,7 +638,12 @@
 "ma": "Maroko",
 "tr": "Turska",
 "jp": "Japan",
-"kr": "Južna Koreja"
+"kr": "Južna Koreja",
+"us": "Sjedinjene Američke Države",
+"ca": "Kanada",
+"au": "Australija",
+"rs": "Srbija",
+"no": "Norveška"
 },
 "ro": {
 "fr": "Franța",
@@ -591,7 +676,12 @@
 "ma": "Maroc",
 "tr": "Turcia",
 "jp": "Japonia",
-"kr": "Coreea de Sud"
+"kr": "Coreea de Sud",
+"us": "Statele Unite",
+"ca": "Canada",
+"au": "Australia",
+"rs": "Serbia",
+"no": "Norvegia"
 },
 "bg": {
 "fr": "Франция",
@@ -624,7 +714,12 @@
 "ma": "Мароко",
 "tr": "Турция",
 "jp": "Япония",
-"kr": "Южна Корея"
+"kr": "Южна Корея",
+"us": "САЩ",
+"ca": "Канада",
+"au": "Австралия",
+"rs": "Сърбия",
+"no": "Норвегия"
 },
 "lt": {
 "fr": "Prancūzija",
@@ -657,7 +752,12 @@
 "ma": "Marokas",
 "tr": "Turkija",
 "jp": "Japonija",
-"kr": "Pietų Korėja"
+"kr": "Pietų Korėja",
+"us": "Jungtinės Valstijos",
+"ca": "Kanada",
+"au": "Australija",
+"rs": "Serbija",
+"no": "Norvegija"
 },
 "ja": {
 "fr": "フランス",
@@ -690,7 +790,12 @@
 "ma": "モロッコ",
 "tr": "トルコ",
 "jp": "日本",
-"kr": "韓国"
+"kr": "韓国",
+"us": "アメリカ",
+"ca": "カナダ",
+"au": "オーストラリア",
+"rs": "セルビア",
+"no": "ノルウェー"
 },
 "ko": {
 "fr": "프랑스",
@@ -723,7 +828,12 @@
 "ma": "모로코",
 "tr": "튀르키예",
 "jp": "일본",
-"kr": "대한민국"
+"kr": "대한민국",
+"us": "미국",
+"ca": "캐나다",
+"au": "호주",
+"rs": "세르비아",
+"no": "노르웨이"
 },
 "tr": {
 "fr": "Fransa",
@@ -756,6 +866,87 @@
 "ma": "Fas",
 "tr": "Türkiye",
 "jp": "Japonya",
-"kr": "Güney Kore"
+"kr": "Güney Kore",
+"us": "ABD",
+"ca": "Kanada",
+"au": "Avustralya",
+"rs": "Sırbistan",
+"no": "Norveç"
+},
+"sr": {
+"fr": "Francuska",
+"es": "Španija",
+"pt": "Portugalija",
+"it": "Italija",
+"de": "Nemačka",
+"uk": "Ujedinjeno Kraljevstvo",
+"at": "Austrija",
+"pl": "Poljska",
+"gr": "Grčka",
+"be": "Belgija",
+"nl": "Holandija",
+"lu": "Luksemburg",
+"dk": "Danska",
+"se": "Švedska",
+"fi": "Finska",
+"ie": "Irska",
+"cz": "Češka",
+"sk": "Slovačka",
+"hu": "Mađarska",
+"si": "Slovenija",
+"hr": "Hrvatska",
+"ro": "Rumunija",
+"bg": "Bugarska",
+"lt": "Litvanija",
+"lv": "Letonija",
+"cy": "Kipar",
+"ch": "Švajcarska",
+"ma": "Maroko",
+"tr": "Turska",
+"jp": "Japan",
+"kr": "Južna Koreja",
+"us": "Sjedinjene Američke Države",
+"ca": "Kanada",
+"au": "Australija",
+"rs": "Srbija",
+"no": "Norveška"
+},
+"nb": {
+"fr": "Frankrike",
+"es": "Spania",
+"pt": "Portugal",
+"it": "Italia",
+"de": "Tyskland",
+"uk": "Storbritannia",
+"at": "Østerrike",
+"pl": "Polen",
+"gr": "Hellas",
+"be": "Belgia",
+"nl": "Nederland",
+"lu": "Luxembourg",
+"dk": "Danmark",
+"se": "Sverige",
+"fi": "Finland",
+"ie": "Irland",
+"cz": "Tsjekkia",
+"sk": "Slovakia",
+"hu": "Ungarn",
+"si": "Slovenia",
+"hr": "Kroatia",
+"ro": "Romania",
+"bg": "Bulgaria",
+"lt": "Litauen",
+"lv": "Latvia",
+"cy": "Kypros",
+"ch": "Sveits",
+"ma": "Marokko",
+"tr": "Tyrkia",
+"jp": "Japan",
+"kr": "Sør-Korea",
+"us": "USA",
+"ca": "Canada",
+"au": "Australia",
+"rs": "Serbia",
+"no": "Norge"
 }
 }

@@ -1,12 +1,17 @@
 #!/usr/bin/env python3
 """Extrait d'un fichier .osm.pbf (download.geofabrik.de/europe) les aires, les commerces voisins et les autoroutes.
-  python3 scripts/pays/extract_osm.py spain-latest.osm.pbf brut/es.json       (nécessite : pip install osmium)"""
+  python3 scripts/pays/extract_osm.py spain-latest.osm.pbf brut/es.json       (nécessite : pip install osmium)
+  python3 scripts/pays/extract_osm.py australia-latest.osm.pbf brut/au.json routes   (Australie : aussi les grandes routes nationales,
+  « trunk », comptées comme autoroutes, et les relais routiers — roadhouses — même s'ils ne sont pas cartographiés comme aires)"""
 import json, sys, time
 import osmium
 from osmium.filter import IdFilter, TagFilter
 from osmium.osm import NODE, RELATION, WAY
 
-src, dst = sys.argv[1:]
+import re
+src, dst = sys.argv[1:3]
+ROUTES = len(sys.argv) > 3 and sys.argv[3] == "routes"
+RELAIS = re.compile(r"roadhouse|travel cent|service cent|truck ?stop|truckstop", re.I)
 t0 = time.time()
 SERVICE = [("highway", "services"), ("highway", "rest_area")]
 POI = [("amenity", a) for a in ("restaurant", "fast_food", "cafe", "food_court", "fuel", "toilets", "charging_station")] + [("leisure", "playground")]
@@ -15,7 +20,7 @@ ways, nodes, member_ids, rels = {}, {}, set(), []
 for r in osmium.FileProcessor(src, RELATION).with_filter(TagFilter(*SERVICE)):
     m = [x.ref for x in r.members if x.type == "w" and x.role != "inner"]
     rels.append((r.id, dict(r.tags), m)); member_ids.update(m)
-for w in osmium.FileProcessor(src, WAY).with_filter(TagFilter(*SERVICE, *POI, ("highway", "motorway"))):
+for w in osmium.FileProcessor(src, WAY).with_filter(TagFilter(*SERVICE, *POI, ("highway", "motorway"), *([("highway", "trunk")] if ROUTES else []))):
     ways[w.id] = (dict(w.tags), [n.ref for n in w.nodes])
 extra = {}
 if member_ids:
@@ -36,13 +41,16 @@ def shape(kind, i, tags, pts):
 
 
 out, pois = [], []
-is_service = lambda t: t.get("highway") in ("services", "rest_area")
+is_service = lambda t: t.get("highway") in ("services", "rest_area") or ROUTES and t.get("amenity") in ("fuel", "restaurant", "fast_food", "cafe") and bool(RELAIS.search(t.get("name", "")))
 for i, (t, la, lo) in nodes.items():
     (out if is_service(t) else pois).append({"type": "node", "id": i, "tags": t, "lat": la, "lon": lo})
 for i, (t, l) in ways.items():
     pts = [loc[n] for n in l if n in loc]
     if not pts:
         continue
+    if t.get("highway") == "trunk":  # Australie : grande route nationale numérotée, traitée comme une autoroute
+        if not re.match(r"[AMB]\d", t.get("ref", "")): continue
+        t = dict(t, highway="motorway")
     if t.get("highway") == "motorway":
         out.append({"type": "way", "id": i, "tags": {k: t[k] for k in ("highway", "ref", "oneway", "name", "name:en") if k in t}, "geometry": [{"lat": a, "lon": b} for a, b in pts]})
     else:

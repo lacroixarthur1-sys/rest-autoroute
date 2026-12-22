@@ -40,9 +40,15 @@ def main(ne):
         if c == "ma":  # le pays continue plus au sud, mais sans autoroute : la carte s'arrête sous Agadir
             haut = lambda r: [x for a, b in zip(r, r[1:] + r[:1]) for x in ([a] if a[0] >= 29.2 else []) + ([(29.2, a[1] + (b[1] - a[1]) * (29.2 - a[0]) / (b[0] - a[0]))] if (a[0] < 29.2) != (b[0] < 29.2) else [])]
             rings = [haut(r) for r in rings if max(q[0] for q in r) > 30]
+        elif c == "us":  # les 48 États contigus : l'Alaska et Hawaï n'ont pas d'autoroute inter-États reliée
+            rings = [r for r in rings if min(q[1] for q in r) > -130 and max(q[0] for q in r) > 25]
         elif c not in HORS_EUROPE:  # sans les îles lointaines (Canaries, Açores, outre-mer)
             rings = [r for r in rings if min(q[0] for q in r) > 34 and min(q[1] for q in r) > -12 and max(q[1] for q in r) < 40]
-        if not rings: continue
+        if c == "no":  # sans le Svalbard ni Jan Mayen
+            rings = [r for r in rings if max(q[0] for q in r) < 71.5]
+        if c == "ca":  # sans les îles de l'Arctique
+            rings = [r for r in rings if min(q[0] for q in r) < 55]
+        if not rings or c in ("au",) and f["properties"]["ADMIN"] != "Australia": continue  # îles éloignées rangées sous le même code
         assert c not in out, c
         rings.sort(key=area, reverse=True)
         lat, lng = [q[0] for r in rings for q in r], [q[1] for r in rings for q in r]

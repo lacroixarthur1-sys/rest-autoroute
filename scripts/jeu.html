@@ -27,7 +27,8 @@
   .j-btn small { display: block; font-weight: 400; font-size: 13px; color: var(--text-dim); }
   .j-btn.center { text-align: center; }
   .j-map { display: block; width: 100%; max-height: 420px; margin: 18px auto 4px; }
-  .j-map path { fill: none; stroke: #2e3035; stroke-width: 1; }
+  .j-map path { fill: none; stroke: #2e3035; stroke-width: 1; vector-effect: non-scaling-stroke; }
+  .j-map { touch-action: pan-x pan-y; }
   .j-map circle { fill: #60636b; }
   /* trois niveaux de carte, mêmes couleurs partout : turquoise, or, rose */
   .n0 { --niv: #45d9e8; } .n1 { --niv: #d8b25a; } .n2 { --niv: #ff6fc4; }
@@ -582,7 +583,61 @@ __PAYS__
     return true;
   });
 
-/*AIRES*/  function renderMap() {
+  // Zoom des cartes : molette, deux doigts, et on fait glisser une fois zoomé. Double-clic : retour à la carte entière.
+  // Les points rapetissent quand on zoome, pour que les aires serrées se séparent.
+  var ZM = { base: null, k: 1, cx: 0, cy: 0 };
+  function zoomBase(vb) {
+    var b = vb.split(" ").map(Number);
+    if (!ZM.base || ZM.base.join() !== b.join()) { ZM.base = b; ZM.k = 1; ZM.cx = b[0] + b[2] / 2; ZM.cy = b[1] + b[3] / 2; }
+  }
+  function zoomApply() {
+    var svg = $("jMap"), b = ZM.base;
+    if (!b) return;
+    var w = b[2] / ZM.k, h = b[3] / ZM.k;
+    ZM.cx = Math.min(b[0] + b[2] - w / 2, Math.max(b[0] + w / 2, ZM.cx));
+    ZM.cy = Math.min(b[1] + b[3] - h / 2, Math.max(b[1] + h / 2, ZM.cy));
+    svg.setAttribute("viewBox", [ZM.cx - w / 2, ZM.cy - h / 2, w, h].map(function (v) { return v.toFixed(3); }).join(" "));
+    svg.style.touchAction = ZM.k > 1 ? "none" : "pan-x pan-y";
+    Array.prototype.forEach.call(svg.querySelectorAll("circle"), function (c) {
+      if (!c.dataset.r) c.dataset.r = c.getAttribute("r");
+      c.setAttribute("r", (c.dataset.r / Math.pow(ZM.k, .75)).toFixed(3));
+    });
+  }
+  (function () {
+    var svg = $("jMap"), pts = {}, down = null, moved = false;
+    if (!svg) return;
+    function zoomAt(f, x, y) {
+      var m = svg.getScreenCTM(), ux = (x - m.e) / m.a, uy = (y - m.f) / m.d, k = Math.min(16, Math.max(1, ZM.k * f));
+      f = k / ZM.k; ZM.cx = ux + (ZM.cx - ux) / f; ZM.cy = uy + (ZM.cy - uy) / f; ZM.k = k; zoomApply();
+    }
+    svg.addEventListener("wheel", function (e) { if (!ZM.base) return; e.preventDefault(); zoomAt(Math.exp(-e.deltaY * (e.deltaMode ? .05 : .0015)), e.clientX, e.clientY); }, { passive: false });
+    svg.addEventListener("pointerdown", function (e) { pts[e.pointerId] = [e.clientX, e.clientY]; down = [e.clientX, e.clientY]; moved = false; });
+    svg.addEventListener("pointermove", function (e) {
+      var old = pts[e.pointerId], ids = Object.keys(pts);
+      if (!old) return;
+      if (Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) moved = true;
+      if (ids.length === 2) {
+        var o = pts[ids[0] === String(e.pointerId) ? ids[1] : ids[0]], d0 = Math.hypot(old[0] - o[0], old[1] - o[1]), d1 = Math.hypot(e.clientX - o[0], e.clientY - o[1]);
+        if (d0 > 0) zoomAt(d1 / d0, (e.clientX + o[0]) / 2, (e.clientY + o[1]) / 2);
+        moved = true;
+      } else if (ZM.k > 1) {
+        var m = svg.getScreenCTM(); ZM.cx -= (e.clientX - old[0]) / m.a; ZM.cy -= (e.clientY - old[1]) / m.d; zoomApply();
+      }
+      pts[e.pointerId] = [e.clientX, e.clientY];
+    });
+    ["pointerup", "pointercancel", "pointerleave"].forEach(function (n) { svg.addEventListener(n, function (e) { delete pts[e.pointerId]; }); });
+    var last = 0;
+    svg.addEventListener("click", function (e) {
+      if (moved) { e.stopImmediatePropagation(); moved = false; return; }  // glisser n'est pas toucher
+      // deux touchers rapprochés : retour à la carte entière (la carte d'Europe se redessine au premier, le navigateur ne voit pas de double-clic)
+      if (ZM.k > 1 && e.timeStamp - last < 350) { e.stopImmediatePropagation(); ZM.k = 1; zoomApply(); last = 0; return; }
+      last = e.timeStamp;
+    }, true);
+  })();
+/*AIRES*/  var LIGNES = null;
+  fetch((CFG.cc === "fr" ? "/jeu/" : "/" + CFG.cc + "/game/") + "lignes.json").then(function (r) { if (!r.ok) throw 0; return r.json(); })
+    .then(function (d) { LIGNES = d; renderMap(); }).catch(function () {});
+  function renderMap() {
     // contour du pays : chaque trait est une suite de différences, en millièmes de degré ; les premiers (terres principales) donnent le cadre
     var land = CFG.contour.traits.map(function (l) {
       var o = [], u = 0, v = 0;
@@ -594,19 +649,33 @@ __PAYS__
     var top = Math.max.apply(0, lat), low = Math.min.apply(0, lat), left = Math.min.apply(0, lng), k = Math.cos((top + low) / 2 * Math.PI / 180);
     var wide = (Math.max.apply(0, lng) - left) * k, z = Math.min(361 / wide, 420 / (top - low)), pad = 12 + (361 - wide * z) / 2;
     var x = function (a) { return ((a.lng - left) * k * z + pad).toFixed(1); }, y = function (a) { return ((top - a.lat) * z + 12).toFixed(1); };
-    var mine = autos(), paths = ROUTES.map(function (r) {
-      var k = autoOf(AIRES.filter(function (a) { return a.route === r; })[0].id);
-      return '<path class="' + (mine.indexOf(k) >= 0 ? "on n" + niveau(k) : "") + '" d="' + AIRES.filter(function (a) { return a.route === r; }).map(function (a, i) {
-        return (i ? "L" : "M") + x(a) + " " + y(a);
+    // beaucoup d'aires (États-Unis) : points et traits plus fins, sinon la carte n'est qu'une tache
+    var f = Math.min(1, Math.sqrt(300 / AIRES.length));
+    var mine = autos(), paths = LIGNES ? Object.keys(LIGNES).map(function (slug) {
+      // le vrai tracé des autoroutes, chargé à part (lignes.json)
+      var k = CFG.cc + "/" + slug, on = mine.indexOf(k) >= 0;
+      return '<path class="' + (on ? "on n" + niveau(k) : "") + '"' + (f < 1 ? ' style="stroke-width:' + ((on ? 1.6 : 1) * f).toFixed(2) + '"' : "") + ' d="' + LIGNES[slug].map(function (l) {
+        var u = 0, v = 0, o = "";
+        for (var i = 0; i < l.length; i += 2) { u += l[i]; v += l[i + 1]; o += (i ? "L" : "M") + x({ lat: u / 1000, lng: v / 1000 }) + " " + y({ lat: u / 1000, lng: v / 1000 }); }
+        return o;
+      }).join("") + '"/>';
+    }).join("") : ROUTES.map(function (r) {
+      var k = autoOf(AIRES.filter(function (a) { return a.route === r; })[0].id), on = mine.indexOf(k) >= 0;
+      var l = AIRES.filter(function (a) { return a.route === r; });
+      return '<path class="' + (on ? "on n" + niveau(k) : "") + '"' + (f < 1 ? ' style="stroke-width:' + ((on ? 1.6 : 1) * f).toFixed(2) + '"' : "") + ' d="' + l.map(function (a, i) {
+        // grand trou (deux routes du même numéro, ou aires manquantes sur des centaines de km) : on ne trace pas de trait droit
+        var saut = i && Math.hypot(x(a) - x(l[i - 1]), y(a) - y(l[i - 1])) > 110;
+        return (i && !saut ? "L" : "M") + x(a) + " " + y(a);
       }).join("") + '"/>';
     }).join("");
     var dots = AIRES.slice().sort(function (a, b) { return has(a) - has(b) || niveau(a.id) - niveau(b.id); }).map(function (a) {
       var on = has(a);
-      return '<circle cx="' + x(a) + '" cy="' + y(a) + '" r="' + (on ? 6 + niveau(a.id) : 3) + '" class="' + (on ? "on n" + niveau(a.id) : "") + (a.id === justAdded ? " new" : "") + '"/>';
+      return '<circle cx="' + x(a) + '" cy="' + y(a) + '" r="' + (3 * f).toFixed(2) + '" class="' + (on ? "on n" + niveau(a.id) : "") + (a.id === justAdded ? " new" : "") + '"/>';
     }).join("");
-    $("jMap").setAttribute("viewBox", "0 0 385 " + Math.ceil((top - low) * z + 24));
+    zoomBase("0 0 385 " + Math.ceil((top - low) * z + 24));
     var fond = land.map(function (r) { return "M" + r.map(function (q) { return x(q) + " " + y(q); }).join("L") + "Z"; }).join("");
     $("jMap").innerHTML = '<path class="land" d="' + fond + '"/>' + paths + dots;
+    zoomApply();
   }
 /*fin AIRES*/
 /*EUROPE*/
@@ -643,8 +712,9 @@ __PAYS__
     });
     var lo = function (v) { return v.reduce(function (a, b) { return Math.min(a, b); }); }, hi = function (v) { return v.reduce(function (a, b) { return Math.max(a, b); }); };
     var x = lo(xs), y = lo(ys), w = hi(xs) - x, h = hi(ys) - y, m = Math.max(w, h) * .04 + 1;
-    $("jMap").setAttribute("viewBox", [x - m, y - m, w + 2 * m, h + 2 * m].map(function (v) { return v.toFixed(2); }).join(" "));
+    zoomBase([x - m, y - m, w + 2 * m, h + 2 * m].map(function (v) { return v.toFixed(2); }).join(" "));
     $("jMap").innerHTML = geo + '<path class="road" d="' + rest + '"/>' + won.map(function (d, n) { return d && '<path class="road on n' + n + '" d="' + d + '"/>'; }).join("") + (pick ? '<path class="road pick" d="' + pick + '"/>' : "");
+    zoomApply();
   }
   // Le doigt est plus large qu'un trait : on prend l'autoroute la plus proche.
   $("jMap").addEventListener("click", function (e) {

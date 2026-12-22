@@ -2,8 +2,8 @@
 // Un tableau par pays (aires + autoroutes + corrections), et un tableau « autoroutes » qui cumule tous les pays.
 const PTS_AIRE = 10, PTS_CORR = 30, PTS_AUTOROUTE = 10, TOP = 50;
 const MAX_DEBUT = 40, MAX_JOUR = 20; // aires plausibles à l'inscription, puis par jour (autoroutes : même limite)
-const PAYS = ["fr", "es", "pt", "it", "de", "uk", "at", "pl", "gr", "nl", "be", "lu", "dk", "se", "fi", "ie", "cz", "sk", "hu", "si", "hr", "ro", "bg", "lt", "ch", "ma", "tr", "jp", "kr"];
-const HORS_EUROPE = ["tr", "jp", "kr"]; // comptés dans leur pays, pas dans le tableau « autoroutes »
+const PAYS = ["fr", "es", "pt", "it", "de", "uk", "at", "pl", "gr", "nl", "be", "lu", "dk", "se", "fi", "ie", "cz", "sk", "hu", "si", "hr", "ro", "bg", "lt", "rs", "no", "ch", "ma", "tr", "jp", "kr", "us", "ca", "au"];
+const HORS_EUROPE = ["tr", "jp", "kr", "us", "ca", "au"]; // comptés dans leur pays, pas dans le tableau « autoroutes »
 const PAYS_AUTOROUTES = [...PAYS, "cy", "lv"]; // sans aire connue : autoroutes seulement
 // Partout dans le pseudo ; puis, pour les mots qui en cachent d'innocents (technique, habite, dispute), au début d'un mot seulement.
 const INTERDITS = /connard|conard|connasse|salope|salaud|putain|encul|couille|merde|batard|bougnoul|youpin|tapette|gouine|hitler|fuck|bitch|nigger|nigga|violeur|kurwa|chuj|pierdol|jebac|cazzo|stronz|puttan|vaffancul|merda|mierda|cabron|gilipoll|maricon|caralho|foder|scheiss|arschloch|wichser|fotze|faggot|klootzak|godverdom|kutwijf|kaelling|jävl|javla|fitta|vittu|perkele|huora|kurva|kokot|zmrd|jebat|jebem|kurac|picka|faszf|picsa|geci|muie|bybis|pyder|путка|курва|педераст|лайно|μαλακ|γαμω|γαμησ|πουστ|πουταν/;

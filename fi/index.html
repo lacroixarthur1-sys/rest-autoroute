@@ -1096,7 +1096,7 @@ footer.legal .w-links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 1
     </div>
   </div>
   <div class="theme-note">
-    <div class="w-tools"><select aria-label="Maa" onchange="raCountry(this)"><option value="/nl/">Alankomaat</option><option value="/be/">Belgia</option><option value="/bg/">Bulgaria</option><option value="/es/">Espanja</option><option value="/kr/">Etelä-Korea</option><option value="/ie/">Irlanti</option><option value="/uk/">Iso-Britannia</option><option value="/it/">Italia</option><option value="/at/">Itävalta</option><option value="/jp/">Japani</option><option value="/gr/">Kreikka</option><option value="/hr/">Kroatia</option><option value="/lt/">Liettua</option><option value="/lu/">Luxemburg</option><option value="/ma/">Marokko</option><option value="/pt/">Portugali</option><option value="/pl/">Puola</option><option value="/">Ranska</option><option value="/ro/">Romania</option><option value="/se/">Ruotsi</option><option value="/de/">Saksa</option><option value="/sk/">Slovakia</option><option value="/si/">Slovenia</option><option value="/fi/" selected>Suomi</option><option value="/ch/">Sveitsi</option><option value="/dk/">Tanska</option><option value="/tr/">Turkki</option><option value="/cz/">Tšekki</option><option value="/hu/">Unkari</option></select><a href="/fi/en/" hreflang="en" lang="en">English</a></div>
+    <div class="w-tools"><select aria-label="Maa" onchange="raCountry(this)"><option value="/nl/">Alankomaat</option><option value="/au/">Australia</option><option value="/be/">Belgia</option><option value="/bg/">Bulgaria</option><option value="/es/">Espanja</option><option value="/kr/">Etelä-Korea</option><option value="/ie/">Irlanti</option><option value="/uk/">Iso-Britannia</option><option value="/it/">Italia</option><option value="/at/">Itävalta</option><option value="/jp/">Japani</option><option value="/ca/">Kanada</option><option value="/gr/">Kreikka</option><option value="/hr/">Kroatia</option><option value="/lt/">Liettua</option><option value="/lu/">Luxemburg</option><option value="/ma/">Marokko</option><option value="/no/">Norja</option><option value="/pt/">Portugali</option><option value="/pl/">Puola</option><option value="/">Ranska</option><option value="/ro/">Romania</option><option value="/se/">Ruotsi</option><option value="/de/">Saksa</option><option value="/rs/">Serbia</option><option value="/sk/">Slovakia</option><option value="/si/">Slovenia</option><option value="/fi/" selected>Suomi</option><option value="/ch/">Sveitsi</option><option value="/dk/">Tanska</option><option value="/tr/">Turkki</option><option value="/cz/">Tšekki</option><option value="/hu/">Unkari</option><option value="/us/">Yhdysvallat</option></select><a href="/fi/en/" hreflang="en" lang="en">English</a></div>
   </div>
   <!--partage--><style>
 .ra-share { flex: none; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 14px; border: 1px solid rgba(255,255,255,.45); border-radius: 10px; background: rgba(255,255,255,.12); color: #fff; font: 600 14px var(--font-body); cursor: pointer; touch-action: manipulation; }
@@ -1250,7 +1250,7 @@ function raShare(b){
 
     <div class="console-field" style="position: relative; margin-top: 20px;">
       <label class="console-label" for="citySearch">Tai kirjoita taukopaikka / ketju</label>
-      <input type="text" id="citySearch" class="city-search" placeholder="esim. Hesburger, Huili, Burger King" autocomplete="off">
+      <input type="text" id="citySearch" class="city-search" placeholder="esim. Hesburger, Burger King, Huili" autocomplete="off">
       <div class="search-results" id="searchResults"></div>
     </div>
   </div>
@@ -1700,7 +1700,7 @@ function raShare(b){
   var OSRM_URL = "https://router.project-osrm.org/route/v1/driving/";
 
   function normalizeRef(ref) {
-    return (ref || "").toUpperCase().replace(/\s+/g, "").replace(/\u0391/g, "A"); // A grec -> A latin
+    return (ref || "").toUpperCase().replace(/[\s-]+/g, "").replace(/\u0391/g, "A"); // A grec -> A latin ; « I 65 » = « I-65 »
   }
 
   function geocode(query) {

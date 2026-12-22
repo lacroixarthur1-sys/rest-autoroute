@@ -145,7 +145,7 @@ def city(p, cities, langs, length, avoid=None):
 
 def country(job):
     c, raw, ne, cities = job
-    geo = {f["properties"]["ISO_A2_EH"]: polygons(f["geometry"]) for f in json.load(open(ne))["features"] if f["properties"]["CONTINENT"] in ("Europe", "Asia", "Africa")}
+    geo = {f["properties"]["ISO_A2_EH"]: polygons(f["geometry"]) for f in json.load(open(ne))["features"] if f["properties"]["CONTINENT"] in ("Europe", "Asia", "Africa", "North America", "Oceania")}
     wanted = json.loads((HERE / "data" / "autoroutes.json").read_text())[c]
     data = {r["ref"]: r["areas"] for r in json.loads((HERE / "data" / f"{c}.json").read_text())} if c in PAYS and c != "fr" else {}
     by_ref, ways_of = defaultdict(list), defaultdict(list)
@@ -220,7 +220,10 @@ def cyr(s):
 # autour de la baie de Tokyo, la grande ville la plus proche à vol d'oiseau est sur l'autre rive
 BOUTS = {("jp", "c4", "from"): ("茅ヶ崎", "Chigasaki"), ("jp", "c4", "to"): ("木更津", "Kisarazu"), ("jp", "ca", "to"): ("木更津", "Kisarazu"), ("jp", "e14", "to"): ("館山", "Tateyama"),
          ("jp", "e16", "from"): ("横浜", "Yokohama"), ("jp", "e16", "to"): ("横須賀", "Yokosuka"), ("jp", "e84", "to"): ("茅ヶ崎", "Chigasaki"), ("jp", "e42", "to"): ("松阪", "Matsusaka"),
-         ("jp", "e30", "to"): ("坂出", "Sakaide"), ("jp", "e93", "from"): ("加古川", "Kakogawa")}
+         ("jp", "e30", "to"): ("坂出", "Sakaide"), ("jp", "e93", "from"): ("加古川", "Kakogawa"),
+         ("us", "i-15", "from"): ("Great Falls", "Great Falls"), ("us", "i-29", "from"): ("Grand Forks", "Grand Forks"),
+         # Australie : la Highway 1 fait le tour du pays, et quelques grandes routes finissent dans le désert
+         ("au", "a1", "from"): ("Darwin", "Darwin"), ("au", "a1", "to"): ("Perth", "Perth"), ("au", "a4", "from"): ("Barcaldine", "Barcaldine"), ("au", "a6", "from"): ("Torrens Creek", "Torrens Creek"), ("au", "a87", "from"): ("Darwin", "Darwin")}  # bout nord près de la frontière, sans ville
 # noms anglais dans GeoNames, absents des traductions de Natural Earth
 LOCAL = {"en": {"Oujda": "Oujda", "Biel/Bienne": "Biel", "An Muileann gCearr": "Mullingar", "Droichead Nua": "Newbridge", "Loch Garman": "Wexford", "An Cabhán": "Cavan"},
          "de": {"Biel/Bienne": "Biel"},
@@ -282,7 +285,7 @@ def main(raw, ne10, ne50, cities_txt, places):
         for poly in g["coordinates"] if g["type"] == "MultiPolygon" else [g["coordinates"]]:
             r = [(y, x) for x, y in poly[0]]
             if max(q[0] for q in r) < 29.5 or min(q[0] for q in r) > 62 or max(q[1] for q in r) < -12 or min(q[1] for q in r) > 32: continue
-            if f["properties"]["CONTINENT"] not in ("Europe", "Asia", "Africa"): continue
+            if f["properties"]["CONTINENT"] not in ("Europe", "Asia", "Africa", "North America", "Oceania"): continue
             r = [(min(72, max(28, a)), min(50, max(-20, b))) for a, b in r]
             s = simplify(r[:len(r) // 2 + 1], 2500) + simplify(r[len(r) // 2:], 2500)[1:]
             if len(s) > 4: land[k].append(enc([(round(a * 1e2), round(b * 1e2)) for a, b in s]))
@@ -296,6 +299,8 @@ def main(raw, ne10, ne50, cities_txt, places):
     out = HERE.parent.parent / "jeu" / "europe.json"
     out.write_text(json.dumps({"land": land, "roads": {c: {s: [enc(l) for l in ls] for s, ls in lines[c].items()} for c in order if c in lines and c not in HORS_EUROPE}}, separators=(",", ":")))
     print("carte", out.stat().st_size // 1024, "Ko")
+    # tracé des autoroutes de chaque pays, pour la carte de son jeu des aires
+    (HERE / "data" / "lignes.json").write_text(json.dumps({c: {s: [enc(l) for l in ls] for s, ls in lines[c].items()} for c in order if c in lines}, separators=(",", ":")))
 
 
 if __name__ == "__main__":
