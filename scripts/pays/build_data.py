@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Transforme les données brutes OpenStreetMap (extract_osm.py) en données compactes : scripts/pays/data/<pays>.json
-  python3 scripts/pays/build_data.py DOSSIER_BRUT ne_10m_admin_0_countries.geojson es pt ...
+  python3 scripts/pays/build_data.py DOSSIER_BRUT ne_10m_admin_0_countries.geojson [cities5000.txt] es pt ...
 On garde seulement les aires situées le long d'une autoroute et où un point de restauration est cartographié."""
 import json, math, re, sys, unicodedata
 from collections import defaultdict
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-LEFT_DRIVING = {"uk", "ie", "jp", "au"}
+LEFT_DRIVING = {"uk", "ie", "jp", "au", "za", "my", "id", "in"}
 # Amérique du Nord et Australie : beaucoup de « truck stops » à une sortie, accessibles dans les deux sens. On n'affiche un sens
 # que si le nom en donne un.
 SENS_NOM = {"us": r"bound|\b[NSEW]B\b", "ca": r"bound|\b(north|south|east|west|nord|sud|est|ouest)\b", "au": r"bound|\b(north|south|east|west)\b"}
@@ -69,11 +69,13 @@ def meters(a, b):
 
 
 def slug(s):
+    """40 caractères au plus : le serveur du classement refuse les identifiants d'autoroute plus longs."""
     s = unicodedata.normalize("NFD", s.lower())
-    return re.sub(r"[^a-z0-9]+", "-", "".join(c for c in s if not unicodedata.combining(c))).strip("-")
+    return re.sub(r"[^a-z0-9]+", "-", "".join(c for c in s if not unicodedata.combining(c))).strip("-")[:40].strip("-")
 
 
-E_ROUTES = ("se", "dk", "be", "jp", "no")  # pays où l'autoroute est connue par son numéro européen (E4, E45)
+E_ROUTES = ("se", "dk", "be", "jp", "no", "my")  # pays où l'autoroute est connue par son numéro européen (E4, E45) ; Malaisie : E1, E2
+GARDER = {"za": r"N\d+", "my": r"E\d+", "mx": r"MEX \w+", "br": r"[A-Z]{2}-\d{3}\w?", "ar": r"(RN|RP|AU|AP) \d+", "cl": r"Ruta \d+[A-Z]?", "tw": r"\d+", "id": r"Tol .+"}
 
 
 # Japon : la carte range aussi parmi les aires des coins fumeurs, des parkings et des relais de route ordinaire. On ne garde
@@ -91,15 +93,26 @@ def latin_sr(t):
 
 
 def norm_ref(r, c):
-    """États-Unis et Canada : I10 -> I-10, NB2 -> NB-2, 401WEST -> 401."""
+    """États-Unis et Canada : I10 -> I-10, NB2 -> NB-2, 401WEST -> 401. Mexique, Argentine, Chili : comme sur les panneaux."""
     if c in ("us", "ca"):
         r = re.sub(r"(NORTH|SOUTH|EAST|WEST|[NSEW]B?)$", "", r) if re.search(r"\d(NORTH|SOUTH|EAST|WEST|[NSEW]B?)$", r) else r
         r = re.sub(r"^([A-Z]{1,3})(\d+[A-Z]?)$", r"\1-\2", r)
         r = re.sub(r"^([A-Z]{2})(\d+)(LOOP|TOLL)$", lambda m: f"{m[1]}-{m[2]} {m[3].title()}", r)  # AZ101LOOP -> AZ-101 Loop
+    if c == "mx": r = re.sub(r"^MEX-?(\w+)$", r"MEX \1", r)  # MEX15D -> MEX 15D, comme sur les panneaux
+    if c == "ar": r = re.sub(r"^(RN|RP|AU|AP)A?0*(\d+)$", r"\1 \2", r)  # RN9 -> RN 9
+    if c == "cl" and re.fullmatch(r"\d+[A-Z]?", r): r = "Ruta " + r  # 5 -> Ruta 5
     return r
 
 
+def nom_tol(tags):
+    """Indonésie : les autoroutes sont connues par leur nom (Jalan Tol Jakarta–Merak -> Tol Jakarta–Merak), pas par un numéro."""
+    n = tags.get("name", "").split(";")[0].strip()
+    if not n.lower().startswith("jalan tol "): return None
+    return "Tol " + re.sub(r"\s*[-—–]\s*", "–", n[10:].strip())
+
+
 def clean_ref(tags, c=""):
+    if c == "id": return nom_tol(tags)
     for r in re.split(r"[;,/]", tags.get("ref", "")):
         r = re.sub(r"\s+", "", r).upper().replace("Α", "A")
         if r and (c in E_ROUTES or not re.fullmatch(r"E-?\d+", r)):
@@ -152,6 +165,9 @@ def inside(p, e, margin):
     return b["minlat"] - my <= p[0] <= b["maxlat"] + my and b["minlon"] - mx <= p[1] <= b["maxlon"] + mx
 
 
+ROUTE_NOMS = {"jp": "ja", "kr": "ko", "tw": "zh-TW"}  # pays où l'autoroute porte un nom, et langue de ce nom
+
+
 def route_names(c, roads):
     """Au Japon et en Corée, on connaît l'autoroute par son nom (東名高速道路, 경부고속도로) plus que par son numéro : {numéro: {langue: nom}}."""
     km = defaultdict(lambda: defaultdict(float))
@@ -161,7 +177,7 @@ def route_names(c, roads):
     out = {}
     for r, l in km.items():
         best = sorted(l.items(), key=lambda x: -x[1]); keep = [n for n, v in best if v > .3 * best[0][1]][:2]
-        out[r] = {k: "・".join(dict.fromkeys(n[i] for n in keep if n[i])) for i, k in ((0, {"jp": "ja", "kr": "ko"}[c]), (1, "en")) if keep[0][i]}
+        out[r] = {k: {"tw": "、"}.get(c, "・").join(dict.fromkeys(n[i] for n in keep if n[i])) for i, k in ((0, ROUTE_NOMS[c]), (1, "en")) if keep[0][i]}
     return out
 
 
@@ -187,11 +203,20 @@ def give_ids(c, routes, old):
 def abroad(c, ne):
     """Fonction qui dit si un point est clairement dans un autre pays (les extraits débordent sur les voisins)."""
     from build_autoroutes import ISO, in_country, polygons
-    geo = {f["properties"]["ISO_A2_EH"]: polygons(f["geometry"]) for f in json.load(open(ne))["features"] if f["properties"]["CONTINENT"] in ("Europe", "Asia", "Africa", "North America", "Oceania")}
+    geo = {f["properties"]["ISO_A2_EH"]: polygons(f["geometry"]) for f in json.load(open(ne))["features"] if f["properties"]["CONTINENT"] in ("Europe", "Asia", "Africa", "North America", "South America", "Oceania")}
     return lambda p: not in_country(geo[ISO[c]], *p) and any(in_country(g, *p) for i, g in geo.items() if i != ISO[c])
 
 
-def build(c, raw, other=lambda p: False):
+VILLES_PROCHES = ("cl", "ar", "mx", "br", "za", "my", "id", "in")  # beaucoup d'aires sans nom dans OpenStreetMap
+
+
+def villes_de(c, txt):
+    """Villes de plus de 5000 habitants (GeoNames cities5000) : [((lat, lng), nom)]."""
+    from build_autoroutes import ISO
+    return [((float(f[4]), float(f[5])), f[1]) for f in (l.split("\t") for l in open(txt, encoding="utf-8")) if f[8] == ISO[c] and f[7] not in ("PPLX", "PPLQ", "PPLH")]
+
+
+def build(c, raw, other=lambda p: False, villes=()):
     els = list({(e["type"], e["id"]): e for e in raw["elements"]}.values())
     tag = lambda e: e.get("tags", {})
     services = [e for e in els if tag(e).get("highway") in ("services", "rest_area") and center(e)]
@@ -222,6 +247,7 @@ def build(c, raw, other=lambda p: False):
                 if c in ("jp", "kr") and name and en and en != name: ANGLAIS.setdefault(name, BRANDS.get(en.lower(), en))
                 food.setdefault((name.lower(), "" if name else kind(t)), [name, kind(t)])
         food = [f for f in food.values() if f[0]] or [f for f in food.values()][:1]
+        if not food and c == "tw" and re.search("服務區", tag(s).get("name", "")): food = [["", "self"]]  # Taïwan : toutes ont une aire de restauration
         if not food:
             stats["sans resto"] += 1; continue
         if c == "jp" and (not re.search(AIRE_JP, tag(s).get("name", "")) or re.search("喫煙|駐車場", tag(s)["name"])):
@@ -244,6 +270,12 @@ def build(c, raw, other=lambda p: False):
         good = r[3] == (-1 if c in LEFT_DRIVING else 1) and tag(r[1]).get("oneway") != "no"
         areas.append({"ref": NUMEROS.get(tag(s).get("name"), clean_ref(tag(r[1]), c)), "n": (tag(s).get("name") or "").strip()[:70], "e": (tag(s).get("name:en") or tag(s).get("int_name") or "").strip()[:70], "lat": round(p[0], 5), "lng": round(p[1], 5),
                       "b": r[2] if good else None, "f": food, "s": sv})
+    # aire sans nom : l'enseigne et la ville la plus proche (« Pronto Copec Rancagua »), comme on l'appelle sur place
+    if c in VILLES_PROCHES and villes:
+        for a in areas:
+            marque = next((f[0] for f in a["f"] if f[0]), "")
+            v = min(villes, key=lambda v: meters(v[0], (a["lat"], a["lng"])), default=None)
+            if not a["n"] and marque and v and meters(v[0], (a["lat"], a["lng"])) < 30000: a["n"] = (marque if v[1].lower() in marque.lower() else f"{marque} {v[1]}")[:70]
     # doublons : même aire dessinée deux fois
     kept = []
     for a in areas:
@@ -258,7 +290,7 @@ def build(c, raw, other=lambda p: False):
             if dup["b"] is None: dup["b"] = a["b"]
         else:
             kept.append(a)
-    names = route_names(c, roads) if c in ("jp", "kr") else {}
+    names = route_names(c, roads) if c in ROUTE_NOMS else {}
     routes = defaultdict(list)
     for a in kept:
         routes[a["ref"]].append(a)
@@ -288,6 +320,9 @@ def build(c, raw, other=lambda p: False):
             for a in r["areas"]:
                 a.pop("e", None); a["n"] = latin_sr(a["n"]); a["f"] = [[latin_sr(n), t] for n, t in a["f"]]
     if c in ("be", "jp"): out.sort(key=lambda r: r["ref"][0] != "E")  # les grandes autoroutes d'abord
+    # numéros qui comptent comme autoroutes ou grandes routes du pays (le reste : rue, route locale, voisin)
+    if c in GARDER: out = [r for r in out if re.fullmatch(GARDER[c], r["ref"])]
+    if c in ("br", "cl", "ar", "mx", "id", "my", "za", "in"): out.sort(key=lambda r: -len(r["areas"]))  # les plus fournies en tête
     n = sum(len(r["areas"]) for r in out)
     print(c, "aires", n, "| autoroutes", len(out), "| sans nom", sum(not a["n"] for r in out for a in r["areas"]), "| sans sens", sum(not a["d"] for r in out for a in r["areas"]),
           "| écartées", dict(stats))
@@ -297,8 +332,9 @@ def build(c, raw, other=lambda p: False):
 if __name__ == "__main__":
     (HERE / "data").mkdir(exist_ok=True)
     ne = [a for a in sys.argv[2:] if a.endswith(".geojson")]
-    for c in [a for a in sys.argv[2:] if a not in ne]:
-        d = build(c, json.loads((Path(sys.argv[1]) / f"{c}.json").read_text()), *[abroad(c, x) for x in ne])
+    txt = next((a for a in sys.argv[2:] if a.endswith(".txt")), None)  # GeoNames cities5000.txt, pour nommer les aires sans nom
+    for c in [a for a in sys.argv[2:] if a not in ne and a != txt]:
+        d = build(c, json.loads((Path(sys.argv[1]) / f"{c}.json").read_text()), *[abroad(c, x) for x in ne][:1], villes=villes_de(c, txt) if txt and c in VILLES_PROCHES else ())
         f = HERE / "data" / f"{c}.json"
         give_ids(c, d, json.loads(f.read_text(encoding="utf-8")) if f.exists() else [])
         f.write_text(json.dumps(d, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

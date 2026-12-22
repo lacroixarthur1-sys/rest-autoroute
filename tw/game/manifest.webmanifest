@@ -1,0 +1,31 @@
+{
+ "name": "國道服務區遊戲",
+ "short_name": "Rest'Autoroute",
+ "description": "在台灣的國道服務區打卡，收集卡片和徽章，累積分數挑戰排行榜。免費，免註冊。",
+ "start_url": "/tw/game/",
+ "scope": "/",
+ "display": "standalone",
+ "orientation": "portrait-primary",
+ "background_color": "#0d0e10",
+ "theme_color": "#0d0e10",
+ "lang": "zh-TW",
+ "icons": [
+  {
+   "src": "/icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "/icons/maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "id": "/tw/game/"
+}

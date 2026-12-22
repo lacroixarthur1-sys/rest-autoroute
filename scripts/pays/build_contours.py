@@ -30,7 +30,8 @@ def simplify(pts, tol):
 def area(r): return abs(sum(a[1] * b[0] - b[1] * a[0] for a, b in zip(r, r[1:]))) / 2
 
 
-def main(ne):
+def main(ne, mode=""):
+    """mode « ajout » : les pays déjà présents dans contours.json gardent leur contour."""
     out = {}
     for f in json.load(open(ne))["features"]:
         c = next((k for k, i in ISO.items() if i == f["properties"]["ISO_A2_EH"]), None)
@@ -46,9 +47,15 @@ def main(ne):
             rings = [r for r in rings if min(q[0] for q in r) > 34 and min(q[1] for q in r) > -12 and max(q[1] for q in r) < 40]
         if c == "no":  # sans le Svalbard ni Jan Mayen
             rings = [r for r in rings if max(q[0] for q in r) < 71.5]
+        # îles lointaines sans autoroute : Chatham, île de Pâques, Andaman, îles du Prince-Édouard, Kinmen et Matsu ; Bornéo, Sulawesi…
+        loin = {"nz": lambda r: min(q[1] for q in r) < 160, "cl": lambda r: min(q[1] for q in r) < -80, "in": lambda r: min(q[1] for q in r) > 91,
+                "za": lambda r: max(q[0] for q in r) < -40, "tw": lambda r: min(q[1] for q in r) < 119.7,
+                # aires seulement sur la péninsule malaise, et à Sumatra, Java et Bali
+                "my": lambda r: max(q[1] for q in r) > 105, "id": lambda r: not (max(q[1] for q in r) < 107 or max(q[0] for q in r) < -5 and min(q[1] for q in r) < 116)}
+        if c in loin: rings = [r for r in rings if not loin[c](r)]
         if c == "ca":  # sans les îles de l'Arctique
             rings = [r for r in rings if min(q[0] for q in r) < 55]
-        if not rings or c in ("au",) and f["properties"]["ADMIN"] != "Australia": continue  # îles éloignées rangées sous le même code
+        if not rings or f["properties"]["ADMIN"] in ("Indian Ocean Territories", "Coral Sea Islands", "Ashmore and Cartier Islands", "Brazilian Island"): continue  # îles éloignées rangées sous le même code
         assert c not in out, c
         rings.sort(key=area, reverse=True)
         lat, lng = [q[0] for r in rings for q in r], [q[1] for r in rings for q in r]
@@ -61,8 +68,9 @@ def main(ne):
             res.append([v for i, q in enumerate(s) for v in (q if not i else (q[0] - s[i - 1][0], q[1] - s[i - 1][1]))])
         out[c] = {"principaux": sum(area(r) >= area(rings[0]) * .005 for r in rings), "traits": res}
         print(c, len(res), "morceaux", sum(map(len, res)) // 2, "points", out[c]["principaux"])
+    if mode == "ajout": out |= json.loads((HERE / "data" / "contours.json").read_text(encoding="utf-8"))
     (HERE / "data" / "contours.json").write_text(json.dumps(out, separators=(",", ":")), encoding="utf-8")
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    main(*sys.argv[1:])

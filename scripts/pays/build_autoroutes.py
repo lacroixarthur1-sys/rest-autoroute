@@ -8,19 +8,21 @@ from multiprocessing import Pool
 from collections import defaultdict
 from pathlib import Path
 
-from build_data import E_ROUTES, norm_ref, slug
+from build_data import E_ROUTES, GARDER, nom_tol, norm_ref, slug
 from langues import HORS_EUROPE
 
 HERE = Path(__file__).resolve().parent
 TILES = HERE.parent.parent / "jeu" / "routes"
 ISO = {"fr": "FR", "es": "ES", "pt": "PT", "it": "IT", "de": "DE", "uk": "GB", "at": "AT", "pl": "PL", "gr": "GR",
-       "nl": "NL", "be": "BE", "lu": "LU", "dk": "DK", "se": "SE", "fi": "FI", "ie": "IE", "cz": "CZ", "sk": "SK", "hu": "HU", "si": "SI", "hr": "HR", "ro": "RO", "bg": "BG", "lt": "LT", "rs": "RS", "no": "NO", "lv": "LV", "cy": "CY", "ch": "CH", "ma": "MA", "tr": "TR", "jp": "JP", "us": "US", "ca": "CA", "au": "AU", "kr": "KR"}
+       "nl": "NL", "be": "BE", "lu": "LU", "dk": "DK", "se": "SE", "fi": "FI", "ie": "IE", "cz": "CZ", "sk": "SK", "hu": "HU", "si": "SI", "hr": "HR", "ro": "RO", "bg": "BG", "lt": "LT", "rs": "RS", "no": "NO", "lv": "LV", "cy": "CY", "ch": "CH", "ma": "MA", "tr": "TR", "jp": "JP", "us": "US", "ca": "CA", "au": "AU", "kr": "KR",
+       "mx": "MX", "za": "ZA", "my": "MY", "br": "BR", "nz": "NZ", "cl": "CL", "ar": "AR", "tw": "TW", "id": "ID", "in": "IN"}
 # en France et en Allemagne, quelques nationales ont des tronçons aux normes autoroute : on garde les vraies autoroutes
 VRAIES = {"no": r"E\d+", "tr": r"O-\d+[A-Z]?", "jp": r"[EC]\d+[A-Z]?|CA|B", "se": r"E?\d+", "dk": r"E?\d+|O\d", "fr": r"A\d+[A-Z]?|M[67]", "de": r"A\d+[A-Z]?", "at": r"[AS]\d+", "pl": r"[AS]\d+[A-Z]?", "pt": r"A\d.*|PVG", "es": r"(?!N-|.*BUS|ARA)[A-Z]+-[A-Z]?\w+|N-I", "it": r"(A|RA)\d+\w*|SPV"}
 MIN_KM = 3  # en dessous : bretelle ou bout de rocade, trop court pour être détecté
 
 
 def refs(tags, c=""):
+    if c == "id": return [r for r in [nom_tol(tags)] if r]
     out = [norm_ref(re.sub(r"\s+", "", r).upper().replace("Α", "A").replace("А", "A"), c) for r in re.split(r"[;,/]", tags.get("ref", ""))]
     return list(dict.fromkeys(r for r in out if r and (c in E_ROUTES or not re.fullmatch(r"E-?\d+[A-Z]?", r))))
 
@@ -64,12 +66,12 @@ def in_country(polys, lat, lng):
 
 def country(job):
     c, raw, ne = job
-    geo = {f["properties"]["ISO_A2_EH"]: polygons(f["geometry"]) for f in json.load(open(ne))["features"] if f["properties"]["CONTINENT"] in ("Europe", "Asia", "Africa", "North America", "Oceania")}
+    geo = {f["properties"]["ISO_A2_EH"]: polygons(f["geometry"]) for f in json.load(open(ne))["features"] if f["properties"]["CONTINENT"] in ("Europe", "Asia", "Africa", "North America", "South America", "Oceania")}
     tiles = defaultdict(lambda: defaultdict(list))
     ways = [e for e in json.loads((Path(raw) / f"{c}.json").read_text())["elements"] if e.get("tags", {}).get("highway") == "motorway" and len(e.get("geometry", [])) > 1]
     by_ref, length = defaultdict(list), defaultdict(float)
     for w in ways:
-        rs = [r for r in refs(w["tags"], c) if re.fullmatch(VRAIES.get(c, ".+"), r)]
+        rs = [r for r in refs(w["tags"], c) if re.fullmatch(VRAIES.get(c, GARDER.get(c, ".+")), r)]
         if not rs: continue
         p = [(g["lat"], g["lon"]) for g in w["geometry"]]
         lat, lng = p[len(p) // 2]
@@ -107,13 +109,21 @@ def country(job):
     return c, listing, {t: dict(d) for t, d in tiles.items()}
 
 
-def main(raw, ne):
-    listing, tiles = {}, defaultdict(dict)
+def main(raw, ne, mode=""):
+    """mode « ajout » : seuls les pays présents dans BRUT sont refaits, les autres gardent leur liste ; les tuiles ne
+    changent pas (réservé aux pays hors d'Europe, qui n'en ont pas)."""
+    ajout = mode == "ajout"
+    listing, tiles = (json.loads((HERE / "data" / "autoroutes.json").read_text()) if ajout else {}), defaultdict(dict)
     with Pool(5) as pool:
         for c, l, ts in pool.imap(country, [(c, raw, ne) for c in ISO if (Path(raw) / f"{c}.json").exists()]):
             listing[c] = l
             if c in HORS_EUROPE: continue  # pas de trajet à reconnaître dans ces pays
+            assert not ajout, f"{c} : pays d'Europe, à refaire avec tous les pays"
             for t, d in ts.items(): tiles[t].update(d)
+    if ajout:
+        (HERE / "data" / "autoroutes.json").write_text(json.dumps(listing, ensure_ascii=False, separators=(",", ":")))
+        print(sum(map(len, listing.values())), "autoroutes (tuiles inchangées)")
+        return
     if TILES.exists(): shutil.rmtree(TILES)
     TILES.mkdir(parents=True)
     for (a, b), d in tiles.items():

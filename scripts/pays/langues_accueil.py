@@ -86,8 +86,13 @@ VILLES = {
     "tr": {"tr": ("İstanbul", "Ankara"), "en": ("Istanbul", "Ankara")}, "jp": {"ja": ("東京", "名古屋"), "en": ("Tokyo", "Nagoya")}, "kr": {"ko": ("서울", "부산"), "en": ("Seoul", "Busan")},
     "rs": {"sr": ("Beograd", "Novi Sad"), "en": ("Belgrade", "Novi Sad")}, "no": {"nb": ("Oslo", "Drammen"), "en": ("Oslo", "Drammen")},
     "us": {"en": ("Chicago", "Indianapolis")}, "ca": {"en": ("Toronto", "London, Ontario"), "fr": ("Montréal", "Trois-Rivières")}, "au": {"en": ("Sydney", "Newcastle")},
+    "br": {"pt-BR": ("São Paulo", "Curitiba"), "en": ("São Paulo", "Curitiba")}, "mx": {"es": ("Ciudad de México", "Querétaro"), "en": ("Mexico City", "Querétaro")},
+    "cl": {"es": ("Santiago", "La Serena"), "en": ("Santiago", "La Serena")}, "ar": {"es": ("Buenos Aires", "Mar del Plata"), "en": ("Buenos Aires", "Mar del Plata")},
+    "za": {"en": ("Johannesburg", "Bloemfontein")}, "my": {"en": ("Kuala Lumpur", "Ipoh")},
+    "id": {"id": ("Jakarta", "Cirebon"), "en": ("Jakarta", "Cirebon")}, "tw": {"zh-TW": ("台北", "台中"), "en": ("Taipei", "Taichung")},
 }
-VITESSE = {"rs": 115, "no": 95, "uk": 105, "es": 115, "pt": 115, "gr": 120, "nl": 100, "be": 112, "lu": 118, "dk": 118, "se": 108, "fi": 110, "ie": 112, "ch": 110, "ma": 112, "tr": 112, "jp": 88, "kr": 98, "us": 108, "ca": 100, "au": 100}  # km/h, pour estimer les temps ; 125 ailleurs, comme en France
+VITESSE = {"rs": 115, "no": 95, "uk": 105, "es": 115, "pt": 115, "gr": 120, "nl": 100, "be": 112, "lu": 118, "dk": 118, "se": 108, "fi": 110, "ie": 112, "ch": 110, "ma": 112, "tr": 112, "jp": 88, "kr": 98, "us": 108, "ca": 100, "au": 100,
+           "br": 90, "mx": 95, "cl": 100, "ar": 95, "za": 100, "my": 95, "id": 85, "tw": 85}  # km/h, pour estimer les temps ; 125 ailleurs, comme en France
 CODE_NOMINATIM = {"uk": "gb"}
 
 

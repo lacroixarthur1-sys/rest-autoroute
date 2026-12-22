@@ -67,6 +67,24 @@ Partage : `../partage.py` ajoute le bouton « Partager » dans l'en-tête de cha
 - Pas ajoutés, faute d'aires avec restaurant dans OpenStreetMap : Albanie (8, la moitié sans nom), Kosovo (3), Bosnie (2),
   Macédoine du Nord, Monténégro, Ukraine et Moldavie (aucune). Russie et Biélorussie : non prévues.
 
+## Brésil, Mexique, Chili, Argentine, Afrique du Sud, Malaisie, Indonésie, Taïwan
+
+- Ajouter des pays **hors d'Europe** sans refaire les autres : mettre seulement leurs extraits dans un dossier BRUT, puis
+  `build_autoroutes.py BRUT … ajout`, `build_axes.py BRUT … ajout` et `build_contours.py … ajout`. Les autres pays gardent
+  leurs données ; les tuiles et la carte d'Europe ne changent pas.
+- Grandes routes : `extract_osm.py X.pbf brut/xx-tout.json tronc` garde toutes les routes « trunk » numérotées, puis
+  `filtre_tronc.py brut/xx-tout.json brut/xx.json MOTIF` ne garde que celles qui comptent. Motifs utilisés :
+  za `N\d+`, mx `MEX\d+\w?`, br `[A-Z]{2}\d{3}\w?`, ar `(RN|RP)A?\d+`, cl `\d+[A-Z]?` ; my, tw, id : sans motif (autoroutes seulement).
+- `GARDER` dans `build_data.py` : numéros gardés par pays (aussi pour les tracés). Malaisie : numéros E1, E2… (`E_ROUTES`).
+- Aires sans nom (`VILLES_PROCHES`) : l'enseigne et la ville la plus proche, « Pronto Copec Vallenar ». Il faut passer
+  `cities5000.txt` à `build_data.py`.
+- Indonésie : autoroutes connues par leur nom (`nom_tol` : Jalan Tol Jakarta–Merak -> Tol Jakarta–Merak), aussi dans le
+  calcul de trajet de `index.html`. Chili : « Ruta 5 » = « 5 » pour le calcul de trajet.
+- Taïwan : chaque 服務區 a une aire de restauration, même si OpenStreetMap n'en indique pas ; noms des autoroutes en chinois.
+- Langues : `pt-BR`, `zh-TW` et `id` (`textes/`). Un code à région (pt-BR) est choisi quand le téléphone est en « pt ».
+- Identifiants d'autoroute : 40 caractères au plus (`slug`), sinon le serveur du classement refuse la partie.
+- Pas ajoutés : Nouvelle-Zélande (6 aires) et Inde (des garages enregistrés comme aires ; 17 vraies aires, presque sans nom).
+
 ## Cartes du jeu des aires
 
 - Le vrai tracé des autoroutes vient de `data/lignes.json` (écrit par `build_axes.py`), copié en `<pays>/game/lignes.json`.

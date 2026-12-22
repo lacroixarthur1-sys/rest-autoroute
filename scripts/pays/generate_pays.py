@@ -94,7 +94,7 @@ HOME_CSS = """
 .w-h2 { margin: 34px 0 12px; font-size: 18px; }
 .theme-note .w-tools { margin-top: 10px; }
 @media (max-width: 760px) { .hero .theme-note { width: 100%; text-align: left; } }
-.w-routes small { overflow-wrap: anywhere; }
+.w-routes small, .w-routes b { overflow-wrap: anywhere; }
 """ + "\n".join(l for l in CSS.splitlines() if l.startswith((".w-tips", ".w-tools", ".w-routes", "footer.legal .w-links"))) + "\n" + "\n".join(l for l in G.PAGE_CSS.splitlines() if ".faq" in l) + "\n"
 
 
@@ -249,7 +249,7 @@ def brands_of(routes):
     c = Counter()
     for r in routes:
         for a in r["areas"]:
-            c.update({f[0] for f in a["f"] if f[0]})
+            c.update(list(dict.fromkeys(f[0] for f in a["f"] if f[0])))  # dans l'ordre de la liste : titres stables d'une génération à l'autre
     return [b for b, _ in c.most_common()]
 
 
@@ -373,7 +373,7 @@ def home_page(c, lang, routes, axes):
     L, W, where = T[lang], mots(lang), PAYS[c][3].get(lang) or PAYS[c][3]["en"]
     title, desc = L["home_title"].format(c=where), L["home_desc"].format(c=where)
     if len(title) + 17 <= G.TITLE_MAX: title += " | Rest'Autoroute"
-    tiles = "".join(f'<a href="{r["slug"]}/"><b>{esc(r["ref"])}</b><small>{esc(r["noms"][lang]) + " · " if r.get("noms", {}).get(lang) else ""}{esc(L["count"].format(n=len(r["areas"]))) if len(r["areas"]) > 1 else esc(L["area"]) + ": 1"}</small></a>' for r in routes)
+    tiles = "".join(f'<a href="{r["slug"]}/"><b{' style="font-size:14px"' if len(r["ref"]) > 12 else ''}>{esc(r["ref"])}</b><small>{esc(r["noms"][lang]) + " · " if r.get("noms", {}).get(lang) else ""}{esc(L["count"].format(n=len(r["areas"]))) if len(r["areas"]) > 1 else esc(L["area"]) + ": 1"}</small></a>' for r in routes)
     faq = "".join(f'<details class="faq-item"><summary>{esc(L["q" + i])}</summary><p>{esc(L["a" + i])}</p></details>' for i in "123")
     note = "    " + switcher(c, lang, "")
     head = (f'<html lang="{lang}">\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n' + metas(c, lang, "", title, desc)
@@ -478,7 +478,7 @@ def legal_pages(ed):
 
 
 # En Amérique du Nord et en Australie, on dit « highway » (ou freeway) : « motorway » est britannique.
-HIGHWAY = ("us", "ca", "au")
+HIGHWAY = ("us", "ca", "au", "za", "my")
 
 
 def highway(text):
@@ -497,7 +497,7 @@ def write(path, text):
     path.parent.mkdir(parents=True, exist_ok=True)
     rel = path.resolve().relative_to(ROOT.resolve()).parts if path.resolve().is_relative_to(ROOT.resolve()) else ()
     if rel and rel[0] in HIGHWAY and '<html lang="en"' in text: text = highway(text)
-    if path.name == "index.html": text = partage.ajouter(text, re.search(r'<html lang="(\w+)"', text)[1])
+    if path.name == "index.html": text = partage.ajouter(text, re.search(r'<html lang="([\w-]+)"', text)[1])
     if path.name == "index.html" and '<html lang="ko"' in text: text = text.replace("</head>", "<style>body{word-break:keep-all;overflow-wrap:anywhere}</style>\n</head>", 1)  # le coréen se coupe entre les mots
     path.write_text(text, encoding="utf-8")
 

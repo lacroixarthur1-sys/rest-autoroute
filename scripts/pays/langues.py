@@ -43,15 +43,31 @@ PAYS = {
            "America/Moncton", "America/St_Johns", "Canada/Eastern", "Canada/Pacific"], {"en": "in Canada", "fr": "au Canada"}),
     "au": ("en", "Australia", ["Australia/Sydney", "Australia/Melbourne", "Australia/Brisbane", "Australia/Perth", "Australia/Adelaide", "Australia/Hobart",
            "Australia/Darwin", "Australia/Canberra", "Australia/ACT", "Australia/NSW", "Australia/Victoria", "Australia/Queensland"], {"en": "in Australia"}),
+    "br": ("pt-BR", "Brasil", ["America/Sao_Paulo", "America/Bahia", "America/Fortaleza", "America/Recife", "America/Belem", "America/Manaus", "America/Cuiaba",
+           "America/Campo_Grande", "America/Porto_Velho", "America/Boa_Vista", "America/Rio_Branco", "America/Araguaina", "America/Maceio", "America/Santarem",
+           "America/Noronha", "Brazil/East"], {"pt-BR": "do Brasil", "en": "in Brazil"}),
+    "mx": ("es", "México", ["America/Mexico_City", "America/Cancun", "America/Merida", "America/Monterrey", "America/Matamoros", "America/Chihuahua",
+           "America/Ciudad_Juarez", "America/Ojinaga", "America/Mazatlan", "America/Bahia_Banderas", "America/Hermosillo", "America/Tijuana", "Mexico/General"],
+           {"es": "en México", "en": "in Mexico"}),
+    "cl": ("es", "Chile", ["America/Santiago", "America/Punta_Arenas", "Chile/Continental"], {"es": "en Chile", "en": "in Chile"}),
+    "ar": ("es", "Argentina", ["America/Argentina/Buenos_Aires", "America/Argentina/Cordoba", "America/Argentina/Salta", "America/Argentina/Jujuy",
+           "America/Argentina/Tucuman", "America/Argentina/Catamarca", "America/Argentina/La_Rioja", "America/Argentina/San_Juan", "America/Argentina/Mendoza",
+           "America/Argentina/San_Luis", "America/Argentina/Rio_Gallegos", "America/Argentina/Ushuaia", "America/Buenos_Aires", "America/Cordoba"],
+           {"es": "en Argentina", "en": "in Argentina"}),
+    "za": ("en", "South Africa", ["Africa/Johannesburg"], {"en": "in South Africa"}),
+    "my": ("en", "Malaysia", ["Asia/Kuala_Lumpur", "Asia/Kuching"], {"en": "in Malaysia"}),
+    "id": ("id", "Indonesia", ["Asia/Jakarta", "Asia/Pontianak", "Asia/Makassar", "Asia/Jayapura"], {"id": "di Indonesia", "en": "in Indonesia"}),
+    "tw": ("zh-TW", "台灣", ["Asia/Taipei", "ROC"], {"zh-TW": "台灣", "en": "in Taiwan"}),
 }
 # Pays qui ont leurs aires et leur jeu des aires, mais ne sont pas dans le jeu « Autoroutes d'Europe » (aussi dans serveur-classement/src/index.js).
-HORS_EUROPE = ("tr", "jp", "kr", "us", "ca", "au")
+HORS_EUROPE = ("tr", "jp", "kr", "us", "ca", "au", "br", "mx", "cl", "ar", "za", "my", "id", "tw")
 # Autoroutes sans aucune aire avec restaurant dans OpenStreetMap : ces pays ne sont que dans le jeu « Autoroutes d'Europe ».
 # (Malte et l'Estonie n'ont pas d'autoroute.)
 JEU_SEUL = ("cy", "lv")
 NOM_LANGUE = {"en": "English", "es": "Español", "pt": "Português", "it": "Italiano", "de": "Deutsch", "pl": "Polski", "el": "Ελληνικά", "fr": "Français",
               "nl": "Nederlands", "da": "Dansk", "sv": "Svenska", "fi": "Suomi", "cs": "Čeština", "sk": "Slovenčina", "hu": "Magyar", "sl": "Slovenščina",
-              "hr": "Hrvatski", "ro": "Română", "bg": "Български", "lt": "Lietuvių", "ja": "日本語", "ko": "한국어", "tr": "Türkçe", "sr": "Srpski", "nb": "Norsk"}
+              "hr": "Hrvatski", "ro": "Română", "bg": "Български", "lt": "Lietuvių", "ja": "日本語", "ko": "한국어", "tr": "Türkçe", "sr": "Srpski", "nb": "Norsk",
+              "pt-BR": "Português", "id": "Bahasa Indonesia", "zh-TW": "中文"}
 NOMS = json.loads((Path(__file__).parent / "data" / "noms.json").read_text(encoding="utf-8"))  # nom de chaque pays dans chaque langue
 
 

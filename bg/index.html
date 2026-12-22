@@ -1060,7 +1060,7 @@ footer.legal .legal-links a, footer.legal .w-links a { display: inline-block; pa
 .w-h2 { margin: 34px 0 12px; font-size: 18px; }
 .theme-note .w-tools { margin-top: 10px; }
 @media (max-width: 760px) { .hero .theme-note { width: 100%; text-align: left; } }
-.w-routes small { overflow-wrap: anywhere; }
+.w-routes small, .w-routes b { overflow-wrap: anywhere; }
 .w-tips { margin: 0; padding-left: 20px; line-height: 1.6; font-size: 15px; }
 .w-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .w-tools select, .w-tools a { box-sizing: border-box; min-height: 44px; padding: 10px 12px; border: 1px solid rgba(255,255,255,.45); border-radius: 10px; background: rgba(255,255,255,.12); color: #fff !important; font: 600 14px var(--font-body); text-decoration: none; }
@@ -1096,7 +1096,7 @@ footer.legal .w-links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 1
     </div>
   </div>
   <div class="theme-note">
-    <div class="w-tools"><select aria-label="Държава" onchange="raCountry(this)"><option value="/au/">Австралия</option><option value="/at/">Австрия</option><option value="/be/">Белгия</option><option value="/bg/" selected>България</option><option value="/de/">Германия</option><option value="/gr/">Гърция</option><option value="/dk/">Дания</option><option value="/ie/">Ирландия</option><option value="/es/">Испания</option><option value="/it/">Италия</option><option value="/ca/">Канада</option><option value="/lt/">Литва</option><option value="/lu/">Люксембург</option><option value="/ma/">Мароко</option><option value="/nl/">Нидерландия</option><option value="/no/">Норвегия</option><option value="/uk/">Обединеното кралство</option><option value="/pl/">Полша</option><option value="/pt/">Португалия</option><option value="/ro/">Румъния</option><option value="/us/">САЩ</option><option value="/sk/">Словакия</option><option value="/si/">Словения</option><option value="/rs/">Сърбия</option><option value="/tr/">Турция</option><option value="/hu/">Унгария</option><option value="/fi/">Финландия</option><option value="/">Франция</option><option value="/hr/">Хърватия</option><option value="/cz/">Чехия</option><option value="/ch/">Швейцария</option><option value="/se/">Швеция</option><option value="/kr/">Южна Корея</option><option value="/jp/">Япония</option></select><a href="/bg/en/" hreflang="en" lang="en">English</a></div>
+    <div class="w-tools"><select aria-label="Държава" onchange="raCountry(this)"><option value="/au/">Австралия</option><option value="/at/">Австрия</option><option value="/ar/">Аржентина</option><option value="/be/">Белгия</option><option value="/br/">Бразилия</option><option value="/bg/" selected>България</option><option value="/de/">Германия</option><option value="/gr/">Гърция</option><option value="/dk/">Дания</option><option value="/id/">Индонезия</option><option value="/ie/">Ирландия</option><option value="/es/">Испания</option><option value="/it/">Италия</option><option value="/ca/">Канада</option><option value="/lt/">Литва</option><option value="/lu/">Люксембург</option><option value="/my/">Малайзия</option><option value="/ma/">Мароко</option><option value="/mx/">Мексико</option><option value="/nl/">Нидерландия</option><option value="/no/">Норвегия</option><option value="/uk/">Обединеното кралство</option><option value="/pl/">Полша</option><option value="/pt/">Португалия</option><option value="/ro/">Румъния</option><option value="/us/">САЩ</option><option value="/sk/">Словакия</option><option value="/si/">Словения</option><option value="/rs/">Сърбия</option><option value="/tw/">Тайван</option><option value="/tr/">Турция</option><option value="/hu/">Унгария</option><option value="/fi/">Финландия</option><option value="/">Франция</option><option value="/hr/">Хърватия</option><option value="/cz/">Чехия</option><option value="/cl/">Чили</option><option value="/ch/">Швейцария</option><option value="/se/">Швеция</option><option value="/za/">Южна Африка</option><option value="/kr/">Южна Корея</option><option value="/jp/">Япония</option></select><a href="/bg/en/" hreflang="en" lang="en">English</a></div>
   </div>
   <!--partage--><style>
 .ra-share { flex: none; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 14px; border: 1px solid rgba(255,255,255,.45); border-radius: 10px; background: rgba(255,255,255,.12); color: #fff; font: 600 14px var(--font-body); cursor: pointer; touch-action: manipulation; }
@@ -1700,7 +1700,7 @@ function raShare(b){
   var OSRM_URL = "https://router.project-osrm.org/route/v1/driving/";
 
   function normalizeRef(ref) {
-    return (ref || "").toUpperCase().replace(/[\s-]+/g, "").replace(/\u0391/g, "A"); // A grec -> A latin ; « I 65 » = « I-65 »
+    return (ref || "").toUpperCase().replace(/[\s-]+/g, "").replace(/\u0391/g, "A").replace(/(^|;)RUTA/g, "$1"); // A grec -> A latin ; « I 65 » = « I-65 » ; Chili : « Ruta 5 » = « 5 »
   }
 
   function geocode(query) {
@@ -1730,6 +1730,9 @@ function raShare(b){
     var cumDist = 0;
     leg.steps.forEach(function (step) {
       var ref = normalizeRef(step.ref);
+      // Indonésie : l'autoroute est connue par son nom (Jalan Tol Jakarta–Merak), pas par un numéro
+      var tol = /^jalan tol\s+/i.test(step.name || "") ? normalizeRef("Tol " + step.name.split(";")[0].replace(/^jalan tol\s+/i, "").replace(/\s*[-\u2014\u2013]\s*/g, "\u2013")) : "";
+      if (tol) ref = ref ? ref + ";" + tol : tol;
       var coords = (step.geometry && step.geometry.coordinates) || [];
       var segDist = step.distance;
       // Longueur réelle jusqu'à chaque point : ils sont bien plus serrés dans les virages que dans les lignes droites.

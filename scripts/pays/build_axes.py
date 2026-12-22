@@ -145,7 +145,7 @@ def city(p, cities, langs, length, avoid=None):
 
 def country(job):
     c, raw, ne, cities = job
-    geo = {f["properties"]["ISO_A2_EH"]: polygons(f["geometry"]) for f in json.load(open(ne))["features"] if f["properties"]["CONTINENT"] in ("Europe", "Asia", "Africa", "North America", "Oceania")}
+    geo = {f["properties"]["ISO_A2_EH"]: polygons(f["geometry"]) for f in json.load(open(ne))["features"] if f["properties"]["CONTINENT"] in ("Europe", "Asia", "Africa", "North America", "South America", "Oceania")}
     wanted = json.loads((HERE / "data" / "autoroutes.json").read_text())[c]
     data = {r["ref"]: r["areas"] for r in json.loads((HERE / "data" / f"{c}.json").read_text())} if c in PAYS and c != "fr" else {}
     by_ref, ways_of = defaultdict(list), defaultdict(list)
@@ -223,11 +223,14 @@ BOUTS = {("jp", "c4", "from"): ("茅ヶ崎", "Chigasaki"), ("jp", "c4", "to"): (
          ("jp", "e30", "to"): ("坂出", "Sakaide"), ("jp", "e93", "from"): ("加古川", "Kakogawa"),
          ("us", "i-15", "from"): ("Great Falls", "Great Falls"), ("us", "i-29", "from"): ("Grand Forks", "Grand Forks"),
          # Australie : la Highway 1 fait le tour du pays, et quelques grandes routes finissent dans le désert
-         ("au", "a1", "from"): ("Darwin", "Darwin"), ("au", "a1", "to"): ("Perth", "Perth"), ("au", "a4", "from"): ("Barcaldine", "Barcaldine"), ("au", "a6", "from"): ("Torrens Creek", "Torrens Creek"), ("au", "a87", "from"): ("Darwin", "Darwin")}  # bout nord près de la frontière, sans ville
+         ("au", "a1", "from"): ("Darwin", "Darwin"), ("au", "a1", "to"): ("Perth", "Perth"), ("au", "a4", "from"): ("Barcaldine", "Barcaldine"), ("au", "a6", "from"): ("Torrens Creek", "Torrens Creek"), ("au", "a87", "from"): ("Darwin", "Darwin"),
+         ("ar", "rn-151", "from"): ("Santa Isabel", "Santa Isabel"),
+         ("id", "tol-bakauheni-terbanggi-besar", "to"): ("Bakauheni", "Bakauheni")}  # port des ferries : la grande ville la plus proche est à Java  # bout nord près de la frontière, sans ville
 # noms anglais dans GeoNames, absents des traductions de Natural Earth
 LOCAL = {"en": {"Oujda": "Oujda", "Biel/Bienne": "Biel", "An Muileann gCearr": "Mullingar", "Droichead Nua": "Newbridge", "Loch Garman": "Wexford", "An Cabhán": "Cavan"},
          "de": {"Biel/Bienne": "Biel"},
          "it": {"Biel/Bienne": "Bienna", "Chur": "Coira", "Solothurn": "Soletta", "Naters": "Briga", "Padua": "Padova", "Syracuse": "Siracusa", "Mantua": "Mantova", "Leghorn": "Livorno"},
+         "id": {"South Tangerang": "Tangerang Selatan", "East Jakarta": "Jakarta Timur", "West Jakarta": "Jakarta Barat", "South Jakarta": "Jakarta Selatan", "North Jakarta": "Jakarta Utara", "Central Jakarta": "Jakarta Pusat"},
          "da": {"Copenhagen": "København", "Århus": "Aarhus"}, "sv": {"Gothenburg": "Göteborg"}, "cs": {"Prague": "Praha", "Pilsen": "Plzeň"},
          "ro": {"Bucharest": "București"}, "nl": {"Brussels": "Brussel", "The Hague": "Den Haag", "Antwerp": "Antwerpen", "Liège": "Luik", "Ghent": "Gent", "Bruges": "Brugge", "Namur": "Namen", "Mons": "Bergen", "Arlon": "Aarlen", "Tournai": "Doornik", "Mouscron": "Moeskroen", "Saint-Vith": "Sankt Vith"},
          "fr": {"Biel/Bienne": "Bienne", "Chur": "Coire", "Solothurn": "Soleure", "Naters": "Brigue", "Brussels": "Bruxelles", "Antwerpen": "Anvers", "Antwerp": "Anvers", "Gent": "Gand", "Ghent": "Gand", "Brugge": "Bruges", "Leuven": "Louvain", "Mechelen": "Malines", "Kortrijk": "Courtrai", "Oostende": "Ostende", "Ostend": "Ostende", "Luxembourg": "Luxembourg", "Aalst": "Alost", "Koksijde": "Coxyde", "Padua": "Padoue", "Aosta": "Aoste", "Ventimiglia": "Vintimille", "Siena": "Sienne", "Aachen": "Aix-la-Chapelle", "Girona": "Gérone", "Figueres": "Figueras", "Bragança": "Bragance", "Castelló de la Plana": "Castellón de la Plana", "Castellón de la Plana": "Castellón de la Plana", "Trier": "Trèves", "Hasselt": "Hasselt"}}
@@ -249,7 +252,8 @@ def load_cities(cities_txt, places):
                 for q, pr in near[(round(p[0]) + i, round(p[1]) + j)]:
                     ascii_ = lambda s: "".join(x for x in unicodedata.normalize("NFD", s or "") if not unicodedata.combining(x)).lower()
                     if dist(p, q) < 12 and (ascii_(pr["NAME"]) in [ascii_(x) for x in [f[1], f[2]] + alt]) and pop > 60000:
-                        names = {k: pr["NAME_" + k.upper()] for k in ("en", "es", "pt", "it", "de", "pl", "el", "fr", "nl", "hu", "sv", "ja", "ko", "tr") if pr.get("NAME_" + k.upper())}
+                        names = {k: pr["NAME_" + k.upper()] for k in ("en", "es", "pt", "it", "de", "pl", "el", "fr", "nl", "hu", "sv", "ja", "ko", "tr", "id") if pr.get("NAME_" + k.upper())}
+                        names |= {k: pr[v] for k, v in (("pt-BR", "NAME_PT"), ("zh-TW", "NAME_ZHT")) if pr.get(v)}
         if f[8] == "BG":
             cy = [a for a in alt if re.fullmatch("[А-Яа-яЪъЬь -]+", a) and not re.search("[ыэё]", a)]
             if cy: names["bg"] = max(cy, key=lambda a: difflib.SequenceMatcher(None, cyr(a), plain(f[2])).ratio())
@@ -262,6 +266,10 @@ def load_cities(cities_txt, places):
         if f[8] == "JP":
             ja = [names["ja"]] if "ja" in names else sorted((a for a in alt if re.fullmatch("[一-龯々ヶケノァ-ヴーぁ-ん]+", a) and re.search("[一-龯]", a) and a.encode("shift_jis", "ignore").decode("shift_jis") == a), key=lambda a: (a[-1] not in "市町村", len(a)))
             if ja: names["ja"] = "東京" if ja[0] == "東京都" else re.sub("(?<=.)[市町村]$", "", ja[0])
+        if f[8] == "TW" and "zh-TW" not in names:  # 新竹市 -> 新竹
+            zh = sorted((a for a in alt if re.fullmatch("[一-龯]{2,4}", a) and a.encode("big5", "ignore").decode("big5") == a), key=lambda a: (a[-1] not in "市鎮鄉區", len(a)))
+            if zh: names["zh-TW"] = re.sub("(?<=..)[市鎮鄉區]$", "", zh[0])
+        if f[8] == "TW": names["en"] = re.sub(" City$", "", names.get("en", f[1]))
         if f[8] in ("KR", "JP"): names["en"] = re.sub("-(si|gun|shi)$", "", names.get("en", f[1]))
         for l in LANGS.get(back[f[8]], []):
             if f[1] in LOCAL.get(l, {}): names[l] = LOCAL[l][f[1]]
@@ -270,7 +278,9 @@ def load_cities(cities_txt, places):
     return out
 
 
-def main(raw, ne10, ne50, cities_txt, places):
+def main(raw, ne10, ne50, cities_txt, places, mode=""):
+    """mode « ajout » : seuls les pays présents dans BRUT sont refaits (hors d'Europe seulement) ; la carte d'Europe ne change pas."""
+    ajout = mode == "ajout"
     cities = load_cities(cities_txt, places)
     axes, lines = {}, {}
     with Pool(6) as pool:
@@ -278,6 +288,15 @@ def main(raw, ne10, ne50, cities_txt, places):
             axes[c], lines[c] = a, l
             print(c, len(a), "axes", len(l), "lignes ; sans sens", sum(v[1] is None for x in a.values() for v in x["areas"].values()), flush=True)
     enc = lambda l: [v for i, q in enumerate(l) for v in (q if not i else (q[0] - l[i - 1][0], q[1] - l[i - 1][1]))]
+    if ajout:
+        assert all(c in HORS_EUROPE for c in axes), "pays d'Europe : à refaire avec tous les pays"
+        for (c, r, bout), (ici, en) in BOUTS.items():
+            if c in axes: axes[c][r][bout] = {PAYS[c][0]: ici, "en": en}
+        f = HERE / "data" / "axes.json"; old = json.loads(f.read_text(encoding="utf-8")) | {c: a for c, a in axes.items() if c in PAYS}
+        f.write_text(json.dumps({c: old[c] for c in ISO if c in old}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        f = HERE / "data" / "lignes.json"; old = json.loads(f.read_text()) | {c: {s: [enc(l) for l in ls] for s, ls in lines[c].items()} for c in lines}
+        f.write_text(json.dumps({c: old[c] for c in ISO if c in old}, separators=(",", ":")))
+        return
     land = defaultdict(list)
     for f in json.load(open(ne50))["features"]:
         iso, g = f["properties"]["ISO_A2_EH"], f["geometry"]
@@ -285,7 +304,7 @@ def main(raw, ne10, ne50, cities_txt, places):
         for poly in g["coordinates"] if g["type"] == "MultiPolygon" else [g["coordinates"]]:
             r = [(y, x) for x, y in poly[0]]
             if max(q[0] for q in r) < 29.5 or min(q[0] for q in r) > 62 or max(q[1] for q in r) < -12 or min(q[1] for q in r) > 32: continue
-            if f["properties"]["CONTINENT"] not in ("Europe", "Asia", "Africa", "North America", "Oceania"): continue
+            if f["properties"]["CONTINENT"] not in ("Europe", "Asia", "Africa", "North America", "South America", "Oceania"): continue
             r = [(min(72, max(28, a)), min(50, max(-20, b))) for a, b in r]
             s = simplify(r[:len(r) // 2 + 1], 2500) + simplify(r[len(r) // 2:], 2500)[1:]
             if len(s) > 4: land[k].append(enc([(round(a * 1e2), round(b * 1e2)) for a, b in s]))

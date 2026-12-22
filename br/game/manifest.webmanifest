@@ -1,0 +1,31 @@
+{
+ "name": "O jogo das paradas de rodovia",
+ "short_name": "Rest'Autoroute",
+ "description": "Valide as paradas onde você come, ganhe pontos por cada rodovia percorrida, colecione medalhas e suba no ranking do Brasil. Grátis e sem cadastro.",
+ "start_url": "/br/game/",
+ "scope": "/",
+ "display": "standalone",
+ "orientation": "portrait-primary",
+ "background_color": "#0d0e10",
+ "theme_color": "#0d0e10",
+ "lang": "pt-BR",
+ "icons": [
+  {
+   "src": "/icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "/icons/maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "id": "/br/game/"
+}
