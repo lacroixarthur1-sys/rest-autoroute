@@ -287,7 +287,7 @@ def route_page(c, lang, r, routes):
 {chips}  <div class="grid">
 {chr(10).join(card(L, a, r["ref"]) for a in r["areas"])}
   </div>
-{brand}{tip}  <p><a href="../game/" style="color:var(--gold);font-weight:600;">{esc(textes(lang)["Le jeu des aires d'autoroute"])} →</a></p>
+{brand}{mcdo_lien(c, lang) if any(x is r for x, _ in mcdo([r])) else ""}{tip}  <p><a href="../game/" style="color:var(--gold);font-weight:600;">{esc(textes(lang)["Le jeu des aires d'autoroute"])} →</a></p>
   <h2>{esc(L["others"])}</h2>
   <div class="filters">{others}</div>
   <script>document.querySelectorAll('.w-dirs button').forEach(function(b){{b.addEventListener('click',function(){{var f=b.dataset.f;
@@ -298,6 +298,74 @@ def route_page(c, lang, r, routes):
         {"@type": "ListItem", "position": 1, "name": J.country_name(c, lang), "item": DOMAIN + base(c, lang)},
         {"@type": "ListItem", "position": 2, "name": r["ref"], "item": f"{DOMAIN}{base(c, lang)}{r['slug']}/"}]}]
     return page(c, lang, r["slug"], title, desc, L["home_title"].format(c=where), body, ld=ld)
+
+
+# Page « McDonald's sur l'autoroute », seulement là où il y en a assez pour une vraie page (ailleurs, elle répéterait les pages d'autoroute).
+MCDO_PAYS = ("us", "de", "pl", "au", "uk", "it")
+MCDO_T = {
+    "en": {"title": "McDonald's at motorway services {c}", "h1": "Where is the McDonald's on the motorway {c}?",
+           "intro": "{n} service areas with a McDonald's on {m} motorways {c}, motorway by motorway, from one end to the other.",
+           "desc": "McDonald's at motorway services {c}: {n} service areas on {m} motorways ({refs}), with direction of travel and the other restaurants.",
+           "faq": [("How many motorway services have a McDonald's {c}?", "Rest'Autoroute lists {n} service areas with a McDonald's on {m} motorways {c}."),
+                   ("Is the McDonald's on both sides of the motorway?", "Not always. Each service area shows its direction of travel when it is known: check it before you leave the motorway.")]},
+    "de": {"title": "McDonald's an der Autobahn {c}: alle Raststätten", "h1": "Wo gibt es McDonald's an der Autobahn {c}?",
+           "intro": "{n} Raststätten und Autohöfe mit McDonald's an {m} Autobahnen {c}, Autobahn für Autobahn, von einem Ende zum anderen.",
+           "desc": "McDonald's an der Autobahn {c}: {n} Raststätten an {m} Autobahnen ({refs}), mit Fahrtrichtung und weiteren Restaurants.",
+           "faq": [("Wie viele Raststätten mit McDonald's gibt es {c}?", "Rest'Autoroute listet {n} Raststätten und Autohöfe mit McDonald's an {m} Autobahnen {c}."),
+                   ("Gibt es den McDonald's auf beiden Seiten der Autobahn?", "Nicht immer. Bei jeder Raststätte steht die Fahrtrichtung, wenn sie bekannt ist: Prüfen Sie sie, bevor Sie abfahren.")]},
+    "pl": {"title": "McDonald's przy autostradzie {c}: wszystkie MOP-y", "h1": "Gdzie jest McDonald's przy autostradzie {c}?",
+           "intro": "Wszystkie MOP-y z McDonald's {c} ({n}) przy {m} autostradach i drogach ekspresowych, droga po drodze, od jednego końca do drugiego.",
+           "desc": "Wszystkie MOP-y z McDonald's {c} ({n}) przy {m} drogach: {refs}. Kierunek jazdy i inne restauracje.",
+           "faq": [("Ile MOP-ów z McDonald's jest {c}?", "Rest'Autoroute wymienia wszystkie MOP-y z McDonald's {c}: jest ich {n}, przy {m} drogach."),
+                   ("Czy McDonald's jest po obu stronach drogi?", "Nie zawsze. Przy każdym MOP-ie podajemy kierunek jazdy, jeśli jest znany: sprawdź go przed zjazdem.")]},
+    "it": {"title": "McDonald's in autostrada {c}: tutte le aree di servizio", "h1": "Dove trovare McDonald's in autostrada {c}?",
+           "intro": "{n} aree di servizio con McDonald's su {m} autostrade {c}, autostrada per autostrada, da un capo all'altro.",
+           "desc": "McDonald's in autostrada {c}: {n} aree di servizio su {m} autostrade ({refs}), con direzione di marcia e altri ristoranti.",
+           "faq": [("Quante aree di servizio con McDonald's ci sono {c}?", "Rest'Autoroute ne elenca {n} su {m} autostrade {c}."),
+                   ("Il McDonald's c'è su entrambi i lati dell'autostrada?", "Non sempre. Per ogni area indichiamo la direzione di marcia quando è nota: controllala prima di uscire.")]},
+    "fr": {"title": "McDonald's sur l'autoroute {c} : toutes les aires", "h1": "Où trouver un McDonald's sur l'autoroute {c} ?",
+           "intro": "{n} aires avec un McDonald's sur {m} autoroutes {c}, autoroute par autoroute, d'un bout à l'autre.",
+           "desc": "McDonald's sur l'autoroute {c} : {n} aires sur {m} autoroutes ({refs}), avec le sens de circulation et les autres restaurants.",
+           "faq": [("Combien d'aires avec un McDonald's y a-t-il {c} ?", "Rest'Autoroute en recense {n} sur {m} autoroutes {c}."),
+                   ("Le McDonald's est-il des deux côtés de l'autoroute ?", "Pas toujours. Chaque aire indique son sens de circulation quand il est connu : vérifiez-le avant de sortir de l'autoroute.")]},
+}
+
+
+def mcdo(routes):
+    """[(autoroute, [aires avec un McDonald's])], les autoroutes les plus fournies d'abord."""
+    out = [(r, [a for a in r["areas"] if any(n.startswith(tuple(J.MCDO)) for n, _ in a["f"])]) for r in routes]
+    return sorted([x for x in out if x[1]], key=lambda x: -len(x[1]))
+
+
+def mcdo_page(c, lang, routes):
+    L, M, where = T[lang], MCDO_T[lang], PAYS[c][3].get(lang) or PAYS[c][3]["en"]
+    groups = mcdo(routes)
+    n, m = sum(len(l) for _, l in groups), len(groups)
+    f = lambda t: t.format(c=where, n=n, m=m, refs=", ".join(r["ref"] for r, _ in groups[:4]))
+    faq = [(f(q), f(a)) for q, a in M["faq"]]
+    blocks = "".join(f"""  <h2><a href="../{r['slug']}/" style="color:inherit;">{esc(nom_route(r, lang))}</a> <small style="color:var(--muted);font-weight:400;">· {len(l)}</small></h2>
+  <div class="grid">
+{chr(10).join(card(L, a, r["ref"]) for a in l)}
+  </div>
+""" for r, l in groups)
+    body = f"""  <p><a href="../" style="color:var(--gold);font-weight:600;">← {esc(L["all"])}</a></p>
+  <h1 class="route-h1" style="font-size:20px !important;letter-spacing:.02em;text-transform:none;">{esc(f(M["h1"]))}</h1>
+  <p class="w-note">{esc(f(M["intro"]))}</p>
+{blocks}  <h2>{esc(L["faq"])}</h2>
+  <div class="faq">{"".join(f'<details class="faq-item"><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in faq)}</div>
+  <p><a href="../game/" style="color:var(--gold);font-weight:600;">{esc(textes(lang)["Le jeu des aires d'autoroute"])} →</a></p>"""
+    ld = [{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": J.country_name(c, lang), "item": DOMAIN + base(c, lang)},
+        {"@type": "ListItem", "position": 2, "name": "McDonald's", "item": f"{DOMAIN}{base(c, lang)}mcdonalds/"}]},
+          {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+              {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}]
+    return page(c, lang, "mcdonalds", f(M["title"]), f(M["desc"]), L["home_title"].format(c=where), body, ld=ld)
+
+
+def mcdo_lien(c, lang):
+    if c not in MCDO_PAYS: return ""
+    where = PAYS[c][3].get(lang) or PAYS[c][3]["en"]
+    return f'  <p><a href="{base(c, lang)}mcdonalds/" style="color:var(--gold);font-weight:600;">{esc(MCDO_T[lang]["title"].format(c=where))} →</a></p>\n'
 
 
 def home_page(c, lang, routes, axes):
@@ -312,7 +380,7 @@ def home_page(c, lang, routes, axes):
             + f"<script>{RA_COUNTRY}</script>\n")
     extra = f"""  <h2 id="motorways" class="w-h2">{esc(L["h1"].format(c=where))}</h2>
   <div class="w-routes">{tiles}</div>
-{V.conseils_html(c) if lang == "fr" else ""}  <h2 class="w-h2">{esc(L["faq"])}</h2>
+{mcdo_lien(c, lang)}{V.conseils_html(c) if lang == "fr" else ""}  <h2 class="w-h2">{esc(L["faq"])}</h2>
   <div class="faq">{faq}</div>
 """
     h = A.render(HOME_SRC, c, lang, L, A.route_data(c, lang, routes, axes, area_name, L, lambda r: nom_route(r, lang)), head, note, J.tabs(c, lang, "home", ""), extra,
@@ -480,6 +548,8 @@ def main():
             write(d / "game" / "manifest.webmanifest", manifest(c, lang))
             for r in routes:
                 write(d / r["slug"] / "index.html", route_page(c, lang, r, routes)); urls.append(f"{b}{r['slug']}/")
+            if c in MCDO_PAYS:
+                write(d / "mcdonalds" / "index.html", mcdo_page(c, lang, routes)); urls.append(f"{b}mcdonalds/")
         print(c, langs, len(routes), "autoroutes,", sum(len(r["areas"]) for r in routes), "aires")
     for slug, h in legal_pages(G.load_editeur()):
         write(ROOT / "en" / slug / "index.html", h); urls.append(f"/en/{slug}/")
