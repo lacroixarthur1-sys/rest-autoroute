@@ -58,16 +58,20 @@ PAYS = {
     "my": ("en", "Malaysia", ["Asia/Kuala_Lumpur", "Asia/Kuching"], {"en": "in Malaysia"}),
     "id": ("id", "Indonesia", ["Asia/Jakarta", "Asia/Pontianak", "Asia/Makassar", "Asia/Jayapura"], {"id": "di Indonesia", "en": "in Indonesia"}),
     "tw": ("zh-TW", "台灣", ["Asia/Taipei", "ROC"], {"zh-TW": "台灣", "en": "in Taiwan"}),
+    "ph": ("en", "Philippines", ["Asia/Manila"], {"en": "in the Philippines"}),
+    "th": ("th", "ประเทศไทย", ["Asia/Bangkok"], {"th": "ในประเทศไทย", "en": "in Thailand"}),
+    "vn": ("vi", "Việt Nam", ["Asia/Ho_Chi_Minh", "Asia/Saigon"], {"vi": "tại Việt Nam", "en": "in Vietnam"}),
+    "dz": ("fr", "Algérie", ["Africa/Algiers"], {"fr": "en Algérie", "en": "in Algeria"}),
 }
 # Pays qui ont leurs aires et leur jeu des aires, mais ne sont pas dans le jeu « Autoroutes d'Europe » (aussi dans serveur-classement/src/index.js).
-HORS_EUROPE = ("tr", "jp", "kr", "us", "ca", "au", "br", "mx", "cl", "ar", "za", "my", "id", "tw")
+HORS_EUROPE = ("tr", "jp", "kr", "us", "ca", "au", "br", "mx", "cl", "ar", "za", "my", "id", "tw", "ph", "th", "vn", "dz")
 # Autoroutes sans aucune aire avec restaurant dans OpenStreetMap : ces pays ne sont que dans le jeu « Autoroutes d'Europe ».
 # (Malte et l'Estonie n'ont pas d'autoroute.)
 JEU_SEUL = ("cy", "lv")
 NOM_LANGUE = {"en": "English", "es": "Español", "pt": "Português", "it": "Italiano", "de": "Deutsch", "pl": "Polski", "el": "Ελληνικά", "fr": "Français",
               "nl": "Nederlands", "da": "Dansk", "sv": "Svenska", "fi": "Suomi", "cs": "Čeština", "sk": "Slovenčina", "hu": "Magyar", "sl": "Slovenščina",
               "hr": "Hrvatski", "ro": "Română", "bg": "Български", "lt": "Lietuvių", "ja": "日本語", "ko": "한국어", "tr": "Türkçe", "sr": "Srpski", "nb": "Norsk",
-              "pt-BR": "Português", "id": "Bahasa Indonesia", "zh-TW": "中文"}
+              "pt-BR": "Português", "id": "Bahasa Indonesia", "zh-TW": "中文", "th": "ไทย", "vi": "Tiếng Việt"}
 NOMS = json.loads((Path(__file__).parent / "data" / "noms.json").read_text(encoding="utf-8"))  # nom de chaque pays dans chaque langue
 
 

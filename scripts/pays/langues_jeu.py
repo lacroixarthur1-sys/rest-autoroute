@@ -282,7 +282,7 @@ SEO_EUROPE = {
 }
 LOCALE = {"fr": "fr-FR", "en": "en-GB", "es": "es-ES", "pt": "pt-PT", "it": "it-IT", "de": "de-DE", "pl": "pl-PL", "el": "el-GR",
           "nl": "nl-NL", "da": "da-DK", "sv": "sv-SE", "fi": "fi-FI", "cs": "cs-CZ", "sk": "sk-SK", "hu": "hu-HU", "sl": "sl-SI", "hr": "hr-HR", "ro": "ro-RO", "bg": "bg-BG", "lt": "lt-LT", "ja": "ja-JP", "ko": "ko-KR", "tr": "tr-TR", "sr": "sr-Latn-RS", "nb": "nb-NO",
-          "pt-BR": "pt-BR", "id": "id-ID", "zh-TW": "zh-TW"}
+          "pt-BR": "pt-BR", "id": "id-ID", "zh-TW": "zh-TW", "th": "th-TH", "vi": "vi-VN"}
 for _l, _d in AUTRES.items():
     SEO[_l] = (_d["SEO"]["title"], _d["SEO"]["desc"])
     SEO_EUROPE[_l] = (_d["SEO"]["europe_title"], _d["SEO"]["europe_desc"])

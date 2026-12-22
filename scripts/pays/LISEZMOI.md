@@ -85,6 +85,19 @@ Partage : `../partage.py` ajoute le bouton « Partager » dans l'en-tête de cha
 - Identifiants d'autoroute : 40 caractères au plus (`slug`), sinon le serveur du classement refuse la partie.
 - Pas ajoutés : Nouvelle-Zélande (6 aires) et Inde (des garages enregistrés comme aires ; 17 vraies aires, presque sans nom).
 
+## Philippines, Thaïlande, Vietnam, Algérie
+
+- Même méthode « ajout » et « tronc ». Motifs de `filtre_tronc.py` : th `\d{1,3}`, dz `A\d+|RN\d+\w?`, vn `CT\.\d+`, ph `E\d+`.
+- Philippines : autoroutes connues par E1, E2 (`E_ROUTES`), aires sur Luçon seulement (carte limitée à Luçon). Site en anglais.
+- Thaïlande : les grandes routes nationales (1, 2, 4…) comptent, comme en Australie ; les arrêts sont surtout des stations PTT,
+  Bangchak ou Shell avec un Café Amazon. Arrêt sans nom : la station et la ville (« PTT นครราชสีมา », en anglais « PTT Nakhon Ratchasima »).
+  Noms thaïs des villes pris dans les noms alternatifs de GeoNames. On roule à gauche. Textes : `textes/th.json`.
+- Vietnam : autoroutes CT seulement (les routes QL mélangent des garages) ; arrêt sans nom : « Trạm dừng nghỉ » + ville. Textes : `textes/vi.json`.
+- Algérie : site en français (comme le Maroc, un téléphone en arabe arrive aussi sur la version française) ; carte arrêtée sous Laghouat.
+- Numéros des routes asiatiques (AH2) ignorés : le numéro du pays est pris à la place.
+- Pas ajoutés, faute de données : Tunisie (2 aires), pays du Golfe (surtout des garages), Bosnie, Macédoine du Nord, Monténégro,
+  Albanie (0 à 13 aires, dont des ateliers).
+
 ## Cartes du jeu des aires
 
 - Le vrai tracé des autoroutes vient de `data/lignes.json` (écrit par `build_axes.py`), copié en `<pays>/game/lignes.json`.

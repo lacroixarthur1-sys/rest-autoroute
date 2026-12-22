@@ -252,7 +252,7 @@ def load_cities(cities_txt, places):
                 for q, pr in near[(round(p[0]) + i, round(p[1]) + j)]:
                     ascii_ = lambda s: "".join(x for x in unicodedata.normalize("NFD", s or "") if not unicodedata.combining(x)).lower()
                     if dist(p, q) < 12 and (ascii_(pr["NAME"]) in [ascii_(x) for x in [f[1], f[2]] + alt]) and pop > 60000:
-                        names = {k: pr["NAME_" + k.upper()] for k in ("en", "es", "pt", "it", "de", "pl", "el", "fr", "nl", "hu", "sv", "ja", "ko", "tr", "id") if pr.get("NAME_" + k.upper())}
+                        names = {k: pr["NAME_" + k.upper()] for k in ("en", "es", "pt", "it", "de", "pl", "el", "fr", "nl", "hu", "sv", "ja", "ko", "tr", "id", "vi") if pr.get("NAME_" + k.upper())}
                         names |= {k: pr[v] for k, v in (("pt-BR", "NAME_PT"), ("zh-TW", "NAME_ZHT")) if pr.get(v)}
         if f[8] == "BG":
             cy = [a for a in alt if re.fullmatch("[А-Яа-яЪъЬь -]+", a) and not re.search("[ыэё]", a)]
@@ -269,6 +269,9 @@ def load_cities(cities_txt, places):
         if f[8] == "TW" and "zh-TW" not in names:  # 新竹市 -> 新竹
             zh = sorted((a for a in alt if re.fullmatch("[一-龯]{2,4}", a) and a.encode("big5", "ignore").decode("big5") == a), key=lambda a: (a[-1] not in "市鎮鄉區", len(a)))
             if zh: names["zh-TW"] = re.sub("(?<=..)[市鎮鄉區]$", "", zh[0])
+        if f[8] == "TH" and "th" not in names:  # nom thaï (Natural Earth n'en a pas) : le premier en écriture thaïe, sans « province de », « commune de »
+            th = [a for a in alt if re.fullmatch("[\u0E00-\u0E7F ]+", a)]
+            if th: names["th"] = re.sub("^(จังหวัด|อำเภอ|เทศบาลนคร|เทศบาลเมือง|เทศบาลตำบล|ตำบล)", "", th[0])
         if f[8] == "TW": names["en"] = re.sub(" City$", "", names.get("en", f[1]))
         if f[8] in ("KR", "JP"): names["en"] = re.sub("-(si|gun|shi)$", "", names.get("en", f[1]))
         for l in LANGS.get(back[f[8]], []):

@@ -7,7 +7,7 @@ from collections import defaultdict
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-LEFT_DRIVING = {"uk", "ie", "jp", "au", "za", "my", "id", "in"}
+LEFT_DRIVING = {"uk", "ie", "jp", "au", "za", "my", "id", "in", "th"}
 # Amérique du Nord et Australie : beaucoup de « truck stops » à une sortie, accessibles dans les deux sens. On n'affiche un sens
 # que si le nom en donne un.
 SENS_NOM = {"us": r"bound|\b[NSEW]B\b", "ca": r"bound|\b(north|south|east|west|nord|sud|est|ouest)\b", "au": r"bound|\b(north|south|east|west)\b"}
@@ -16,11 +16,17 @@ BRANDS = {"mcdonald's": "McDonald's", "mcdonalds": "McDonald's", "mc donald's": 
           "starbucks": "Starbucks", "starbucks coffee": "Starbucks", "kfc": "KFC", "subway": "Subway", "costa": "Costa Coffee", "costa coffee": "Costa Coffee",
           "greggs": "Greggs", "nordsee": "Nordsee", "pret": "Pret A Manger", "pret a manger": "Pret A Manger", "autogrill": "Autogrill", "sarni": "Sarni", "chef express": "Chef Express"}
 
+# Thaïlande : la même enseigne écrite de plusieurs façons
+BRANDS.update({k: "Café Amazon" for k in ("คาเฟ่ อเมซอน", "cafe amazon", "café amazon", "amazon cafe", "amazon", "cafe' amazon", "café amazon for chang", "amaz")})
+BRANDS.update({"inthanin coffee": "Inthanin", "inthanin cafe": "Inthanin", "inthanin": "Inthanin", "black canyon coffee": "Black Canyon", "chester's grill": "Chester's",
+               "เชสเตอร์ส": "Chester's", "5 star chicken": "Five Star", "ไก่ย่างห้าดาว": "Five Star", "ร้านไก่ย่างห้าดาว": "Five Star", "punthai coffee": "Punthai",
+               "กาแฟพันธุ์ไทย": "Punthai", "พันธุ์ไทย": "Punthai", "phanthai cafe": "Punthai"})
 BRANDS.update({"スターバックスコーヒー": "スターバックス", "スターバックス コーヒー": "スターバックス", "ドトールコーヒー": "ドトール", "mychef": "My Chef", "sarniway": "Sarni Way", "wild bean café": "Wild Bean Cafe", "shell café": "Shell Cafe", "coffee fellows gmbh": "Coffee Fellows"})
 # aires présentes dans l'extrait d'un pays mais situées de l'autre côté de la frontière
 HORS = {"kr": [(37.49883, 127.14542)], "tr": ["EMEKTAR OTO ÖZEL SERVİS"],  # rue de restaurants à Séoul, garage
         "at": ["St. Margrethen Süd", "St. Margrethen Nord", (48.07104, 17.07297), (47.92253, 17.11301)],
         "it": ["Raststation Brennersee", "Raststation Brennerpass"],
+        "dz": ["Mercedes-Benz MEHARZI"],
         "de": ["Raststation Walserberg Nord", "Raststation Walserberg Süd", "Mumpf-Nord", "Raststation Suben", "Raststation Bodensee Hörbranz", "Grensovergang Gennep Autoweg", "Poort van Groningen"]}
 # contour des pays trop grossier : ces aires sont bien dans le pays
 DEDANS = ("Aire de Wasserbillig",)
@@ -74,8 +80,9 @@ def slug(s):
     return re.sub(r"[^a-z0-9]+", "-", "".join(c for c in s if not unicodedata.combining(c))).strip("-")[:40].strip("-")
 
 
-E_ROUTES = ("se", "dk", "be", "jp", "no", "my")  # pays où l'autoroute est connue par son numéro européen (E4, E45) ; Malaisie : E1, E2
-GARDER = {"za": r"N\d+", "my": r"E\d+", "mx": r"MEX \w+", "br": r"[A-Z]{2}-\d{3}\w?", "ar": r"(RN|RP|AU|AP) \d+", "cl": r"Ruta \d+[A-Z]?", "tw": r"\d+", "id": r"Tol .+"}
+E_ROUTES = ("se", "dk", "be", "jp", "no", "my", "ph")  # pays où l'autoroute est connue par son numéro européen (E4, E45) ; Malaisie, Philippines : E1, E2
+GARDER = {"za": r"N\d+", "my": r"E\d+", "mx": r"MEX \w+", "br": r"[A-Z]{2}-\d{3}\w?", "ar": r"(RN|RP|AU|AP) \d+", "cl": r"Ruta \d+[A-Z]?", "tw": r"\d+", "id": r"Tol .+",
+          "ph": r"E\d+", "th": r"\d{1,3}", "dz": r"A\d+|RN\d+\w?", "vn": r"CT\.\d+"}
 
 
 # Japon : la carte range aussi parmi les aires des coins fumeurs, des parkings et des relais de route ordinaire. On ne garde
@@ -115,6 +122,7 @@ def clean_ref(tags, c=""):
     if c == "id": return nom_tol(tags)
     for r in re.split(r"[;,/]", tags.get("ref", "")):
         r = re.sub(r"\s+", "", r).upper().replace("Α", "A")
+        if c in ("th", "ph", "vn") and re.fullmatch(r"AH\d+", r): continue  # route asiatique : le numéro du pays vient après
         if r and (c in E_ROUTES or not re.fullmatch(r"E-?\d+", r)):
             return norm_ref(r, c)
     return None
@@ -207,12 +215,15 @@ def abroad(c, ne):
     return lambda p: not in_country(geo[ISO[c]], *p) and any(in_country(g, *p) for i, g in geo.items() if i != ISO[c])
 
 
-VILLES_PROCHES = ("cl", "ar", "mx", "br", "za", "my", "id", "in")  # beaucoup d'aires sans nom dans OpenStreetMap
+VILLES_PROCHES = ("cl", "ar", "mx", "br", "za", "my", "id", "in", "th", "ph", "vn")  # beaucoup d'aires sans nom dans OpenStreetMap
 
 
 def villes_de(c, txt):
     """Villes de plus de 5000 habitants (GeoNames cities5000) : [((lat, lng), nom)]."""
     from build_autoroutes import ISO
+    if c == "th":  # site en thaï : le nom thaï de la ville (et l'anglais pour les pages en anglais)
+        thai = lambda f: next((n for n in f[3].split(",") if re.fullmatch("[\u0E00-\u0E7F ]+", n)), None)
+        return [((float(f[4]), float(f[5])), thai(f), f[1]) for f in (l.split("\t") for l in open(txt, encoding="utf-8")) if f[8] == ISO[c] and f[7] not in ("PPLX", "PPLQ", "PPLH") and thai(f)]
     return [((float(f[4]), float(f[5])), f[1]) for f in (l.split("\t") for l in open(txt, encoding="utf-8")) if f[8] == ISO[c] and f[7] not in ("PPLX", "PPLQ", "PPLH")]
 
 
@@ -268,14 +279,19 @@ def build(c, raw, other=lambda p: False, villes=()):
         am = [t.get("amenity") or t.get("leisure") for t in attached[n]] + ["fuel" if tag(s).get("fuel") == "yes" else ""]
         sv = [k for k, a in (("fuel", "fuel"), ("ev", "charging_station"), ("wc", "toilets"), ("play", "playground")) if a in am]
         good = r[3] == (-1 if c in LEFT_DRIVING else 1) and tag(r[1]).get("oneway") != "no"
-        areas.append({"ref": NUMEROS.get(tag(s).get("name"), clean_ref(tag(r[1]), c)), "n": (tag(s).get("name") or "").strip()[:70], "e": (tag(s).get("name:en") or tag(s).get("int_name") or "").strip()[:70], "lat": round(p[0], 5), "lng": round(p[1], 5),
+        carbu = next(((t.get("brand") or t.get("name") or "").split(";")[0].strip() for t in attached[n] + [tag(s)] if t.get("amenity") == "fuel" or t is tag(s) and t.get("brand")), "")
+        areas.append({"_fuel": carbu, "ref": NUMEROS.get(tag(s).get("name"), clean_ref(tag(r[1]), c)), "n": (tag(s).get("name") or "").strip()[:70], "e": (tag(s).get("name:en") or tag(s).get("int_name") or "").strip()[:70], "lat": round(p[0], 5), "lng": round(p[1], 5),
                       "b": r[2] if good else None, "f": food, "s": sv})
     # aire sans nom : l'enseigne et la ville la plus proche (« Pronto Copec Rancagua »), comme on l'appelle sur place
     if c in VILLES_PROCHES and villes:
         for a in areas:
             marque = next((f[0] for f in a["f"] if f[0]), "")
+            if c == "th" and re.fullmatch(r"(PTT|Shell|Bangchak|Caltex|Esso|PT|Susco|Pure|ปตท\.?|บางจาก|เชลล์)( Station)?", a["_fuel"], re.I): marque = {"ปตท": "PTT", "ปตท.": "PTT", "บางจาก": "Bangchak", "เชลล์": "Shell", "pt": "PT"}.get(a["_fuel"].replace(" Station", "").lower(), a["_fuel"].replace(" Station", ""))  # Thaïlande : la station-service donne son nom à l'arrêt
             v = min(villes, key=lambda v: meters(v[0], (a["lat"], a["lng"])), default=None)
-            if not a["n"] and marque and v and meters(v[0], (a["lat"], a["lng"])) < 30000: a["n"] = (marque if v[1].lower() in marque.lower() else f"{marque} {v[1]}")[:70]
+            if c == "vn" and a["n"] in ("", "Trạm dừng nghỉ") and v and meters(v[0], (a["lat"], a["lng"])) < 30000: a["n"] = "Trạm dừng nghỉ " + re.sub(r"^(Thị Trấn|Thị Xã|Thành Phố) ", "", v[1]); continue  # Vietnam : « aire de » + ville, comme sur place
+            if not a["n"] and marque and v and meters(v[0], (a["lat"], a["lng"])) < 30000:
+                a["n"] = (marque if v[1].lower() in marque.lower() else f"{marque} {v[1]}")[:70]
+                if len(v) > 2: a["e"] = f"{marque} {v[2]}"[:70]
     # doublons : même aire dessinée deux fois
     kept = []
     for a in areas:
@@ -302,7 +318,7 @@ def build(c, raw, other=lambda p: False, villes=()):
             ns = abs(math.cos(math.radians(l[0]["b"]))) > .7
         l.sort(key=lambda a: -a["lat"] if ns else a["lng"])
         for a in l:
-            b = a.pop("b"); a.pop("ref")
+            b = a.pop("b"); a.pop("ref"); a.pop("_fuel", None)
             if not a["e"] or a["e"] == a["n"]: del a["e"]
             v = None if b is None else math.cos(math.radians(b)) if ns else math.sin(math.radians(b))
             # cap trop en travers de l'axe général : on n'affiche pas de sens plutôt que d'en deviner un
@@ -322,7 +338,7 @@ def build(c, raw, other=lambda p: False, villes=()):
     if c in ("be", "jp"): out.sort(key=lambda r: r["ref"][0] != "E")  # les grandes autoroutes d'abord
     # numéros qui comptent comme autoroutes ou grandes routes du pays (le reste : rue, route locale, voisin)
     if c in GARDER: out = [r for r in out if re.fullmatch(GARDER[c], r["ref"])]
-    if c in ("br", "cl", "ar", "mx", "id", "my", "za", "in"): out.sort(key=lambda r: -len(r["areas"]))  # les plus fournies en tête
+    if c in ("br", "cl", "ar", "mx", "id", "my", "za", "in", "th", "dz", "vn"): out.sort(key=lambda r: -len(r["areas"]))  # les plus fournies en tête
     n = sum(len(r["areas"]) for r in out)
     print(c, "aires", n, "| autoroutes", len(out), "| sans nom", sum(not a["n"] for r in out for a in r["areas"]), "| sans sens", sum(not a["d"] for r in out for a in r["areas"]),
           "| écartées", dict(stats))

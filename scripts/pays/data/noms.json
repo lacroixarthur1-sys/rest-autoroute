@@ -43,7 +43,11 @@
 "za": "Afrique du Sud",
 "my": "Malaisie",
 "id": "Indonésie",
-"tw": "Taïwan"
+"tw": "Taïwan",
+"ph": "Philippines",
+"th": "Thaïlande",
+"vn": "Viêt Nam",
+"dz": "Algérie"
 },
 "en": {
 "fr": "France",
@@ -89,7 +93,11 @@
 "za": "South Africa",
 "my": "Malaysia",
 "id": "Indonesia",
-"tw": "Taiwan"
+"tw": "Taiwan",
+"ph": "Philippines",
+"th": "Thailand",
+"vn": "Vietnam",
+"dz": "Algeria"
 },
 "es": {
 "fr": "Francia",
@@ -135,7 +143,11 @@
 "za": "Sudáfrica",
 "my": "Malasia",
 "id": "Indonesia",
-"tw": "Taiwán"
+"tw": "Taiwán",
+"ph": "Filipinas",
+"th": "Tailandia",
+"vn": "Vietnam",
+"dz": "Argelia"
 },
 "pt": {
 "fr": "França",
@@ -181,7 +193,11 @@
 "za": "África do Sul",
 "my": "Malásia",
 "id": "Indonésia",
-"tw": "Taiwan"
+"tw": "Taiwan",
+"ph": "Filipinas",
+"th": "Tailândia",
+"vn": "Vietname",
+"dz": "Argélia"
 },
 "it": {
 "fr": "Francia",
@@ -227,7 +243,11 @@
 "za": "Sudafrica",
 "my": "Malaysia",
 "id": "Indonesia",
-"tw": "Taiwan"
+"tw": "Taiwan",
+"ph": "Filippine",
+"th": "Thailandia",
+"vn": "Vietnam",
+"dz": "Algeria"
 },
 "de": {
 "fr": "Frankreich",
@@ -273,7 +293,11 @@
 "za": "Südafrika",
 "my": "Malaysia",
 "id": "Indonesien",
-"tw": "Taiwan"
+"tw": "Taiwan",
+"ph": "Philippinen",
+"th": "Thailand",
+"vn": "Vietnam",
+"dz": "Algerien"
 },
 "pl": {
 "fr": "Francja",
@@ -319,7 +343,11 @@
 "za": "Republika Południowej Afryki",
 "my": "Malezja",
 "id": "Indonezja",
-"tw": "Tajwan"
+"tw": "Tajwan",
+"ph": "Filipiny",
+"th": "Tajlandia",
+"vn": "Wietnam",
+"dz": "Algieria"
 },
 "el": {
 "fr": "Γαλλία",
@@ -365,7 +393,11 @@
 "za": "Νότια Αφρική",
 "my": "Μαλαισία",
 "id": "Ινδονησία",
-"tw": "Ταϊβάν"
+"tw": "Ταϊβάν",
+"ph": "Φιλιππίνες",
+"th": "Ταϊλάνδη",
+"vn": "Βιετνάμ",
+"dz": "Αλγερία"
 },
 "nl": {
 "fr": "Frankrijk",
@@ -411,7 +443,11 @@
 "za": "Zuid-Afrika",
 "my": "Maleisië",
 "id": "Indonesië",
-"tw": "Taiwan"
+"tw": "Taiwan",
+"ph": "Filipijnen",
+"th": "Thailand",
+"vn": "Vietnam",
+"dz": "Algerije"
 },
 "da": {
 "fr": "Frankrig",
@@ -457,7 +493,11 @@
 "za": "Sydafrika",
 "my": "Malaysia",
 "id": "Indonesien",
-"tw": "Taiwan"
+"tw": "Taiwan",
+"ph": "Filippinerne",
+"th": "Thailand",
+"vn": "Vietnam",
+"dz": "Algeriet"
 },
 "sv": {
 "fr": "Frankrike",
@@ -503,7 +543,11 @@
 "za": "Sydafrika",
 "my": "Malaysia",
 "id": "Indonesien",
-"tw": "Taiwan"
+"tw": "Taiwan",
+"ph": "Filippinerna",
+"th": "Thailand",
+"vn": "Vietnam",
+"dz": "Algeriet"
 },
 "fi": {
 "fr": "Ranska",
@@ -549,7 +593,11 @@
 "za": "Etelä-Afrikka",
 "my": "Malesia",
 "id": "Indonesia",
-"tw": "Taiwan"
+"tw": "Taiwan",
+"ph": "Filippiinit",
+"th": "Thaimaa",
+"vn": "Vietnam",
+"dz": "Algeria"
 },
 "cs": {
 "fr": "Francie",
@@ -595,7 +643,11 @@
 "za": "Jihoafrická republika",
 "my": "Malajsie",
 "id": "Indonésie",
-"tw": "Tchaj-wan"
+"tw": "Tchaj-wan",
+"ph": "Filipíny",
+"th": "Thajsko",
+"vn": "Vietnam",
+"dz": "Alžírsko"
 },
 "sk": {
 "fr": "Francúzsko",
@@ -641,7 +693,11 @@
 "za": "Juhoafrická republika",
 "my": "Malajzia",
 "id": "Indonézia",
-"tw": "Taiwan"
+"tw": "Taiwan",
+"ph": "Filipíny",
+"th": "Thajsko",
+"vn": "Vietnam",
+"dz": "Alžírsko"
 },
 "hu": {
 "fr": "Franciaország",
@@ -687,7 +743,11 @@
 "za": "Dél-afrikai Köztársaság",
 "my": "Malajzia",
 "id": "Indonézia",
-"tw": "Tajvan"
+"tw": "Tajvan",
+"ph": "Fülöp-szigetek",
+"th": "Thaiföld",
+"vn": "Vietnám",
+"dz": "Algéria"
 },
 "sl": {
 "fr": "Francija",
@@ -733,7 +793,11 @@
 "za": "Južna Afrika",
 "my": "Malezija",
 "id": "Indonezija",
-"tw": "Tajvan"
+"tw": "Tajvan",
+"ph": "Filipini",
+"th": "Tajska",
+"vn": "Vietnam",
+"dz": "Alžirija"
 },
 "hr": {
 "fr": "Francuska",
@@ -779,7 +843,11 @@
 "za": "Južnoafrička Republika",
 "my": "Malezija",
 "id": "Indonezija",
-"tw": "Tajvan"
+"tw": "Tajvan",
+"ph": "Filipini",
+"th": "Tajland",
+"vn": "Vijetnam",
+"dz": "Alžir"
 },
 "ro": {
 "fr": "Franța",
@@ -825,7 +893,11 @@
 "za": "Africa de Sud",
 "my": "Malaysia",
 "id": "Indonezia",
-"tw": "Taiwan"
+"tw": "Taiwan",
+"ph": "Filipine",
+"th": "Thailanda",
+"vn": "Vietnam",
+"dz": "Algeria"
 },
 "bg": {
 "fr": "Франция",
@@ -871,7 +943,11 @@
 "za": "Южна Африка",
 "my": "Малайзия",
 "id": "Индонезия",
-"tw": "Тайван"
+"tw": "Тайван",
+"ph": "Филипини",
+"th": "Тайланд",
+"vn": "Виетнам",
+"dz": "Алжир"
 },
 "lt": {
 "fr": "Prancūzija",
@@ -917,7 +993,11 @@
 "za": "Pietų Afrika",
 "my": "Malaizija",
 "id": "Indonezija",
-"tw": "Taivanas"
+"tw": "Taivanas",
+"ph": "Filipinai",
+"th": "Tailandas",
+"vn": "Vietnamas",
+"dz": "Alžyras"
 },
 "ja": {
 "fr": "フランス",
@@ -963,7 +1043,11 @@
 "za": "南アフリカ",
 "my": "マレーシア",
 "id": "インドネシア",
-"tw": "台湾"
+"tw": "台湾",
+"ph": "フィリピン",
+"th": "タイ",
+"vn": "ベトナム",
+"dz": "アルジェリア"
 },
 "ko": {
 "fr": "프랑스",
@@ -1009,7 +1093,11 @@
 "za": "남아프리카 공화국",
 "my": "말레이시아",
 "id": "인도네시아",
-"tw": "대만"
+"tw": "대만",
+"ph": "필리핀",
+"th": "태국",
+"vn": "베트남",
+"dz": "알제리"
 },
 "tr": {
 "fr": "Fransa",
@@ -1055,7 +1143,11 @@
 "za": "Güney Afrika",
 "my": "Malezya",
 "id": "Endonezya",
-"tw": "Tayvan"
+"tw": "Tayvan",
+"ph": "Filipinler",
+"th": "Tayland",
+"vn": "Vietnam",
+"dz": "Cezayir"
 },
 "sr": {
 "fr": "Francuska",
@@ -1101,7 +1193,11 @@
 "za": "Južna Afrika",
 "my": "Malezija",
 "id": "Indonezija",
-"tw": "Tajvan"
+"tw": "Tajvan",
+"ph": "Filipini",
+"th": "Tajland",
+"vn": "Vijetnam",
+"dz": "Alžir"
 },
 "nb": {
 "fr": "Frankrike",
@@ -1147,7 +1243,11 @@
 "za": "Sør-Afrika",
 "my": "Malaysia",
 "id": "Indonesia",
-"tw": "Taiwan"
+"tw": "Taiwan",
+"ph": "Filippinene",
+"th": "Thailand",
+"vn": "Vietnam",
+"dz": "Algerie"
 },
 "pt-BR": {
 "fr": "França",
@@ -1193,7 +1293,11 @@
 "za": "África do Sul",
 "my": "Malásia",
 "id": "Indonésia",
-"tw": "Taiwan"
+"tw": "Taiwan",
+"ph": "Filipinas",
+"th": "Tailândia",
+"vn": "Vietnã",
+"dz": "Argélia"
 },
 "id": {
 "fr": "Prancis",
@@ -1239,7 +1343,11 @@
 "za": "Afrika Selatan",
 "my": "Malaysia",
 "id": "Indonesia",
-"tw": "Taiwan"
+"tw": "Taiwan",
+"ph": "Filipina",
+"th": "Thailand",
+"vn": "Vietnam",
+"dz": "Aljazair"
 },
 "zh-TW": {
 "fr": "法國",
@@ -1285,6 +1393,110 @@
 "za": "南非",
 "my": "馬來西亞",
 "id": "印尼",
-"tw": "台灣"
+"tw": "台灣",
+"ph": "菲律賓",
+"th": "泰國",
+"vn": "越南",
+"dz": "阿爾及利亞"
+},
+"th": {
+"fr": "ฝรั่งเศส",
+"es": "สเปน",
+"pt": "โปรตุเกส",
+"it": "อิตาลี",
+"de": "เยอรมนี",
+"uk": "สหราชอาณาจักร",
+"at": "ออสเตรีย",
+"pl": "โปแลนด์",
+"gr": "กรีซ",
+"be": "เบลเยียม",
+"nl": "เนเธอร์แลนด์",
+"lu": "ลักเซมเบิร์ก",
+"dk": "เดนมาร์ก",
+"se": "สวีเดน",
+"fi": "ฟินแลนด์",
+"ie": "ไอร์แลนด์",
+"cz": "เช็กเกีย",
+"sk": "สโลวาเกีย",
+"hu": "ฮังการี",
+"si": "สโลวีเนีย",
+"hr": "โครเอเชีย",
+"ro": "โรมาเนีย",
+"bg": "บัลแกเรีย",
+"lt": "ลิทัวเนีย",
+"lv": "ลัตเวีย",
+"cy": "ไซปรัส",
+"ch": "สวิตเซอร์แลนด์",
+"ma": "โมร็อกโก",
+"tr": "ตุรกี",
+"jp": "ญี่ปุ่น",
+"kr": "เกาหลีใต้",
+"us": "สหรัฐอเมริกา",
+"ca": "แคนาดา",
+"au": "ออสเตรเลีย",
+"rs": "เซอร์เบีย",
+"no": "นอร์เวย์",
+"br": "บราซิล",
+"mx": "เม็กซิโก",
+"cl": "ชิลี",
+"ar": "อาร์เจนตินา",
+"za": "แอฟริกาใต้",
+"my": "มาเลเซีย",
+"id": "อินโดนีเซีย",
+"tw": "ไต้หวัน",
+"ph": "ฟิลิปปินส์",
+"th": "ไทย",
+"vn": "เวียดนาม",
+"dz": "แอลจีเรีย"
+},
+"vi": {
+"fr": "Pháp",
+"es": "Tây Ban Nha",
+"pt": "Bồ Đào Nha",
+"it": "Ý",
+"de": "Đức",
+"uk": "Vương quốc Anh",
+"at": "Áo",
+"pl": "Ba Lan",
+"gr": "Hy Lạp",
+"be": "Bỉ",
+"nl": "Hà Lan",
+"lu": "Luxembourg",
+"dk": "Đan Mạch",
+"se": "Thụy Điển",
+"fi": "Phần Lan",
+"ie": "Ireland",
+"cz": "Séc",
+"sk": "Slovakia",
+"hu": "Hungary",
+"si": "Slovenia",
+"hr": "Croatia",
+"ro": "Romania",
+"bg": "Bulgaria",
+"lt": "Litva",
+"lv": "Latvia",
+"cy": "Síp",
+"ch": "Thụy Sĩ",
+"ma": "Maroc",
+"tr": "Thổ Nhĩ Kỳ",
+"jp": "Nhật Bản",
+"kr": "Hàn Quốc",
+"us": "Hoa Kỳ",
+"ca": "Canada",
+"au": "Úc",
+"rs": "Serbia",
+"no": "Na Uy",
+"br": "Brazil",
+"mx": "Mexico",
+"cl": "Chile",
+"ar": "Argentina",
+"za": "Nam Phi",
+"my": "Malaysia",
+"id": "Indonesia",
+"tw": "Đài Loan",
+"ph": "Philippines",
+"th": "Thái Lan",
+"vn": "Việt Nam",
+"dz": "Algérie"
 }
 }

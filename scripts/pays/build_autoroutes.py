@@ -15,7 +15,8 @@ HERE = Path(__file__).resolve().parent
 TILES = HERE.parent.parent / "jeu" / "routes"
 ISO = {"fr": "FR", "es": "ES", "pt": "PT", "it": "IT", "de": "DE", "uk": "GB", "at": "AT", "pl": "PL", "gr": "GR",
        "nl": "NL", "be": "BE", "lu": "LU", "dk": "DK", "se": "SE", "fi": "FI", "ie": "IE", "cz": "CZ", "sk": "SK", "hu": "HU", "si": "SI", "hr": "HR", "ro": "RO", "bg": "BG", "lt": "LT", "rs": "RS", "no": "NO", "lv": "LV", "cy": "CY", "ch": "CH", "ma": "MA", "tr": "TR", "jp": "JP", "us": "US", "ca": "CA", "au": "AU", "kr": "KR",
-       "mx": "MX", "za": "ZA", "my": "MY", "br": "BR", "nz": "NZ", "cl": "CL", "ar": "AR", "tw": "TW", "id": "ID", "in": "IN"}
+       "mx": "MX", "za": "ZA", "my": "MY", "br": "BR", "nz": "NZ", "cl": "CL", "ar": "AR", "tw": "TW", "id": "ID", "in": "IN",
+       "ph": "PH", "th": "TH", "vn": "VN", "dz": "DZ"}
 # en France et en Allemagne, quelques nationales ont des tronçons aux normes autoroute : on garde les vraies autoroutes
 VRAIES = {"no": r"E\d+", "tr": r"O-\d+[A-Z]?", "jp": r"[EC]\d+[A-Z]?|CA|B", "se": r"E?\d+", "dk": r"E?\d+|O\d", "fr": r"A\d+[A-Z]?|M[67]", "de": r"A\d+[A-Z]?", "at": r"[AS]\d+", "pl": r"[AS]\d+[A-Z]?", "pt": r"A\d.*|PVG", "es": r"(?!N-|.*BUS|ARA)[A-Z]+-[A-Z]?\w+|N-I", "it": r"(A|RA)\d+\w*|SPV"}
 MIN_KM = 3  # en dessous : bretelle ou bout de rocade, trop court pour être détecté

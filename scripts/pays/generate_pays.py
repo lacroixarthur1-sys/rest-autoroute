@@ -478,7 +478,7 @@ def legal_pages(ed):
 
 
 # En Amérique du Nord et en Australie, on dit « highway » (ou freeway) : « motorway » est britannique.
-HIGHWAY = ("us", "ca", "au", "za", "my")
+HIGHWAY = ("us", "ca", "au", "za", "my", "ph", "th")
 
 
 def highway(text):

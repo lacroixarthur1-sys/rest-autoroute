@@ -38,9 +38,10 @@ def main(ne, mode=""):
         g = f["geometry"]
         if not c: continue
         rings = [[(y, x) for x, y in p[0]] for p in (g["coordinates"] if g["type"] == "MultiPolygon" else [g["coordinates"]])]
-        if c == "ma":  # le pays continue plus au sud, mais sans autoroute : la carte s'arrête sous Agadir
-            haut = lambda r: [x for a, b in zip(r, r[1:] + r[:1]) for x in ([a] if a[0] >= 29.2 else []) + ([(29.2, a[1] + (b[1] - a[1]) * (29.2 - a[0]) / (b[0] - a[0]))] if (a[0] < 29.2) != (b[0] < 29.2) else [])]
-            rings = [haut(r) for r in rings if max(q[0] for q in r) > 30]
+        if c in ("ma", "dz"):  # le pays continue plus au sud, mais sans autoroute : la carte s'arrête sous Agadir, sous Laghouat
+            y = {"ma": 29.2, "dz": 32}[c]
+            haut = lambda r: [x for a, b in zip(r, r[1:] + r[:1]) for x in ([a] if a[0] >= y else []) + ([(y, a[1] + (b[1] - a[1]) * (y - a[0]) / (b[0] - a[0]))] if (a[0] < y) != (b[0] < y) else [])]
+            rings = [haut(r) for r in rings if max(q[0] for q in r) > y + .8]
         elif c == "us":  # les 48 États contigus : l'Alaska et Hawaï n'ont pas d'autoroute inter-États reliée
             rings = [r for r in rings if min(q[1] for q in r) > -130 and max(q[0] for q in r) > 25]
         elif c not in HORS_EUROPE:  # sans les îles lointaines (Canaries, Açores, outre-mer)
@@ -51,7 +52,8 @@ def main(ne, mode=""):
         loin = {"nz": lambda r: min(q[1] for q in r) < 160, "cl": lambda r: min(q[1] for q in r) < -80, "in": lambda r: min(q[1] for q in r) > 91,
                 "za": lambda r: max(q[0] for q in r) < -40, "tw": lambda r: min(q[1] for q in r) < 119.7,
                 # aires seulement sur la péninsule malaise, et à Sumatra, Java et Bali
-                "my": lambda r: max(q[1] for q in r) > 105, "id": lambda r: not (max(q[1] for q in r) < 107 or max(q[0] for q in r) < -5 and min(q[1] for q in r) < 116)}
+                "my": lambda r: max(q[1] for q in r) > 105, "ph": lambda r: max(q[0] for q in r) < 17,  # aires seulement sur Luçon
+                "id": lambda r: not (max(q[1] for q in r) < 107 or max(q[0] for q in r) < -5 and min(q[1] for q in r) < 116)}
         if c in loin: rings = [r for r in rings if not loin[c](r)]
         if c == "ca":  # sans les îles de l'Arctique
             rings = [r for r in rings if min(q[0] for q in r) < 55]

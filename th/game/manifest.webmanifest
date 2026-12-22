@@ -1,0 +1,31 @@
+{
+ "name": "เกมจุดพักรถ",
+ "short_name": "Rest'Autoroute",
+ "description": "เช็กอินที่จุดพักรถ รับแต้มทุกทางหลวงที่คุณขับผ่าน สะสมเหรียญตรา และไต่อันดับในประเทศไทย ฟรี ไม่ต้องสมัคร",
+ "start_url": "/th/game/",
+ "scope": "/",
+ "display": "standalone",
+ "orientation": "portrait-primary",
+ "background_color": "#0d0e10",
+ "theme_color": "#0d0e10",
+ "lang": "th",
+ "icons": [
+  {
+   "src": "/icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "/icons/maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "id": "/th/game/"
+}

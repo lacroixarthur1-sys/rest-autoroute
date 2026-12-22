@@ -1,0 +1,31 @@
+{
+ "name": "Trò chơi trạm dừng nghỉ cao tốc",
+ "short_name": "Rest'Autoroute",
+ "description": "Ghé các trạm dừng nghỉ, nhận điểm cho mỗi tuyến cao tốc, sưu tầm huy hiệu và leo bảng xếp hạng tại Việt Nam. Miễn phí, không cần đăng ký.",
+ "start_url": "/vn/game/",
+ "scope": "/",
+ "display": "standalone",
+ "orientation": "portrait-primary",
+ "background_color": "#0d0e10",
+ "theme_color": "#0d0e10",
+ "lang": "vi",
+ "icons": [
+  {
+   "src": "/icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "/icons/maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "id": "/vn/game/"
+}
