@@ -218,6 +218,9 @@ def page(c, lang, slug, title, desc, tagline, body, extra_l=None, ld=None, ad=Tr
 def nom_route(r, lang):
     """« 경부고속도로 » ou « E1 東名高速道路 » : le nom que les gens connaissent, quand il y en a un."""
     n = r.get("noms", {}).get(lang)
+    if "zh-TW" in r.get("noms", {}) and r["ref"].isdigit():  # Taïwan, comme sur les panneaux : 國道1號, National Freeway 1
+        if lang == "zh-TW": return f'國道{r["ref"]}號（{n}）'
+        if lang == "en": return f'National Freeway {r["ref"]}' + (f" ({n})" if n else "")
     return r["ref"] if not n else n if lang == "ko" else f'{r["ref"]} {n}' if lang == "ja" else f'{r["ref"]} ({n})'
 
 
@@ -238,7 +241,8 @@ def card(L, a, ref):
 def fit(prefix, names, limit):
     best = prefix
     for k in range(1, len(names) + 1):
-        t = prefix + (" · " if k == 1 else "") * 0 + (": " if ":" not in prefix else " (") + ", ".join(names[:k]) + ("" if ":" not in prefix else ")")
+        if "：" in prefix: t = prefix + "（" + "、".join(names[:k]) + "）"  # chinois
+        else: t = prefix + (": " if ":" not in prefix else " (") + ", ".join(names[:k]) + ("" if ":" not in prefix else ")")
         if len(t) > limit:
             break
         best = t
@@ -257,7 +261,7 @@ def route_page(c, lang, r, routes):
     L, where = T[lang], PAYS[c][3].get(lang) or PAYS[c][3]["en"]
     names = brands_of([r])
     nom = nom_route(r, lang)
-    prefix = L["route_title"].format(ref=nom if lang != "en" else r["ref"])
+    prefix = L["route_title"].format(ref=nom if lang != "en" else nom.split(" (")[0] if nom.startswith("National Freeway") else r["ref"])
     tip, h1, intro = "", L["route_h1"].format(ref=nom), L["route_intro"].format(ref=nom)
     if lang == "fr":
         a = V.article(r["ref"])
@@ -493,10 +497,52 @@ def highway(text):
     return "".join(parts)
 
 
+# Mots que les gens emploient vraiment dans certains pays (pays, langue) : remplacements appliqués aux pages, sauf dans les noms
+# d'aires, d'enseignes et d'autoroutes. États-Unis : « rest stops » et « travel centers » ; Malaisie : « R&R » ; Philippines :
+# « expressway » ; Argentine : « paradores » sur la « ruta » ; Chili : « servicentros » ; Québec : « aires de service ».
+_AIRES_EN = [("a highway service area", "{a1}"), ("a service area", "{a1}"), ("Highway service areas", "{P}"), ("highway service areas", "{p}"),
+             ("highway service area", "{s}"), ("Service areas", "{P}"), ("service areas", "{p}"), ("Service area", "{S}"), ("service area", "{s}"),
+             ("Find services", "Find {p}"), ("Services on my route", "{P} on my route"), ("services in the", "{p} in the"), ("services in Malaysia", "{p} in Malaysia"),
+             (": services with restaurants", ": {p} with restaurants"), (r"Services(?= [A-Z]{1,3}-?\d)", "{S}")]
+_ES_RUTA = [("una autopista o autovía", "una ruta"), ("autopistas", "rutas"), ("Autopistas", "Rutas"), ("autopista", "ruta"), ("Autopista", "Ruta")]
+VOCAB = {
+    ("us", "en"): [("Highway service areas with restaurants", "Rest stops and travel centers with restaurants")]
+                  + [(a, b.format(a1="a rest stop", P="Rest stops", p="rest stops", S="Rest stop", s="rest stop")) for a, b in _AIRES_EN],
+    ("my", "en"): [("Highway service areas with restaurants", "Highway R&Rs with restaurants")]
+                  + [(a, b.format(a1="an R&R", P="R&Rs", p="R&Rs", S="R&R", s="R&R")) for a, b in _AIRES_EN],
+    ("ph", "en"): [("Highway service areas with restaurants", "Expressway rest stops with restaurants")]
+                  + [(a, b.format(a1="a rest stop", P="Rest stops", p="rest stops", S="Rest stop", s="rest stop")) for a, b in _AIRES_EN]
+                  + [("a highway", "an expressway"), ("Highways", "Expressways"), ("highways", "expressways"), ("Highway", "Expressway"), ("highway", "expressway")],
+    ("ar", "es"): [("Áreas de servicio con restaurante", "Paradores y áreas de servicio con restaurante"),
+                   ("(?<!y )áreas de servicio con restaurante", "paradores y áreas de servicio con restaurante")] + _ES_RUTA,
+    ("cl", "es"): [("Áreas de servicio con restaurante", "Servicentros y áreas de servicio con restaurante"),
+                   ("(?<!y )áreas de servicio con restaurante", "servicentros y áreas de servicio con restaurante")] + _ES_RUTA,
+    ("ca", "fr"): [(r"([Aa]ire)(s?) d(?:'|&#x27;|’)autoroute", r"\1\2 de service")],
+}
+_GARDE = {}
+
+
+def vocabulaire(c, lang, text):
+    regles = VOCAB.get((c, lang))
+    if not regles: return text
+    if c not in _GARDE:  # noms à ne pas toucher, et jeux d'Europe
+        d = json.loads((HERE / "data" / f"{c}.json").read_text(encoding="utf-8"))
+        noms = {x for r in d for a in r["areas"] for x in [a["n"], a.get("e", "")] + [f[0] for f in a["f"]] + list(r.get("noms", {}).values())}
+        noms = sorted((n for n in noms if n and any(re.search(p, n) for p, _ in regles)), key=len, reverse=True)
+        noms += ["Autopistas de Europa", "autopistas de Europa", "Motorways of Europe", "motorways of Europe", "Highways of Europe", "highways of Europe"]
+        _GARDE[c] = re.compile("(" + "|".join(re.escape(n) for n in noms) + ")")
+    parts = _GARDE[c].split(text)
+    for i in range(0, len(parts), 2):
+        for a, b in regles:
+            parts[i] = re.sub(("" if a[0] in ": " else r"(?<![\w.\"'/#-])") + a + r"(?![\w\"'-])", b, parts[i])
+    return "".join(parts)
+
+
 def write(path, text):
     path.parent.mkdir(parents=True, exist_ok=True)
     rel = path.resolve().relative_to(ROOT.resolve()).parts if path.resolve().is_relative_to(ROOT.resolve()) else ()
     if rel and rel[0] in HIGHWAY and '<html lang="en"' in text: text = highway(text)
+    if rel and path.name == "index.html" and (m := re.search(r'<html lang="([\w-]+)"', text)): text = vocabulaire(rel[0], m[1], text)
     if path.name == "index.html": text = partage.ajouter(text, re.search(r'<html lang="([\w-]+)"', text)[1])
     if path.name == "index.html" and '<html lang="ko"' in text: text = text.replace("</head>", "<style>body{word-break:keep-all;overflow-wrap:anywhere}</style>\n</head>", 1)  # le coréen se coupe entre les mots
     path.write_text(text, encoding="utf-8")

@@ -316,7 +316,7 @@
 "h1": "Rest area dengan restoran di jalan tol {c}",
 "motorways": "Pilih jalan tol Anda",
 "count": "{n} rest area",
-"route_title": "Rest area tol {ref}: restoran dan tempat makan",
+"route_title": "Rest area {ref}: restoran dan tempat makan",
 "route_h1": "{ref}: rest area dengan restoran",
 "route_desc": "Rest area dengan restoran di jalan tol {ref} {c}: {names}. Arah, merek, dan fasilitas.",
 "route_intro": "Rest area dengan restoran di jalan tol {ref}, berurutan dari ujung ke ujung.",

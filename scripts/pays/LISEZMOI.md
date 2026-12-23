@@ -102,3 +102,10 @@ Partage : `../partage.py` ajoute le bouton « Partager » dans l'en-tête de cha
 
 - Le vrai tracé des autoroutes vient de `data/lignes.json` (écrit par `build_axes.py`), copié en `<pays>/game/lignes.json`.
 - Zoom à la molette ou à deux doigts ; deux touchers rapprochés reviennent à la carte entière.
+
+## Mots propres à certains pays
+
+`VOCAB` dans `generate_pays.py` remplace, dans les pages d'un pays et d'une langue, le mot générique par celui qu'on cherche sur
+place : États-Unis « rest stops / travel centers », Malaisie « R&R », Philippines « expressway » et « rest stops », Argentine
+« paradores » et « ruta », Chili « servicentros » et « ruta », Canada en français « aires de service ». Les noms d'aires,
+d'enseignes et d'autoroutes ne sont jamais touchés. Taïwan : « 國道1號（中山高速公路）» et « National Freeway 1 ».

@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jeu des aires d&#x27;autoroute au Canada : 66 aires</title>
+<title>Jeu des aires de service au Canada : 66 aires</title>
 <meta name="description" content="Validez les aires où vous vous arrêtez, gagnez des points pour chaque autoroute, des badges et une place au classement au Canada. Gratuit, sans compte.">
 <link rel="canonical" href="https://restautoroute.fr/ca/fr/game/">
 <link rel="alternate" hreflang="en" href="https://restautoroute.fr/ca/game/">
 <link rel="alternate" hreflang="fr" href="https://restautoroute.fr/ca/fr/game/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Jeu des aires d&#x27;autoroute au Canada : 66 aires">
+<meta property="og:title" content="Jeu des aires de service au Canada : 66 aires">
 <meta property="og:description" content="Validez les aires où vous vous arrêtez, gagnez des points pour chaque autoroute, des badges et une place au classement au Canada. Gratuit, sans compte.">
 <meta property="og:url" content="https://restautoroute.fr/ca/fr/game/">
 <meta property="og:image" content="https://restautoroute.fr/icons/icon-512.png">
@@ -642,7 +642,7 @@ footer.legal .w-links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 1
 <div class="hero">
   <div class="brand">
     <a href="/ca/fr/" aria-label="Rest'Autoroute" style="text-decoration:none;"><div class="brand-mark"><svg viewBox="0 0 24 24"><use href="#i-road"/></svg></div></a>
-    <div><p class="brand-name">Rest'<span>Autoroute</span></p><p class="tagline">Aires d&#x27;autoroute avec restaurant au Canada</p></div>
+    <div><p class="brand-name">Rest'<span>Autoroute</span></p><p class="tagline">Aires de service avec restaurant au Canada</p></div>
   </div>
   
   <!--partage--><style>
@@ -661,7 +661,7 @@ function raShare(b){
 </script><button type="button" class="ra-share" onclick="raShare(this)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 7.5 12 3.5l4 4M7 11H5.5v9.5h13V11H17"/></svg><span>Partager</span></button><!--fin partage-->
 </div>
 <div class="page">
-  <h1 class="route-h1" style="font-size:16px !important;letter-spacing:.02em;text-transform:none;">Le jeu des aires d&#x27;autoroute</h1>
+  <h1 class="route-h1" style="font-size:16px !important;letter-spacing:.02em;text-transform:none;">Le jeu des aires de service</h1>
   <div class="static-text">
 <!-- Source des deux jeux : les aires (une page par pays) et les autoroutes d'Europe, remplie par scripts/jeu_page.py. Les parties AIRES et EUROPE ne vont que dans l'un des deux. Les textes entre {{…}} et t("…") sont traduits dans scripts/pays/langues_jeu.py. -->
 <style>
@@ -1540,7 +1540,7 @@ function raShare(b){
     return {
       art: medal(b, on), tier: on ? b[4] : "0", rays: on, confetti: on, kick: on ? TIERS[b[4]] : t("Badge à gagner"), title: b[0], text: b[1] + (on ? "" : " · +" + badgePts(b) + " " + t("points")), points: on ? badgePts(b) : 0,
       bar: on ? null : { label: n + " / " + b[3], from: 0, to: n / b[3] },
-      share: on ? t(EU ? "J'ai gagné le badge « {b} » en collectionnant les autoroutes d'Europe !" : "J'ai gagné le badge « {b} » au jeu des aires d'autoroute !", { b: b[0] }) : null
+      share: on ? t(EU ? "J'ai gagné le badge « {b} » en collectionnant les autoroutes d'Europe !" : "J'ai gagné le badge « {b} » au jeu des aires de service !", { b: b[0] }) : null
     };
   }
   // Le badge le plus proche d'être gagné, pour donner envie du prochain arrêt.
@@ -1718,7 +1718,7 @@ function raShare(b){
         var size = AIRES.filter(function (o) { return o.route === a.route; }).length;
         list.push({
           art: sign(a.route, size), confetti: true, kick: t("Autoroute terminée"), title: size > 1 ? t("Les {n} aires de l'{r}", { n: size, r: a.route }) : t("L'{r} est complète", { r: a.route }), text: t("Points doublés sur les aires de cette autoroute."),
-          points: size * PTS_AIRE, buzz: [60, 60, 60, 60, 160], share: t("J'ai terminé l'{r} au jeu des aires d'autoroute !", { r: a.route })
+          points: size * PTS_AIRE, buzz: [60, 60, 60, 60, 160], share: t("J'ai terminé l'{r} au jeu des aires de service !", { r: a.route })
         });
       }
       var fresh = newBadges(before, after);
