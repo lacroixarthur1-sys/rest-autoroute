@@ -67,7 +67,7 @@ PAYS = {
 HORS_EUROPE = ("tr", "jp", "kr", "us", "ca", "au", "br", "mx", "cl", "ar", "za", "my", "id", "tw", "ph", "th", "vn", "dz")
 # Autoroutes sans aucune aire avec restaurant dans OpenStreetMap : ces pays ne sont que dans le jeu « Autoroutes d'Europe ».
 # (Malte et l'Estonie n'ont pas d'autoroute.)
-JEU_SEUL = ("cy", "lv")
+JEU_SEUL = ("cy", "lv", "al", "ba", "mk", "me")
 NOM_LANGUE = {"en": "English", "es": "Español", "pt": "Português", "it": "Italiano", "de": "Deutsch", "pl": "Polski", "el": "Ελληνικά", "fr": "Français",
               "nl": "Nederlands", "da": "Dansk", "sv": "Svenska", "fi": "Suomi", "cs": "Čeština", "sk": "Slovenčina", "hu": "Magyar", "sl": "Slovenščina",
               "hr": "Hrvatski", "ro": "Română", "bg": "Български", "lt": "Lietuvių", "ja": "日本語", "ko": "한국어", "tr": "Türkçe", "sr": "Srpski", "nb": "Norsk",

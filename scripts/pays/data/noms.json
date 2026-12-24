@@ -47,7 +47,11 @@
 "ph": "Philippines",
 "th": "Thaïlande",
 "vn": "Viêt Nam",
-"dz": "Algérie"
+"dz": "Algérie",
+"al": "Albanie",
+"ba": "Bosnie-Herzégovine",
+"mk": "Macédoine du Nord",
+"me": "Monténégro"
 },
 "en": {
 "fr": "France",
@@ -97,7 +101,11 @@
 "ph": "Philippines",
 "th": "Thailand",
 "vn": "Vietnam",
-"dz": "Algeria"
+"dz": "Algeria",
+"al": "Albania",
+"ba": "Bosnia and Herzegovina",
+"mk": "North Macedonia",
+"me": "Montenegro"
 },
 "es": {
 "fr": "Francia",
@@ -147,7 +155,11 @@
 "ph": "Filipinas",
 "th": "Tailandia",
 "vn": "Vietnam",
-"dz": "Argelia"
+"dz": "Argelia",
+"al": "Albania",
+"ba": "Bosnia y Herzegovina",
+"mk": "Macedonia del Norte",
+"me": "Montenegro"
 },
 "pt": {
 "fr": "França",
@@ -197,7 +209,11 @@
 "ph": "Filipinas",
 "th": "Tailândia",
 "vn": "Vietname",
-"dz": "Argélia"
+"dz": "Argélia",
+"al": "Albânia",
+"ba": "Bósnia e Herzegovina",
+"mk": "Macedónia do Norte",
+"me": "Montenegro"
 },
 "it": {
 "fr": "Francia",
@@ -247,7 +263,11 @@
 "ph": "Filippine",
 "th": "Thailandia",
 "vn": "Vietnam",
-"dz": "Algeria"
+"dz": "Algeria",
+"al": "Albania",
+"ba": "Bosnia ed Erzegovina",
+"mk": "Macedonia del Nord",
+"me": "Montenegro"
 },
 "de": {
 "fr": "Frankreich",
@@ -297,7 +317,11 @@
 "ph": "Philippinen",
 "th": "Thailand",
 "vn": "Vietnam",
-"dz": "Algerien"
+"dz": "Algerien",
+"al": "Albanien",
+"ba": "Bosnien und Herzegowina",
+"mk": "Nordmazedonien",
+"me": "Montenegro"
 },
 "pl": {
 "fr": "Francja",
@@ -347,7 +371,11 @@
 "ph": "Filipiny",
 "th": "Tajlandia",
 "vn": "Wietnam",
-"dz": "Algieria"
+"dz": "Algieria",
+"al": "Albania",
+"ba": "Bośnia i Hercegowina",
+"mk": "Macedonia Północna",
+"me": "Czarnogóra"
 },
 "el": {
 "fr": "Γαλλία",
@@ -397,7 +425,11 @@
 "ph": "Φιλιππίνες",
 "th": "Ταϊλάνδη",
 "vn": "Βιετνάμ",
-"dz": "Αλγερία"
+"dz": "Αλγερία",
+"al": "Αλβανία",
+"ba": "Βοσνία-Ερζεγοβίνη",
+"mk": "Βόρεια Μακεδονία",
+"me": "Μαυροβούνιο"
 },
 "nl": {
 "fr": "Frankrijk",
@@ -447,7 +479,11 @@
 "ph": "Filipijnen",
 "th": "Thailand",
 "vn": "Vietnam",
-"dz": "Algerije"
+"dz": "Algerije",
+"al": "Albanië",
+"ba": "Bosnië en Herzegovina",
+"mk": "Noord-Macedonië",
+"me": "Montenegro"
 },
 "da": {
 "fr": "Frankrig",
@@ -497,7 +533,11 @@
 "ph": "Filippinerne",
 "th": "Thailand",
 "vn": "Vietnam",
-"dz": "Algeriet"
+"dz": "Algeriet",
+"al": "Albanien",
+"ba": "Bosnien-Hercegovina",
+"mk": "Nordmakedonien",
+"me": "Montenegro"
 },
 "sv": {
 "fr": "Frankrike",
@@ -547,7 +587,11 @@
 "ph": "Filippinerna",
 "th": "Thailand",
 "vn": "Vietnam",
-"dz": "Algeriet"
+"dz": "Algeriet",
+"al": "Albanien",
+"ba": "Bosnien och Hercegovina",
+"mk": "Nordmakedonien",
+"me": "Montenegro"
 },
 "fi": {
 "fr": "Ranska",
@@ -597,7 +641,11 @@
 "ph": "Filippiinit",
 "th": "Thaimaa",
 "vn": "Vietnam",
-"dz": "Algeria"
+"dz": "Algeria",
+"al": "Albania",
+"ba": "Bosnia ja Hertsegovina",
+"mk": "Pohjois-Makedonia",
+"me": "Montenegro"
 },
 "cs": {
 "fr": "Francie",
@@ -647,7 +695,11 @@
 "ph": "Filipíny",
 "th": "Thajsko",
 "vn": "Vietnam",
-"dz": "Alžírsko"
+"dz": "Alžírsko",
+"al": "Albánie",
+"ba": "Bosna a Hercegovina",
+"mk": "Severní Makedonie",
+"me": "Černá Hora"
 },
 "sk": {
 "fr": "Francúzsko",
@@ -697,7 +749,11 @@
 "ph": "Filipíny",
 "th": "Thajsko",
 "vn": "Vietnam",
-"dz": "Alžírsko"
+"dz": "Alžírsko",
+"al": "Albánsko",
+"ba": "Bosna a Hercegovina",
+"mk": "Severné Macedónsko",
+"me": "Čierna Hora"
 },
 "hu": {
 "fr": "Franciaország",
@@ -747,7 +803,11 @@
 "ph": "Fülöp-szigetek",
 "th": "Thaiföld",
 "vn": "Vietnám",
-"dz": "Algéria"
+"dz": "Algéria",
+"al": "Albánia",
+"ba": "Bosznia-Hercegovina",
+"mk": "Észak-Macedónia",
+"me": "Montenegró"
 },
 "sl": {
 "fr": "Francija",
@@ -797,7 +857,11 @@
 "ph": "Filipini",
 "th": "Tajska",
 "vn": "Vietnam",
-"dz": "Alžirija"
+"dz": "Alžirija",
+"al": "Albanija",
+"ba": "Bosna in Hercegovina",
+"mk": "Severna Makedonija",
+"me": "Črna gora"
 },
 "hr": {
 "fr": "Francuska",
@@ -847,7 +911,11 @@
 "ph": "Filipini",
 "th": "Tajland",
 "vn": "Vijetnam",
-"dz": "Alžir"
+"dz": "Alžir",
+"al": "Albanija",
+"ba": "Bosna i Hercegovina",
+"mk": "Sjeverna Makedonija",
+"me": "Crna Gora"
 },
 "ro": {
 "fr": "Franța",
@@ -897,7 +965,11 @@
 "ph": "Filipine",
 "th": "Thailanda",
 "vn": "Vietnam",
-"dz": "Algeria"
+"dz": "Algeria",
+"al": "Albania",
+"ba": "Bosnia și Herțegovina",
+"mk": "Macedonia de Nord",
+"me": "Muntenegru"
 },
 "bg": {
 "fr": "Франция",
@@ -947,7 +1019,11 @@
 "ph": "Филипини",
 "th": "Тайланд",
 "vn": "Виетнам",
-"dz": "Алжир"
+"dz": "Алжир",
+"al": "Албания",
+"ba": "Босна и Херцеговина",
+"mk": "Северна Македония",
+"me": "Черна гора"
 },
 "lt": {
 "fr": "Prancūzija",
@@ -997,7 +1073,11 @@
 "ph": "Filipinai",
 "th": "Tailandas",
 "vn": "Vietnamas",
-"dz": "Alžyras"
+"dz": "Alžyras",
+"al": "Albanija",
+"ba": "Bosnija ir Hercegovina",
+"mk": "Šiaurės Makedonija",
+"me": "Juodkalnija"
 },
 "ja": {
 "fr": "フランス",
@@ -1047,7 +1127,11 @@
 "ph": "フィリピン",
 "th": "タイ",
 "vn": "ベトナム",
-"dz": "アルジェリア"
+"dz": "アルジェリア",
+"al": "アルバニア",
+"ba": "ボスニア・ヘルツェゴビナ",
+"mk": "北マケドニア",
+"me": "モンテネグロ"
 },
 "ko": {
 "fr": "프랑스",
@@ -1097,7 +1181,11 @@
 "ph": "필리핀",
 "th": "태국",
 "vn": "베트남",
-"dz": "알제리"
+"dz": "알제리",
+"al": "알바니아",
+"ba": "보스니아 헤르체고비나",
+"mk": "북마케도니아",
+"me": "몬테네그로"
 },
 "tr": {
 "fr": "Fransa",
@@ -1147,7 +1235,11 @@
 "ph": "Filipinler",
 "th": "Tayland",
 "vn": "Vietnam",
-"dz": "Cezayir"
+"dz": "Cezayir",
+"al": "Arnavutluk",
+"ba": "Bosna-Hersek",
+"mk": "Kuzey Makedonya",
+"me": "Karadağ"
 },
 "sr": {
 "fr": "Francuska",
@@ -1197,7 +1289,11 @@
 "ph": "Filipini",
 "th": "Tajland",
 "vn": "Vijetnam",
-"dz": "Alžir"
+"dz": "Alžir",
+"al": "Albanija",
+"ba": "Bosna i Hercegovina",
+"mk": "Severna Makedonija",
+"me": "Crna Gora"
 },
 "nb": {
 "fr": "Frankrike",
@@ -1247,7 +1343,11 @@
 "ph": "Filippinene",
 "th": "Thailand",
 "vn": "Vietnam",
-"dz": "Algerie"
+"dz": "Algerie",
+"al": "Albania",
+"ba": "Bosnia-Hercegovina",
+"mk": "Nord-Makedonia",
+"me": "Montenegro"
 },
 "pt-BR": {
 "fr": "França",
@@ -1297,7 +1397,11 @@
 "ph": "Filipinas",
 "th": "Tailândia",
 "vn": "Vietnã",
-"dz": "Argélia"
+"dz": "Argélia",
+"al": "Albânia",
+"ba": "Bósnia e Herzegovina",
+"mk": "Macedônia do Norte",
+"me": "Montenegro"
 },
 "id": {
 "fr": "Prancis",
@@ -1347,7 +1451,11 @@
 "ph": "Filipina",
 "th": "Thailand",
 "vn": "Vietnam",
-"dz": "Aljazair"
+"dz": "Aljazair",
+"al": "Albania",
+"ba": "Bosnia dan Herzegovina",
+"mk": "Makedonia Utara",
+"me": "Montenegro"
 },
 "zh-TW": {
 "fr": "法國",
@@ -1397,7 +1505,11 @@
 "ph": "菲律賓",
 "th": "泰國",
 "vn": "越南",
-"dz": "阿爾及利亞"
+"dz": "阿爾及利亞",
+"al": "阿爾巴尼亞",
+"ba": "波士尼亞與赫塞哥維納",
+"mk": "北馬其頓",
+"me": "蒙特內哥羅"
 },
 "th": {
 "fr": "ฝรั่งเศส",
@@ -1447,7 +1559,11 @@
 "ph": "ฟิลิปปินส์",
 "th": "ไทย",
 "vn": "เวียดนาม",
-"dz": "แอลจีเรีย"
+"dz": "แอลจีเรีย",
+"al": "แอลเบเนีย",
+"ba": "บอสเนียและเฮอร์เซโกวีนา",
+"mk": "มาซิโดเนียเหนือ",
+"me": "มอนเตเนโกร"
 },
 "vi": {
 "fr": "Pháp",
@@ -1497,6 +1613,10 @@
 "ph": "Philippines",
 "th": "Thái Lan",
 "vn": "Việt Nam",
-"dz": "Algérie"
+"dz": "Algérie",
+"al": "Albania",
+"ba": "Bosnia và Herzegovina",
+"mk": "Bắc Macedonia",
+"me": "Montenegro"
 }
 }

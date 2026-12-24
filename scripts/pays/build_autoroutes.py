@@ -16,9 +16,10 @@ TILES = HERE.parent.parent / "jeu" / "routes"
 ISO = {"fr": "FR", "es": "ES", "pt": "PT", "it": "IT", "de": "DE", "uk": "GB", "at": "AT", "pl": "PL", "gr": "GR",
        "nl": "NL", "be": "BE", "lu": "LU", "dk": "DK", "se": "SE", "fi": "FI", "ie": "IE", "cz": "CZ", "sk": "SK", "hu": "HU", "si": "SI", "hr": "HR", "ro": "RO", "bg": "BG", "lt": "LT", "rs": "RS", "no": "NO", "lv": "LV", "cy": "CY", "ch": "CH", "ma": "MA", "tr": "TR", "jp": "JP", "us": "US", "ca": "CA", "au": "AU", "kr": "KR",
        "mx": "MX", "za": "ZA", "my": "MY", "br": "BR", "nz": "NZ", "cl": "CL", "ar": "AR", "tw": "TW", "id": "ID", "in": "IN",
-       "ph": "PH", "th": "TH", "vn": "VN", "dz": "DZ"}
+       "ph": "PH", "th": "TH", "vn": "VN", "dz": "DZ", "al": "AL", "ba": "BA", "mk": "MK", "me": "ME"}
 # en France et en Allemagne, quelques nationales ont des tronçons aux normes autoroute : on garde les vraies autoroutes
-VRAIES = {"no": r"E\d+", "tr": r"O-\d+[A-Z]?", "jp": r"[EC]\d+[A-Z]?|CA|B", "se": r"E?\d+", "dk": r"E?\d+|O\d", "fr": r"A\d+[A-Z]?|M[67]", "de": r"A\d+[A-Z]?", "at": r"[AS]\d+", "pl": r"[AS]\d+[A-Z]?", "pt": r"A\d.*|PVG", "es": r"(?!N-|.*BUS|ARA)[A-Z]+-[A-Z]?\w+|N-I", "it": r"(A|RA)\d+\w*|SPV"}
+VRAIES = {"no": r"E\d+", "tr": r"O-\d+[A-Z]?", "jp": r"[EC]\d+[A-Z]?|CA|B", "se": r"E?\d+", "dk": r"E?\d+|O\d", "fr": r"A\d+[A-Z]?|M[67]", "de": r"A\d+[A-Z]?", "at": r"[AS]\d+", "pl": r"[AS]\d+[A-Z]?", "pt": r"A\d.*|PVG", "es": r"(?!N-|.*BUS|ARA)[A-Z]+-[A-Z]?\w+|N-I", "it": r"(A|RA)\d+\w*|SPV",
+          "ba": r"A\d+", "mk": r"A\d+", "me": r"A\d+"}
 MIN_KM = 3  # en dessous : bretelle ou bout de rocade, trop court pour être détecté
 
 
@@ -110,26 +111,37 @@ def country(job):
     return c, listing, {t: dict(d) for t, d in tiles.items()}
 
 
+def encode(d):
+    return {k: [[v for i, q in enumerate(l) for v in (q if not i else (q[0] - l[i - 1][0], q[1] - l[i - 1][1]))] for l in ls] for k, ls in d.items()}
+
+
 def main(raw, ne, mode=""):
-    """mode « ajout » : seuls les pays présents dans BRUT sont refaits, les autres gardent leur liste ; les tuiles ne
-    changent pas (réservé aux pays hors d'Europe, qui n'en ont pas)."""
+    """mode « ajout » : seuls les pays présents dans BRUT sont refaits, les autres gardent leur liste et leur tracé ; pour un
+    pays d'Europe, ses autoroutes sont ajoutées aux tuiles existantes (Balkans, ajoutés sans refaire toute l'Europe)."""
     ajout = mode == "ajout"
     listing, tiles = (json.loads((HERE / "data" / "autoroutes.json").read_text()) if ajout else {}), defaultdict(dict)
     with Pool(5) as pool:
         for c, l, ts in pool.imap(country, [(c, raw, ne) for c in ISO if (Path(raw) / f"{c}.json").exists()]):
             listing[c] = l
             if c in HORS_EUROPE: continue  # pas de trajet à reconnaître dans ces pays
-            assert not ajout, f"{c} : pays d'Europe, à refaire avec tous les pays"
             for t, d in ts.items(): tiles[t].update(d)
+    listing = {c: listing[c] for c in ISO if c in listing}
     if ajout:
+        faits = {k.split("/")[0] for d in tiles.values() for k in d}
+        for f in TILES.iterdir():  # on retire l'ancien tracé des pays refaits
+            old = json.loads(f.read_text())
+            if any(k.split("/")[0] in faits for k in old):
+                f.write_text(json.dumps({k: v for k, v in old.items() if k.split("/")[0] not in faits}, separators=(",", ":")))
+        for (a, b), d in tiles.items():
+            f = TILES / f"{a}_{b}.json"
+            f.write_text(json.dumps((json.loads(f.read_text()) if f.exists() else {}) | encode(d), separators=(",", ":")))
         (HERE / "data" / "autoroutes.json").write_text(json.dumps(listing, ensure_ascii=False, separators=(",", ":")))
-        print(sum(map(len, listing.values())), "autoroutes (tuiles inchangées)")
+        print(sum(map(len, listing.values())), "autoroutes ;", len(tiles), "tuiles complétées")
         return
     if TILES.exists(): shutil.rmtree(TILES)
     TILES.mkdir(parents=True)
     for (a, b), d in tiles.items():
-        enc = {k: [[v for i, q in enumerate(l) for v in (q if not i else (q[0] - l[i - 1][0], q[1] - l[i - 1][1]))] for l in ls] for k, ls in d.items()}
-        (TILES / f"{a}_{b}.json").write_text(json.dumps(enc, separators=(",", ":")))
+        (TILES / f"{a}_{b}.json").write_text(json.dumps(encode(d), separators=(",", ":")))
     (HERE / "data" / "autoroutes.json").write_text(json.dumps(listing, ensure_ascii=False, separators=(",", ":")))
     sz = sorted(f.stat().st_size for f in TILES.iterdir())
     print(sum(map(len, listing.values())), "autoroutes ;", len(sz), "tuiles,", sum(sz) // 1024, "Ko au total, la plus grosse", sz[-1] // 1024, "Ko")

@@ -107,6 +107,7 @@ def norm_ref(r, c):
         r = re.sub(r"^([A-Z]{2})(\d+)(LOOP|TOLL)$", lambda m: f"{m[1]}-{m[2]} {m[3].title()}", r)  # AZ101LOOP -> AZ-101 Loop
     if c == "mx": r = re.sub(r"^MEX-?(\w+)$", r"MEX \1", r)  # MEX15D -> MEX 15D, comme sur les panneaux
     if c == "ar": r = re.sub(r"^(RN|RP|AU|AP)A?0*(\d+)$", r"\1 \2", r)  # RN9 -> RN 9
+    if c == "me": r = r.replace("A-", "A")  # A-1 -> A1
     if c == "cl" and re.fullmatch(r"\d+[A-Z]?", r): r = "Ruta " + r  # 5 -> Ruta 5
     return r
 

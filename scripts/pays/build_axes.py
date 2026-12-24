@@ -281,25 +281,8 @@ def load_cities(cities_txt, places):
     return out
 
 
-def main(raw, ne10, ne50, cities_txt, places, mode=""):
-    """mode « ajout » : seuls les pays présents dans BRUT sont refaits (hors d'Europe seulement) ; la carte d'Europe ne change pas."""
-    ajout = mode == "ajout"
-    cities = load_cities(cities_txt, places)
-    axes, lines = {}, {}
-    with Pool(6) as pool:
-        for c, a, l in pool.imap_unordered(country, [(c, raw, ne10, cities[c]) for c in ISO if (Path(raw) / f"{c}.json").exists()]):
-            axes[c], lines[c] = a, l
-            print(c, len(a), "axes", len(l), "lignes ; sans sens", sum(v[1] is None for x in a.values() for v in x["areas"].values()), flush=True)
-    enc = lambda l: [v for i, q in enumerate(l) for v in (q if not i else (q[0] - l[i - 1][0], q[1] - l[i - 1][1]))]
-    if ajout:
-        assert all(c in HORS_EUROPE for c in axes), "pays d'Europe : à refaire avec tous les pays"
-        for (c, r, bout), (ici, en) in BOUTS.items():
-            if c in axes: axes[c][r][bout] = {PAYS[c][0]: ici, "en": en}
-        f = HERE / "data" / "axes.json"; old = json.loads(f.read_text(encoding="utf-8")) | {c: a for c, a in axes.items() if c in PAYS}
-        f.write_text(json.dumps({c: old[c] for c in ISO if c in old}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-        f = HERE / "data" / "lignes.json"; old = json.loads(f.read_text()) | {c: {s: [enc(l) for l in ls] for s, ls in lines[c].items()} for c in lines}
-        f.write_text(json.dumps({c: old[c] for c in ISO if c in old}, separators=(",", ":")))
-        return
+def terres(ne50, enc):
+    """Fond de la carte d'Europe : le contour de chaque pays, très simplifié."""
     land = defaultdict(list)
     for f in json.load(open(ne50))["features"]:
         iso, g = f["properties"]["ISO_A2_EH"], f["geometry"]
@@ -311,6 +294,34 @@ def main(raw, ne10, ne50, cities_txt, places, mode=""):
             r = [(min(72, max(28, a)), min(50, max(-20, b))) for a, b in r]
             s = simplify(r[:len(r) // 2 + 1], 2500) + simplify(r[len(r) // 2:], 2500)[1:]
             if len(s) > 4: land[k].append(enc([(round(a * 1e2), round(b * 1e2)) for a, b in s]))
+    return land
+
+
+def main(raw, ne10, ne50, cities_txt, places, mode=""):
+    """mode « ajout » : seuls les pays présents dans BRUT sont refaits ; pour un pays d'Europe, ses autoroutes sont ajoutées
+    à la carte d'Europe, dont le fond est redessiné (le pays y prend sa place)."""
+    ajout = mode == "ajout"
+    cities = load_cities(cities_txt, places)
+    axes, lines = {}, {}
+    with Pool(6) as pool:
+        for c, a, l in pool.imap_unordered(country, [(c, raw, ne10, cities[c]) for c in ISO if (Path(raw) / f"{c}.json").exists()]):
+            axes[c], lines[c] = a, l
+            print(c, len(a), "axes", len(l), "lignes ; sans sens", sum(v[1] is None for x in a.values() for v in x["areas"].values()), flush=True)
+    enc = lambda l: [v for i, q in enumerate(l) for v in (q if not i else (q[0] - l[i - 1][0], q[1] - l[i - 1][1]))]
+    if ajout:
+        if eu := [c for c in lines if c not in HORS_EUROPE]:
+            f = HERE.parent.parent / "jeu" / "europe.json"; old = json.loads(f.read_text())
+            roads = old["roads"] | {c: {s: [enc(l) for l in lines[c][s]] for s in lines[c]} for c in eu}
+            f.write_text(json.dumps({"land": terres(ne50, enc), "roads": {c: roads[c] for c in ISO if c in roads}}, separators=(",", ":")))
+            print("carte", f.stat().st_size // 1024, "Ko")
+        for (c, r, bout), (ici, en) in BOUTS.items():
+            if c in axes: axes[c][r][bout] = {PAYS[c][0]: ici, "en": en}
+        f = HERE / "data" / "axes.json"; old = json.loads(f.read_text(encoding="utf-8")) | {c: a for c, a in axes.items() if c in PAYS}
+        f.write_text(json.dumps({c: old[c] for c in ISO if c in old}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        f = HERE / "data" / "lignes.json"; old = json.loads(f.read_text()) | {c: {s: [enc(l) for l in ls] for s, ls in lines[c].items()} for c in lines}
+        f.write_text(json.dumps({c: old[c] for c in ISO if c in old}, separators=(",", ":")))
+        return
+    land = terres(ne50, enc)
     order = list(ISO)
     for r in json.loads((HERE / "data" / "jp.json").read_text(encoding="utf-8")):
         v = [(a["n"], axes["jp"][r["slug"]]["areas"][a["id"]]) for a in r["areas"] if a["id"] in axes["jp"][r["slug"]]["areas"]]

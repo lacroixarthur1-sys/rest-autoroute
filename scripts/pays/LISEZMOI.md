@@ -28,8 +28,14 @@ Frontières et villes : Natural Earth (`ne_10m_admin_0_countries`, `ne_50m_admin
 Le sens de circulation est déduit du côté de l'autoroute où se trouve l'aire ; il n'est pas affiché quand le calcul est douteux.
 Les corrections manuelles faites dans `data/` sont perdues si on refait l'étape 3.
 
-Malte et l'Estonie n'ont pas d'autoroute. Chypre et la Lettonie n'ont aucune aire avec restaurant connue : elles ne sont
-que dans le jeu « Autoroutes d'Europe » (`JEU_SEUL` dans `langues.py`).
+Malte et l'Estonie n'ont pas d'autoroute. Chypre, la Lettonie, l'Albanie, la Bosnie-Herzégovine, la Macédoine du Nord et le
+Monténégro n'ont (presque) aucune aire avec restaurant connue : ils ne sont que dans le jeu « Autoroutes d'Europe » (`JEU_SEUL`
+dans `langues.py`, `PAYS_AUTOROUTES` dans `serveur-classement/src/index.js`).
+
+Balkans (Albanie, Bosnie, Macédoine du Nord, Monténégro) : ajoutés sans refaire toute l'Europe, avec leurs extraits seuls dans un
+dossier BRUT et le mode « ajout » de `build_autoroutes.py` (tracé ajouté aux tuiles existantes) et de `build_axes.py` (ajouté à
+`jeu/europe.json`). Albanie : toutes les routes classées autoroute (A1, SH2 Tirana–Durrës, SH4…) ; ailleurs les A seulement.
+Kosovo pas ajouté (pays non reconnu par la Serbie, qui a sa version du site).
 
 # Jeux
 
