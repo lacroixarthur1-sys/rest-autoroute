@@ -287,6 +287,8 @@ def brand_page_head(title, description, canonical, depth, ld_jsons):
 <meta property="og:image" content="{DOMAIN}/icons/icon-512.png">
 <link rel="icon" href="{icon_prefix}icons/favicon-32.png" sizes="32x32">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8743184001828384" crossorigin="anonymous"></script>
+<!-- Cloudflare Web Analytics : mesure d'audience sans cookie -->
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "28e84ac6da704a0198a160a7a8f61605"}}'></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-HBTCYGW0FW"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -977,6 +979,8 @@ def render_aire_page(aire, route, all_routes):
 <meta property="og:image" content="{DOMAIN}/icons/icon-512.png">
 <link rel="icon" href="../../../icons/favicon-32.png" sizes="32x32">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8743184001828384" crossorigin="anonymous"></script>
+<!-- Cloudflare Web Analytics : mesure d'audience sans cookie -->
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "28e84ac6da704a0198a160a7a8f61605"}}'></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-HBTCYGW0FW"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -1134,6 +1138,8 @@ def render_route_page(route, all_routes):
 <meta property="og:image" content="{DOMAIN}/icons/icon-512.png">
 <link rel="icon" href="../../icons/favicon-32.png" sizes="32x32">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8743184001828384" crossorigin="anonymous"></script>
+<!-- Cloudflare Web Analytics : mesure d'audience sans cookie -->
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "28e84ac6da704a0198a160a7a8f61605"}}'></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-HBTCYGW0FW"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -1245,6 +1251,8 @@ def render_hub_page(all_routes):
 <meta property="og:image" content="{DOMAIN}/icons/icon-512.png">
 <link rel="icon" href="../icons/favicon-32.png" sizes="32x32">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8743184001828384" crossorigin="anonymous"></script>
+<!-- Cloudflare Web Analytics : mesure d'audience sans cookie -->
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "28e84ac6da704a0198a160a7a8f61605"}}'></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-HBTCYGW0FW"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -1547,6 +1555,8 @@ def render_glossary_page(all_routes):
 <meta property="og:image" content="{DOMAIN}/icons/icon-512.png">
 <link rel="icon" href="../icons/favicon-32.png" sizes="32x32">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8743184001828384" crossorigin="anonymous"></script>
+<!-- Cloudflare Web Analytics : mesure d'audience sans cookie -->
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "28e84ac6da704a0198a160a7a8f61605"}}'></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-HBTCYGW0FW"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -1649,6 +1659,8 @@ def render_static_page(slug, title, description, h1, body_html):
 <meta property="og:image" content="{DOMAIN}/icons/icon-512.png">
 <link rel="icon" href="../icons/favicon-32.png" sizes="32x32">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8743184001828384" crossorigin="anonymous"></script>
+<!-- Cloudflare Web Analytics : mesure d'audience sans cookie -->
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "28e84ac6da704a0198a160a7a8f61605"}}'></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-HBTCYGW0FW"></script>
 <script>
   window.dataLayer = window.dataLayer || [];

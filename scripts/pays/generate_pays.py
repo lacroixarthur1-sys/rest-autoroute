@@ -184,6 +184,8 @@ def page(c, lang, slug, title, desc, tagline, body, extra_l=None, ld=None, ad=Tr
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {metas(c, lang, slug, title, desc)}<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8743184001828384" crossorigin="anonymous"></script>
+<!-- Cloudflare Web Analytics : mesure d'audience sans cookie -->
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "28e84ac6da704a0198a160a7a8f61605"}}'></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-HBTCYGW0FW"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -463,7 +465,7 @@ def legal_pages(ed):
   <p>French version: <a href="/mentions-legales/">mentions légales</a>.</p></div>"""
     privacy = f"""  <div class="w-text"><h1 class="route-h1">Privacy policy</h1>
   <p>This page explains which data is processed when you use restautoroute.fr, and why. Data controller: {e('nom')} ({e('email')}). No account is required.</p>
-  <h2>Audience measurement (Google Analytics)</h2><p>With your consent, we use Google Analytics 4 (Google Ireland Ltd.) to measure traffic and the use of features. Cookies are set only if you accept. Data is kept for 14 months.</p>
+  <h2>Audience measurement (Google Analytics)</h2><p>With your consent, we use Google Analytics 4 (Google Ireland Ltd.) to measure traffic and the use of features. Cookies are set only if you accept. Data is kept for 14 months.</p><p>We also use Cloudflare Web Analytics (Cloudflare, Inc.) to count visits, without cookies and without following visitors from page to page: only overall figures are kept (page views, country, device type).</p>
   <h2>Advertising (Google AdSense)</h2><p>The site is funded by Google AdSense. With your consent, Google and its partners use cookies to show personalised ads and measure their performance. Without consent, non-personalised ads may be shown. See <a href="https://policies.google.com/technologies/partner-sites" rel="nofollow">how Google uses data from partner sites</a>.</p>
   <h2>Your consent</h2><p>On your first visit, a message lets you accept, refuse or customise these cookies. You can change your mind at any time with “Manage cookies” at the bottom of each page.</p>
   <h2>Location</h2><p>If you search for services near you, your browser asks for permission. Your position is used on your device only and is not sent to us.</p>
