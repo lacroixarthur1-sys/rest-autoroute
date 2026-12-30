@@ -42,6 +42,14 @@ def nav_mini(aire):
 
 
 # ---------------------------------------------------------------- carburants
+def fuel_mini(route, aire):
+    """Ligne discrète sous les services d'une carte d'aire : gazole et SP95-E10 du jour."""
+    k = cle(route, aire)
+    p = CARBU["aires"].get(k) or {}
+    t = " · ".join(f"{NOMS[n]} {euro(p[n][0])}" for n in ("Gazole", "E10") if n in p)
+    return f'<p class="fuel-mini" data-carbu-mini="{k}"{"" if t else " hidden"}>⛽ {t}</p>'
+
+
 def fuel_box(route, aire):
     """Encadré de la page d'une aire ; vide (et caché) si la station n'est pas connue."""
     k = cle(route, aire)
@@ -80,7 +88,7 @@ def _fuel_route_rows(sens):
 # Même rendu que ci-dessus, avec le fichier du jour.
 CARBU_JS = """
 (function () {
-  var boites = document.querySelectorAll("[data-carbu],[data-carbu-route]");
+  var boites = document.querySelectorAll("[data-carbu],[data-carbu-route],[data-carbu-mini]");
   if (!boites.length || !window.fetch) return;
   var NOMS = {Gazole: "Gazole", E10: "SP95-E10", SP95: "SP95", SP98: "SP98", E85: "E85", GPLc: "GPL"};
   function euro(v) { return v.toFixed(3).replace(".", ",") + " \\u20ac"; }
@@ -93,7 +101,11 @@ CARBU_JS = """
   }
   fetch("/carburants.json", {cache: "no-cache"}).then(function (r) { return r.json(); }).then(function (c) {
     boites.forEach(function (box) {
-      if (box.dataset.carbu) {
+      if (box.dataset.carbuMini) {
+        var q = c.aires[box.dataset.carbuMini] || {}, t = [];
+        ["Gazole", "E10"].forEach(function (n) { if (q[n]) t.push(NOMS[n] + " " + euro(q[n][0])); });
+        if (t.length) { box.textContent = "\u26fd " + t.join(" \u00b7 "); box.hidden = false; }
+      } else if (box.dataset.carbu) {
         var p = c.aires[box.dataset.carbu], specs = box.querySelector(".ev-specs"), maj = "";
         if (!p) return;
         specs.textContent = "";
@@ -144,8 +156,10 @@ def _trace(route_id):
     return out
 
 
-def route_map(route):
-    """Carte SVG : tracé de l'autoroute et un point par aire (un lien vers sa page)."""
+def route_map(route, svg_seul=False):
+    """Carte SVG : tracé de l'autoroute et un point par aire (un lien vers sa page).
+    svg_seul : fichier aires/<id>/carte.svg, chargé par l'onglet « Par autoroute » de l'accueil (liens absolus,
+    et data-proj pour y placer « vous êtes ici »)."""
     lignes = _trace(route["id"])
     pts = [(a["lat"], a["lng"]) for a in route["aires"]] + [p for l in lignes for p in l]
     if len(route["aires"]) < 2: return ""
@@ -166,8 +180,11 @@ def route_map(route):
         dx = -9 if ancre == "end" else 9 if ancre == "start" else 0
         etiquettes += f'<text x="{x + dx:.1f}" y="{y + (4 if dx else (-10 if y > H / 2 else 18)):.1f}" text-anchor="{ancre}">{ville}</text>'
     points = "".join(
-        f'<a href="{a["_slug"]}/"><circle cx="{xy(a["lat"], a["lng"]).split(",")[0]}" cy="{xy(a["lat"], a["lng"]).split(",")[1]}" r="5">'
+        f'<a href="{"/aires/" + route["id"].lower() + "/" if svg_seul else ""}{a["_slug"]}/"><circle data-pk="{a["pk"]}" data-sens="{a.get("direction") or ""}" cx="{xy(a["lat"], a["lng"]).split(",")[0]}" cy="{xy(a["lat"], a["lng"]).split(",")[1]}" r="5">'
         f'<title>{a["name"]}</title></circle></a>' for a in route["aires"])
+    if svg_seul:
+        return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W:.0f} {H:.0f}" role="img" data-proj="{k},{x0},{y0},{s}" '
+                f'aria-label="Carte des aires avec restaurant sur l\'{route["id"]}"><path d="{chemin}"/>{points}{etiquettes}</svg>\n')
     return (f'<figure class="route-map"><svg viewBox="0 0 {W:.0f} {H:.0f}" role="img" aria-label="Carte des aires avec restaurant sur l\'{route["id"]}">'
             f'<path d="{chemin}"/>{points}{etiquettes}</svg><figcaption>Les {len(route["aires"])} aires avec restaurant de l\'{route["id"]}. '
             "Touchez un point pour ouvrir sa page.</figcaption></figure>")
@@ -211,6 +228,7 @@ EXTRAS_CSS = """
 .carbu-sens { margin: 12px 0 4px; font-weight: 700; font-size: 14px; }
 .carbu .ev-spec-v, .carbu-route .ev-spec-v { font-variant-numeric: tabular-nums; }
 .card-foot .nav-mini { font-size: 13px; }
+.fuel-mini { margin: 0; padding: 0 16px 4px; font-size: 13px; color: var(--text-dim); font-variant-numeric: tabular-nums; }
 .nav-row { flex: 1 1 100%; display: grid; grid-template-columns: auto 1fr 1fr; gap: 8px; align-items: center; }
 .nav-row .nav-label { font-weight: 700; font-size: 14px; }
 .nav-row a { flex: none; min-width: 0; }

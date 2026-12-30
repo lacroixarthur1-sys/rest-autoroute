@@ -724,6 +724,7 @@ def render_card(aire, route, link=True, official_link=None):
         <div class="services">
           {svc_items}
         </div>
+        {ex.fuel_mini(route, aire)}
         <div class="card-foot">
           <span class="nav-mini">{ex.nav_mini(aire)}</span>
           <button class="report-btn" type="button" onclick='{report_onclick}'>Signaler une erreur</button>
@@ -2052,6 +2053,8 @@ def main():
         route_dir = aires_dir / slug
         route_dir.mkdir(exist_ok=True)
         (route_dir / "index.html").write_text(partage.ajouter(render_route_page(route, routes)), encoding="utf-8")
+        carte = ex.route_map(route, svg_seul=True)
+        if carte: (route_dir / "carte.svg").write_text(carte, encoding="utf-8")
 
         for aire in route["aires"]:
             aire_dir = route_dir / aire["_slug"]

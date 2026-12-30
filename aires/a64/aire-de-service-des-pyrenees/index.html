@@ -313,6 +313,7 @@
 .carbu-sens { margin: 12px 0 4px; font-weight: 700; font-size: 14px; }
 .carbu .ev-spec-v, .carbu-route .ev-spec-v { font-variant-numeric: tabular-nums; }
 .card-foot .nav-mini { font-size: 13px; }
+.fuel-mini { margin: 0; padding: 0 16px 4px; font-size: 13px; color: var(--text-dim); font-variant-numeric: tabular-nums; }
 .nav-row { flex: 1 1 100%; display: grid; grid-template-columns: auto 1fr 1fr; gap: 8px; align-items: center; }
 .nav-row .nav-label { font-weight: 700; font-size: 14px; }
 .nav-row a { flex: none; min-width: 0; }
@@ -665,6 +666,16 @@ h2, .results-meta h2, .faq-title { font-size: 18px; letter-spacing: 0; text-tran
 button.chip.active, button.chip.active:hover { color: #fff; }
 .card-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; padding: 0 16px 8px; }
 .card-foot .maps-link { display: inline-flex; align-items: center; min-height: 44px; margin: 0; font-size: 15px; text-decoration: none; }
+.card-foot .nav-mini { display: inline-flex; gap: 16px; }
+.home-map { margin-top: 18px; }
+.home-map svg { width: 100%; max-height: 340px; display: block; background: #fff; border: 1px solid var(--line, #d8dee4); border-radius: 14px; }
+.home-map path { fill: none; stroke: #9fb6bf; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.home-map text { font: 700 11px var(--font-body, sans-serif); fill: var(--text, #222); paint-order: stroke; stroke: #fff; stroke-width: 3px; }
+.home-map circle { fill: var(--bouton, #1f5568); stroke: #fff; stroke-width: 2; }
+.home-map circle.autre-sens { fill: #c3ced3; }
+.home-map circle.ici { fill: var(--terre, #c4683f); stroke: #fff; stroke-width: 3; }
+.home-map p { margin: 6px 0 0; font-size: 13px; color: var(--text-dim); }
+.card .fuel-mini { margin: 0; padding: 6px 16px 0; font-size: 13px; color: var(--text-dim); font-variant-numeric: tabular-nums; }
 .card .card-foot .report-btn { min-height: 44px; margin: 0; padding: 0; text-align: right; }
 .lead, .context, .practical, .faq-item p { font-size: 15px; }
 .faq-item summary { font-size: 15px; padding: 4px 0; }
@@ -810,6 +821,7 @@ function raShare(b){
         <div class="services">
           <span class="service"><svg><use href="#i-ev"/></svg>Borne électrique</span><span class="service"><svg><use href="#i-fuel"/></svg>Carburant</span><span class="service"><svg><use href="#i-play"/></svg>Aire de jeux</span>
         </div>
+        <p class="fuel-mini" data-carbu-mini="a64/aire-de-service-des-pyrenees">⛽ Gazole 2,191 € · SP95-E10 1,990 €</p>
         <div class="card-foot">
           <span class="nav-mini">Y aller : <a class="maps-link" href="https://waze.com/ul?ll=43.229543,-0.078889&amp;navigate=yes" target="_blank" rel="noopener">Waze ↗</a> <a class="maps-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=43.229543,-0.078889" target="_blank" rel="noopener">Maps ↗</a></span>
           <button class="report-btn" type="button" onclick='reportAireError(this, event, "Aire de service des Pyr\u00e9n\u00e9es", "A64", "https://restautoroute.fr/aires/a64/aire-de-service-des-pyrenees/")'>Signaler une erreur</button>
@@ -850,7 +862,7 @@ function raShare(b){
 </div>
 <script>
 (function () {
-  var boites = document.querySelectorAll("[data-carbu],[data-carbu-route]");
+  var boites = document.querySelectorAll("[data-carbu],[data-carbu-route],[data-carbu-mini]");
   if (!boites.length || !window.fetch) return;
   var NOMS = {Gazole: "Gazole", E10: "SP95-E10", SP95: "SP95", SP98: "SP98", E85: "E85", GPLc: "GPL"};
   function euro(v) { return v.toFixed(3).replace(".", ",") + " \u20ac"; }
@@ -863,7 +875,11 @@ function raShare(b){
   }
   fetch("/carburants.json", {cache: "no-cache"}).then(function (r) { return r.json(); }).then(function (c) {
     boites.forEach(function (box) {
-      if (box.dataset.carbu) {
+      if (box.dataset.carbuMini) {
+        var q = c.aires[box.dataset.carbuMini] || {}, t = [];
+        ["Gazole", "E10"].forEach(function (n) { if (q[n]) t.push(NOMS[n] + " " + euro(q[n][0])); });
+        if (t.length) { box.textContent = "⛽ " + t.join(" · "); box.hidden = false; }
+      } else if (box.dataset.carbu) {
         var p = c.aires[box.dataset.carbu], specs = box.querySelector(".ev-specs"), maj = "";
         if (!p) return;
         specs.textContent = "";

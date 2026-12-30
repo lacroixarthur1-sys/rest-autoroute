@@ -989,6 +989,16 @@ h2, .results-meta h2, .faq-title { font-size: 18px; letter-spacing: 0; text-tran
 button.chip.active, button.chip.active:hover { color: #fff; }
 .card-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; padding: 0 16px 8px; }
 .card-foot .maps-link { display: inline-flex; align-items: center; min-height: 44px; margin: 0; font-size: 15px; text-decoration: none; }
+.card-foot .nav-mini { display: inline-flex; gap: 16px; }
+.home-map { margin-top: 18px; }
+.home-map svg { width: 100%; max-height: 340px; display: block; background: #fff; border: 1px solid var(--line, #d8dee4); border-radius: 14px; }
+.home-map path { fill: none; stroke: #9fb6bf; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.home-map text { font: 700 11px var(--font-body, sans-serif); fill: var(--text, #222); paint-order: stroke; stroke: #fff; stroke-width: 3px; }
+.home-map circle { fill: var(--bouton, #1f5568); stroke: #fff; stroke-width: 2; }
+.home-map circle.autre-sens { fill: #c3ced3; }
+.home-map circle.ici { fill: var(--terre, #c4683f); stroke: #fff; stroke-width: 3; }
+.home-map p { margin: 6px 0 0; font-size: 13px; color: var(--text-dim); }
+.card .fuel-mini { margin: 0; padding: 6px 16px 0; font-size: 13px; color: var(--text-dim); font-variant-numeric: tabular-nums; }
 .card .card-foot .report-btn { min-height: 44px; margin: 0; padding: 0; text-align: right; }
 .lead, .context, .practical, .faq-item p { font-size: 15px; }
 .faq-item summary { font-size: 15px; padding: 4px 0; }
@@ -1254,6 +1264,7 @@ function raShare(b){
       <div class="ruler-caption"><span id="rulerFrom"></span><span id="rulerKm" class="tabular"></span><span id="rulerTo"></span></div>
       <div class="ruler-next" id="rulerNext"></div>
     </div>
+    <div class="home-map" id="homeMap" hidden></div>
 
     <div class="console-field" style="position: relative; margin-top: 20px;">
       <label class="console-label" for="citySearch">Ou escreva uma área / uma marca</label>
@@ -1796,13 +1807,19 @@ function raShare(b){
       var usedRefs = {};
       // Un tronçon commun à deux autoroutes porte les deux numéros : "A1;A2".
       points.forEach(function (p) { p.ref.split(";").forEach(function (x) { if (x) usedRefs[x] = true; }); });
-      var coveredRoutes = ROUTES.filter(function (r) { return usedRefs[normalizeRef(r.id)]; });
+      // Le calculateur d'itinéraire ne donne le numéro de la route qu'au début de chaque étape : une longue étape
+      // commencée sur une route de ville (« M 7 » à Lyon) garde ce numéro sur 200 km d'A7. Sur ces portions au
+      // numéro inconnu du site, on prend aussi les aires toutes proches (1 km), et au moins 2 pour une autoroute
+      // absente des numéros du trajet (une seule aire près d'un croisement ne suffit pas).
+      var siteRefs = {};
+      ROUTES.forEach(function (r) { siteRefs[normalizeRef(r.id)] = true; });
+      var orphans = points.filter(function (p) { return !p.ref.split(";").some(function (x) { return siteRefs[x]; }); });
 
-      var matches = [];
-      coveredRoutes.forEach(function (route) {
+      var matches = [], coveredRoutes = [];
+      ROUTES.forEach(function (route) {
         var routeRef = normalizeRef(route.id);
         var samePoints = points.filter(function (p) { return p.ref.split(";").indexOf(routeRef) !== -1; });
-        if (!samePoints.length) return;
+        if (!samePoints.length && !orphans.length) return;
         var found = [];
         route.aires.forEach(function (aire) {
           var best = null;
@@ -1810,10 +1827,17 @@ function raShare(b){
             var d = haversineKm(aire.lat, aire.lng, p.lat, p.lon);
             if (!best || d < best.d) best = { d: d, cumKm: p.cumKm };
           });
+          if (!best || best.d > 2.5) orphans.forEach(function (p) {
+            if (Math.abs(aire.lat - p.lat) > 0.01) return;
+            var d = haversineKm(aire.lat, aire.lng, p.lat, p.lon);
+            if (d <= 1 && (!best || d < best.d)) best = { d: d, cumKm: p.cumKm };
+          });
           if (best && best.d <= 2.5) {
             found.push({ aire: aire, route: route, matchDist: best.d, distKm: best.cumKm, etaMin: (best.cumKm / state.speed) * 60 });
           }
         });
+        if (!usedRefs[routeRef] && found.length < 2) return;
+        if (found.length || usedRefs[routeRef]) coveredRoutes.push(route);
         // Dans quel sens roule-t-on ? Les repères kilométriques montent ou descendent le long du trajet.
         // Une aire connue pour être de l'autre côté de l'autoroute n'est pas accessible : on l'écarte.
         var trend = 0;
@@ -2074,12 +2098,26 @@ function raShare(b){
       svc.innerHTML = '<svg viewBox="0 0 24 24"><use href="#' + meta.icon + '"/></svg>' + meta.label;
       svcWrap.appendChild(svc);
     });
-    var maps = document.createElement("a");
-    maps.className = "service maps-link";
-    maps.href = "https://www.google.com/maps/search/?api=1&query=" + a.lat + "," + a.lng;
-    maps.target = "_blank"; maps.rel = "noopener";
-    maps.textContent = "Google Maps ↗";
+    // Y aller : guidage direct jusqu'à l'aire, dans Waze ou Google Maps
+    var maps = document.createElement("span");
+    maps.className = "nav-mini";
+    var ll = a.lat + "," + a.lng;
+    [["https://waze.com/ul?ll=" + ll + "&navigate=yes", "Waze ↗"], ["https://www.google.com/maps/dir/?api=1&destination=" + ll, "Maps ↗"]].forEach(function (x) {
+      var l = document.createElement("a");
+      l.className = "service maps-link"; l.href = x[0]; l.target = "_blank"; l.rel = "noopener"; l.textContent = x[1];
+      l.addEventListener("click", function (e) { e.stopPropagation(); gtag('event', 'y_aller', { aire: a.name, appli: x[1].split(" ")[0] }); });
+      maps.appendChild(l);
+    });
     if (svcWrap.children.length) card.appendChild(svcWrap);
+    // Prix du jour (page d'accueil française seulement, voir chargerCarburants)
+    var prix = CARBU && routeId && a.slug ? CARBU[routeId.toLowerCase() + "/" + a.slug] : null;
+    if (prix && (prix.Gazole || prix.E10)) {
+      var fuel = document.createElement("p");
+      fuel.className = "fuel-mini";
+      fuel.textContent = "⛽ " + [["Gazole", "Gazole"], ["E10", "SP95-E10"]].filter(function (n) { return prix[n[0]]; })
+        .map(function (n) { return n[1] + " " + prix[n[0]][0].toFixed(3).replace(".", ",") + " €"; }).join(" · ");
+      card.appendChild(fuel);
+    }
 
     var reportBtn = document.createElement("button");
     reportBtn.type = "button";
@@ -2116,6 +2154,36 @@ function raShare(b){
       '</b><span class="rn-eat">' + a.restaurants.map(function (x) { return x.n; }).join(", ") + "</span>";
   }
 
+  // Carte du tracé (aires/<id>/carte.svg, faite par generate_seo_pages.py) : accueil français seulement.
+  // Point doré = votre position sur la règle ; points gris = aires de l'autre sens.
+  var homeMap = document.getElementById("homeMap"), carteId = null;
+  function carteAutoroute(r) {
+    if (!homeMap || !/^\/(index\.html)?$/.test(location.pathname) || !window.fetch) return;
+    if (carteId !== r.id) {
+      carteId = r.id; homeMap.hidden = true; homeMap.innerHTML = "";
+      fetch("/aires/" + r.id.toLowerCase() + "/carte.svg").then(function (x) { if (!x.ok) throw 0; return x.text(); }).then(function (t) {
+        if (carteId !== r.id) return;
+        homeMap.innerHTML = t + "<p>Touchez un point pour ouvrir la page de l'aire.</p>";
+        homeMap.hidden = false; carteAutoroute(r);
+      }).catch(function () {});
+      return;
+    }
+    var svg = homeMap.querySelector("svg");
+    if (!svg) return;
+    var sens = state.forward ? "forward" : "reverse";
+    svg.querySelectorAll("circle[data-pk]").forEach(function (c) { c.classList.toggle("autre-sens", !!c.dataset.sens && c.dataset.sens !== sens); });
+    // position : entre les deux aires qui l'encadrent sur la règle
+    var a = r.aires.slice().sort(function (x, y) { return x.pk - y.pk; }), p = state.position, i = 0;
+    while (i < a.length - 2 && a[i + 1].pk < p) i++;
+    var t = a.length > 1 ? Math.max(0, Math.min(1, (p - a[i].pk) / ((a[i + 1].pk - a[i].pk) || 1))) : 0;
+    var la = a[i].lat + ((a[i + 1] || a[i]).lat - a[i].lat) * t, lo = a[i].lng + ((a[i + 1] || a[i]).lng - a[i].lng) * t;
+    var q = svg.getAttribute("data-proj").split(",").map(Number);
+    var ici = svg.querySelector("circle.ici");
+    if (!ici) { ici = document.createElementNS("http://www.w3.org/2000/svg", "circle"); ici.setAttribute("class", "ici"); ici.setAttribute("r", "8"); svg.appendChild(ici); }
+    ici.setAttribute("cx", ((lo * q[0] - q[1]) * q[3] + 60).toFixed(1));
+    ici.setAttribute("cy", ((-la - q[2]) * q[3] + 20).toFixed(1));
+  }
+
   function renderRouteMode() {
     var r = currentRoute();
     var max = maxPk(r);
@@ -2141,6 +2209,7 @@ function raShare(b){
       });
     }
 
+    carteAutoroute(r);
     resultsTitle.textContent = "Próximas áreas (" + ahead.length + ")";
     rulerKm.textContent = withUnit(state.forward ? state.position : max - state.position) + " / " + withUnit(max);
     renderNext(ahead[0], r);
@@ -2192,6 +2261,14 @@ function raShare(b){
       var clockTime = state.tripDepartureTime ? formatClockTime(state.tripDepartureTime, item.etaMin) : null;
       cardGrid.appendChild(buildAireCard(item.aire, item.route.id, item.distKm, item.etaMin, idx === 0, clockTime, item.route.id));
     });
+  }
+
+  // Prix des carburants du jour (carburants.json, mis à jour chaque matin) : seulement sur l'accueil français,
+  // les clés sont celles des pages /aires/<autoroute>/<aire>/.
+  var CARBU = null;
+  if (/^\/(index\.html)?$/.test(location.pathname) && window.fetch) {
+    fetch("/carburants.json", { cache: "no-cache" }).then(function (r) { return r.json(); })
+      .then(function (c) { CARBU = c.aires; render(); }).catch(function () {});
   }
 
   function render() {

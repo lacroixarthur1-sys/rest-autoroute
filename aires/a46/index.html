@@ -314,6 +314,7 @@
 .carbu-sens { margin: 12px 0 4px; font-weight: 700; font-size: 14px; }
 .carbu .ev-spec-v, .carbu-route .ev-spec-v { font-variant-numeric: tabular-nums; }
 .card-foot .nav-mini { font-size: 13px; }
+.fuel-mini { margin: 0; padding: 0 16px 4px; font-size: 13px; color: var(--text-dim); font-variant-numeric: tabular-nums; }
 .nav-row { flex: 1 1 100%; display: grid; grid-template-columns: auto 1fr 1fr; gap: 8px; align-items: center; }
 .nav-row .nav-label { font-weight: 700; font-size: 14px; }
 .nav-row a { flex: none; min-width: 0; }
@@ -666,6 +667,16 @@ h2, .results-meta h2, .faq-title { font-size: 18px; letter-spacing: 0; text-tran
 button.chip.active, button.chip.active:hover { color: #fff; }
 .card-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; padding: 0 16px 8px; }
 .card-foot .maps-link { display: inline-flex; align-items: center; min-height: 44px; margin: 0; font-size: 15px; text-decoration: none; }
+.card-foot .nav-mini { display: inline-flex; gap: 16px; }
+.home-map { margin-top: 18px; }
+.home-map svg { width: 100%; max-height: 340px; display: block; background: #fff; border: 1px solid var(--line, #d8dee4); border-radius: 14px; }
+.home-map path { fill: none; stroke: #9fb6bf; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.home-map text { font: 700 11px var(--font-body, sans-serif); fill: var(--text, #222); paint-order: stroke; stroke: #fff; stroke-width: 3px; }
+.home-map circle { fill: var(--bouton, #1f5568); stroke: #fff; stroke-width: 2; }
+.home-map circle.autre-sens { fill: #c3ced3; }
+.home-map circle.ici { fill: var(--terre, #c4683f); stroke: #fff; stroke-width: 3; }
+.home-map p { margin: 6px 0 0; font-size: 13px; color: var(--text-dim); }
+.card .fuel-mini { margin: 0; padding: 6px 16px 0; font-size: 13px; color: var(--text-dim); font-variant-numeric: tabular-nums; }
 .card .card-foot .report-btn { min-height: 44px; margin: 0; padding: 0; text-align: right; }
 .lead, .context, .practical, .faq-item p { font-size: 15px; }
 .faq-item summary { font-size: 15px; padding: 4px 0; }
@@ -798,7 +809,7 @@ function raShare(b){
     <span class="filters-label">Types de restaurants sur l'A46 :</span>
     <span class="chip"><svg><use href="#i-coffee"/></svg>Café · 1</span><span class="chip"><svg><use href="#i-self"/></svg>Self-service · 1</span>
   </div>
-  <figure class="route-map"><svg viewBox="0 0 267 340" role="img" aria-label="Carte des aires avec restaurant sur l'A46"><path d="M60.0,20.0L62.0,23.4L63.9,24.9L70.1,28.7L73.1,29.9L81.1,32.0L88.1,36.6L91.8,38.3L97.3,39.2L99.8,40.3L102.3,42.6L104.1,46.6L106.1,49.2L108.7,50.7L113.0,52.2L116.1,52.5L121.1,51.4L127.5,48.8L130.7,46.8L132.8,45.9L136.5,45.6L139.7,46.6L145.3,50.7L152.5,53.4L155.8,55.2L158.5,57.9L160.3,61.3L162.7,67.6L166.2,73.2L167.6,76.4L168.4,81.2L170.3,88.2L170.9,93.0L173.8,102.3L175.6,107.3L176.4,112.4L176.2,119.7L176.2,124.9L174.9,128.8L175.4,130.8L179.7,134.4L180.8,136.0L181.8,138.9M179.7,134.2L175.4,130.7L175.0,128.9L176.3,124.9L176.3,119.6L176.5,112.4L175.6,106.9L173.8,102.2L171.0,93.0L168.8,82.6L167.7,76.4L166.3,73.2L162.8,67.5L160.5,61.2L158.6,57.8L155.9,55.2L152.2,53.1L143.2,49.3L139.8,46.5L136.9,45.5L134.7,45.5L130.8,46.6L127.5,48.7L120.9,51.3L116.2,52.3L113.0,52.1L107.0,49.7L104.2,46.6L102.3,42.5L99.6,40.1L97.3,39.1L91.1,37.9L84.0,33.5L78.4,31.0L70.8,29.0L64.1,24.9L62.1,22.1L60.4,20.3M107.8,319.2L114.3,319.9L117.1,319.9L123.9,318.1L131.9,316.3L134.9,314.5L139.2,309.8L141.7,305.3L143.3,303.1L145.5,301.3L155.8,297.9L159.0,295.8L160.7,293.4L161.7,290.6L161.3,280.8L162.1,277.5L163.3,275.7L164.9,274.4L171.8,272.0L174.4,270.8L176.6,268.1L179.8,255.1L181.1,252.8L182.7,251.3L197.8,246.0L199.1,245.0L202.1,240.3L202.5,237.1L203.8,233.9L206.6,230.3L207.0,228.4L206.3,226.7L204.9,224.3L204.9,222.3L204.9,222.3M204.8,222.2L204.9,224.3L206.3,226.7L206.9,228.6L206.6,230.2L203.8,233.9L202.4,237.1L202.1,240.3L199.1,245.0L197.2,246.2L182.9,251.1L180.9,253.0L179.6,255.5L176.6,267.9L174.7,270.4L171.8,272.0L164.9,274.3L163.3,275.6L162.0,277.5L161.2,280.8L161.6,290.6L160.6,293.4L158.9,295.7L155.8,297.8L145.6,301.1L143.2,303.0L141.5,305.3L139.8,308.9L135.8,313.6L133.1,315.6L129.1,317.2L118.7,319.5L114.7,319.8L108.7,319.1L108.7,319.1"/><a href="aire-de-communay-nord/"><circle cx="121.9" cy="317.8" r="5"><title>Aire de Communay-Nord</title></circle></a><a href="aire-de-mionnay/"><circle cx="162.1" cy="64.4" r="5"><title>Aire de Mionnay</title></circle></a><text x="121.9" y="307.8" text-anchor="middle">Lyon</text><text x="153.1" y="68.4" text-anchor="end">Bourg-en-Bresse</text></svg><figcaption>Les 2 aires avec restaurant de l'A46. Touchez un point pour ouvrir sa page.</figcaption></figure>
+  <figure class="route-map"><svg viewBox="0 0 267 340" role="img" aria-label="Carte des aires avec restaurant sur l'A46"><path d="M60.0,20.0L62.0,23.4L63.9,24.9L70.1,28.7L73.1,29.9L81.1,32.0L88.1,36.6L91.8,38.3L97.3,39.2L99.8,40.3L102.3,42.6L104.1,46.6L106.1,49.2L108.7,50.7L113.0,52.2L116.1,52.5L121.1,51.4L127.5,48.8L130.7,46.8L132.8,45.9L136.5,45.6L139.7,46.6L145.3,50.7L152.5,53.4L155.8,55.2L158.5,57.9L160.3,61.3L162.7,67.6L166.2,73.2L167.6,76.4L168.4,81.2L170.3,88.2L170.9,93.0L173.8,102.3L175.6,107.3L176.4,112.4L176.2,119.7L176.2,124.9L174.9,128.8L175.4,130.8L179.7,134.4L180.8,136.0L181.8,138.9M179.7,134.2L175.4,130.7L175.0,128.9L176.3,124.9L176.3,119.6L176.5,112.4L175.6,106.9L173.8,102.2L171.0,93.0L168.8,82.6L167.7,76.4L166.3,73.2L162.8,67.5L160.5,61.2L158.6,57.8L155.9,55.2L152.2,53.1L143.2,49.3L139.8,46.5L136.9,45.5L134.7,45.5L130.8,46.6L127.5,48.7L120.9,51.3L116.2,52.3L113.0,52.1L107.0,49.7L104.2,46.6L102.3,42.5L99.6,40.1L97.3,39.1L91.1,37.9L84.0,33.5L78.4,31.0L70.8,29.0L64.1,24.9L62.1,22.1L60.4,20.3M107.8,319.2L114.3,319.9L117.1,319.9L123.9,318.1L131.9,316.3L134.9,314.5L139.2,309.8L141.7,305.3L143.3,303.1L145.5,301.3L155.8,297.9L159.0,295.8L160.7,293.4L161.7,290.6L161.3,280.8L162.1,277.5L163.3,275.7L164.9,274.4L171.8,272.0L174.4,270.8L176.6,268.1L179.8,255.1L181.1,252.8L182.7,251.3L197.8,246.0L199.1,245.0L202.1,240.3L202.5,237.1L203.8,233.9L206.6,230.3L207.0,228.4L206.3,226.7L204.9,224.3L204.9,222.3L204.9,222.3M204.8,222.2L204.9,224.3L206.3,226.7L206.9,228.6L206.6,230.2L203.8,233.9L202.4,237.1L202.1,240.3L199.1,245.0L197.2,246.2L182.9,251.1L180.9,253.0L179.6,255.5L176.6,267.9L174.7,270.4L171.8,272.0L164.9,274.3L163.3,275.6L162.0,277.5L161.2,280.8L161.6,290.6L160.6,293.4L158.9,295.7L155.8,297.8L145.6,301.1L143.2,303.0L141.5,305.3L139.8,308.9L135.8,313.6L133.1,315.6L129.1,317.2L118.7,319.5L114.7,319.8L108.7,319.1L108.7,319.1"/><a href="aire-de-communay-nord/"><circle data-pk="0.0" data-sens="reverse" cx="121.9" cy="317.8" r="5"><title>Aire de Communay-Nord</title></circle></a><a href="aire-de-mionnay/"><circle data-pk="33.4" data-sens="forward" cx="162.1" cy="64.4" r="5"><title>Aire de Mionnay</title></circle></a><text x="121.9" y="307.8" text-anchor="middle">Lyon</text><text x="153.1" y="68.4" text-anchor="end">Bourg-en-Bresse</text></svg><figcaption>Les 2 aires avec restaurant de l'A46. Touchez un point pour ouvrir sa page.</figcaption></figure>
   <div class="ev-box carbu-route" data-carbu-route='[["Sens Lyon → Bourg-en-Bresse", [["a46/aire-de-mionnay", "Aire de Mionnay", "aire-de-mionnay"]]], ["Sens Bourg-en-Bresse → Lyon", [["a46/aire-de-communay-nord", "Aire de Communay-Nord", "aire-de-communay-nord"]]]]'><p class="ev-title">⛽ Carburant le moins cher sur l'A46</p><div class="carbu-liste"><p class="carbu-sens">Sens Lyon → Bourg-en-Bresse</p><div class="ev-specs"><div class="ev-spec"><span class="ev-spec-k">Gazole</span><span class="ev-spec-v">2,229 € · <a href="aire-de-mionnay/">Aire de Mionnay</a></span></div><div class="ev-spec"><span class="ev-spec-k">SP95-E10</span><span class="ev-spec-v">2,119 € · <a href="aire-de-mionnay/">Aire de Mionnay</a></span></div></div><p class="carbu-sens">Sens Bourg-en-Bresse → Lyon</p><div class="ev-specs"><div class="ev-spec"><span class="ev-spec-k">Gazole</span><span class="ev-spec-v">2,006 € · <a href="aire-de-communay-nord/">Aire de Communay-Nord</a></span></div><div class="ev-spec"><span class="ev-spec-k">SP95-E10</span><span class="ev-spec-v">1,956 € · <a href="aire-de-communay-nord/">Aire de Communay-Nord</a></span></div></div></div><p class="ev-source">Prix au litre relevés sur les aires. Source : prix-carburants.gouv.fr (données publiques), mis à jour chaque jour. <a href="../../prix-carburant-autoroute/#a46">Comparer avec les autres autoroutes</a></p></div>
   
       <div class="results-meta">
@@ -817,6 +828,7 @@ function raShare(b){
         <div class="services">
           <span class="service"><svg><use href="#i-ev"/></svg>Borne électrique</span><span class="service"><svg><use href="#i-play"/></svg>Aire de jeux</span><span class="service"><svg><use href="#i-shop"/></svg>Boutique</span>
         </div>
+        <p class="fuel-mini" data-carbu-mini="a46/aire-de-mionnay">⛽ Gazole 2,229 € · SP95-E10 2,119 €</p>
         <div class="card-foot">
           <span class="nav-mini">Y aller : <a class="maps-link" href="https://waze.com/ul?ll=45.888018,4.894419&amp;navigate=yes" target="_blank" rel="noopener">Waze ↗</a> <a class="maps-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=45.888018,4.894419" target="_blank" rel="noopener">Maps ↗</a></span>
           <button class="report-btn" type="button" onclick='reportAireError(this, event, "Aire de Mionnay", "A46", "https://restautoroute.fr/aires/a46/aire-de-mionnay/")'>Signaler une erreur</button>
@@ -840,6 +852,7 @@ function raShare(b){
         <div class="services">
           <span class="service"><svg><use href="#i-play"/></svg>Aire de jeux</span><span class="service"><svg><use href="#i-shop"/></svg>Boutique</span>
         </div>
+        <p class="fuel-mini" data-carbu-mini="a46/aire-de-communay-nord">⛽ Gazole 2,006 € · SP95-E10 1,956 €</p>
         <div class="card-foot">
           <span class="nav-mini">Y aller : <a class="maps-link" href="https://waze.com/ul?ll=45.590958,4.826730&amp;navigate=yes" target="_blank" rel="noopener">Waze ↗</a> <a class="maps-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=45.590958,4.826730" target="_blank" rel="noopener">Maps ↗</a></span>
           <button class="report-btn" type="button" onclick='reportAireError(this, event, "Aire de Communay-Nord", "A46", "https://restautoroute.fr/aires/a46/aire-de-communay-nord/")'>Signaler une erreur</button>
@@ -868,7 +881,7 @@ function raShare(b){
 </div>
 <script>
 (function () {
-  var boites = document.querySelectorAll("[data-carbu],[data-carbu-route]");
+  var boites = document.querySelectorAll("[data-carbu],[data-carbu-route],[data-carbu-mini]");
   if (!boites.length || !window.fetch) return;
   var NOMS = {Gazole: "Gazole", E10: "SP95-E10", SP95: "SP95", SP98: "SP98", E85: "E85", GPLc: "GPL"};
   function euro(v) { return v.toFixed(3).replace(".", ",") + " \u20ac"; }
@@ -881,7 +894,11 @@ function raShare(b){
   }
   fetch("/carburants.json", {cache: "no-cache"}).then(function (r) { return r.json(); }).then(function (c) {
     boites.forEach(function (box) {
-      if (box.dataset.carbu) {
+      if (box.dataset.carbuMini) {
+        var q = c.aires[box.dataset.carbuMini] || {}, t = [];
+        ["Gazole", "E10"].forEach(function (n) { if (q[n]) t.push(NOMS[n] + " " + euro(q[n][0])); });
+        if (t.length) { box.textContent = "⛽ " + t.join(" · "); box.hidden = false; }
+      } else if (box.dataset.carbu) {
         var p = c.aires[box.dataset.carbu], specs = box.querySelector(".ev-specs"), maj = "";
         if (!p) return;
         specs.textContent = "";
