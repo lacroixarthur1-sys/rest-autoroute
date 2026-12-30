@@ -1297,7 +1297,7 @@ def render_hub_page(all_routes):
   </div>
   <div class="hub-grid">{tiles}</div>
   <div class="filters" style="margin-top:36px;"><span class="filters-label">Vous partez à l'étranger ? Les aires avec restaurant :</span> {voyageurs.liens_html()}</div>
-  <footer class="legal"><a href="../">← Retour à Rest'Autoroute</a> · <a href="../aire-de-repos/">Aire de repos ou aire de service : la différence</a>{LEGAL_LINKS_HTML}</footer>
+  <footer class="legal"><a href="../">← Retour à Rest'Autoroute</a> · <a href="../aire-de-repos/">Aire de repos la plus proche de vous</a>{LEGAL_LINKS_HTML}</footer>
   {FEEDBACK_WIDGET_HTML}
 </div>
 </body>
@@ -1476,17 +1476,31 @@ PAGE_CSS = FONT_IMPORT + "\n" + PAGE_CSS
 
 
 def render_glossary_page(all_routes):
-    title = "Aire de repos ou aire de service : quelle différence ?"
+    # Page visée : « aire de repos à proximité / près de moi / autour de moi ». Le bouton cherche ici même les aires
+    # les plus proches (à vol d'oiseau), avec leur sens et leurs restaurants ; la différence repos / service reste en dessous.
+    n_aires = sum(len(r["aires"]) for r in all_routes)
+    title = "Aire de repos à proximité avec restaurant : la plus proche de vous"
     description = (
-        "Qu'est-ce qu'une aire de repos ? Différence avec une aire de service, comment trouver "
-        "l'aire de repos avec restaurant la plus proche de vous, sur les 49 autoroutes couvertes "
-        "par Rest'Autoroute."
+        f"Trouvez en un clic l'aire de repos la plus proche de vous : distance, sens de circulation et "
+        f"restaurants. {n_aires} aires avec restaurant sur {len(all_routes)} autoroutes françaises, gratuit."
     )
+    proches = [
+        [a["name"], r["id"], None if a["name"] in DIRECTION_A_VERIFIER else direction_of(r, "forward" if a.get("direction") == "forward" else "reverse"),
+         round(a["lat"], 4), round(a["lng"], 4),
+         f"../aires/{r['id'].lower()}/{a['_slug']}/", ", ".join(dict.fromkeys(x["n"] for x in a.get("restaurants", [])))]
+        for r in all_routes for a in r["aires"]
+    ]
     route_chips = "".join(
         f'<a class="chip" href="../aires/{r["id"].lower()}/">{r["id"]}</a>'
         for r in sorted(all_routes, key=route_sort_key)
     )
     faq = [
+        (
+            "Comment trouver l'aire de repos la plus proche de moi ?",
+            "Touchez « Me localiser » en haut de cette page : votre téléphone donne votre position, et "
+            "Rest'Autoroute affiche les aires avec restaurant les plus proches, avec leur distance, leur sens de "
+            "circulation et leurs restaurants. Votre position reste sur votre téléphone.",
+        ),
         (
             "Qu'est-ce qu'une aire de repos ?",
             "Une aire de repos est un espace aménagé le long d'une autoroute pour permettre aux "
@@ -1501,12 +1515,6 @@ def render_glossary_page(all_routes):
             "restaurant, une boutique ou une borne de recharge électrique. Toutes les aires référencées "
             "sur Rest'Autoroute ont au moins un restaurant : ce sont donc, au sens strict, des aires de "
             "service — même si beaucoup d'automobilistes continuent de les appeler aires de repos.",
-        ),
-        (
-            "Comment trouver l'aire de repos avec restaurant la plus proche de moi ?",
-            "Utilisez le bouton « Me localiser » sur la page d'accueil de Rest'Autoroute : le site utilise "
-            "votre position pour identifier l'aire avec restaurant la plus proche sur votre trajet, dans "
-            "les deux sens de circulation.",
         ),
         (
             "Toutes les aires de repos ont-elles un restaurant ?",
@@ -1582,41 +1590,35 @@ def render_glossary_page(all_routes):
     <a href="../" style="text-decoration:none;"><div class="brand-mark"><svg viewBox="0 0 24 24"><use href="#i-road"/></svg></div></a>
     <div>
       <p class="brand-name">Rest'<span>Autoroute</span></p>
-      <p class="tagline">Aire de repos, aire de service : la différence, et où trouver un restaurant.</p>
+      <p class="tagline">L'aire de repos avec restaurant la plus proche de vous, en un clic.</p>
     </div>
   </div>
   <div class="theme-note"><a href="../">← Accueil</a></div>
 </div>
 <div class="page">
   <div class="console route-sign">
-    <h1 class="route-h1" style="font-size:19px; margin-bottom:14px;">Aire de repos : le guide complet</h1>
-    <div class="cta-row">
-      <a class="locate-cta" href="../?locate=1">
-        <svg viewBox="0 0 24 24"><use href="#i-locate"/></svg>
-        Me localiser
-      </a>
-      <a class="cta-link" href="../aires/">
-        <svg viewBox="0 0 24 24"><use href="#i-road"/></svg>
-        Voir toutes les autoroutes
-      </a>
-    </div>
+    <h1 class="route-h1" style="font-size:19px; margin-bottom:14px;">Aire de repos la plus proche de vous</h1>
+    <button class="locate-btn" id="procheBtn" type="button">
+      <svg viewBox="0 0 24 24"><use href="#i-locate"/></svg>
+      <span>Me localiser</span>
+    </button>
+    <p class="proche-note" id="procheStatus" role="status">Les aires avec restaurant les plus proches, avec leur sens de circulation.</p>
+    <ol class="proches" id="procheListe" hidden></ol>
   </div>
 
+  <p class="context">Ou choisissez directement votre autoroute :</p>
+  <div class="filters" style="margin-top:10px;">{route_chips}</div>
+  <p class="context">Plusieurs autoroutes ? <a href="../aire-de-repos-sur-mon-trajet/" style="color:var(--gold)">Toutes les aires sur votre trajet</a>, dans l'ordre.</p>
+
+  <h2 class="route-h1" style="font-size:17px; margin:26px 0 10px;">Aire de repos ou aire de service : quelle différence ?</h2>
   <p class="lead">
     Une <strong>aire de repos</strong> est un espace aménagé en bord d'autoroute pour faire une pause :
     parking, sanitaires, parfois des tables de pique-nique. Dans le langage courant, on appelle souvent
     « aire de repos » n'importe quelle aire d'autoroute — y compris celles qui ont un restaurant, une
     station-service ou une boutique, techniquement appelées <strong>aires de service</strong>.
-    Rest'Autoroute référence uniquement les aires avec au moins un restaurant, sur 49 autoroutes
+    Rest'Autoroute référence uniquement les aires avec au moins un restaurant, sur {len(all_routes)} autoroutes
     françaises.
   </p>
-
-  <p class="context">
-    Vous cherchez l'aire de repos avec restaurant la plus proche de votre position, ou sur votre
-    trajet ? Utilisez le bouton « Me localiser » ci-dessus, ou choisissez directement votre autoroute :
-  </p>
-
-  <div class="filters" style="margin-top:14px;">{route_chips}</div>
 
   <div class="faq">
     <p class="faq-title">QUESTIONS FRÉQUENTES</p>
@@ -1626,6 +1628,56 @@ def render_glossary_page(all_routes):
   <footer class="legal"><a href="../">← Retour à Rest'Autoroute</a>{LEGAL_LINKS_HTML}</footer>
   {FEEDBACK_WIDGET_HTML}
 </div>
+<style>
+  .page #procheBtn {{ display: flex; align-items: center; width: 100%; min-height: 54px; border-radius: 14px; font: 700 16px var(--font-body); justify-content: center; gap: 8px; }}
+  .page #procheBtn svg {{ width: 20px; height: 20px; flex: none; stroke: currentColor; fill: none; }}
+  .page #procheBtn:disabled {{ opacity: .65; }}
+  .proche-note {{ margin: 10px 2px 0; font-size: 14px; line-height: 1.45; color: var(--text-dim); }}
+  .proches {{ list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; }}
+  .proches a {{ display: block; padding: 12px 14px; border: 1px solid var(--line, #d8dee4); border-radius: 12px; text-decoration: none; color: inherit; background: var(--panel, #fff); }}
+  .proches b {{ display: block; font-size: 15px; }}
+  .proches .km {{ float: right; font-weight: 700; color: var(--bouton, #1f5568); margin-left: 8px; }}
+  .proches small {{ display: block; margin-top: 3px; font-size: 13px; line-height: 1.4; color: var(--text-dim); }}
+</style>
+<script>
+(function () {{
+  // [nom, autoroute, direction, lat, lng, page, restaurants]
+  var AIRES = {json.dumps(proches, ensure_ascii=False, separators=(",", ":"))};
+  var btn = document.getElementById("procheBtn"), statut = document.getElementById("procheStatus"), liste = document.getElementById("procheListe");
+  function km(a, b, c, d) {{
+    var r = Math.PI / 180, x = Math.sin((c - a) * r / 2), y = Math.sin((d - b) * r / 2);
+    return 12742 * Math.asin(Math.sqrt(x * x + Math.cos(a * r) * Math.cos(c * r) * y * y));
+  }}
+  function el(t, txt, c) {{ var e = document.createElement(t); if (txt) e.textContent = txt; if (c) e.className = c; return e; }}
+  btn.addEventListener("click", function () {{
+    if (window.gtag) gtag("event", "locate_me", {{ action: "click", mode: "proche" }});
+    if (!navigator.geolocation) {{ statut.textContent = "La localisation n'est pas disponible sur cet appareil. Choisissez votre autoroute ci-dessous."; return; }}
+    btn.disabled = true; statut.textContent = "Localisation en cours…";
+    navigator.geolocation.getCurrentPosition(function (pos) {{
+      btn.disabled = false;
+      var la = pos.coords.latitude, lo = pos.coords.longitude;
+      var tri = AIRES.map(function (a) {{ return [km(la, lo, a[3], a[4]), a]; }}).sort(function (p, q) {{ return p[0] - q[0]; }}).slice(0, 6);
+      liste.textContent = "";
+      tri.forEach(function (p) {{
+        var a = p[1], li = el("li"), l = el("a"), d = p[0];
+        l.href = a[5];
+        l.appendChild(el("span", (d < 10 ? d.toFixed(1).replace(".", ",") : Math.round(d)) + " km", "km"));
+        l.appendChild(el("b", a[0]));
+        l.appendChild(el("small", a[1] + (a[2] ? " · direction " + a[2] : "")));
+        if (a[6]) l.appendChild(el("small", a[6]));
+        li.appendChild(l); liste.appendChild(li);
+      }});
+      liste.hidden = false;
+      statut.textContent = tri[0][0] > 40 ? "Aucune aire du site à moins de 40 km. Les plus proches, à vol d'oiseau :" : "Les plus proches à vol d'oiseau. Vérifiez le sens : l'aire doit être dans votre direction.";
+      if (window.gtag) gtag("event", "locate_me", {{ action: "success", mode: "proche" }});
+    }}, function (err) {{
+      btn.disabled = false;
+      statut.textContent = "Position introuvable. Choisissez votre autoroute ci-dessous.";
+      if (window.gtag) gtag("event", "locate_me", {{ action: "error", error_code: err.code, mode: "proche" }});
+    }}, {{ timeout: 15000, maximumAge: 300000 }});
+  }});
+}})();
+</script>
 </body>
 </html>
 """
