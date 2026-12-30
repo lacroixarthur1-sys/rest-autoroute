@@ -94,6 +94,11 @@
     "department": "Var",
     "town": "Draguignan"
   },
+  "43.41888,-0.58475": {
+    "commune": "Lacq",
+    "department": "Pyrénées-Atlantiques",
+    "town": "Pau"
+  },
   "43.42154,-0.59876": {
     "commune": "Lacq",
     "department": "Pyrénées-Atlantiques",
@@ -273,6 +278,11 @@
     "commune": "Morières-lès-Avignon",
     "department": "Vaucluse",
     "town": "Avignon"
+  },
+  "43.95774,1.32679": {
+    "commune": "Bressols",
+    "department": "Tarn-et-Garonne",
+    "town": "Montauban"
   },
   "44.00056,4.70143": {
     "commune": "Tavel",
@@ -488,6 +498,11 @@
     "commune": "Vitrac-sur-Montane",
     "department": "Corrèze",
     "town": "Tulle"
+  },
+  "45.40499,4.81521": {
+    "commune": "Roussillon",
+    "department": "Isère",
+    "town": "Vienne"
   },
   "45.52640,5.97424": {
     "commune": "Saint-Jeoire-Prieuré",
@@ -709,6 +724,16 @@
     "department": "Saône-et-Loire",
     "town": "Mâcon"
   },
+  "46.42892,-0.50602": {
+    "commune": "Villiers-en-Plaine",
+    "department": "Deux-Sèvres",
+    "town": "Niort"
+  },
+  "46.43044,-0.50313": {
+    "commune": "Faye-sur-Ardin",
+    "department": "Deux-Sèvres",
+    "town": "Parthenay"
+  },
   "46.45213,-0.01636": {
     "commune": "Pamproux",
     "department": "Deux-Sèvres",
@@ -749,6 +774,11 @@
     "department": "Vienne",
     "town": "Poitiers"
   },
+  "46.72318,1.60438": {
+    "commune": "Velles",
+    "department": "Indre",
+    "town": "Châteauroux"
+  },
   "46.75275,2.41707": {
     "commune": "Farges-Allichamps",
     "department": "Cher",
@@ -758,6 +788,16 @@
     "commune": "Arlay",
     "department": "Jura",
     "town": "Lons-le-Saunier"
+  },
+  "46.87318,-1.28383": {
+    "commune": "Chavagnes-en-Paillers",
+    "department": "Vendée",
+    "town": "La Roche-sur-Yon"
+  },
+  "46.88024,-1.29048": {
+    "commune": "Les Brouzils",
+    "department": "Vendée",
+    "town": "La Roche-sur-Yon"
   },
   "46.88694,-1.32132": {
     "commune": "Les Brouzils",
@@ -989,6 +1029,11 @@
     "department": "Loir-et-Cher",
     "town": "Romorantin-Lanthenay"
   },
+  "47.71535,7.13638": {
+    "commune": "Burnhaupt-le-Bas",
+    "department": "Haut-Rhin",
+    "town": "Thann-Guebwiller"
+  },
   "47.78840,3.67061": {
     "commune": "Venoy",
     "department": "Yonne",
@@ -998,6 +1043,16 @@
     "commune": "Venoy",
     "department": "Yonne",
     "town": "Auxerre"
+  },
+  "47.80504,-0.16657": {
+    "commune": "Parcé-sur-Sarthe",
+    "department": "Sarthe",
+    "town": "La Flèche"
+  },
+  "47.80654,-0.16859": {
+    "commune": "Parcé-sur-Sarthe",
+    "department": "Sarthe",
+    "town": "La Flèche"
   },
   "47.81413,5.22180": {
     "commune": "Perrogney-les-Fontaines",
@@ -1149,6 +1204,16 @@
     "department": "Seine-et-Marne",
     "town": "Fontainebleau"
   },
+  "48.26758,5.86007": {
+    "commune": "Sandaucourt",
+    "department": "Vosges",
+    "town": "Neufchâteau"
+  },
+  "48.26979,1.85579": {
+    "commune": "Fresnay-l'Évêque",
+    "department": "Eure-et-Loir",
+    "town": "Chartres"
+  },
   "48.27550,1.85529": {
     "commune": "Fresnay-l'Évêque",
     "department": "Eure-et-Loir",
@@ -1264,6 +1329,11 @@
     "department": "Yvelines",
     "town": "Saint-Germain-en-Laye"
   },
+  "48.97083,3.06432": {
+    "commune": "Ussy-sur-Marne",
+    "department": "Seine-et-Marne",
+    "town": "Meaux"
+  },
   "48.97224,7.06867": {
     "commune": "Keskastel",
     "department": "Collectivité européenne d'Alsace",
@@ -1329,6 +1399,11 @@
     "department": "Moselle",
     "town": "Forbach-Boulay-Moselle"
   },
+  "49.15021,6.18471": {
+    "commune": "La Maxe",
+    "department": "Moselle",
+    "town": "Metz"
+  },
   "49.16804,-0.27505": {
     "commune": "Giberville",
     "department": "Calvados",
@@ -1336,6 +1411,11 @@
   },
   "49.17965,6.05428": {
     "commune": "Saint-Privat-la-Montagne",
+    "department": "Moselle",
+    "town": "Metz"
+  },
+  "49.17969,6.17677": {
+    "commune": "Woippy",
     "department": "Moselle",
     "town": "Metz"
   },
@@ -1388,6 +1468,11 @@
     "commune": "Bolleville",
     "department": "Seine-Maritime",
     "town": "Le Havre"
+  },
+  "49.66329,3.53409": {
+    "commune": "Remies",
+    "department": "Aisne",
+    "town": "Laon"
   },
   "49.78569,3.33445": {
     "commune": "Urvillers",

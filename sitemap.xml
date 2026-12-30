@@ -52,6 +52,7 @@
   <url><loc>https://restautoroute.fr/aires/a7/aire-de-la-latitude-45/</loc></url>
   <url><loc>https://restautoroute.fr/aires/a7/aire-de-saint-rambert-d-albon-ouest/</loc></url>
   <url><loc>https://restautoroute.fr/aires/a7/aire-de-saint-rambert-d-albon-est/</loc></url>
+  <url><loc>https://restautoroute.fr/aires/a7/aire-de-roussillon/</loc></url>
   <url><loc>https://restautoroute.fr/aires/a8/</loc></url>
   <url><loc>https://restautoroute.fr/aires/a8/aire-de-vidauban-sud/</loc></url>
   <url><loc>https://restautoroute.fr/aires/a8/aire-de-provence-verdon/</loc></url>
@@ -105,12 +106,15 @@
   <url><loc>https://restautoroute.fr/aires/a10/aire-de-meung-sur-loire/</loc></url>
   <url><loc>https://restautoroute.fr/aires/a10/aire-d-orleans-gidy/</loc></url>
   <url><loc>https://restautoroute.fr/aires/a10/aire-d-orleans-saran/</loc></url>
+  <url><loc>https://restautoroute.fr/aires/a10/aire-de-val-neuvy/</loc></url>
   <url><loc>https://restautoroute.fr/aires/a10/aire-des-plaines-de-beauce/</loc></url>
   <url><loc>https://restautoroute.fr/aires/a10/aire-de-limours-janvry/</loc></url>
   <url><loc>https://restautoroute.fr/aires/a10/aire-de-limours-briis-sous-forges/</loc></url>
   <url><loc>https://restautoroute.fr/aires/a11/</loc></url>
   <url><loc>https://restautoroute.fr/aires/a11/aire-de-varades-pays-d-ancenis/</loc></url>
   <url><loc>https://restautoroute.fr/aires/a11/aire-des-portes-d-angers-sud/</loc></url>
+  <url><loc>https://restautoroute.fr/aires/a11/aire-de-parce-sur-sarthe-est/</loc></url>
+  <url><loc>https://restautoroute.fr/aires/a11/aire-de-parce-sur-sarthe-ouest/</loc></url>
   <url><loc>https://restautoroute.fr/aires/a11/aire-de-la-sarthe-sarge-le-mans-sud/</loc></url>
   <url><loc>https://restautoroute.fr/aires/a11/aire-de-la-sarthe-sarge-le-mans-nord/</loc></url>
   <url><loc>https://restautoroute.fr/aires/a11/aire-de-villaines-la-gonais/</loc></url>
@@ -120,6 +124,7 @@
   <url><loc>https://restautoroute.fr/aires/a11/aire-de-chartres-gasville/</loc></url>
   <url><loc>https://restautoroute.fr/aires/a11/aire-de-chartres-bois-paris/</loc></url>
   <url><loc>https://restautoroute.fr/aires/a20/</loc></url>
+  <url><loc>https://restautoroute.fr/aires/a20/aire-de-nauze-vert/</loc></url>
   <url><loc>https://restautoroute.fr/aires/a20/aire-du-bois-de-dourre/</loc></url>
   <url><loc>https://restautoroute.fr/aires/a20/aire-jardin-des-causses-du-lot/</loc></url>
   <url><loc>https://restautoroute.fr/aires/a20/aire-de-pech-montat/</loc></url>
@@ -127,6 +132,7 @@
   <url><loc>https://restautoroute.fr/aires/a20/aire-de-limoges-est/</loc></url>
   <url><loc>https://restautoroute.fr/aires/a20/aire-de-limoges-ouest/</loc></url>
   <url><loc>https://restautoroute.fr/aires/a20/aire-de-boismande/</loc></url>
+  <url><loc>https://restautoroute.fr/aires/a20/aire-du-val-de-l-indre/</loc></url>
   <url><loc>https://restautoroute.fr/aires/a20/aire-des-champs-d-amour/</loc></url>
   <url><loc>https://restautoroute.fr/aires/a31/</loc></url>
   <url><loc>https://restautoroute.fr/aires/a31/aire-de-gevrey-chambertin-ouest/</loc></url>
@@ -136,7 +142,10 @@
   <url><loc>https://restautoroute.fr/aires/a31/aire-de-langres-perrogney/</loc></url>
   <url><loc>https://restautoroute.fr/aires/a31/aire-de-montigny-le-roi/</loc></url>
   <url><loc>https://restautoroute.fr/aires/a31/aire-du-val-de-meuse/</loc></url>
+  <url><loc>https://restautoroute.fr/aires/a31/aire-de-lorraine-sandaucourt-la-trelle/</loc></url>
   <url><loc>https://restautoroute.fr/aires/a31/aire-de-toul-chaudenay/</loc></url>
+  <url><loc>https://restautoroute.fr/aires/a31/aire-de-la-maxe/</loc></url>
+  <url><loc>https://restautoroute.fr/aires/a31/aire-de-saint-remy/</loc></url>
   <url><loc>https://restautoroute.fr/aires/a36/</loc></url>
   <url><loc>https://restautoroute.fr/aires/a36/aire-de-glanon/</loc></url>
   <url><loc>https://restautoroute.fr/aires/a36/aire-de-dole-audelange/</loc></url>
@@ -144,6 +153,7 @@
   <url><loc>https://restautoroute.fr/aires/a36/aire-de-besancon-marchaux/</loc></url>
   <url><loc>https://restautoroute.fr/aires/a36/aire-de-besancon-champoux/</loc></url>
   <url><loc>https://restautoroute.fr/aires/a36/aire-d-ecot/</loc></url>
+  <url><loc>https://restautoroute.fr/aires/a36/aire-de-la-porte-d-alsace/</loc></url>
   <url><loc>https://restautoroute.fr/aires/a39/</loc></url>
   <url><loc>https://restautoroute.fr/aires/a39/aire-de-pont-val-de-saone/</loc></url>
   <url><loc>https://restautoroute.fr/aires/a39/aire-de-pont-chene-dargent/</loc></url>
@@ -212,6 +222,7 @@
   <url><loc>https://restautoroute.fr/aires/a64/</loc></url>
   <url><loc>https://restautoroute.fr/aires/a64/aire-de-service-du-comminges/</loc></url>
   <url><loc>https://restautoroute.fr/aires/a64/aire-de-service-des-pyrenees/</loc></url>
+  <url><loc>https://restautoroute.fr/aires/a64/aire-de-service-de-lacq-audejos-nord/</loc></url>
   <url><loc>https://restautoroute.fr/aires/a64/aire-de-service-de-lacq-audejos-sud/</loc></url>
   <url><loc>https://restautoroute.fr/aires/a64/aire-de-service-d-hastingues/</loc></url>
   <url><loc>https://restautoroute.fr/aires/a71/</loc></url>
@@ -232,10 +243,10 @@
   <url><loc>https://restautoroute.fr/aires/a75/</loc></url>
   <url><loc>https://restautoroute.fr/aires/a75/aire-du-caylar/</loc></url>
   <url><loc>https://restautoroute.fr/aires/a75/aire-de-l-aveyron/</loc></url>
+  <url><loc>https://restautoroute.fr/aires/a75/aire-de-la-lozere-la-garde/</loc></url>
   <url><loc>https://restautoroute.fr/aires/a75/aire-de-la-fayette-lorlanges/</loc></url>
   <url><loc>https://restautoroute.fr/aires/a75/aire-d-authezat/</loc></url>
   <url><loc>https://restautoroute.fr/aires/a75/aire-de-veyre/</loc></url>
-  <url><loc>https://restautoroute.fr/aires/a75/aire-de-la-lozere-la-garde/</loc></url>
   <url><loc>https://restautoroute.fr/aires/a81/</loc></url>
   <url><loc>https://restautoroute.fr/aires/a81/aire-de-saint-denis-d-orques/</loc></url>
   <url><loc>https://restautoroute.fr/aires/a81/aire-de-la-vallee-de-l-erve/</loc></url>
@@ -291,6 +302,7 @@
   <url><loc>https://restautoroute.fr/aires/a26/</loc></url>
   <url><loc>https://restautoroute.fr/aires/a26/aire-de-sommesous/</loc></url>
   <url><loc>https://restautoroute.fr/aires/a26/aire-du-mont-de-nizy/</loc></url>
+  <url><loc>https://restautoroute.fr/aires/a26/aire-de-saint-brice/</loc></url>
   <url><loc>https://restautoroute.fr/aires/a26/aire-durvillers/</loc></url>
   <url><loc>https://restautoroute.fr/aires/a26/aire-de-souchez/</loc></url>
   <url><loc>https://restautoroute.fr/aires/a26/aire-de-saint-hilaire-cottes/</loc></url>
@@ -309,6 +321,7 @@
   <url><loc>https://restautoroute.fr/aires/a4/</loc></url>
   <url><loc>https://restautoroute.fr/aires/a4/aire-de-ferrieres/</loc></url>
   <url><loc>https://restautoroute.fr/aires/a4/aire-de-bussy-saint-georges/</loc></url>
+  <url><loc>https://restautoroute.fr/aires/a4/aire-d-ussy-sur-marne/</loc></url>
   <url><loc>https://restautoroute.fr/aires/a4/aire-de-tardenois-sud/</loc></url>
   <url><loc>https://restautoroute.fr/aires/a4/aire-de-reims-champagne-sud/</loc></url>
   <url><loc>https://restautoroute.fr/aires/a4/aire-de-valmy-orbeval/</loc></url>
@@ -339,7 +352,9 @@
   <url><loc>https://restautoroute.fr/aires/a83/</loc></url>
   <url><loc>https://restautoroute.fr/aires/a83/aire-de-vendee/</loc></url>
   <url><loc>https://restautoroute.fr/aires/a83/aire-des-brouzils/</loc></url>
+  <url><loc>https://restautoroute.fr/aires/a83/aire-de-chavagnes/</loc></url>
   <url><loc>https://restautoroute.fr/aires/a83/aire-des-deux-sevres/</loc></url>
+  <url><loc>https://restautoroute.fr/aires/a83/aire-de-la-parthenaise/</loc></url>
   <url><loc>https://restautoroute.fr/aires/a87/</loc></url>
   <url><loc>https://restautoroute.fr/aires/a87/aire-de-trementines/</loc></url>
   <url><loc>https://restautoroute.fr/aires/a87/aire-des-herbiers/</loc></url>
@@ -369,6 +384,7 @@
   <url><loc>https://restautoroute.fr/restaurants/brioche-doree/a40/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/brioche-doree/a43/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/brioche-doree/a61/</loc></url>
+  <url><loc>https://restautoroute.fr/restaurants/brioche-doree/a64/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/brioche-doree/a4/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/paul/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/paul/a6/</loc></url>
@@ -386,6 +402,7 @@
   <url><loc>https://restautoroute.fr/restaurants/mcdonald-s/a89/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/mcdonald-s/a1/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/mcdonald-s/a13/</loc></url>
+  <url><loc>https://restautoroute.fr/restaurants/mcdonald-s/a26/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/starbucks/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/starbucks/a6/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/starbucks/a11/</loc></url>
@@ -417,17 +434,18 @@
   <url><loc>https://restautoroute.fr/restaurants/lunch-grill/a10/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/lunch-grill/a64/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/lunch-grill/a4/</loc></url>
+  <url><loc>https://restautoroute.fr/restaurants/phileas/</loc></url>
+  <url><loc>https://restautoroute.fr/restaurants/phileas/a31/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/a-table/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/a-table/a6/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/a-table/a10/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/a-table/a1/</loc></url>
+  <url><loc>https://restautoroute.fr/restaurants/autogrill/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/columbus-cafe-co/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/columbus-cafe-co/a6/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/columbus-cafe-co/a71/</loc></url>
-  <url><loc>https://restautoroute.fr/restaurants/autogrill/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/l-arche/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/l-arche/a6/</loc></url>
-  <url><loc>https://restautoroute.fr/restaurants/phileas/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/leo-resto/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/l-atelier-charal/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/l-atelier-charal/a8/</loc></url>
@@ -436,27 +454,33 @@
   <url><loc>https://restautoroute.fr/restaurants/territoires-de-france/a10/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/marie-blachere/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/marie-blachere/a10/</loc></url>
+  <url><loc>https://restautoroute.fr/restaurants/maison-pradier/</loc></url>
+  <url><loc>https://restautoroute.fr/restaurants/maison-pradier/a26/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/courtepaille/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/les-comptoirs-casino/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/tasty/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/tasty/a71/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/ciao/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/ciao/a9/</loc></url>
-  <url><loc>https://restautoroute.fr/restaurants/maison-pradier/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/kfc/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/kfc/a4/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/subway/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/subway/a7/</loc></url>
-  <url><loc>https://restautoroute.fr/restaurants/flunch/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/la-mie-caline/</loc></url>
+  <url><loc>https://restautoroute.fr/restaurants/la-mie-caline/a83/</loc></url>
+  <url><loc>https://restautoroute.fr/restaurants/deli-by-shell/</loc></url>
+  <url><loc>https://restautoroute.fr/restaurants/deli-by-shell/a26/</loc></url>
+  <url><loc>https://restautoroute.fr/restaurants/flunch/</loc></url>
+  <url><loc>https://restautoroute.fr/restaurants/crep-eat/</loc></url>
+  <url><loc>https://restautoroute.fr/restaurants/crep-eat/a83/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/pizza-hut/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/pizza-hut/a9/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/origin-r/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/origin-r/a9/</loc></url>
-  <url><loc>https://restautoroute.fr/restaurants/deli-by-shell/</loc></url>
-  <url><loc>https://restautoroute.fr/restaurants/crep-eat/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/bistronome/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/mezzo-di-pasta/</loc></url>
+  <url><loc>https://restautoroute.fr/restaurants/shell-cafe/</loc></url>
+  <url><loc>https://restautoroute.fr/restaurants/shell-cafe/a11/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/mezzoday/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/mezzoday/a61/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/buffalo-grill/</loc></url>
@@ -464,6 +488,7 @@
   <url><loc>https://restautoroute.fr/restaurants/km-cafe/a51/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/hippopotamus/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/hippopotamus/a6/</loc></url>
+  <url><loc>https://restautoroute.fr/restaurants/franprix/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/bistrot/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/go-johnny-go/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/mccafe/</loc></url>
@@ -473,6 +498,7 @@
   <url><loc>https://restautoroute.fr/restaurants/un-jour-de-marche/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/un-jour-de-marche/a10/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/leo/</loc></url>
+  <url><loc>https://restautoroute.fr/restaurants/casino-everyday/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/corner-cafe/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/corner-cafe/a1/</loc></url>
 </urlset>
