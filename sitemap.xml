@@ -186,6 +186,8 @@
   <url><loc>https://restautoroute.fr/aires/a51/aire-des-chabauds/</loc></url>
   <url><loc>https://restautoroute.fr/aires/a51/aire-de-la-champouse/</loc></url>
   <url><loc>https://restautoroute.fr/aires/a51/aire-de-meyrargues-fontbelle/</loc></url>
+  <url><loc>https://restautoroute.fr/aires/a51/aire-de-manosque/</loc></url>
+  <url><loc>https://restautoroute.fr/aires/a51/aire-d-aubignosc-ouest/</loc></url>
   <url><loc>https://restautoroute.fr/aires/a61/</loc></url>
   <url><loc>https://restautoroute.fr/aires/a61/aire-de-service-des-corbieres-nord/</loc></url>
   <url><loc>https://restautoroute.fr/aires/a61/aire-de-service-de-carcassonne-arzens-sud/</loc></url>
@@ -458,6 +460,8 @@
   <url><loc>https://restautoroute.fr/restaurants/mezzoday/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/mezzoday/a61/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/buffalo-grill/</loc></url>
+  <url><loc>https://restautoroute.fr/restaurants/km-cafe/</loc></url>
+  <url><loc>https://restautoroute.fr/restaurants/km-cafe/a51/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/hippopotamus/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/hippopotamus/a6/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/bistrot/</loc></url>
@@ -469,7 +473,6 @@
   <url><loc>https://restautoroute.fr/restaurants/un-jour-de-marche/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/un-jour-de-marche/a10/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/leo/</loc></url>
-  <url><loc>https://restautoroute.fr/restaurants/km-cafe/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/corner-cafe/</loc></url>
   <url><loc>https://restautoroute.fr/restaurants/corner-cafe/a1/</loc></url>
 </urlset>

@@ -249,6 +249,11 @@
     "department": "Haute-Garonne",
     "town": "Toulouse"
   },
+  "43.84390,5.85090": {
+    "commune": "Volx",
+    "department": "Alpes-de-Haute-Provence",
+    "town": "Forcalquier"
+  },
   "43.86376,3.31263": {
     "commune": "Le Caylar",
     "department": "Hérault",
@@ -288,6 +293,11 @@
     "commune": "Saint-Nicolas-de-la-Grave",
     "department": "Tarn-et-Garonne",
     "town": "Castelsarrasin"
+  },
+  "44.13350,5.97760": {
+    "commune": "Aubignosc",
+    "department": "Alpes-de-Haute-Provence",
+    "town": "Forcalquier"
   },
   "44.19557,4.73200": {
     "commune": "Mornas",
