@@ -23,6 +23,7 @@ from pathlib import Path
 import jeu_page  # noqa: E402
 import partage  # noqa: E402
 import voyageurs  # noqa: E402
+import extras_aires as ex  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 INDEX_HTML = ROOT / "index.html"
@@ -724,7 +725,7 @@ def render_card(aire, route, link=True, official_link=None):
           {svc_items}
         </div>
         <div class="card-foot">
-          <a class="maps-link" href="{maps_link(aire["name"], route["id"])}" target="_blank" rel="noopener">Google Maps ↗</a>
+          <span class="nav-mini">{ex.nav_mini(aire)}</span>
           <button class="report-btn" type="button" onclick='{report_onclick}'>Signaler une erreur</button>
         </div>
       </div>"""
@@ -994,6 +995,7 @@ def render_aire_page(aire, route, all_routes):
 <script type="application/ld+json">{json.dumps(faq_ld_json, ensure_ascii=False)}</script>
 <style>
 {PAGE_CSS}
+{ex.EXTRAS_CSS}
 
 {THEME_CSS}</style>
 </head>
@@ -1024,7 +1026,8 @@ def render_aire_page(aire, route, all_routes):
       </div>
     </div>
     <div class="cta-row">
-      <a class="locate-cta" href="../../../?locate=1">
+      {ex.nav_links(aire, "locate-cta")}
+      <a class="cta-link" href="../../../?locate=1">
         <svg viewBox="0 0 24 24"><use href="#i-locate"/></svg>
         Me localiser
       </a>
@@ -1044,6 +1047,8 @@ def render_aire_page(aire, route, all_routes):
   <div class="grid">{render_card(aire, route, link=False, official_link=aire["official"])}</div>
 
   <p class="game-link"><a class="cta-link" href="../../../jeu/">Vous êtes ici ? Validez cette aire dans le jeu</a></p>
+
+  {ex.fuel_box(route, aire)}
 
   {ev_html}
 
@@ -1066,6 +1071,7 @@ def render_aire_page(aire, route, all_routes):
   {LEGAL_LINKS_HTML}</footer>
   {FEEDBACK_WIDGET_HTML}
 </div>
+<script>{ex.CARBU_JS}</script>
 </body>
 </html>
 """
@@ -1152,6 +1158,7 @@ def render_route_page(route, all_routes):
 <script type="application/ld+json">{json.dumps(ld_json, ensure_ascii=False)}</script>
 <style>
 {PAGE_CSS}
+{ex.EXTRAS_CSS}
 
 {THEME_CSS}</style>
 </head>
@@ -1199,8 +1206,11 @@ def render_route_page(route, all_routes):
     <span class="filters-label">Types de restaurants sur l'{route['id']} :</span>
     {cuisine_chips}
   </div>
+  {ex.route_map(route)}
+  {ex.fuel_route(route, lambda s: sens_heading(route, s))}
   {forward_section}
   {reverse_section}
+  {ex.reperes(route, lambda s: sens_heading(route, s), fmt_pk)}
   {voyageurs.suites_html(route["id"])}
 
   <div class="filters" style="margin-top:36px;">
@@ -1213,6 +1223,7 @@ def render_route_page(route, all_routes):
   {LEGAL_LINKS_HTML}</footer>
   {FEEDBACK_WIDGET_HTML}
 </div>
+<script>{ex.CARBU_JS}</script>
 </body>
 </html>
 """

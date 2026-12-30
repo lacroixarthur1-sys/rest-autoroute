@@ -301,6 +301,23 @@
   .feedback-thanks { font-weight: 600; color: var(--sign-blue); }
 
 
+.route-map { margin: 18px 0 8px; }
+.route-map svg { width: 100%; max-height: 420px; display: block; background: var(--panel, #fff); border: 1px solid var(--line, #d8dee4); border-radius: 14px; }
+.route-map path { fill: none; stroke: #9fb6bf; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.route-map text { font: 700 11px var(--font-body, sans-serif); fill: var(--text, #222); paint-order: stroke; stroke: #fff; stroke-width: 3px; }
+.route-map circle { fill: var(--bouton, #1f5568); stroke: #fff; stroke-width: 2; }
+.route-map a:hover circle, .route-map a:focus circle { fill: var(--gold, #c8962d); }
+.route-map figcaption { margin-top: 6px; font-size: 13px; color: var(--text-dim); }
+.reperes ul { margin: 8px 0 0; padding-left: 18px; line-height: 1.55; }
+.reperes li { margin-bottom: 6px; }
+.carbu-sens { margin: 12px 0 4px; font-weight: 700; font-size: 14px; }
+.carbu .ev-spec-v, .carbu-route .ev-spec-v { font-variant-numeric: tabular-nums; }
+.card-foot .nav-mini { font-size: 13px; }
+.nav-row { flex: 1 1 100%; display: grid; grid-template-columns: auto 1fr 1fr; gap: 8px; align-items: center; }
+.nav-row .nav-label { font-weight: 700; font-size: 14px; }
+.nav-row a { flex: none; min-width: 0; }
+
+
 /* DA-GOLD:start — DA « noir neutre + doré » (même direction que Leakpok).
    Couche posée après les styles d'origine : elle redéfinit les variables
    et restyle les composants. Source unique : scripts/theme_gold.css
@@ -763,7 +780,8 @@ function raShare(b){
       </div>
     </div>
     <div class="cta-row">
-      <a class="locate-cta" href="../../../?locate=1">
+      <div class="nav-row"><span class="nav-label">Y aller :</span><a class="locate-cta" href="https://waze.com/ul?ll=45.359409,1.937445&amp;navigate=yes" target="_blank" rel="noopener">Waze ↗</a><a class="locate-cta" href="https://www.google.com/maps/dir/?api=1&amp;destination=45.359409,1.937445" target="_blank" rel="noopener">Google Maps ↗</a></div>
+      <a class="cta-link" href="../../../?locate=1">
         <svg viewBox="0 0 24 24"><use href="#i-locate"/></svg>
         Me localiser
       </a>
@@ -793,12 +811,14 @@ function raShare(b){
           <span class="service"><svg><use href="#i-ev"/></svg>Borne électrique</span><span class="service"><svg><use href="#i-fuel"/></svg>Carburant</span><span class="service"><svg><use href="#i-play"/></svg>Aire de jeux</span><span class="service"><svg><use href="#i-shop"/></svg>Boutique</span>
         </div>
         <div class="card-foot">
-          <a class="maps-link" href="https://www.google.com/maps/search/?api=1&query=Aire%20de%20la%20Corr%C3%A8ze%20aire%20autoroute%20A89" target="_blank" rel="noopener">Google Maps ↗</a>
+          <span class="nav-mini">Y aller : <a class="maps-link" href="https://waze.com/ul?ll=45.359409,1.937445&amp;navigate=yes" target="_blank" rel="noopener">Waze ↗</a> <a class="maps-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=45.359409,1.937445" target="_blank" rel="noopener">Maps ↗</a></span>
           <button class="report-btn" type="button" onclick='reportAireError(this, event, "Aire de la Corr\u00e8ze", "A89", "https://restautoroute.fr/aires/a89/aire-de-la-correze/")'>Signaler une erreur</button>
         </div>
       </div></div>
 
   <p class="game-link"><a class="cta-link" href="../../../jeu/">Vous êtes ici ? Validez cette aire dans le jeu</a></p>
+
+  <div class="ev-box carbu" data-carbu="a89/aire-de-la-correze"><p class="ev-title">⛽ Prix des carburants</p><div class="ev-specs"><div class="ev-spec"><span class="ev-spec-k">Gazole</span><span class="ev-spec-v">2,018 €</span></div><div class="ev-spec"><span class="ev-spec-k">SP95-E10</span><span class="ev-spec-v">1,995 €</span></div><div class="ev-spec"><span class="ev-spec-k">SP98</span><span class="ev-spec-v">2,096 €</span></div></div><p class="ev-source">Prix au litre, relevés le 29/12/2026. Source : prix-carburants.gouv.fr (données publiques), mis à jour chaque jour. Vérifiez à la pompe.</p></div>
 
   <div class="ev-box"><p class="ev-title">⚡ Recharge électrique à proximité (moins d'1 km)</p><div class="ev-specs"><div class="ev-spec"><span class="ev-spec-k">Points de recharge</span><span class="ev-spec-v">19 (1 station)</span></div><div class="ev-spec"><span class="ev-spec-k">Puissance max.</span><span class="ev-spec-v">300 kW</span></div><div class="ev-spec"><span class="ev-spec-k">Prises</span><span class="ev-spec-v">CHAdeMO, Combo CCS, Type 2</span></div><div class="ev-spec"><span class="ev-spec-k">Opérateur(s)</span><span class="ev-spec-v">Greenflux</span></div><div class="ev-spec"><span class="ev-spec-k">Accès</span><span class="ev-spec-v">1 en accès libre</span></div><div class="ev-spec"><span class="ev-spec-k">Horaires</span><span class="ev-spec-v">24h/24, 7j/7</span></div><div class="ev-spec"><span class="ev-spec-k">Paiement</span><span class="ev-spec-v">carte bancaire (sans abonnement)</span></div><div class="ev-spec"><span class="ev-spec-k">Réservation</span><span class="ev-spec-v">non</span></div><div class="ev-spec"><span class="ev-spec-k">Accessible PMR</span><span class="ev-spec-v">non précisé</span></div></div><p class="ev-source">Source : base nationale IRVE (data.gouv.fr) — infos statiques déclarées par les opérateurs, pas de disponibilité en temps réel.</p></div>
 
@@ -828,5 +848,48 @@ function raShare(b){
   </div>
 
 </div>
+<script>
+(function () {
+  var boites = document.querySelectorAll("[data-carbu],[data-carbu-route]");
+  if (!boites.length || !window.fetch) return;
+  var NOMS = {Gazole: "Gazole", E10: "SP95-E10", SP95: "SP95", SP98: "SP98", E85: "E85", GPLc: "GPL"};
+  function euro(v) { return v.toFixed(3).replace(".", ",") + " \u20ac"; }
+  function jour(s) { var p = s.split("-"); return p[2] + "/" + p[1] + "/" + p[0]; }
+  function ligne(k, v) {
+    var d = document.createElement("div"), a = document.createElement("span"), b = document.createElement("span");
+    d.className = "ev-spec"; a.className = "ev-spec-k"; b.className = "ev-spec-v"; a.textContent = k;
+    if (typeof v === "string") b.textContent = v; else v.forEach(function (x) { b.appendChild(x); });
+    d.appendChild(a); d.appendChild(b); return d;
+  }
+  fetch("/carburants.json", {cache: "no-cache"}).then(function (r) { return r.json(); }).then(function (c) {
+    boites.forEach(function (box) {
+      if (box.dataset.carbu) {
+        var p = c.aires[box.dataset.carbu], specs = box.querySelector(".ev-specs"), maj = "";
+        if (!p) return;
+        specs.textContent = "";
+        Object.keys(NOMS).forEach(function (n) { if (p[n]) { specs.appendChild(ligne(NOMS[n], euro(p[n][0]))); if (p[n][1] > maj) maj = p[n][1]; } });
+        box.querySelector(".ev-source").textContent = "Prix au litre, relev\u00e9s le " + jour(maj) + ". Source : prix-carburants.gouv.fr (donn\u00e9es publiques), mis \u00e0 jour chaque jour. V\u00e9rifiez \u00e0 la pompe.";
+        box.hidden = false;
+      } else {
+        var liste = box.querySelector(".carbu-liste");
+        liste.textContent = "";
+        JSON.parse(box.dataset.carbuRoute).forEach(function (s) {
+          var specs = document.createElement("div"); specs.className = "ev-specs";
+          ["Gazole", "E10"].forEach(function (n) {
+            var best = null;
+            s[1].forEach(function (a) { var p = c.aires[a[0]]; if (p && p[n] && (!best || p[n][0] < best[0])) best = [p[n][0], a]; });
+            if (!best) return;
+            var l = document.createElement("a"); l.href = best[1][2] + "/"; l.textContent = best[1][1];
+            specs.appendChild(ligne(NOMS[n], [document.createTextNode(euro(best[0]) + " \u00b7 "), l]));
+          });
+          if (!specs.childNodes.length) return;
+          var t = document.createElement("p"); t.className = "carbu-sens"; t.textContent = s[0];
+          liste.appendChild(t); liste.appendChild(specs);
+        });
+      }
+    });
+  }).catch(function () {});
+})();
+</script>
 </body>
 </html>

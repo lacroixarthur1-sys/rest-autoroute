@@ -302,6 +302,23 @@
   .feedback-thanks { font-weight: 600; color: var(--sign-blue); }
 
 
+.route-map { margin: 18px 0 8px; }
+.route-map svg { width: 100%; max-height: 420px; display: block; background: var(--panel, #fff); border: 1px solid var(--line, #d8dee4); border-radius: 14px; }
+.route-map path { fill: none; stroke: #9fb6bf; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.route-map text { font: 700 11px var(--font-body, sans-serif); fill: var(--text, #222); paint-order: stroke; stroke: #fff; stroke-width: 3px; }
+.route-map circle { fill: var(--bouton, #1f5568); stroke: #fff; stroke-width: 2; }
+.route-map a:hover circle, .route-map a:focus circle { fill: var(--gold, #c8962d); }
+.route-map figcaption { margin-top: 6px; font-size: 13px; color: var(--text-dim); }
+.reperes ul { margin: 8px 0 0; padding-left: 18px; line-height: 1.55; }
+.reperes li { margin-bottom: 6px; }
+.carbu-sens { margin: 12px 0 4px; font-weight: 700; font-size: 14px; }
+.carbu .ev-spec-v, .carbu-route .ev-spec-v { font-variant-numeric: tabular-nums; }
+.card-foot .nav-mini { font-size: 13px; }
+.nav-row { flex: 1 1 100%; display: grid; grid-template-columns: auto 1fr 1fr; gap: 8px; align-items: center; }
+.nav-row .nav-label { font-weight: 700; font-size: 14px; }
+.nav-row a { flex: none; min-width: 0; }
+
+
 /* DA-GOLD:start — DA « noir neutre + doré » (même direction que Leakpok).
    Couche posée après les styles d'origine : elle redéfinit les variables
    et restyle les composants. Source unique : scripts/theme_gold.css
@@ -781,6 +798,8 @@ function raShare(b){
     <span class="filters-label">Types de restaurants sur l'A81 :</span>
     <span class="chip"><svg><use href="#i-bakery"/></svg>Boulangerie · 3</span><span class="chip"><svg><use href="#i-self"/></svg>Self-service · 1</span><span class="chip"><svg><use href="#i-burger"/></svg>Burger · 1</span>
   </div>
+  <figure class="route-map"><svg viewBox="0 0 420 83" role="img" aria-label="Carte des aires avec restaurant sur l'A81"><path d="M72.3,34.4L68.6,32.9L66.8,32.5L62.5,32.6L60.9,32.5L60.9,32.5M60.0,32.3L62.2,32.6L64.2,32.7L65.9,32.5L67.7,32.7L69.5,33.2L72.3,34.5M326.7,51.5L323.8,52.8L320.0,54.7L315.9,55.8L313.4,56.6L308.3,58.6L302.5,58.9L298.7,60.1L297.4,60.2L295.7,60.0L292.8,59.0L291.2,58.9L288.6,59.6L280.6,62.5L278.1,63.0L275.9,63.0L272.8,62.5L266.1,60.1L264.2,59.7L261.6,59.9L258.6,61.1L256.7,61.5L254.6,61.5L252.6,61.1L250.9,60.3L244.8,56.3L239.9,54.4L237.7,53.3L233.5,50.9L229.7,49.5L227.5,48.5L224.3,46.2L221.9,45.0L218.8,44.2L216.1,44.3L212.1,44.9L208.7,44.7L206.3,44.1L201.4,42.3L195.4,41.4L192.9,40.8L186.8,38.5L183.8,37.7L170.9,35.5L168.6,35.5L164.7,35.8L161.9,35.4L160.1,34.6L154.7,31.4L150.8,28.5L148.2,27.3L146.0,26.8L142.2,26.0L140.0,25.2L135.8,22.8L133.2,21.8L128.1,20.3L126.0,20.0L123.8,20.2L117.3,21.6L114.9,22.6L111.1,25.0L107.7,28.2L106.4,29.3L104.5,30.3L101.3,31.4L97.2,33.4L93.7,34.7L87.8,35.7L84.1,35.6L79.5,34.6L75.6,34.9L74.1,34.8L72.3,34.4L69.5,33.2M69.5,33.2L73.1,34.7L75.0,34.9L78.0,34.7L80.5,34.8L85.5,35.8L88.7,35.6L93.7,34.7L96.3,33.9L100.1,32.0L102.3,31.0L105.6,29.8L107.4,28.5L111.1,25.1L115.0,22.6L117.7,21.5L124.4,20.2L126.9,20.1L128.3,20.5L133.2,21.8L135.8,22.8L140.9,25.6L143.2,26.3L147.3,27.1L149.2,27.7L151.7,29.1L154.9,31.5L160.1,34.7L162.1,35.5L164.7,35.8L168.8,35.5L170.7,35.5L183.3,37.7L186.2,38.4L191.2,40.3L195.4,41.5L201.5,42.4L206.5,44.2L208.9,44.8L211.9,44.9L216.5,44.3L218.8,44.3L220.7,44.6L222.5,45.3L224.3,46.2L227.5,48.5L229.7,49.6L233.5,50.9L237.4,53.3L240.0,54.5L244.7,56.3L250.7,60.2L252.5,61.1L254.9,61.6L256.9,61.5L258.7,61.1L261.7,59.9L264.2,59.8L265.9,60.1L272.8,62.6L275.9,63.1L278.1,63.0L280.6,62.6L288.6,59.7L291.2,59.0L292.8,59.0L295.4,59.9L296.9,60.3L298.1,60.2L301.1,59.3L303.0,58.9L308.4,58.7L312.8,56.9L315.9,55.9L320.0,54.7L323.9,52.8L325.2,52.2M360.0,49.0L358.3,48.1L354.5,47.0L352.2,46.7L349.7,46.9L341.5,49.5L339.5,50.0L337.4,50.2L331.5,50.4L328.1,51.1L325.1,52.1L325.1,52.1M323.9,52.8L326.2,51.7L329.5,50.8L337.4,50.3L339.5,50.0L341.5,49.5L349.6,47.0L352.2,46.8L354.5,47.0L358.3,48.1L359.8,48.9L359.8,48.9"/><a href="aire-de-saint-denis-d-orques/"><circle cx="242.6" cy="55.2" r="5"><title>Aire de Saint-Denis-d'Orques</title></circle></a><a href="aire-de-la-vallee-de-l-erve/"><circle cx="238.3" cy="53.9" r="5"><title>Aire de la Vallée de l'Erve</title></circle></a><a href="aire-de-la-mayenne/"><circle cx="148.3" cy="27.7" r="5"><title>Aire de la Mayenne</title></circle></a><text x="242.6" y="45.2" text-anchor="middle">La Flèche</text><text x="157.3" y="31.7" text-anchor="start">Laval</text></svg><figcaption>Les 3 aires avec restaurant de l'A81. Touchez un point pour ouvrir sa page.</figcaption></figure>
+  <div class="ev-box carbu-route" data-carbu-route='[["Direction Rennes (La Flèche → Laval)", [["a81/aire-de-saint-denis-d-orques", "Aire de Saint-Denis-d&#39;Orques", "aire-de-saint-denis-d-orques"]]], ["Direction Le Mans (Laval → La Flèche)", [["a81/aire-de-la-vallee-de-l-erve", "Aire de la Vallée de l&#39;Erve", "aire-de-la-vallee-de-l-erve"], ["a81/aire-de-la-mayenne", "Aire de la Mayenne", "aire-de-la-mayenne"]]]]'><p class="ev-title">⛽ Carburant le moins cher sur l'A81</p><div class="carbu-liste"><p class="carbu-sens">Direction Rennes (La Flèche → Laval)</p><div class="ev-specs"><div class="ev-spec"><span class="ev-spec-k">Gazole</span><span class="ev-spec-v">2,309 € · <a href="aire-de-saint-denis-d-orques/">Aire de Saint-Denis-d'Orques</a></span></div><div class="ev-spec"><span class="ev-spec-k">SP95-E10</span><span class="ev-spec-v">2,068 € · <a href="aire-de-saint-denis-d-orques/">Aire de Saint-Denis-d'Orques</a></span></div></div><p class="carbu-sens">Direction Le Mans (Laval → La Flèche)</p><div class="ev-specs"><div class="ev-spec"><span class="ev-spec-k">Gazole</span><span class="ev-spec-v">2,044 € · <a href="aire-de-la-vallee-de-l-erve/">Aire de la Vallée de l'Erve</a></span></div><div class="ev-spec"><span class="ev-spec-k">SP95-E10</span><span class="ev-spec-v">2,020 € · <a href="aire-de-la-vallee-de-l-erve/">Aire de la Vallée de l'Erve</a></span></div></div></div><p class="ev-source">Prix au litre relevés sur les aires. Source : prix-carburants.gouv.fr (données publiques), mis à jour chaque jour.</p></div>
   
       <div class="results-meta">
         <h2>Direction Rennes (La Flèche → Laval)</h2>
@@ -799,7 +818,7 @@ function raShare(b){
           <span class="service"><svg><use href="#i-ev"/></svg>Borne électrique</span><span class="service"><svg><use href="#i-fuel"/></svg>Carburant</span><span class="service"><svg><use href="#i-play"/></svg>Aire de jeux</span><span class="service"><svg><use href="#i-shop"/></svg>Boutique</span>
         </div>
         <div class="card-foot">
-          <a class="maps-link" href="https://www.google.com/maps/search/?api=1&query=Aire%20de%20Saint-Denis-d%27Orques%20aire%20autoroute%20A81" target="_blank" rel="noopener">Google Maps ↗</a>
+          <span class="nav-mini">Y aller : <a class="maps-link" href="https://waze.com/ul?ll=48.023476,-0.325489&amp;navigate=yes" target="_blank" rel="noopener">Waze ↗</a> <a class="maps-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=48.023476,-0.325489" target="_blank" rel="noopener">Maps ↗</a></span>
           <button class="report-btn" type="button" onclick='reportAireError(this, event, "Aire de Saint-Denis-d'Orques", "A81", "https://restautoroute.fr/aires/a81/aire-de-saint-denis-d-orques/")'>Signaler une erreur</button>
         </div>
       </div>
@@ -822,7 +841,7 @@ function raShare(b){
           <span class="service"><svg><use href="#i-ev"/></svg>Borne électrique</span><span class="service"><svg><use href="#i-fuel"/></svg>Carburant</span><span class="service"><svg><use href="#i-shop"/></svg>Boutique</span>
         </div>
         <div class="card-foot">
-          <a class="maps-link" href="https://www.google.com/maps/search/?api=1&query=Aire%20de%20la%20Vall%C3%A9e%20de%20l%27Erve%20aire%20autoroute%20A81" target="_blank" rel="noopener">Google Maps ↗</a>
+          <span class="nav-mini">Y aller : <a class="maps-link" href="https://waze.com/ul?ll=48.026860,-0.342043&amp;navigate=yes" target="_blank" rel="noopener">Waze ↗</a> <a class="maps-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=48.026860,-0.342043" target="_blank" rel="noopener">Maps ↗</a></span>
           <button class="report-btn" type="button" onclick='reportAireError(this, event, "Aire de la Vall\u00e9e de l'Erve", "A81", "https://restautoroute.fr/aires/a81/aire-de-la-vallee-de-l-erve/")'>Signaler une erreur</button>
         </div>
       </div>
@@ -838,11 +857,12 @@ function raShare(b){
           <span class="service"><svg><use href="#i-ev"/></svg>Borne électrique</span><span class="service"><svg><use href="#i-fuel"/></svg>Carburant</span><span class="service"><svg><use href="#i-play"/></svg>Aire de jeux</span>
         </div>
         <div class="card-foot">
-          <a class="maps-link" href="https://www.google.com/maps/search/?api=1&query=Aire%20de%20la%20Mayenne%20aire%20autoroute%20A81" target="_blank" rel="noopener">Google Maps ↗</a>
+          <span class="nav-mini">Y aller : <a class="maps-link" href="https://waze.com/ul?ll=48.095703,-0.696792&amp;navigate=yes" target="_blank" rel="noopener">Waze ↗</a> <a class="maps-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=48.095703,-0.696792" target="_blank" rel="noopener">Maps ↗</a></span>
           <button class="report-btn" type="button" onclick='reportAireError(this, event, "Aire de la Mayenne", "A81", "https://restautoroute.fr/aires/a81/aire-de-la-mayenne/")'>Signaler une erreur</button>
         </div>
       </div>
       </div>
+  <div class="reperes"><h2 class="faq-title">Repères sur l'A81</h2><ul><li><strong>Direction Le Mans (Laval → La Flèche)</strong> : 2 aires, une tous les 27 km en moyenne. Le plus long trajet sans restaurant : 27 km, entre <a href="aire-de-la-mayenne/">Aire de la Mayenne</a> et <a href="aire-de-la-vallee-de-l-erve/">Aire de la Vallée de l'Erve</a>.</li></ul></div>
   
 
   <div class="filters" style="margin-top:36px;">
@@ -862,5 +882,48 @@ function raShare(b){
   </div>
 
 </div>
+<script>
+(function () {
+  var boites = document.querySelectorAll("[data-carbu],[data-carbu-route]");
+  if (!boites.length || !window.fetch) return;
+  var NOMS = {Gazole: "Gazole", E10: "SP95-E10", SP95: "SP95", SP98: "SP98", E85: "E85", GPLc: "GPL"};
+  function euro(v) { return v.toFixed(3).replace(".", ",") + " \u20ac"; }
+  function jour(s) { var p = s.split("-"); return p[2] + "/" + p[1] + "/" + p[0]; }
+  function ligne(k, v) {
+    var d = document.createElement("div"), a = document.createElement("span"), b = document.createElement("span");
+    d.className = "ev-spec"; a.className = "ev-spec-k"; b.className = "ev-spec-v"; a.textContent = k;
+    if (typeof v === "string") b.textContent = v; else v.forEach(function (x) { b.appendChild(x); });
+    d.appendChild(a); d.appendChild(b); return d;
+  }
+  fetch("/carburants.json", {cache: "no-cache"}).then(function (r) { return r.json(); }).then(function (c) {
+    boites.forEach(function (box) {
+      if (box.dataset.carbu) {
+        var p = c.aires[box.dataset.carbu], specs = box.querySelector(".ev-specs"), maj = "";
+        if (!p) return;
+        specs.textContent = "";
+        Object.keys(NOMS).forEach(function (n) { if (p[n]) { specs.appendChild(ligne(NOMS[n], euro(p[n][0]))); if (p[n][1] > maj) maj = p[n][1]; } });
+        box.querySelector(".ev-source").textContent = "Prix au litre, relev\u00e9s le " + jour(maj) + ". Source : prix-carburants.gouv.fr (donn\u00e9es publiques), mis \u00e0 jour chaque jour. V\u00e9rifiez \u00e0 la pompe.";
+        box.hidden = false;
+      } else {
+        var liste = box.querySelector(".carbu-liste");
+        liste.textContent = "";
+        JSON.parse(box.dataset.carbuRoute).forEach(function (s) {
+          var specs = document.createElement("div"); specs.className = "ev-specs";
+          ["Gazole", "E10"].forEach(function (n) {
+            var best = null;
+            s[1].forEach(function (a) { var p = c.aires[a[0]]; if (p && p[n] && (!best || p[n][0] < best[0])) best = [p[n][0], a]; });
+            if (!best) return;
+            var l = document.createElement("a"); l.href = best[1][2] + "/"; l.textContent = best[1][1];
+            specs.appendChild(ligne(NOMS[n], [document.createTextNode(euro(best[0]) + " \u00b7 "), l]));
+          });
+          if (!specs.childNodes.length) return;
+          var t = document.createElement("p"); t.className = "carbu-sens"; t.textContent = s[0];
+          liste.appendChild(t); liste.appendChild(specs);
+        });
+      }
+    });
+  }).catch(function () {});
+})();
+</script>
 </body>
 </html>

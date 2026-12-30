@@ -302,6 +302,23 @@
   .feedback-thanks { font-weight: 600; color: var(--sign-blue); }
 
 
+.route-map { margin: 18px 0 8px; }
+.route-map svg { width: 100%; max-height: 420px; display: block; background: var(--panel, #fff); border: 1px solid var(--line, #d8dee4); border-radius: 14px; }
+.route-map path { fill: none; stroke: #9fb6bf; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.route-map text { font: 700 11px var(--font-body, sans-serif); fill: var(--text, #222); paint-order: stroke; stroke: #fff; stroke-width: 3px; }
+.route-map circle { fill: var(--bouton, #1f5568); stroke: #fff; stroke-width: 2; }
+.route-map a:hover circle, .route-map a:focus circle { fill: var(--gold, #c8962d); }
+.route-map figcaption { margin-top: 6px; font-size: 13px; color: var(--text-dim); }
+.reperes ul { margin: 8px 0 0; padding-left: 18px; line-height: 1.55; }
+.reperes li { margin-bottom: 6px; }
+.carbu-sens { margin: 12px 0 4px; font-weight: 700; font-size: 14px; }
+.carbu .ev-spec-v, .carbu-route .ev-spec-v { font-variant-numeric: tabular-nums; }
+.card-foot .nav-mini { font-size: 13px; }
+.nav-row { flex: 1 1 100%; display: grid; grid-template-columns: auto 1fr 1fr; gap: 8px; align-items: center; }
+.nav-row .nav-label { font-weight: 700; font-size: 14px; }
+.nav-row a { flex: none; min-width: 0; }
+
+
 /* DA-GOLD:start — DA « noir neutre + doré » (même direction que Leakpok).
    Couche posée après les styles d'origine : elle redéfinit les variables
    et restyle les composants. Source unique : scripts/theme_gold.css
@@ -781,6 +798,8 @@ function raShare(b){
     <span class="filters-label">Types de restaurants sur l'A8 :</span>
     <span class="chip"><svg><use href="#i-self"/></svg>Self-service · 9</span><span class="chip"><svg><use href="#i-bakery"/></svg>Boulangerie · 5</span><span class="chip"><svg><use href="#i-coffee"/></svg>Café · 4</span><span class="chip"><svg><use href="#i-burger"/></svg>Burger · 3</span><span class="chip"><svg><use href="#i-pizza"/></svg>Pizza · 1</span>
   </div>
+  <figure class="route-map"><svg viewBox="0 0 420 113" role="img" aria-label="Carte des aires avec restaurant sur l'A8"><path d="M291.8,58.2L293.0,58.1L293.4,58.3L293.8,58.8L294.1,58.9L295.9,58.1L296.9,57.1L297.5,56.7L298.4,56.3L299.1,55.8L300.2,55.0L300.7,54.9L301.2,54.9L302.1,55.2L303.2,55.0L305.2,53.8L306.2,53.5L306.6,53.3L307.0,52.9L307.2,52.4L307.3,50.6L307.4,50.2L307.6,50.0L308.4,49.5L308.7,49.2L309.0,48.3L310.8,46.2L311.4,45.2L311.8,44.8L312.4,44.7L313.7,44.7L314.5,44.3L316.7,43.7L318.1,43.2L318.3,43.1L318.4,42.8L318.3,42.5L317.5,41.7L317.0,40.0L316.7,38.1L316.6,36.9L316.7,36.6L317.1,36.2L318.1,35.7L318.5,35.7L319.0,35.9L319.3,35.9L319.8,35.6L320.0,35.1L320.0,34.4L320.2,34.0L320.6,33.6L321.7,33.4L322.2,33.0L323.1,31.8L323.5,31.5L324.3,31.2L325.1,31.4L325.3,31.5L325.7,32.2L326.1,32.4L326.6,32.3L326.8,32.2L327.2,31.8L327.7,31.8L328.3,31.9L328.9,31.6L329.6,31.5L330.5,31.7L332.1,31.8L332.7,31.7L333.7,31.3L334.7,30.3L335.1,30.1L335.8,29.9L336.2,29.7L336.8,29.8L337.1,29.8L337.6,29.6L338.1,29.7L339.1,29.6L339.5,29.4L339.9,29.4L341.0,29.7L341.0,29.7M341.3,29.6L340.5,29.6L339.9,29.4L339.6,29.4L338.2,29.7L337.7,29.6L337.4,29.6L336.9,29.8L336.4,29.7L336.1,29.7L335.0,30.1L334.3,30.6L333.6,31.3L332.7,31.7L331.5,31.8L330.3,31.7L329.3,31.5L328.3,31.8L327.2,31.8L326.8,32.1L326.6,32.3L326.0,32.4L325.8,32.3L325.5,32.0L325.3,31.4L324.8,31.2L323.9,31.3L323.3,31.6L322.6,32.5L322.0,33.2L321.6,33.4L320.4,33.7L320.0,34.2L319.9,34.5L319.9,35.3L319.6,35.7L319.2,35.9L318.6,35.7L318.1,35.7L316.9,36.4L316.6,36.7L316.7,38.1L317.0,40.1L317.5,41.7L318.3,42.5L318.4,42.8L318.3,43.0L317.3,43.5L315.9,43.9L313.9,44.6L313.3,44.7L312.2,44.6L311.7,44.8L311.4,45.0L311.1,45.8L310.5,46.6L309.0,48.3L308.7,49.1L308.4,49.5L307.7,49.9L307.4,50.1L307.3,50.4L307.2,52.1L307.1,52.6L306.8,53.1L306.4,53.4L305.4,53.7L303.6,54.8L302.6,55.0L301.6,55.0L300.6,54.8L300.1,55.0L299.1,55.7L298.4,56.3L297.5,56.6L296.8,57.1L295.9,58.1L294.1,58.9L293.8,58.8L293.5,58.4L293.0,58.1L291.8,58.2L291.8,58.2M347.5,27.3L347.8,27.1L348.7,26.9L349.9,26.9L350.1,26.8L350.5,26.4L350.8,25.7L350.9,24.6L350.7,23.3L350.9,22.9L351.1,22.6L351.5,22.3L352.5,22.2L353.0,22.0L354.0,21.1L354.2,20.8L354.4,20.3L354.7,20.1L355.5,20.0L356.1,20.1L356.9,20.5L357.4,20.7L357.7,20.7M359.2,21.1L359.5,21.3L360.0,21.3L360.0,21.3M357.7,20.6L357.1,20.6L356.3,20.2L355.8,20.0L355.1,20.0L354.5,20.2L354.3,20.4L354.0,21.1L353.4,21.6L352.5,22.2L351.8,22.2L351.1,22.6L350.8,22.9L350.7,23.3L350.9,24.5L350.8,25.1L350.8,25.9L350.4,26.6L349.9,26.9L348.6,26.9L347.7,27.1L347.5,27.3M360.0,21.2L359.6,21.3L359.2,21.1L359.2,21.1M160.5,87.8L162.1,87.9L164.0,88.4L164.8,88.5L167.2,88.4L167.9,88.3L169.9,87.8L170.7,87.8L171.8,88.2L172.2,88.3L173.4,88.2L174.2,88.2L175.2,88.5L175.6,88.4L176.4,88.2L177.0,88.3L178.3,89.0L179.2,89.4L180.2,89.7L181.3,89.8L182.6,90.1L183.9,89.9L184.3,89.9L185.5,90.4L186.8,90.8L188.0,90.7L188.6,90.8L189.4,91.3L190.0,91.7L190.6,91.7L191.1,91.6L192.2,91.1L192.8,91.1L194.5,91.6L197.7,91.3L199.3,90.9L200.1,90.9L200.8,91.3L201.6,91.6L202.0,92.2L202.5,92.5L203.0,92.6L203.7,92.5L204.9,92.5L205.7,92.2L206.4,92.0L207.4,92.2L208.4,91.7L209.0,91.5L210.5,91.4L214.0,91.2L214.5,91.0L216.6,89.6L217.4,89.2L218.4,89.1L219.4,89.3L220.0,89.2L220.7,88.9L221.8,88.6L222.2,88.1L222.5,87.6L222.5,87.0L222.3,86.1L222.3,85.6L222.5,85.1L222.9,84.6L223.4,84.4L225.0,84.0L225.5,83.7L226.5,82.8L227.2,82.5L227.8,82.4L228.8,82.4L229.6,82.2L230.6,81.6L231.5,81.6L232.2,81.6L233.1,81.3L233.9,80.9L234.9,80.3L235.5,80.1L236.3,80.1L237.2,80.3L240.0,81.1L240.5,81.1L241.9,80.4L242.7,80.2L244.4,80.1L245.7,80.0L247.6,79.6L248.4,79.6L249.4,79.9L251.0,80.9L251.7,81.2L252.6,81.4L253.6,81.2L255.5,79.8L256.6,79.3L257.6,78.9L258.2,78.3L258.3,78.0L258.2,77.4L257.9,76.6L258.1,75.6L258.3,75.2L258.8,74.7L259.6,74.3L259.9,74.1L260.1,73.7L261.0,71.5L261.2,71.2L261.9,70.8L262.4,69.9L262.6,69.6L263.3,69.1L263.6,68.3L263.5,67.6L263.5,67.1L263.8,66.4L264.3,65.5L265.2,65.0L265.7,64.9L266.6,65.4L268.2,65.9L268.8,65.9L269.1,65.7L269.4,65.4L269.9,65.3L270.2,65.5L270.9,66.7L271.1,66.9L271.6,66.9L272.4,66.5L272.9,66.5L273.8,67.1L274.7,67.4L275.6,67.7L277.2,67.2L278.9,67.3L281.1,66.7L282.0,66.3L283.2,66.3L283.6,66.2L283.9,66.0L284.8,64.8L284.8,64.2L284.9,63.7L285.3,63.3L285.9,63.2L286.7,63.3L287.2,63.1L288.4,62.3L288.5,61.9L288.6,61.1L289.0,60.3L289.4,59.9L290.4,59.3L291.0,58.6L291.5,58.2L292.6,58.1L292.6,58.1M292.7,58.1L291.5,58.2L291.0,58.5L290.4,59.3L289.4,59.9L289.0,60.2L288.6,61.1L288.5,61.9L288.4,62.3L287.1,63.1L286.6,63.3L286.3,63.3L285.6,63.2L285.3,63.3L285.0,63.5L284.8,63.9L284.8,64.6L284.7,64.9L283.9,66.0L283.6,66.2L283.2,66.3L282.0,66.2L281.1,66.6L278.9,67.2L277.2,67.2L275.6,67.6L274.7,67.3L273.9,67.0L273.1,66.5L272.7,66.4L271.6,66.9L271.2,66.9L270.9,66.6L270.2,65.5L269.9,65.3L269.4,65.3L269.0,65.7L268.7,65.9L268.3,65.9L266.0,65.0L265.5,64.9L264.6,65.3L264.0,65.9L263.5,66.9L263.5,67.4L263.6,68.0L263.5,68.5L263.0,69.3L262.4,69.7L262.1,70.5L261.7,71.0L261.1,71.3L260.2,73.0L260.1,73.7L259.6,74.3L258.8,74.7L258.2,75.3L257.9,76.4L257.9,76.9L258.3,77.7L258.3,78.0L257.8,78.7L257.0,79.1L256.0,79.5L253.9,81.0L253.2,81.3L252.2,81.3L251.4,81.1L250.0,80.2L249.1,79.8L248.4,79.6L247.6,79.5L245.7,79.9L244.4,80.1L242.7,80.2L241.9,80.4L240.5,81.0L239.8,81.0L236.5,80.1L235.8,80.0L234.9,80.2L233.8,80.9L233.0,81.3L232.1,81.6L231.5,81.6L230.6,81.6L229.6,82.1L228.9,82.4L227.4,82.4L226.8,82.6L225.8,83.5L225.3,83.8L224.6,84.1L222.9,84.6L222.4,85.1L222.2,85.6L222.2,86.3L222.4,87.4L222.3,88.0L221.8,88.5L221.3,88.7L220.6,88.8L220.0,89.2L219.4,89.3L218.2,89.1L217.4,89.2L216.6,89.6L214.5,91.0L214.0,91.2L210.5,91.4L209.1,91.5L208.1,91.9L207.4,92.2L206.4,92.0L205.7,92.1L204.9,92.5L203.7,92.5L203.0,92.6L202.5,92.5L202.0,92.2L201.6,91.6L200.8,91.2L200.1,90.9L199.5,90.8L198.2,91.1L195.4,91.5L194.5,91.5L193.5,91.3L192.6,91.1L191.8,91.2L190.6,91.7L190.0,91.6L189.4,91.3L188.8,90.8L188.2,90.7L187.3,90.8L186.7,90.8L185.5,90.4L184.3,89.9L183.7,89.9L182.6,90.1L181.3,89.8L180.2,89.6L179.0,89.3L178.4,89.0L177.0,88.2L176.4,88.1L176.1,88.2L175.4,88.5L174.9,88.4L173.9,88.2L172.7,88.3L171.8,88.2L170.9,87.8L170.3,87.7L169.5,87.8L167.6,88.3L164.9,88.4L162.8,87.9L161.6,87.7L159.8,87.5M60.2,62.6L60.7,63.9L61.1,64.2L61.6,64.4L61.9,64.4L64.8,63.9L66.9,63.7L69.1,63.9L71.9,64.3L72.8,64.8L74.2,65.9L75.1,66.5L76.7,67.1L78.2,67.6L80.2,67.8L81.2,68.0L82.2,68.3L83.9,69.5L84.7,69.9L86.0,70.1L86.4,70.3L87.5,71.2L88.0,71.5L88.9,71.6L91.6,71.3L93.1,71.3L94.7,71.3L95.1,71.5L95.8,72.2L96.1,72.4L97.3,72.8L98.1,73.1L98.7,73.6L99.0,74.3L99.5,75.5L100.0,76.1L100.8,76.7L102.3,77.0L105.3,77.1L106.7,77.4L110.0,77.6L111.3,77.9L114.0,78.8L115.4,79.1L116.6,79.1L119.1,79.0L120.5,78.6L121.7,78.4L122.6,78.0L123.3,77.8L124.7,77.6L126.1,77.1L126.7,76.9L127.4,77.1L128.3,77.4L128.9,77.5L130.6,77.2L131.2,77.2L132.0,77.5L133.8,78.5L134.6,78.8L135.3,78.8L137.0,78.7L138.5,78.9L140.7,79.6L142.8,80.5L144.9,81.7L146.9,83.1L147.9,83.5L148.4,83.9L149.1,84.7L149.6,85.0L150.4,85.1L151.7,85.2L152.4,85.5L153.1,86.1L153.5,86.4L154.7,87.1L155.6,87.4L156.5,87.5L157.9,87.2L158.8,87.3L160.2,87.8L161.6,87.8L161.6,87.8M161.6,87.7L159.5,87.4L158.5,87.2L157.9,87.2L156.5,87.4L155.6,87.4L154.7,87.1L154.2,86.7L153.4,86.3L152.8,85.7L152.4,85.5L151.5,85.2L150.1,85.0L149.5,84.9L149.0,84.6L148.3,83.9L147.5,83.3L146.6,82.9L143.9,81.0L141.5,79.8L139.6,79.2L137.6,78.7L136.6,78.6L135.3,78.8L134.6,78.7L133.9,78.6L132.0,77.5L131.2,77.2L130.6,77.2L128.9,77.5L128.2,77.3L126.9,76.9L126.1,77.0L124.7,77.6L123.2,77.8L122.6,78.0L121.6,78.4L120.5,78.6L119.1,78.9L116.6,79.1L115.1,79.0L113.6,78.7L111.3,77.8L110.0,77.5L106.8,77.3L106.1,77.3L105.0,77.0L101.6,76.9L100.6,76.5L99.8,75.9L99.4,75.3L99.1,74.3L98.6,73.5L98.1,73.1L97.3,72.8L96.1,72.3L95.7,72.0L94.9,71.4L94.1,71.4L92.3,71.3L90.5,71.4L88.4,71.5L87.7,71.3L86.8,70.5L86.2,70.2L85.0,70.0L84.4,69.8L82.6,68.6L81.8,68.1L80.8,67.8L78.9,67.7L77.7,67.4L75.7,66.7L74.5,66.1L73.2,65.0L72.2,64.5L71.6,64.2L68.8,63.8L66.7,63.7L64.5,63.9L61.9,64.4L61.4,64.3L61.0,64.1L60.7,63.8L60.0,62.0L60.0,62.0"/><a href="aire-de-vidauban-sud/"><circle cx="220.5" cy="89.1" r="5"><title>Aire de Vidauban Sud</title></circle></a><a href="aire-de-provence-verdon/"><circle cx="220.4" cy="88.9" r="5"><title>Aire de Provence Verdon</title></circle></a><a href="aire-du-canaver/"><circle cx="249.1" cy="79.6" r="5"><title>Aire du Canaver</title></circle></a><a href="aire-de-l-esterel/"><circle cx="264.1" cy="66.0" r="5"><title>Aire de l'Estérel</title></circle></a><a href="aire-de-cambarette/"><circle cx="160.1" cy="87.4" r="5"><title>Aire de Cambarette</title></circle></a><a href="aire-des-terrasses-de-provence-centre-vl/"><circle cx="160.1" cy="87.7" r="5"><title>Aire des Terrasses de Provence Centre VL</title></circle></a><a href="aire-de-la-cote-d-azur/"><circle cx="296.6" cy="57.6" r="5"><title>Aire de la Cote d'Azur</title></circle></a><a href="aire-de-mougins/"><circle cx="296.6" cy="57.2" r="5"><title>Aire de Mougins</title></circle></a><a href="aire-de-la-sainte-victoire/"><circle cx="116.0" cy="79.3" r="5"><title>Aire de la Sainte Victoire</title></circle></a><a href="aire-de-rousset/"><circle cx="114.6" cy="78.8" r="5"><title>Aire de Rousset</title></circle></a><a href="aire-de-la-via-julia-augusta/"><circle cx="344.1" cy="27.6" r="5"><title>Aire de la Via Julia Augusta</title></circle></a><a href="aire-de-la-riviera-francaise/"><circle cx="346.9" cy="27.9" r="5"><title>Aire de la Riviera Française</title></circle></a><text x="220.5" y="79.1" text-anchor="middle">Vidauban</text><text x="337.9" y="31.9" text-anchor="end">Beausoleil</text></svg><figcaption>Les 12 aires avec restaurant de l'A8. Touchez un point pour ouvrir sa page.</figcaption></figure>
+  <div class="ev-box carbu-route" data-carbu-route='[["Direction Nice (Vidauban → Beausoleil)", [["a8/aire-de-vidauban-sud", "Aire de Vidauban Sud", "aire-de-vidauban-sud"], ["a8/aire-de-l-esterel", "Aire de l&#39;Estérel", "aire-de-l-esterel"], ["a8/aire-des-terrasses-de-provence-centre-vl", "Aire des Terrasses de Provence Centre VL", "aire-des-terrasses-de-provence-centre-vl"], ["a8/aire-de-la-cote-d-azur", "Aire de la Cote d&#39;Azur", "aire-de-la-cote-d-azur"], ["a8/aire-de-la-sainte-victoire", "Aire de la Sainte Victoire", "aire-de-la-sainte-victoire"], ["a8/aire-de-la-riviera-francaise", "Aire de la Riviera Française", "aire-de-la-riviera-francaise"]]], ["Direction Aix-en-Provence (Beausoleil → Vidauban)", [["a8/aire-de-provence-verdon", "Aire de Provence Verdon", "aire-de-provence-verdon"], ["a8/aire-du-canaver", "Aire du Canaver", "aire-du-canaver"], ["a8/aire-de-cambarette", "Aire de Cambarette", "aire-de-cambarette"], ["a8/aire-de-mougins", "Aire de Mougins", "aire-de-mougins"], ["a8/aire-de-rousset", "Aire de Rousset", "aire-de-rousset"], ["a8/aire-de-la-via-julia-augusta", "Aire de la Via Julia Augusta", "aire-de-la-via-julia-augusta"]]]]'><p class="ev-title">⛽ Carburant le moins cher sur l'A8</p><div class="carbu-liste"><p class="carbu-sens">Direction Nice (Vidauban → Beausoleil)</p><div class="ev-specs"><div class="ev-spec"><span class="ev-spec-k">Gazole</span><span class="ev-spec-v">2,028 € · <a href="aire-de-la-sainte-victoire/">Aire de la Sainte Victoire</a></span></div><div class="ev-spec"><span class="ev-spec-k">SP95-E10</span><span class="ev-spec-v">1,990 € · <a href="aire-de-la-cote-d-azur/">Aire de la Cote d'Azur</a></span></div></div><p class="carbu-sens">Direction Aix-en-Provence (Beausoleil → Vidauban)</p><div class="ev-specs"><div class="ev-spec"><span class="ev-spec-k">Gazole</span><span class="ev-spec-v">2,034 € · <a href="aire-de-provence-verdon/">Aire de Provence Verdon</a></span></div><div class="ev-spec"><span class="ev-spec-k">SP95-E10</span><span class="ev-spec-v">1,990 € · <a href="aire-du-canaver/">Aire du Canaver</a></span></div></div></div><p class="ev-source">Prix au litre relevés sur les aires. Source : prix-carburants.gouv.fr (données publiques), mis à jour chaque jour.</p></div>
   
       <div class="results-meta">
         <h2>Direction Nice (Vidauban → Beausoleil)</h2>
@@ -799,7 +818,7 @@ function raShare(b){
           <span class="service"><svg><use href="#i-ev"/></svg>Borne électrique</span><span class="service"><svg><use href="#i-play"/></svg>Aire de jeux</span><span class="service"><svg><use href="#i-shop"/></svg>Boutique</span><span class="service"><svg><use href="#i-wc"/></svg>Toilettes</span>
         </div>
         <div class="card-foot">
-          <a class="maps-link" href="https://www.google.com/maps/search/?api=1&query=Aire%20de%20Vidauban%20Sud%20aire%20autoroute%20A8" target="_blank" rel="noopener">Google Maps ↗</a>
+          <span class="nav-mini">Y aller : <a class="maps-link" href="https://waze.com/ul?ll=43.414421,6.453345&amp;navigate=yes" target="_blank" rel="noopener">Waze ↗</a> <a class="maps-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=43.414421,6.453345" target="_blank" rel="noopener">Maps ↗</a></span>
           <button class="report-btn" type="button" onclick='reportAireError(this, event, "Aire de Vidauban Sud", "A8", "https://restautoroute.fr/aires/a8/aire-de-vidauban-sud/")'>Signaler une erreur</button>
         </div>
       </div>
@@ -815,7 +834,7 @@ function raShare(b){
           <span class="service"><svg><use href="#i-ev"/></svg>Borne électrique</span><span class="service"><svg><use href="#i-fuel"/></svg>Carburant</span><span class="service"><svg><use href="#i-wc"/></svg>Toilettes</span>
         </div>
         <div class="card-foot">
-          <a class="maps-link" href="https://www.google.com/maps/search/?api=1&query=Aire%20de%20l%27Est%C3%A9rel%20aire%20autoroute%20A8" target="_blank" rel="noopener">Google Maps ↗</a>
+          <span class="nav-mini">Y aller : <a class="maps-link" href="https://waze.com/ul?ll=43.542226,6.786385&amp;navigate=yes" target="_blank" rel="noopener">Waze ↗</a> <a class="maps-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=43.542226,6.786385" target="_blank" rel="noopener">Maps ↗</a></span>
           <button class="report-btn" type="button" onclick='reportAireError(this, event, "Aire de l'Est\u00e9rel", "A8", "https://restautoroute.fr/aires/a8/aire-de-l-esterel/")'>Signaler une erreur</button>
         </div>
       </div>
@@ -831,7 +850,7 @@ function raShare(b){
           <span class="service"><svg><use href="#i-ev"/></svg>Borne électrique</span><span class="service"><svg><use href="#i-fuel"/></svg>Carburant</span><span class="service"><svg><use href="#i-play"/></svg>Aire de jeux</span>
         </div>
         <div class="card-foot">
-          <a class="maps-link" href="https://www.google.com/maps/search/?api=1&query=Aire%20des%20Terrasses%20de%20Provence%20Centre%20VL%20aire%20autoroute%20A8" target="_blank" rel="noopener">Google Maps ↗</a>
+          <span class="nav-mini">Y aller : <a class="maps-link" href="https://waze.com/ul?ll=43.422355,5.991877&amp;navigate=yes" target="_blank" rel="noopener">Waze ↗</a> <a class="maps-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=43.422355,5.991877" target="_blank" rel="noopener">Maps ↗</a></span>
           <button class="report-btn" type="button" onclick='reportAireError(this, event, "Aire des Terrasses de Provence Centre VL", "A8", "https://restautoroute.fr/aires/a8/aire-des-terrasses-de-provence-centre-vl/")'>Signaler une erreur</button>
         </div>
       </div>
@@ -847,7 +866,7 @@ function raShare(b){
           <span class="service"><svg><use href="#i-ev"/></svg>Borne électrique</span><span class="service"><svg><use href="#i-fuel"/></svg>Carburant</span><span class="service"><svg><use href="#i-play"/></svg>Aire de jeux</span><span class="service"><svg><use href="#i-shop"/></svg>Boutique</span><span class="service"><svg><use href="#i-wc"/></svg>Toilettes</span>
         </div>
         <div class="card-foot">
-          <a class="maps-link" href="https://www.google.com/maps/search/?api=1&query=Aire%20de%20la%20Cote%20d%27Azur%20aire%20autoroute%20A8" target="_blank" rel="noopener">Google Maps ↗</a>
+          <span class="nav-mini">Y aller : <a class="maps-link" href="https://waze.com/ul?ll=43.589125,7.034801&amp;navigate=yes" target="_blank" rel="noopener">Waze ↗</a> <a class="maps-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=43.589125,7.034801" target="_blank" rel="noopener">Maps ↗</a></span>
           <button class="report-btn" type="button" onclick='reportAireError(this, event, "Aire de la Cote d'Azur", "A8", "https://restautoroute.fr/aires/a8/aire-de-la-cote-d-azur/")'>Signaler une erreur</button>
         </div>
       </div>
@@ -863,7 +882,7 @@ function raShare(b){
           <span class="service"><svg><use href="#i-ev"/></svg>Borne électrique</span><span class="service"><svg><use href="#i-fuel"/></svg>Carburant</span><span class="service"><svg><use href="#i-play"/></svg>Aire de jeux</span><span class="service"><svg><use href="#i-shop"/></svg>Boutique</span><span class="service"><svg><use href="#i-wc"/></svg>Toilettes</span>
         </div>
         <div class="card-foot">
-          <a class="maps-link" href="https://www.google.com/maps/search/?api=1&query=Aire%20de%20la%20Sainte%20Victoire%20aire%20autoroute%20A8" target="_blank" rel="noopener">Google Maps ↗</a>
+          <span class="nav-mini">Y aller : <a class="maps-link" href="https://waze.com/ul?ll=43.468721,5.654591&amp;navigate=yes" target="_blank" rel="noopener">Waze ↗</a> <a class="maps-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=43.468721,5.654591" target="_blank" rel="noopener">Maps ↗</a></span>
           <button class="report-btn" type="button" onclick='reportAireError(this, event, "Aire de la Sainte Victoire", "A8", "https://restautoroute.fr/aires/a8/aire-de-la-sainte-victoire/")'>Signaler une erreur</button>
         </div>
       </div>
@@ -879,7 +898,7 @@ function raShare(b){
           <span class="service"><svg><use href="#i-ev"/></svg>Borne électrique</span><span class="service"><svg><use href="#i-fuel"/></svg>Carburant</span><span class="service"><svg><use href="#i-play"/></svg>Aire de jeux</span><span class="service"><svg><use href="#i-wc"/></svg>Toilettes</span>
         </div>
         <div class="card-foot">
-          <a class="maps-link" href="https://www.google.com/maps/search/?api=1&query=Aire%20de%20la%20Riviera%20Fran%C3%A7aise%20aire%20autoroute%20A8" target="_blank" rel="noopener">Google Maps ↗</a>
+          <span class="nav-mini">Y aller : <a class="maps-link" href="https://waze.com/ul?ll=43.753313,7.419279&amp;navigate=yes" target="_blank" rel="noopener">Waze ↗</a> <a class="maps-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=43.753313,7.419279" target="_blank" rel="noopener">Maps ↗</a></span>
           <button class="report-btn" type="button" onclick='reportAireError(this, event, "Aire de la Riviera Fran\u00e7aise", "A8", "https://restautoroute.fr/aires/a8/aire-de-la-riviera-francaise/")'>Signaler une erreur</button>
         </div>
       </div>
@@ -902,7 +921,7 @@ function raShare(b){
           <span class="service"><svg><use href="#i-fuel"/></svg>Carburant</span><span class="service"><svg><use href="#i-shop"/></svg>Boutique</span>
         </div>
         <div class="card-foot">
-          <a class="maps-link" href="https://www.google.com/maps/search/?api=1&query=Aire%20de%20Provence%20Verdon%20aire%20autoroute%20A8" target="_blank" rel="noopener">Google Maps ↗</a>
+          <span class="nav-mini">Y aller : <a class="maps-link" href="https://waze.com/ul?ll=43.415674,6.452265&amp;navigate=yes" target="_blank" rel="noopener">Waze ↗</a> <a class="maps-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=43.415674,6.452265" target="_blank" rel="noopener">Maps ↗</a></span>
           <button class="report-btn" type="button" onclick='reportAireError(this, event, "Aire de Provence Verdon", "A8", "https://restautoroute.fr/aires/a8/aire-de-provence-verdon/")'>Signaler une erreur</button>
         </div>
       </div>
@@ -918,7 +937,7 @@ function raShare(b){
           <span class="service"><svg><use href="#i-ev"/></svg>Borne électrique</span><span class="service"><svg><use href="#i-fuel"/></svg>Carburant</span><span class="service"><svg><use href="#i-play"/></svg>Aire de jeux</span><span class="service"><svg><use href="#i-shop"/></svg>Boutique</span><span class="service"><svg><use href="#i-wc"/></svg>Toilettes</span>
         </div>
         <div class="card-foot">
-          <a class="maps-link" href="https://www.google.com/maps/search/?api=1&query=Aire%20du%20Canaver%20aire%20autoroute%20A8" target="_blank" rel="noopener">Google Maps ↗</a>
+          <span class="nav-mini">Y aller : <a class="maps-link" href="https://waze.com/ul?ll=43.467072,6.672275&amp;navigate=yes" target="_blank" rel="noopener">Waze ↗</a> <a class="maps-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=43.467072,6.672275" target="_blank" rel="noopener">Maps ↗</a></span>
           <button class="report-btn" type="button" onclick='reportAireError(this, event, "Aire du Canaver", "A8", "https://restautoroute.fr/aires/a8/aire-du-canaver/")'>Signaler une erreur</button>
         </div>
       </div>
@@ -934,7 +953,7 @@ function raShare(b){
           <span class="service"><svg><use href="#i-ev"/></svg>Borne électrique</span><span class="service"><svg><use href="#i-fuel"/></svg>Carburant</span><span class="service"><svg><use href="#i-shop"/></svg>Boutique</span><span class="service"><svg><use href="#i-wc"/></svg>Toilettes</span>
         </div>
         <div class="card-foot">
-          <a class="maps-link" href="https://www.google.com/maps/search/?api=1&query=Aire%20de%20Cambarette%20aire%20autoroute%20A8" target="_blank" rel="noopener">Google Maps ↗</a>
+          <span class="nav-mini">Y aller : <a class="maps-link" href="https://waze.com/ul?ll=43.423714,5.991399&amp;navigate=yes" target="_blank" rel="noopener">Waze ↗</a> <a class="maps-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=43.423714,5.991399" target="_blank" rel="noopener">Maps ↗</a></span>
           <button class="report-btn" type="button" onclick='reportAireError(this, event, "Aire de Cambarette", "A8", "https://restautoroute.fr/aires/a8/aire-de-cambarette/")'>Signaler une erreur</button>
         </div>
       </div>
@@ -950,7 +969,7 @@ function raShare(b){
           <span class="service"><svg><use href="#i-ev"/></svg>Borne électrique</span><span class="service"><svg><use href="#i-fuel"/></svg>Carburant</span><span class="service"><svg><use href="#i-play"/></svg>Aire de jeux</span><span class="service"><svg><use href="#i-shop"/></svg>Boutique</span><span class="service"><svg><use href="#i-wc"/></svg>Toilettes</span>
         </div>
         <div class="card-foot">
-          <a class="maps-link" href="https://www.google.com/maps/search/?api=1&query=Aire%20de%20Mougins%20aire%20autoroute%20A8" target="_blank" rel="noopener">Google Maps ↗</a>
+          <span class="nav-mini">Y aller : <a class="maps-link" href="https://waze.com/ul?ll=43.591423,7.034954&amp;navigate=yes" target="_blank" rel="noopener">Waze ↗</a> <a class="maps-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=43.591423,7.034954" target="_blank" rel="noopener">Maps ↗</a></span>
           <button class="report-btn" type="button" onclick='reportAireError(this, event, "Aire de Mougins", "A8", "https://restautoroute.fr/aires/a8/aire-de-mougins/")'>Signaler une erreur</button>
         </div>
       </div>
@@ -966,7 +985,7 @@ function raShare(b){
           <span class="service"><svg><use href="#i-ev"/></svg>Borne électrique</span><span class="service"><svg><use href="#i-fuel"/></svg>Carburant</span><span class="service"><svg><use href="#i-play"/></svg>Aire de jeux</span><span class="service"><svg><use href="#i-shop"/></svg>Boutique</span><span class="service"><svg><use href="#i-wc"/></svg>Toilettes</span>
         </div>
         <div class="card-foot">
-          <a class="maps-link" href="https://www.google.com/maps/search/?api=1&query=Aire%20de%20Rousset%20aire%20autoroute%20A8" target="_blank" rel="noopener">Google Maps ↗</a>
+          <span class="nav-mini">Y aller : <a class="maps-link" href="https://waze.com/ul?ll=43.471618,5.644233&amp;navigate=yes" target="_blank" rel="noopener">Waze ↗</a> <a class="maps-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=43.471618,5.644233" target="_blank" rel="noopener">Maps ↗</a></span>
           <button class="report-btn" type="button" onclick='reportAireError(this, event, "Aire de Rousset", "A8", "https://restautoroute.fr/aires/a8/aire-de-rousset/")'>Signaler une erreur</button>
         </div>
       </div>
@@ -982,11 +1001,12 @@ function raShare(b){
           <span class="service"><svg><use href="#i-ev"/></svg>Borne électrique</span><span class="service"><svg><use href="#i-fuel"/></svg>Carburant</span><span class="service"><svg><use href="#i-play"/></svg>Aire de jeux</span><span class="service"><svg><use href="#i-wc"/></svg>Toilettes</span>
         </div>
         <div class="card-foot">
-          <a class="maps-link" href="https://www.google.com/maps/search/?api=1&query=Aire%20de%20la%20Via%20Julia%20Augusta%20aire%20autoroute%20A8" target="_blank" rel="noopener">Google Maps ↗</a>
+          <span class="nav-mini">Y aller : <a class="maps-link" href="https://waze.com/ul?ll=43.754927,7.397784&amp;navigate=yes" target="_blank" rel="noopener">Waze ↗</a> <a class="maps-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=43.754927,7.397784" target="_blank" rel="noopener">Maps ↗</a></span>
           <button class="report-btn" type="button" onclick='reportAireError(this, event, "Aire de la Via Julia Augusta", "A8", "https://restautoroute.fr/aires/a8/aire-de-la-via-julia-augusta/")'>Signaler une erreur</button>
         </div>
       </div>
       </div>
+  <div class="reperes"><h2 class="faq-title">Repères sur l'A8</h2><ul><li><strong>Direction Nice (Vidauban → Beausoleil)</strong> : 6 aires, une tous les 17 km en moyenne. Le plus long trajet sans restaurant : 30 km, entre <a href="aire-de-vidauban-sud/">Aire de Vidauban Sud</a> et <a href="aire-de-l-esterel/">Aire de l'Estérel</a>.</li><li><strong>Direction Aix-en-Provence (Beausoleil → Vidauban)</strong> : 6 aires, une tous les 17 km en moyenne. Le plus long trajet sans restaurant : 19 km, entre <a href="aire-de-la-via-julia-augusta/">Aire de la Via Julia Augusta</a> et <a href="aire-de-rousset/">Aire de Rousset</a>.</li><li><strong>La Croissanterie</strong> : 2 aires (<a href="aire-des-terrasses-de-provence-centre-vl/">Aire des Terrasses de Provence Centre VL</a>, <a href="aire-de-la-riviera-francaise/">Aire de la Riviera Française</a>).</li></ul></div>
   <p class="lead" style="margin-top:28px;">Vous passez la frontière ? Voir aussi <a href="/it/fr/a10/" style="color:var(--gold);font-weight:600;">les aires avec restaurant sur l'A10 en Italie</a>.</p>
 
   <div class="filters" style="margin-top:36px;">
@@ -1006,5 +1026,48 @@ function raShare(b){
   </div>
 
 </div>
+<script>
+(function () {
+  var boites = document.querySelectorAll("[data-carbu],[data-carbu-route]");
+  if (!boites.length || !window.fetch) return;
+  var NOMS = {Gazole: "Gazole", E10: "SP95-E10", SP95: "SP95", SP98: "SP98", E85: "E85", GPLc: "GPL"};
+  function euro(v) { return v.toFixed(3).replace(".", ",") + " \u20ac"; }
+  function jour(s) { var p = s.split("-"); return p[2] + "/" + p[1] + "/" + p[0]; }
+  function ligne(k, v) {
+    var d = document.createElement("div"), a = document.createElement("span"), b = document.createElement("span");
+    d.className = "ev-spec"; a.className = "ev-spec-k"; b.className = "ev-spec-v"; a.textContent = k;
+    if (typeof v === "string") b.textContent = v; else v.forEach(function (x) { b.appendChild(x); });
+    d.appendChild(a); d.appendChild(b); return d;
+  }
+  fetch("/carburants.json", {cache: "no-cache"}).then(function (r) { return r.json(); }).then(function (c) {
+    boites.forEach(function (box) {
+      if (box.dataset.carbu) {
+        var p = c.aires[box.dataset.carbu], specs = box.querySelector(".ev-specs"), maj = "";
+        if (!p) return;
+        specs.textContent = "";
+        Object.keys(NOMS).forEach(function (n) { if (p[n]) { specs.appendChild(ligne(NOMS[n], euro(p[n][0]))); if (p[n][1] > maj) maj = p[n][1]; } });
+        box.querySelector(".ev-source").textContent = "Prix au litre, relev\u00e9s le " + jour(maj) + ". Source : prix-carburants.gouv.fr (donn\u00e9es publiques), mis \u00e0 jour chaque jour. V\u00e9rifiez \u00e0 la pompe.";
+        box.hidden = false;
+      } else {
+        var liste = box.querySelector(".carbu-liste");
+        liste.textContent = "";
+        JSON.parse(box.dataset.carbuRoute).forEach(function (s) {
+          var specs = document.createElement("div"); specs.className = "ev-specs";
+          ["Gazole", "E10"].forEach(function (n) {
+            var best = null;
+            s[1].forEach(function (a) { var p = c.aires[a[0]]; if (p && p[n] && (!best || p[n][0] < best[0])) best = [p[n][0], a]; });
+            if (!best) return;
+            var l = document.createElement("a"); l.href = best[1][2] + "/"; l.textContent = best[1][1];
+            specs.appendChild(ligne(NOMS[n], [document.createTextNode(euro(best[0]) + " \u00b7 "), l]));
+          });
+          if (!specs.childNodes.length) return;
+          var t = document.createElement("p"); t.className = "carbu-sens"; t.textContent = s[0];
+          liste.appendChild(t); liste.appendChild(specs);
+        });
+      }
+    });
+  }).catch(function () {});
+})();
+</script>
 </body>
 </html>

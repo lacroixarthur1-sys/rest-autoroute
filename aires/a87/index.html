@@ -302,6 +302,23 @@
   .feedback-thanks { font-weight: 600; color: var(--sign-blue); }
 
 
+.route-map { margin: 18px 0 8px; }
+.route-map svg { width: 100%; max-height: 420px; display: block; background: var(--panel, #fff); border: 1px solid var(--line, #d8dee4); border-radius: 14px; }
+.route-map path { fill: none; stroke: #9fb6bf; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.route-map text { font: 700 11px var(--font-body, sans-serif); fill: var(--text, #222); paint-order: stroke; stroke: #fff; stroke-width: 3px; }
+.route-map circle { fill: var(--bouton, #1f5568); stroke: #fff; stroke-width: 2; }
+.route-map a:hover circle, .route-map a:focus circle { fill: var(--gold, #c8962d); }
+.route-map figcaption { margin-top: 6px; font-size: 13px; color: var(--text-dim); }
+.reperes ul { margin: 8px 0 0; padding-left: 18px; line-height: 1.55; }
+.reperes li { margin-bottom: 6px; }
+.carbu-sens { margin: 12px 0 4px; font-weight: 700; font-size: 14px; }
+.carbu .ev-spec-v, .carbu-route .ev-spec-v { font-variant-numeric: tabular-nums; }
+.card-foot .nav-mini { font-size: 13px; }
+.nav-row { flex: 1 1 100%; display: grid; grid-template-columns: auto 1fr 1fr; gap: 8px; align-items: center; }
+.nav-row .nav-label { font-weight: 700; font-size: 14px; }
+.nav-row a { flex: none; min-width: 0; }
+
+
 /* DA-GOLD:start — DA « noir neutre + doré » (même direction que Leakpok).
    Couche posée après les styles d'origine : elle redéfinit les variables
    et restyle les composants. Source unique : scripts/theme_gold.css
@@ -781,6 +798,8 @@ function raShare(b){
     <span class="filters-label">Types de restaurants sur l'A87 :</span>
     <span class="chip"><svg><use href="#i-coffee"/></svg>Café · 1</span><span class="chip"><svg><use href="#i-self"/></svg>Self-service · 1</span><span class="chip"><svg><use href="#i-bakery"/></svg>Boulangerie · 1</span>
   </div>
+  <figure class="route-map"><svg viewBox="0 0 385 340" role="img" aria-label="Carte des aires avec restaurant sur l'A87"><path d="M198.8,199.5L197.3,200.1L194.7,202.0L191.8,203.7L190.2,204.8L188.3,206.6L186.1,209.9L184.6,211.7L182.4,213.5L180.8,214.2L177.0,215.1L174.9,215.8L173.0,217.1L170.0,220.9L168.0,223.1L164.9,225.6L162.3,227.4L160.9,229.5L159.8,233.1L159.0,235.0L157.4,237.4L154.3,240.5L151.3,243.8L149.5,245.5L147.5,246.9L142.6,249.7L139.4,252.5L136.8,254.5L133.0,257.2L131.0,259.3L128.6,262.5L127.7,264.2L127.2,266.4L127.2,268.2L127.8,273.0L127.5,275.0L126.0,278.3L124.9,281.0L123.4,286.3L122.3,288.5L121.1,290.4L119.5,291.9L116.9,293.2L114.9,294.4L113.0,296.0L109.9,299.7L108.5,301.0L106.8,302.0L102.0,304.7L98.8,307.2L95.8,310.6L94.1,313.0L91.5,317.6L89.9,318.9L88.4,319.5L86.3,319.9L84.2,320.0L79.6,319.1L73.2,318.2L69.8,317.2L66.9,315.8L63.6,313.8L61.9,313.4L60.2,313.6L60.2,313.6M60.0,313.7L61.9,313.5L63.6,313.8L66.9,315.9L69.9,317.3L74.8,318.6L83.2,319.8L85.3,320.0L87.4,319.8L89.1,319.3L90.7,318.4L92.2,316.7L95.0,311.8L97.3,308.8L100.5,305.8L105.5,302.8L106.9,302.2L108.5,301.0L110.4,299.1L113.0,296.0L114.9,294.4L117.0,293.2L119.5,291.9L121.2,290.4L122.3,288.6L123.4,286.3L124.9,281.0L126.0,278.3L127.6,275.0L127.8,273.0L127.3,268.1L127.3,266.4L127.7,264.2L128.6,262.5L131.0,259.3L133.1,257.3L136.7,254.6L139.4,252.5L142.6,249.7L147.5,246.9L149.5,245.5L151.4,243.8L154.3,240.5L157.3,237.6L158.5,236.0L159.5,234.0L160.6,230.3L161.5,228.5L163.2,226.7L166.1,224.8L168.1,223.0L170.0,220.9L173.0,217.1L174.9,215.8L177.0,215.2L180.9,214.2L182.5,213.5L184.7,211.7L186.1,210.0L188.3,206.6L190.2,204.8L191.8,203.8L194.8,202.0L197.3,200.1L199.0,199.4L199.0,199.4M325.4,20.0L323.1,20.2L321.3,20.9L318.7,22.8L316.4,25.1L315.6,26.3L313.5,30.6L311.0,33.9L309.7,35.8L305.8,42.2L304.7,44.7L303.4,51.2L303.1,55.7L302.7,57.7L301.6,60.5L301.1,62.1L300.8,64.2L301.3,68.4L301.3,70.4L300.7,73.1L298.6,76.8L297.5,78.2L296.4,79.1L295.1,79.8L293.5,80.3L291.2,80.2L287.1,79.4L283.9,79.1L281.1,78.1L278.8,77.8L277.5,77.9L272.0,80.3L267.5,82.2L265.3,83.9L263.5,86.0L262.6,87.9L261.3,91.8L260.5,94.1L259.1,97.1L257.5,102.1L256.5,103.8L254.8,105.7L250.7,108.6L248.9,110.5L247.9,112.2L247.2,114.3L245.6,120.2L245.2,122.5L245.2,125.9L245.1,128.3L244.7,132.4L245.3,136.6L245.5,138.8L245.4,141.5L244.9,147.2L244.5,149.8L242.6,153.8L241.2,157.1L239.7,159.3L236.8,161.7L235.2,163.5L232.8,166.7L231.0,168.3L227.1,170.4L225.2,171.8L223.9,173.1L222.8,174.8L222.8,174.8M222.8,174.8L224.0,173.1L225.2,171.8L227.1,170.5L231.0,168.3L232.7,166.9L234.0,165.3L235.9,162.6L239.0,160.1L240.6,158.3L241.7,156.3L244.0,151.1L244.8,148.3L245.0,144.5L245.6,140.1L245.5,137.5L244.8,133.8L244.8,130.9L245.2,127.1L245.2,123.6L245.4,121.1L246.7,116.8L247.5,113.3L248.5,111.1L249.6,109.7L253.5,106.8L255.8,104.7L257.0,103.1L258.1,100.8L259.5,96.2L261.0,93.0L262.3,88.7L262.9,87.1L264.5,84.8L266.6,82.9L268.8,81.6L276.2,78.4L278.6,77.8L281.1,78.2L283.9,79.1L287.1,79.5L291.2,80.3L293.2,80.4L295.2,79.9L296.4,79.2L297.5,78.3L298.6,76.8L300.7,73.3L301.2,71.7L301.4,69.4L300.8,65.5L300.9,63.3L301.3,61.3L302.5,58.5L302.9,56.9L303.4,51.6L304.5,45.2L305.2,43.4L308.1,38.8L310.3,34.9L312.6,32.0L314.4,28.9L316.1,25.5L317.6,23.9L320.2,21.7L322.4,20.4L325.4,20.0L325.4,20.0M223.4,173.8L222.2,175.9L220.9,179.2L220.5,181.1L220.6,185.0L220.3,186.5L219.6,187.9L218.1,189.5L215.3,191.4L213.2,194.1L211.9,195.3L210.2,196.4L206.5,197.1L201.6,198.7L198.0,199.8L198.0,199.8M198.1,199.8L201.6,198.7L206.5,197.1L210.2,196.4L211.9,195.4L213.2,194.1L215.4,191.5L218.1,189.5L219.6,188.0L220.3,186.5L220.6,185.0L220.6,181.1L220.9,179.2L222.3,175.9L223.4,173.8L223.4,173.8"/><a href="aire-de-trementines/"><circle cx="244.9" cy="121.7" r="5"><title>Aire de Trémentines</title></circle></a><a href="aire-des-herbiers/"><circle cx="185.9" cy="211.7" r="5"><title>Aire des Herbiers</title></circle></a><text x="235.9" y="125.7" text-anchor="end">Angers</text><text x="185.9" y="201.7" text-anchor="middle">La Roche-sur-Yon</text></svg><figcaption>Les 2 aires avec restaurant de l'A87. Touchez un point pour ouvrir sa page.</figcaption></figure>
+  <div class="ev-box carbu-route" data-carbu-route='[["Direction La Roche-sur-Yon (Angers → La Roche-sur-Yon)", [["a87/aire-des-herbiers", "Aire des Herbiers", "aire-des-herbiers"]]], ["Direction Angers (La Roche-sur-Yon → Angers)", [["a87/aire-de-trementines", "Aire de Trémentines", "aire-de-trementines"]]]]'><p class="ev-title">⛽ Carburant le moins cher sur l'A87</p><div class="carbu-liste"><p class="carbu-sens">Direction La Roche-sur-Yon (Angers → La Roche-sur-Yon)</p><div class="ev-specs"><div class="ev-spec"><span class="ev-spec-k">Gazole</span><span class="ev-spec-v">2,079 € · <a href="aire-des-herbiers/">Aire des Herbiers</a></span></div><div class="ev-spec"><span class="ev-spec-k">SP95-E10</span><span class="ev-spec-v">2,055 € · <a href="aire-des-herbiers/">Aire des Herbiers</a></span></div></div><p class="carbu-sens">Direction Angers (La Roche-sur-Yon → Angers)</p><div class="ev-specs"><div class="ev-spec"><span class="ev-spec-k">Gazole</span><span class="ev-spec-v">2,022 € · <a href="aire-de-trementines/">Aire de Trémentines</a></span></div><div class="ev-spec"><span class="ev-spec-k">SP95-E10</span><span class="ev-spec-v">2,046 € · <a href="aire-de-trementines/">Aire de Trémentines</a></span></div></div></div><p class="ev-source">Prix au litre relevés sur les aires. Source : prix-carburants.gouv.fr (données publiques), mis à jour chaque jour.</p></div>
   
       <div class="results-meta">
         <h2>Direction La Roche-sur-Yon (Angers → La Roche-sur-Yon)</h2>
@@ -799,7 +818,7 @@ function raShare(b){
           <span class="service"><svg><use href="#i-ev"/></svg>Borne électrique</span><span class="service"><svg><use href="#i-fuel"/></svg>Carburant</span><span class="service"><svg><use href="#i-play"/></svg>Aire de jeux</span><span class="service"><svg><use href="#i-wc"/></svg>Toilettes</span>
         </div>
         <div class="card-foot">
-          <a class="maps-link" href="https://www.google.com/maps/search/?api=1&query=Aire%20des%20Herbiers%20aire%20autoroute%20A87" target="_blank" rel="noopener">Google Maps ↗</a>
+          <span class="nav-mini">Y aller : <a class="maps-link" href="https://waze.com/ul?ll=46.904590,-1.048180&amp;navigate=yes" target="_blank" rel="noopener">Waze ↗</a> <a class="maps-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=46.904590,-1.048180" target="_blank" rel="noopener">Maps ↗</a></span>
           <button class="report-btn" type="button" onclick='reportAireError(this, event, "Aire des Herbiers", "A87", "https://restautoroute.fr/aires/a87/aire-des-herbiers/")'>Signaler une erreur</button>
         </div>
       </div>
@@ -822,11 +841,12 @@ function raShare(b){
           <span class="service"><svg><use href="#i-ev"/></svg>Borne électrique</span><span class="service"><svg><use href="#i-fuel"/></svg>Carburant</span><span class="service"><svg><use href="#i-shop"/></svg>Boutique</span><span class="service"><svg><use href="#i-wc"/></svg>Toilettes</span>
         </div>
         <div class="card-foot">
-          <a class="maps-link" href="https://www.google.com/maps/search/?api=1&query=Aire%20de%20Tr%C3%A9mentines%20aire%20autoroute%20A87" target="_blank" rel="noopener">Google Maps ↗</a>
+          <span class="nav-mini">Y aller : <a class="maps-link" href="https://waze.com/ul?ll=47.135334,-0.826474&amp;navigate=yes" target="_blank" rel="noopener">Waze ↗</a> <a class="maps-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=47.135334,-0.826474" target="_blank" rel="noopener">Maps ↗</a></span>
           <button class="report-btn" type="button" onclick='reportAireError(this, event, "Aire de Tr\u00e9mentines", "A87", "https://restautoroute.fr/aires/a87/aire-de-trementines/")'>Signaler une erreur</button>
         </div>
       </div>
       </div>
+  
   
 
   <div class="filters" style="margin-top:36px;">
@@ -846,5 +866,48 @@ function raShare(b){
   </div>
 
 </div>
+<script>
+(function () {
+  var boites = document.querySelectorAll("[data-carbu],[data-carbu-route]");
+  if (!boites.length || !window.fetch) return;
+  var NOMS = {Gazole: "Gazole", E10: "SP95-E10", SP95: "SP95", SP98: "SP98", E85: "E85", GPLc: "GPL"};
+  function euro(v) { return v.toFixed(3).replace(".", ",") + " \u20ac"; }
+  function jour(s) { var p = s.split("-"); return p[2] + "/" + p[1] + "/" + p[0]; }
+  function ligne(k, v) {
+    var d = document.createElement("div"), a = document.createElement("span"), b = document.createElement("span");
+    d.className = "ev-spec"; a.className = "ev-spec-k"; b.className = "ev-spec-v"; a.textContent = k;
+    if (typeof v === "string") b.textContent = v; else v.forEach(function (x) { b.appendChild(x); });
+    d.appendChild(a); d.appendChild(b); return d;
+  }
+  fetch("/carburants.json", {cache: "no-cache"}).then(function (r) { return r.json(); }).then(function (c) {
+    boites.forEach(function (box) {
+      if (box.dataset.carbu) {
+        var p = c.aires[box.dataset.carbu], specs = box.querySelector(".ev-specs"), maj = "";
+        if (!p) return;
+        specs.textContent = "";
+        Object.keys(NOMS).forEach(function (n) { if (p[n]) { specs.appendChild(ligne(NOMS[n], euro(p[n][0]))); if (p[n][1] > maj) maj = p[n][1]; } });
+        box.querySelector(".ev-source").textContent = "Prix au litre, relev\u00e9s le " + jour(maj) + ". Source : prix-carburants.gouv.fr (donn\u00e9es publiques), mis \u00e0 jour chaque jour. V\u00e9rifiez \u00e0 la pompe.";
+        box.hidden = false;
+      } else {
+        var liste = box.querySelector(".carbu-liste");
+        liste.textContent = "";
+        JSON.parse(box.dataset.carbuRoute).forEach(function (s) {
+          var specs = document.createElement("div"); specs.className = "ev-specs";
+          ["Gazole", "E10"].forEach(function (n) {
+            var best = null;
+            s[1].forEach(function (a) { var p = c.aires[a[0]]; if (p && p[n] && (!best || p[n][0] < best[0])) best = [p[n][0], a]; });
+            if (!best) return;
+            var l = document.createElement("a"); l.href = best[1][2] + "/"; l.textContent = best[1][1];
+            specs.appendChild(ligne(NOMS[n], [document.createTextNode(euro(best[0]) + " \u00b7 "), l]));
+          });
+          if (!specs.childNodes.length) return;
+          var t = document.createElement("p"); t.className = "carbu-sens"; t.textContent = s[0];
+          liste.appendChild(t); liste.appendChild(specs);
+        });
+      }
+    });
+  }).catch(function () {});
+})();
+</script>
 </body>
 </html>

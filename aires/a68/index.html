@@ -302,6 +302,23 @@
   .feedback-thanks { font-weight: 600; color: var(--sign-blue); }
 
 
+.route-map { margin: 18px 0 8px; }
+.route-map svg { width: 100%; max-height: 420px; display: block; background: var(--panel, #fff); border: 1px solid var(--line, #d8dee4); border-radius: 14px; }
+.route-map path { fill: none; stroke: #9fb6bf; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.route-map text { font: 700 11px var(--font-body, sans-serif); fill: var(--text, #222); paint-order: stroke; stroke: #fff; stroke-width: 3px; }
+.route-map circle { fill: var(--bouton, #1f5568); stroke: #fff; stroke-width: 2; }
+.route-map a:hover circle, .route-map a:focus circle { fill: var(--gold, #c8962d); }
+.route-map figcaption { margin-top: 6px; font-size: 13px; color: var(--text-dim); }
+.reperes ul { margin: 8px 0 0; padding-left: 18px; line-height: 1.55; }
+.reperes li { margin-bottom: 6px; }
+.carbu-sens { margin: 12px 0 4px; font-weight: 700; font-size: 14px; }
+.carbu .ev-spec-v, .carbu-route .ev-spec-v { font-variant-numeric: tabular-nums; }
+.card-foot .nav-mini { font-size: 13px; }
+.nav-row { flex: 1 1 100%; display: grid; grid-template-columns: auto 1fr 1fr; gap: 8px; align-items: center; }
+.nav-row .nav-label { font-weight: 700; font-size: 14px; }
+.nav-row a { flex: none; min-width: 0; }
+
+
 /* DA-GOLD:start — DA « noir neutre + doré » (même direction que Leakpok).
    Couche posée après les styles d'origine : elle redéfinit les variables
    et restyle les composants. Source unique : scripts/theme_gold.css
@@ -781,6 +798,8 @@ function raShare(b){
     <span class="filters-label">Types de restaurants sur l'A68 :</span>
     <span class="chip"><svg><use href="#i-self"/></svg>Self-service · 3</span>
   </div>
+  <figure class="route-map"><svg viewBox="0 0 420 239" role="img" aria-label="Carte des aires avec restaurant sur l'A68"><path d="M331.7,40.4L334.4,40.5L337.3,39.9L340.1,38.8L342.9,36.7L348.6,31.2L352.5,25.9L359.7,20.3L359.7,20.3M360.0,20.0L352.4,25.9L348.8,30.9L342.9,36.7L340.5,38.5L337.7,39.7L334.8,40.4L331.9,40.4L331.9,40.4M60.0,219.2L63.0,218.8L73.0,213.3L78.8,210.6L83.3,207.7L85.9,207.0L92.0,206.5L94.5,205.2L96.2,203.5L101.0,196.9L102.3,193.8L102.9,190.9L103.6,186.4L106.1,182.1L106.8,180.4L106.9,172.8L107.0,167.8L105.5,164.3L105.8,161.0L109.9,153.4L112.4,150.2L115.8,147.1L119.5,144.7L131.5,139.9L134.5,139.5L138.7,140.4L140.9,140.2L142.9,139.4L148.4,136.5L158.1,134.2L161.6,134.0L171.5,135.8L174.4,135.5L177.1,134.5L179.5,133.0L187.2,125.5L190.0,120.4L192.8,116.6L197.1,111.0L198.9,109.3L201.2,108.0L206.2,106.3L215.5,99.0L218.2,97.4L224.5,94.9L234.5,88.4L247.3,74.7L250.7,72.6L272.6,63.8L275.3,61.9L277.6,58.3L279.8,50.0L285.4,44.1L289.0,41.8L302.7,39.5L308.1,37.6L310.7,37.2L319.3,37.6L331.7,40.4L333.1,40.5M333.4,40.4L329.8,40.1L312.0,37.1L309.1,37.3L304.3,39.0L290.8,41.2L287.1,42.7L280.8,48.6L279.4,50.6L277.7,57.4L276.5,60.1L275.2,61.9L272.7,63.7L251.4,72.2L247.3,74.6L234.4,88.3L224.5,94.8L218.3,97.2L215.4,99.0L206.0,106.3L202.1,107.6L199.9,108.6L197.9,110.0L193.8,115.0L190.8,118.9L187.8,124.6L186.4,126.5L179.4,133.0L177.1,134.4L174.4,135.5L171.4,135.7L161.6,133.9L158.5,134.0L147.1,137.0L140.8,140.2L138.7,140.2L134.5,139.4L131.4,139.8L119.5,144.6L115.5,147.3L112.4,150.2L109.7,153.6L106.1,160.2L105.4,162.8L105.9,165.8L107.2,169.1L106.8,179.1L106.4,181.2L104.4,184.5L103.1,188.0L102.6,192.5L101.5,195.7L100.1,198.2L95.3,204.5L92.8,206.2L90.5,206.7L83.8,207.5L81.5,208.6L77.8,211.0L73.8,212.8L63.1,218.6L63.1,218.6M61.8,219.1L61.8,219.2"/><a href="aire-de-repos-du-peage-de-toulouse-est/"><circle cx="76.4" cy="212.0" r="5"><title>Aire de repos du péage de Toulouse Est</title></circle></a><a href="aire-de-service-des-portes-du-tarn/"><circle cx="152.9" cy="136.4" r="5"><title>Aire de service des Portes du Tarn</title></circle></a><text x="85.4" y="216.0" text-anchor="start">Montrabé</text><text x="161.9" y="140.4" text-anchor="start">Roquesérière</text></svg><figcaption>Les 2 aires avec restaurant de l'A68. Touchez un point pour ouvrir sa page.</figcaption></figure>
+  <div class="ev-box carbu-route" data-carbu-route='[["Direction Albi (Montrabé → Roquesérière)", [["a68/aire-de-repos-du-peage-de-toulouse-est", "Aire de repos du péage de Toulouse Est", "aire-de-repos-du-peage-de-toulouse-est"], ["a68/aire-de-service-des-portes-du-tarn", "Aire de service des Portes du Tarn", "aire-de-service-des-portes-du-tarn"]]]]'><p class="ev-title">⛽ Carburant le moins cher sur l'A68</p><div class="carbu-liste"></div><p class="ev-source">Prix au litre relevés sur les aires. Source : prix-carburants.gouv.fr (données publiques), mis à jour chaque jour.</p></div>
   
       <div class="results-meta">
         <h2>Direction Albi (Montrabé → Roquesérière)</h2>
@@ -799,7 +818,7 @@ function raShare(b){
           <span class="service"><svg><use href="#i-ev"/></svg>Borne électrique</span><span class="service"><svg><use href="#i-fuel"/></svg>Carburant</span><span class="service"><svg><use href="#i-wc"/></svg>Toilettes</span>
         </div>
         <div class="card-foot">
-          <a class="maps-link" href="https://www.google.com/maps/search/?api=1&query=Aire%20de%20repos%20du%20p%C3%A9age%20de%20Toulouse%20Est%20aire%20autoroute%20A68" target="_blank" rel="noopener">Google Maps ↗</a>
+          <span class="nav-mini">Y aller : <a class="maps-link" href="https://waze.com/ul?ll=43.647691,1.509996&amp;navigate=yes" target="_blank" rel="noopener">Waze ↗</a> <a class="maps-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=43.647691,1.509996" target="_blank" rel="noopener">Maps ↗</a></span>
           <button class="report-btn" type="button" onclick='reportAireError(this, event, "Aire de repos du p\u00e9age de Toulouse Est", "A68", "https://restautoroute.fr/aires/a68/aire-de-repos-du-peage-de-toulouse-est/")'>Signaler une erreur</button>
         </div>
       </div>
@@ -815,12 +834,13 @@ function raShare(b){
           <span class="service"><svg><use href="#i-ev"/></svg>Borne électrique</span><span class="service"><svg><use href="#i-fuel"/></svg>Carburant</span><span class="service"><svg><use href="#i-play"/></svg>Aire de jeux</span>
         </div>
         <div class="card-foot">
-          <a class="maps-link" href="https://www.google.com/maps/search/?api=1&query=Aire%20de%20service%20des%20Portes%20du%20Tarn%20aire%20autoroute%20A68" target="_blank" rel="noopener">Google Maps ↗</a>
+          <span class="nav-mini">Y aller : <a class="maps-link" href="https://waze.com/ul?ll=43.752106,1.656300&amp;navigate=yes" target="_blank" rel="noopener">Waze ↗</a> <a class="maps-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=43.752106,1.656300" target="_blank" rel="noopener">Maps ↗</a></span>
           <button class="report-btn" type="button" onclick='reportAireError(this, event, "Aire de service des Portes du Tarn", "A68", "https://restautoroute.fr/aires/a68/aire-de-service-des-portes-du-tarn/")'>Signaler une erreur</button>
         </div>
       </div>
       </div>
   
+  <div class="reperes"><h2 class="faq-title">Repères sur l'A68</h2><ul><li><strong>Direction Albi (Montrabé → Roquesérière)</strong> : 2 aires, une tous les 16 km en moyenne. Le plus long trajet sans restaurant : 16 km, entre <a href="aire-de-repos-du-peage-de-toulouse-est/">Aire de repos du péage de Toulouse Est</a> et <a href="aire-de-service-des-portes-du-tarn/">Aire de service des Portes du Tarn</a>.</li></ul></div>
   
 
   <div class="filters" style="margin-top:36px;">
@@ -840,5 +860,48 @@ function raShare(b){
   </div>
 
 </div>
+<script>
+(function () {
+  var boites = document.querySelectorAll("[data-carbu],[data-carbu-route]");
+  if (!boites.length || !window.fetch) return;
+  var NOMS = {Gazole: "Gazole", E10: "SP95-E10", SP95: "SP95", SP98: "SP98", E85: "E85", GPLc: "GPL"};
+  function euro(v) { return v.toFixed(3).replace(".", ",") + " \u20ac"; }
+  function jour(s) { var p = s.split("-"); return p[2] + "/" + p[1] + "/" + p[0]; }
+  function ligne(k, v) {
+    var d = document.createElement("div"), a = document.createElement("span"), b = document.createElement("span");
+    d.className = "ev-spec"; a.className = "ev-spec-k"; b.className = "ev-spec-v"; a.textContent = k;
+    if (typeof v === "string") b.textContent = v; else v.forEach(function (x) { b.appendChild(x); });
+    d.appendChild(a); d.appendChild(b); return d;
+  }
+  fetch("/carburants.json", {cache: "no-cache"}).then(function (r) { return r.json(); }).then(function (c) {
+    boites.forEach(function (box) {
+      if (box.dataset.carbu) {
+        var p = c.aires[box.dataset.carbu], specs = box.querySelector(".ev-specs"), maj = "";
+        if (!p) return;
+        specs.textContent = "";
+        Object.keys(NOMS).forEach(function (n) { if (p[n]) { specs.appendChild(ligne(NOMS[n], euro(p[n][0]))); if (p[n][1] > maj) maj = p[n][1]; } });
+        box.querySelector(".ev-source").textContent = "Prix au litre, relev\u00e9s le " + jour(maj) + ". Source : prix-carburants.gouv.fr (donn\u00e9es publiques), mis \u00e0 jour chaque jour. V\u00e9rifiez \u00e0 la pompe.";
+        box.hidden = false;
+      } else {
+        var liste = box.querySelector(".carbu-liste");
+        liste.textContent = "";
+        JSON.parse(box.dataset.carbuRoute).forEach(function (s) {
+          var specs = document.createElement("div"); specs.className = "ev-specs";
+          ["Gazole", "E10"].forEach(function (n) {
+            var best = null;
+            s[1].forEach(function (a) { var p = c.aires[a[0]]; if (p && p[n] && (!best || p[n][0] < best[0])) best = [p[n][0], a]; });
+            if (!best) return;
+            var l = document.createElement("a"); l.href = best[1][2] + "/"; l.textContent = best[1][1];
+            specs.appendChild(ligne(NOMS[n], [document.createTextNode(euro(best[0]) + " \u00b7 "), l]));
+          });
+          if (!specs.childNodes.length) return;
+          var t = document.createElement("p"); t.className = "carbu-sens"; t.textContent = s[0];
+          liste.appendChild(t); liste.appendChild(specs);
+        });
+      }
+    });
+  }).catch(function () {});
+})();
+</script>
 </body>
 </html>

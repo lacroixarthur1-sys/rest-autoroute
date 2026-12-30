@@ -302,6 +302,23 @@
   .feedback-thanks { font-weight: 600; color: var(--sign-blue); }
 
 
+.route-map { margin: 18px 0 8px; }
+.route-map svg { width: 100%; max-height: 420px; display: block; background: var(--panel, #fff); border: 1px solid var(--line, #d8dee4); border-radius: 14px; }
+.route-map path { fill: none; stroke: #9fb6bf; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.route-map text { font: 700 11px var(--font-body, sans-serif); fill: var(--text, #222); paint-order: stroke; stroke: #fff; stroke-width: 3px; }
+.route-map circle { fill: var(--bouton, #1f5568); stroke: #fff; stroke-width: 2; }
+.route-map a:hover circle, .route-map a:focus circle { fill: var(--gold, #c8962d); }
+.route-map figcaption { margin-top: 6px; font-size: 13px; color: var(--text-dim); }
+.reperes ul { margin: 8px 0 0; padding-left: 18px; line-height: 1.55; }
+.reperes li { margin-bottom: 6px; }
+.carbu-sens { margin: 12px 0 4px; font-weight: 700; font-size: 14px; }
+.carbu .ev-spec-v, .carbu-route .ev-spec-v { font-variant-numeric: tabular-nums; }
+.card-foot .nav-mini { font-size: 13px; }
+.nav-row { flex: 1 1 100%; display: grid; grid-template-columns: auto 1fr 1fr; gap: 8px; align-items: center; }
+.nav-row .nav-label { font-weight: 700; font-size: 14px; }
+.nav-row a { flex: none; min-width: 0; }
+
+
 /* DA-GOLD:start — DA « noir neutre + doré » (même direction que Leakpok).
    Couche posée après les styles d'origine : elle redéfinit les variables
    et restyle les composants. Source unique : scripts/theme_gold.css
@@ -781,6 +798,8 @@ function raShare(b){
     <span class="filters-label">Types de restaurants sur l'A83 :</span>
     <span class="chip"><svg><use href="#i-self"/></svg>Self-service · 3</span><span class="chip"><svg><use href="#i-bakery"/></svg>Boulangerie · 1</span><span class="chip"><svg><use href="#i-burger"/></svg>Burger · 1</span>
   </div>
+  <figure class="route-map"><svg viewBox="0 0 420 325" role="img" aria-label="Carte des aires avec restaurant sur l'A83"><path d="M192.2,250.3L179.6,243.7L174.5,241.8L172.2,240.4L169.8,238.6L167.0,236.0L165.6,234.0L163.5,230.5L160.6,227.1L159.0,224.8L156.6,219.2L155.1,216.3L154.1,215.0L152.6,213.5L151.8,211.8L151.4,208.7L150.8,206.3L149.2,201.9L148.5,195.8L148.1,193.5L147.2,190.3L147.1,188.7L147.2,180.4L147.1,169.7L147.0,166.7L146.4,162.4L144.5,157.0L140.7,150.4L138.5,147.5L137.6,145.8L136.1,141.1L134.8,137.9L130.5,129.6L129.7,128.3L128.4,126.8L126.6,125.5L124.7,124.7L121.5,124.0L119.5,123.0L117.8,121.6L116.6,119.9L115.8,117.7L115.2,113.9L114.7,112.1L112.3,106.9L110.5,104.4L107.5,101.7L105.8,99.6L101.9,92.9L99.1,88.6L98.4,87.1L96.8,80.6L96.2,79.5L92.5,74.3L91.6,72.3L90.5,66.9L90.5,66.9M90.4,66.9L91.2,71.1L91.9,73.3L93.0,75.1L96.5,80.1L97.1,81.6L98.7,87.9L101.4,92.1L105.8,99.6L107.5,101.7L110.5,104.5L112.2,106.9L114.7,112.1L115.2,113.9L115.7,117.8L116.8,120.2L118.1,121.9L119.9,123.3L121.7,124.1L124.8,124.9L126.4,125.4L128.1,126.5L129.5,128.0L130.4,129.4L134.7,137.9L136.1,141.2L137.5,145.7L138.4,147.4L140.7,150.3L144.5,157.0L146.3,162.3L147.0,166.7L147.1,169.6L147.1,180.4L147.3,185.6L147.1,189.5L147.4,191.6L148.4,194.7L148.9,200.7L149.5,203.3L151.1,207.5L151.6,211.0L152.1,212.7L153.1,214.2L154.6,215.6L155.5,217.0L157.6,221.9L159.1,224.9L160.5,227.1L163.5,230.6L165.7,234.2L167.0,236.0L169.8,238.6L172.2,240.4L175.7,242.3L181.7,244.7L192.4,250.5M91.2,71.1L90.2,65.9L89.5,63.9L86.3,58.7L85.0,56.1L84.0,52.3L83.3,50.2L82.1,48.1L79.6,45.1L78.3,43.3L75.4,38.9L66.2,29.5L64.5,27.4L63.2,25.3L60.0,20.0M60.1,20.3L63.9,26.7L66.2,29.5L75.5,39.0L78.3,43.3L79.5,45.1L82.2,48.3L83.3,50.2L84.0,52.4L84.9,55.9L85.8,57.8L88.9,62.9L89.8,64.9L90.4,66.9L91.0,70.1M360.0,304.8L359.4,304.2L357.4,304.2L355.2,303.7L353.0,302.8L351.5,301.8L349.9,300.2L347.4,297.2L345.3,294.1L343.3,290.6L341.4,288.1L339.7,284.5L337.9,281.8L336.2,280.1L334.2,278.7L332.7,278.0L329.6,277.4L324.4,277.1L321.6,276.6L315.4,274.6L313.5,274.2L307.6,274.2L304.8,274.5L301.1,275.4L297.7,276.8L294.9,278.6L291.6,281.3L289.4,282.8L287.1,283.7L281.4,284.6L279.2,285.1L273.5,287.7L271.6,288.2L270.0,288.2L268.2,287.7L261.7,282.7L258.6,280.7L254.8,279.3L251.7,278.7L244.2,277.9L241.8,277.2L239.4,276.1L235.0,273.8L233.3,273.3L229.7,272.6L227.5,271.7L225.1,270.3L219.6,265.3L217.2,263.9L214.7,263.1L209.3,261.8L205.3,260.1L202.2,258.0L194.8,251.9L192.2,250.3L181.6,244.7M181.7,244.7L193.5,251.1L196.1,252.9L203.6,259.1L207.3,261.1L211.5,262.5L215.7,263.4L218.5,264.5L220.6,266.1L226.2,271.1L228.5,272.2L230.7,272.9L234.1,273.5L236.5,274.5L240.5,276.7L243.1,277.7L245.4,278.1L253.0,278.9L255.1,279.3L258.7,280.8L261.7,282.7L267.6,287.4L269.2,288.1L270.7,288.3L272.4,288.1L273.6,287.7L278.1,285.5L280.2,284.9L286.2,283.9L288.2,283.3L290.8,282.0L293.8,279.5L296.1,277.8L299.3,276.1L303.0,274.9L306.3,274.3L311.9,274.2L314.6,274.4L318.7,275.8L322.7,276.9L328.1,277.3L331.3,277.7L334.1,278.7L336.7,280.5L337.8,281.8L339.6,284.5L340.7,286.8L342.2,289.3L343.9,291.6L346.4,295.9L348.2,298.3L350.6,301.1L352.2,302.3L353.9,303.3L356.9,304.2L358.3,304.1L359.7,304.4L360.0,304.8"/><a href="aire-de-vendee/"><circle cx="157.6" cy="222.6" r="5"><title>Aire de Vendée</title></circle></a><a href="aire-des-brouzils/"><circle cx="106.3" cy="108.8" r="5"><title>Aire des Brouzils</title></circle></a><a href="aire-des-deux-sevres/"><circle cx="301.1" cy="282.2" r="5"><title>Aire des Deux-Sèvres</title></circle></a><text x="166.6" y="226.6" text-anchor="start">Nantes</text><text x="292.1" y="286.2" text-anchor="end">Niort</text></svg><figcaption>Les 3 aires avec restaurant de l'A83. Touchez un point pour ouvrir sa page.</figcaption></figure>
+  <div class="ev-box carbu-route" data-carbu-route='[["Direction Niort (Nantes → Niort)", [["a83/aire-des-brouzils", "Aire des Brouzils", "aire-des-brouzils"], ["a83/aire-des-deux-sevres", "Aire des Deux-Sèvres", "aire-des-deux-sevres"]]], ["Direction Nantes (Niort → Nantes)", [["a83/aire-de-vendee", "Aire de Vendée", "aire-de-vendee"]]]]'><p class="ev-title">⛽ Carburant le moins cher sur l'A83</p><div class="carbu-liste"><p class="carbu-sens">Direction Nantes (Niort → Nantes)</p><div class="ev-specs"><div class="ev-spec"><span class="ev-spec-k">Gazole</span><span class="ev-spec-v">2,110 € · <a href="aire-de-vendee/">Aire de Vendée</a></span></div></div></div><p class="ev-source">Prix au litre relevés sur les aires. Source : prix-carburants.gouv.fr (données publiques), mis à jour chaque jour.</p></div>
   
       <div class="results-meta">
         <h2>Direction Niort (Nantes → Niort)</h2>
@@ -799,7 +818,7 @@ function raShare(b){
           <span class="service"><svg><use href="#i-ev"/></svg>Borne électrique</span><span class="service"><svg><use href="#i-fuel"/></svg>Carburant</span><span class="service"><svg><use href="#i-play"/></svg>Aire de jeux</span><span class="service"><svg><use href="#i-wc"/></svg>Toilettes</span>
         </div>
         <div class="card-foot">
-          <a class="maps-link" href="https://www.google.com/maps/search/?api=1&query=Aire%20des%20Brouzils%20aire%20autoroute%20A83" target="_blank" rel="noopener">Google Maps ↗</a>
+          <span class="nav-mini">Y aller : <a class="maps-link" href="https://waze.com/ul?ll=46.886939,-1.321318&amp;navigate=yes" target="_blank" rel="noopener">Waze ↗</a> <a class="maps-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=46.886939,-1.321318" target="_blank" rel="noopener">Maps ↗</a></span>
           <button class="report-btn" type="button" onclick='reportAireError(this, event, "Aire des Brouzils", "A83", "https://restautoroute.fr/aires/a83/aire-des-brouzils/")'>Signaler une erreur</button>
         </div>
       </div>
@@ -815,7 +834,7 @@ function raShare(b){
           <span class="service"><svg><use href="#i-ev"/></svg>Borne électrique</span><span class="service"><svg><use href="#i-fuel"/></svg>Carburant</span><span class="service"><svg><use href="#i-shop"/></svg>Boutique</span><span class="service"><svg><use href="#i-play"/></svg>Aire de jeux</span><span class="service"><svg><use href="#i-wc"/></svg>Toilettes</span>
         </div>
         <div class="card-foot">
-          <a class="maps-link" href="https://www.google.com/maps/search/?api=1&query=Aire%20des%20Deux-S%C3%A8vres%20aire%20autoroute%20A83" target="_blank" rel="noopener">Google Maps ↗</a>
+          <span class="nav-mini">Y aller : <a class="maps-link" href="https://waze.com/ul?ll=46.407661,-0.536985&amp;navigate=yes" target="_blank" rel="noopener">Waze ↗</a> <a class="maps-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=46.407661,-0.536985" target="_blank" rel="noopener">Maps ↗</a></span>
           <button class="report-btn" type="button" onclick='reportAireError(this, event, "Aire des Deux-S\u00e8vres", "A83", "https://restautoroute.fr/aires/a83/aire-des-deux-sevres/")'>Signaler une erreur</button>
         </div>
       </div>
@@ -838,11 +857,12 @@ function raShare(b){
           <span class="service"><svg><use href="#i-ev"/></svg>Borne électrique</span><span class="service"><svg><use href="#i-fuel"/></svg>Carburant</span><span class="service"><svg><use href="#i-play"/></svg>Aire de jeux</span><span class="service"><svg><use href="#i-shop"/></svg>Boutique</span><span class="service"><svg><use href="#i-wc"/></svg>Toilettes</span>
         </div>
         <div class="card-foot">
-          <a class="maps-link" href="https://www.google.com/maps/search/?api=1&query=Aire%20de%20Vend%C3%A9e%20aire%20autoroute%20A83" target="_blank" rel="noopener">Google Maps ↗</a>
+          <span class="nav-mini">Y aller : <a class="maps-link" href="https://waze.com/ul?ll=46.572366,-1.114793&amp;navigate=yes" target="_blank" rel="noopener">Waze ↗</a> <a class="maps-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=46.572366,-1.114793" target="_blank" rel="noopener">Maps ↗</a></span>
           <button class="report-btn" type="button" onclick='reportAireError(this, event, "Aire de Vend\u00e9e", "A83", "https://restautoroute.fr/aires/a83/aire-de-vendee/")'>Signaler une erreur</button>
         </div>
       </div>
       </div>
+  <div class="reperes"><h2 class="faq-title">Repères sur l'A83</h2><ul><li><strong>Direction Niort (Nantes → Niort)</strong> : 2 aires, une tous les 93 km en moyenne. Le plus long trajet sans restaurant : 93 km, entre <a href="aire-des-brouzils/">Aire des Brouzils</a> et <a href="aire-des-deux-sevres/">Aire des Deux-Sèvres</a>.</li></ul></div>
   
 
   <div class="filters" style="margin-top:36px;">
@@ -862,5 +882,48 @@ function raShare(b){
   </div>
 
 </div>
+<script>
+(function () {
+  var boites = document.querySelectorAll("[data-carbu],[data-carbu-route]");
+  if (!boites.length || !window.fetch) return;
+  var NOMS = {Gazole: "Gazole", E10: "SP95-E10", SP95: "SP95", SP98: "SP98", E85: "E85", GPLc: "GPL"};
+  function euro(v) { return v.toFixed(3).replace(".", ",") + " \u20ac"; }
+  function jour(s) { var p = s.split("-"); return p[2] + "/" + p[1] + "/" + p[0]; }
+  function ligne(k, v) {
+    var d = document.createElement("div"), a = document.createElement("span"), b = document.createElement("span");
+    d.className = "ev-spec"; a.className = "ev-spec-k"; b.className = "ev-spec-v"; a.textContent = k;
+    if (typeof v === "string") b.textContent = v; else v.forEach(function (x) { b.appendChild(x); });
+    d.appendChild(a); d.appendChild(b); return d;
+  }
+  fetch("/carburants.json", {cache: "no-cache"}).then(function (r) { return r.json(); }).then(function (c) {
+    boites.forEach(function (box) {
+      if (box.dataset.carbu) {
+        var p = c.aires[box.dataset.carbu], specs = box.querySelector(".ev-specs"), maj = "";
+        if (!p) return;
+        specs.textContent = "";
+        Object.keys(NOMS).forEach(function (n) { if (p[n]) { specs.appendChild(ligne(NOMS[n], euro(p[n][0]))); if (p[n][1] > maj) maj = p[n][1]; } });
+        box.querySelector(".ev-source").textContent = "Prix au litre, relev\u00e9s le " + jour(maj) + ". Source : prix-carburants.gouv.fr (donn\u00e9es publiques), mis \u00e0 jour chaque jour. V\u00e9rifiez \u00e0 la pompe.";
+        box.hidden = false;
+      } else {
+        var liste = box.querySelector(".carbu-liste");
+        liste.textContent = "";
+        JSON.parse(box.dataset.carbuRoute).forEach(function (s) {
+          var specs = document.createElement("div"); specs.className = "ev-specs";
+          ["Gazole", "E10"].forEach(function (n) {
+            var best = null;
+            s[1].forEach(function (a) { var p = c.aires[a[0]]; if (p && p[n] && (!best || p[n][0] < best[0])) best = [p[n][0], a]; });
+            if (!best) return;
+            var l = document.createElement("a"); l.href = best[1][2] + "/"; l.textContent = best[1][1];
+            specs.appendChild(ligne(NOMS[n], [document.createTextNode(euro(best[0]) + " \u00b7 "), l]));
+          });
+          if (!specs.childNodes.length) return;
+          var t = document.createElement("p"); t.className = "carbu-sens"; t.textContent = s[0];
+          liste.appendChild(t); liste.appendChild(specs);
+        });
+      }
+    });
+  }).catch(function () {});
+})();
+</script>
 </body>
 </html>

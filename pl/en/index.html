@@ -2231,6 +2231,48 @@ function raShare(b){
   }
 })();
 </script>
+<div class="install-bar" id="installBar" hidden>
+  <img src="/icons/icon-192.png" alt="" width="40" height="40">
+  <p id="installTxt">Gardez Rest'Autoroute sur votre écran d'accueil, comme une appli.</p>
+  <button type="button" id="installBtn">Installer</button>
+  <button type="button" id="installNon" aria-label="Fermer">×</button>
+</div>
+<style>
+  .install-bar { position: fixed; left: 10px; right: 10px; bottom: 10px; z-index: 2147483647; display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 16px; background: #fff; box-shadow: 0 10px 30px -10px rgba(0, 0, 0, .45); border: 1px solid #d8dee4; max-width: 520px; margin: 0 auto; }
+  .install-bar[hidden] { display: none; }
+  .install-bar img { border-radius: 10px; flex: none; }
+  .install-bar p { flex: 1; margin: 0; font-size: 14px; line-height: 1.35; color: #222; }
+  .install-bar #installBtn { flex: none; min-height: 40px; padding: 0 14px; border: 0; border-radius: 999px; background: var(--bouton, #1f5568); color: #fff; font: 700 14px var(--font-body, sans-serif); }
+  .install-bar #installNon { flex: none; width: 36px; height: 36px; border: 0; background: none; font-size: 22px; color: #666; }
+</style>
+<script>
+  // « Ajouter à l'écran d'accueil » : proposé à partir de la 2e visite, jamais plus après un refus.
+  (function () {
+    var bar = document.getElementById("installBar"), k = "ra_install", st = {};
+    try { st = JSON.parse(localStorage.getItem(k) || "{}"); } catch (e) {}
+    st.visites = (st.visites || 0) + 1;
+    try { localStorage.setItem(k, JSON.stringify(st)); } catch (e) {}
+    var app = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+    if (app || st.non || st.visites < 2 || !/^\/(index\.html)?$/.test(location.pathname)) return; // accueil français seulement : le manifeste est le sien
+    var garder = function () { st.non = 1; try { localStorage.setItem(k, JSON.stringify(st)); } catch (e) {} bar.hidden = true; };
+    document.getElementById("installNon").addEventListener("click", function () { garder(); if (window.gtag) gtag("event", "install_app", { action: "refus" }); });
+    var ios = /iphone|ipad|ipod/i.test(navigator.userAgent) && !/crios|fxios/i.test(navigator.userAgent);
+    if (ios) {
+      document.getElementById("installTxt").textContent = "Gardez Rest'Autoroute comme une appli : touchez Partager, puis « Sur l'écran d'accueil ».";
+      document.getElementById("installBtn").hidden = true;
+      setTimeout(function () { bar.hidden = false; }, 4000);
+      return;
+    }
+    window.addEventListener("beforeinstallprompt", function (e) {
+      e.preventDefault();
+      setTimeout(function () { bar.hidden = false; }, 4000);
+      document.getElementById("installBtn").onclick = function () {
+        e.prompt();
+        e.userChoice.then(function (c) { if (window.gtag) gtag("event", "install_app", { action: c.outcome }); garder(); });
+      };
+    });
+  })();
+</script>
 <script>
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", function () {
