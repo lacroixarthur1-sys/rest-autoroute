@@ -1308,7 +1308,7 @@ def render_hub_page(all_routes):
   </div>
   <div class="hub-grid">{tiles}</div>
   <div class="filters" style="margin-top:36px;"><span class="filters-label">Vous partez à l'étranger ? Les aires avec restaurant :</span> {voyageurs.liens_html()}</div>
-  <footer class="legal"><a href="../">← Retour à Rest'Autoroute</a> · <a href="../aire-de-repos/">Aire de repos la plus proche de vous</a>{LEGAL_LINKS_HTML}</footer>
+  <footer class="legal"><a href="../">← Retour à Rest'Autoroute</a> · <a href="../aire-de-repos/">Aire de repos la plus proche de vous</a> · <a href="../prix-carburant-autoroute/">Prix des carburants sur autoroute</a>{LEGAL_LINKS_HTML}</footer>
   {FEEDBACK_WIDGET_HTML}
 </div>
 </body>
@@ -1963,7 +1963,7 @@ def render_confidentialite(ed):
 
 
 def build_sitemap(all_routes, brands):
-    urls = [f"{DOMAIN}/", f"{DOMAIN}/aires/", f"{DOMAIN}/aire-de-repos/", f"{DOMAIN}/aire-de-repos-sur-mon-trajet/", f"{DOMAIN}/jeu/", f"{DOMAIN}/restaurants/", f"{DOMAIN}/mentions-legales/", f"{DOMAIN}/confidentialite/"]
+    urls = [f"{DOMAIN}/", f"{DOMAIN}/aires/", f"{DOMAIN}/aire-de-repos/", f"{DOMAIN}/prix-carburant-autoroute/", f"{DOMAIN}/aire-de-repos-sur-mon-trajet/", f"{DOMAIN}/jeu/", f"{DOMAIN}/restaurants/", f"{DOMAIN}/mentions-legales/", f"{DOMAIN}/confidentialite/"]
     for r in all_routes:
         slug = r["id"].lower()
         urls.append(f"{DOMAIN}/aires/{slug}/")
@@ -2022,6 +2022,13 @@ def main():
     glossary_dir = ROOT / "aire-de-repos"
     glossary_dir.mkdir(exist_ok=True)
     (glossary_dir / "index.html").write_text(partage.ajouter(render_glossary_page(routes)), encoding="utf-8")
+
+    if ex.CARBU["aires"]:
+        t, d, body = ex.page_carburants(routes, sens_heading, direction_of)
+        html = render_static_page("prix-carburant-autoroute", t, d, "Prix des carburants sur autoroute", body)
+        html = html.replace("<style>\n", "<style>\n.static-text h3 { font-size: 15px; margin: 18px 0 4px; }\n", 1).replace(f"{SVG_DEFS}\n", f"{SVG_DEFS}\n{TOP_AD_HTML}\n", 1)
+        (ROOT / "prix-carburant-autoroute").mkdir(exist_ok=True)
+        (ROOT / "prix-carburant-autoroute" / "index.html").write_text(partage.ajouter(html), encoding="utf-8")
 
     trip_dir = ROOT / "aire-de-repos-sur-mon-trajet"
     trip_dir.mkdir(exist_ok=True)

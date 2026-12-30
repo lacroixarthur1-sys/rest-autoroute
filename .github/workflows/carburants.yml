@@ -1,0 +1,25 @@
+# Chaque matin : prix des carburants sur les aires (scripts/carburants.py, écrit carburants.json), puis les pages
+# françaises regénérées pour que Google lise aussi les prix du jour (generate_seo_pages.py).
+name: Prix des carburants
+on:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  prix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - run: python3 scripts/carburants.py
+      - run: python3 scripts/generate_seo_pages.py
+      - name: Publier s'ils ont changé
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || { git commit -m "Prix des carburants du jour" && git push; }

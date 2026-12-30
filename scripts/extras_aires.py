@@ -62,7 +62,8 @@ def fuel_route(route, sens_label):
         if aires: sens.append([sens_label(s), aires])
     return (f'<div class="ev-box carbu-route" data-carbu-route=\'{json.dumps(sens, ensure_ascii=False).replace(chr(39), "&#39;")}\'>'
             f'<p class="ev-title">⛽ Carburant le moins cher sur l\'{route["id"]}</p><div class="carbu-liste">{_fuel_route_rows(sens)}</div>'
-            '<p class="ev-source">Prix au litre relevés sur les aires. Source : prix-carburants.gouv.fr (données publiques), mis à jour chaque jour.</p></div>')
+            '<p class="ev-source">Prix au litre relevés sur les aires. Source : prix-carburants.gouv.fr (données publiques), mis à jour chaque jour. '
+            f'<a href="../../prix-carburant-autoroute/#{route["id"].lower()}">Comparer avec les autres autoroutes</a></p></div>')
 
 
 def _fuel_route_rows(sens):
@@ -214,3 +215,61 @@ EXTRAS_CSS = """
 .nav-row .nav-label { font-weight: 700; font-size: 14px; }
 .nav-row a { flex: none; min-width: 0; }
 """
+
+
+# ---------------------------------------------------------------- page « prix des carburants sur autoroute »
+def _med(v):
+    v = sorted(v)
+    return (v[len(v) // 2] + v[(len(v) - 1) // 2]) / 2 if v else None
+
+
+def page_carburants(routes, sens_heading, direction_of):
+    """Titre, description, corps de /prix-carburant-autoroute/ : regénérée chaque matin avec les prix du jour."""
+    A = CARBU["aires"]
+    lignes = []  # (prix gazole, prix e10, aire, route, sens)
+    for r in routes:
+        for a in r["aires"]:
+            p = A.get(cle(r, a))
+            if p: lignes.append((p.get("Gazole", [None])[0], p.get("E10", [None])[0], a, r, "forward" if a.get("direction") == "forward" else "reverse"))
+    maj = jour(max(v[1] for p in A.values() for v in p.values()))
+    g = [l[0] for l in lignes if l[0]]; e = [l[1] for l in lignes if l[1]]
+    lien = lambda a, r: f'<a href="../aires/{r["id"].lower()}/{a["_slug"]}/">{a["name"]}</a>'
+    ou = lambda r, s: f'{r["id"]}, direction {direction_of(r, s)}' if direction_of(r, s) else r["id"]
+    title = "Prix carburant autoroute : l'aire la moins chère, sens par sens"
+    description = (f"Prix du gazole et du SP95-E10 sur {len(lignes)} aires d'autoroute, relevés le {maj} : l'aire la moins chère "
+                   "de chaque autoroute, dans chaque sens. Mis à jour chaque jour.")
+    top = "".join(f"<li><strong>{euro(l[0])}</strong> · {lien(l[2], l[3])} ({ou(l[3], l[4])})</li>" for l in sorted((l for l in lignes if l[0]), key=lambda l: l[0])[:10])
+    top_e = "".join(f"<li><strong>{euro(l[1])}</strong> · {lien(l[2], l[3])} ({ou(l[3], l[4])})</li>" for l in sorted((l for l in lignes if l[1]), key=lambda l: l[1])[:10])
+    par_route, ecarts = "", []
+    for r in routes:
+        bloc = ""
+        for s in ("forward", "reverse"):
+            l = sorted((x for x in lignes if x[3] is r and x[4] == s and x[0]), key=lambda x: x[0])
+            if not l: continue
+            if len(l) == 1:
+                bloc += f"<li>{sens_heading(r, s)} : gazole {euro(l[0][0])} à {lien(l[0][2], r)} (une seule aire avec prix).</li>"
+            else:
+                ecarts.append((l[-1][0] - l[0][0], r, s, l[0], l[-1]))
+                bloc += (f"<li>{sens_heading(r, s)} : gazole de <strong>{euro(l[0][0])}</strong> ({lien(l[0][2], r)}) "
+                         f"à {euro(l[-1][0])} ({lien(l[-1][2], r)}).</li>")
+        if bloc: par_route += f'<h3 id="{r["id"].lower()}"><a href="../aires/{r["id"].lower()}/">{r["id"]}</a></h3><ul>{bloc}</ul>'
+    d, r, s, lo, hi = max(ecarts, key=lambda x: x[0])
+    plein = round(d * 50)
+    body = f"""
+<p>Prix relevés le <strong>{maj}</strong> sur <strong>{len(lignes)} aires d'autoroute</strong> avec restaurant. Prix médian sur ces aires :
+gazole <strong>{euro(_med(g))}</strong>, SP95-E10 <strong>{euro(_med(e))}</strong>. Cette page est mise à jour chaque jour.</p>
+<p>Sur une même autoroute, les écarts sont grands : sur l'{ou(r, s)}, le gazole va de {euro(lo[0])} ({lien(lo[2], r)})
+à {euro(hi[0])} ({lien(hi[2], r)}), soit environ {plein} € de différence sur un plein de 50 litres. Et les deux côtés
+d'une même aire n'ont pas toujours le même prix : seule compte l'aire de votre sens de circulation.</p>
+<h2>Gazole : les 10 aires les moins chères</h2><ol>{top}</ol>
+<h2>SP95-E10 : les 10 aires les moins chères</h2><ol>{top_e}</ol>
+<h2>Autoroute par autoroute, dans chaque sens</h2>
+{par_route}
+<h2>Bon à savoir</h2>
+<ul>
+<li>Les stations d'autoroute sont en général plus chères qu'en ville : si vous le pouvez, faites le plein avant de prendre l'autoroute.</li>
+<li>Vous ne pouvez pas traverser : comparez les aires de votre sens, pas celles d'en face.</li>
+<li>Source : <a href="https://www.prix-carburants.gouv.fr/" rel="noopener">prix-carburants.gouv.fr</a> (données publiques du ministère de
+l'Économie), déclarées par les stations. Vérifiez toujours le prix affiché à la pompe.</li>
+</ul>"""
+    return title, description, body
