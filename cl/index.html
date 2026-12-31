@@ -1180,6 +1180,7 @@ function raShare(b){
     .ruler-next .rn-top { color: var(--gold); font-weight: 700; }
     /* filtres sur une ligne qui défile */
     .page #filters { flex-wrap: nowrap; margin: 0 -20px 16px; padding: 2px 20px; overflow-x: auto; scrollbar-width: none; } .page #filters::-webkit-scrollbar { display: none; }
+    @media (max-width: 640px) { .page #filters { margin-left: -16px; margin-right: -16px; padding: 2px 16px; } } /* la page n'a que 16 px de marge sur téléphone */
     .page #filters .filters-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
     .page #filters .chip { flex: none; min-height: 44px; padding: 8px 14px; font: 600 14px var(--font-body); letter-spacing: 0; text-transform: none; }
     .page #filters .chip svg { width: 17px; height: 17px; }
@@ -1197,6 +1198,9 @@ function raShare(b){
     .liens { display: grid; gap: 8px; margin: 26px 0 0; }
     .liens a { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; padding: 8px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface-1); color: var(--text); font-size: 15px; font-weight: 600; text-decoration: none; }
     .liens a::after { content: "→"; color: var(--gold); }
+    .trip-summary .peage-ligne { display: block; margin-top: 4px; } .trip-summary .peage-ligne a { color: var(--gold); }
+    .jour-charge { display: block; margin: 0 0 12px; padding: 10px 14px; border-radius: 12px; background: #fdf0e3; color: #8a4b12; font-size: 14px; font-weight: 600; line-height: 1.4; text-decoration: none; }
+    .jour-charge::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 8px; border-radius: 50%; background: #f7994a; }
     @media (min-width: 700px) {
       .page .trip-grid { grid-template-columns: 1fr 1fr 170px; } .page .trip-grid .full { grid-column: 1 / -1; }
       .page .direction-toggle { grid-template-columns: 1fr 1fr; } .page #filters { flex-wrap: wrap; } .liens { grid-template-columns: 1fr 1fr; }
@@ -1872,6 +1876,7 @@ function raShare(b){
       var totalMin = Math.round((totalKm / state.speed) * 60);
       tripSummary.innerHTML = "<b>" + withUnit(totalKm) + "</b> · <b>" + formatEta(totalMin) + "</b> · " +
         (coveredRoutes.length ? coveredRoutes.map(function (r) { return r.id; }).join(", ") : "Ninguna ruta de este viaje está incluida.");
+      tripSummary.innerHTML += peageDuTrajet(fromPos, toPos);
       tripSummary.classList.add("show");
       tripStatus.textContent = "";
       render();
@@ -2268,6 +2273,63 @@ function raShare(b){
   if (/^\/(index\.html)?$/.test(location.pathname) && window.fetch) {
     fetch("/carburants.json", { cache: "no-cache" }).then(function (r) { return r.json(); })
       .then(function (c) { CARBU = c.aires; render(); }).catch(function () {});
+  }
+
+  // Prix du péage des grands trajets et prochain jour chargé selon Bison Futé : seulement sur l'accueil français.
+  var PEAGES = null;
+  if (/^\/(index\.html)?$/.test(location.pathname) && window.fetch) {
+    fetch("/prix-peage-autoroute/trajets.json").then(function (r) { return r.json(); })
+      .then(function (p) { PEAGES = p; }).catch(function () {});
+    fetch("/calendrier-bison-fute-2027/jours.json").then(function (r) { return r.json(); })
+      .then(afficherJourCharge).catch(function () {});
+  }
+
+  // Le trajet relie-t-il deux grandes villes du tableau des péages (départ et arrivée à moins de 25 km du centre) ?
+  function peageDuTrajet(from, to) {
+    if (!PEAGES) return "";
+    function ville(pos) {
+      var best = null;
+      Object.keys(PEAGES.villes).forEach(function (v) {
+        var d = haversineKm(pos.lat, pos.lon, PEAGES.villes[v][0], PEAGES.villes[v][1]);
+        if (d < 25 && (!best || d < best.d)) best = { v: v, d: d };
+      });
+      return best && best.v;
+    }
+    var a = ville(from), b = ville(to);
+    if (!a || !b) return "";
+    var t = PEAGES.trajets.filter(function (x) { return (x[0] === a && x[1] === b) || (x[0] === b && x[1] === a); })[0];
+    return t ? '<span class="peage-ligne">Péage en voiture : <b>' + t[2].toFixed(2).replace(".", ",") +
+      ' €</b> · <a href="/prix-peage-autoroute/">détail</a></span>' : "";
+  }
+
+  // « Samedi 2 janvier : retours difficiles » au-dessus de la recherche, pendant les 7 jours qui précèdent un jour chargé.
+  function afficherJourCharge(c) {
+    var auj = new Date();
+    for (var i = 0; i < 7; i++) {
+      var d = new Date(auj.getFullYear(), auj.getMonth(), auj.getDate() + i);
+      var iso = d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
+      var j = c.jours[iso];
+      if (!j) continue;
+      var niv = ["vert", "orange", "rouge", "noir"], sens = [];
+      ["départs", "retours"].forEach(function (nom, k) {
+        var x = j[k];
+        if (!x) return;
+        var zones = x[2].map(function (z) { return c.zones[z]; }).join(", ");
+        if (x[1] > x[0]) sens.push(nom + (x[0] ? " en " + niv[x[0]] + " (en " + niv[x[1]] + " : " + zones + ")" : " en " + niv[x[1]] + " : " + zones));
+        else if (x[0]) sens.push(nom + " en " + niv[x[0]] + " partout");
+      });
+      if (!sens.length) continue;
+      var jours = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"];
+      var mois = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
+      var quand = i === 0 ? "Aujourd'hui" : i === 1 ? "Demain" : jours[d.getDay()].charAt(0).toUpperCase() + jours[d.getDay()].slice(1) + " " + d.getDate() + (d.getDate() === 1 ? "er" : "") + " " + mois[d.getMonth()];
+      var el = document.createElement("a");
+      el.className = "jour-charge";
+      el.href = "/calendrier-bison-fute-2027/";
+      el.textContent = "Bison Futé, " + quand.charAt(0).toLowerCase() + quand.slice(1) + " : " + sens.join(" ; ");
+      var panel = document.getElementById("tripPanel");
+      panel.parentNode.insertBefore(el, panel.previousElementSibling);
+      return;
+    }
   }
 
   function render() {

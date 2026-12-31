@@ -143,7 +143,7 @@ def _trace(route_id):
     global _TUILES
     if _TUILES is None:
         _TUILES = {}
-        for f in (ROOT / "jeu" / "routes").glob("*.json"):
+        for f in sorted((ROOT / "jeu" / "routes").glob("*.json")):  # ordre fixe : mêmes pages à chaque génération
             for k, ls in json.loads(f.read_text()).items():
                 if k.startswith("fr/"): _TUILES.setdefault(k, []).extend(ls)
     out = []

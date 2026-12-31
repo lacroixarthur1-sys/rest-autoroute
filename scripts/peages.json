@@ -1,0 +1,626 @@
+{
+ "maj": "2026-12-31",
+ "grilles": {
+  "APRR": "2026-02",
+  "AREA": "2026-02"
+ },
+ "villes": {
+  "Paris": [
+   48.8566,
+   2.3522
+  ],
+  "Lyon": [
+   45.764,
+   4.8357
+  ],
+  "Marseille": [
+   43.2965,
+   5.3698
+  ],
+  "Nice": [
+   43.7102,
+   7.262
+  ],
+  "Montpellier": [
+   43.6108,
+   3.8767
+  ],
+  "Perpignan": [
+   42.6887,
+   2.8948
+  ],
+  "Bordeaux": [
+   44.8378,
+   -0.5792
+  ],
+  "Nantes": [
+   47.2184,
+   -1.5536
+  ],
+  "Rennes": [
+   48.1173,
+   -1.6778
+  ],
+  "Tours": [
+   47.3941,
+   0.6848
+  ],
+  "Orléans": [
+   47.9029,
+   1.9093
+  ],
+  "Le Mans": [
+   48.0061,
+   0.1996
+  ],
+  "Angers": [
+   47.4784,
+   -0.5632
+  ],
+  "Poitiers": [
+   46.5802,
+   0.3404
+  ],
+  "Bourges": [
+   47.081,
+   2.3988
+  ],
+  "Dijon": [
+   47.322,
+   5.0415
+  ],
+  "Toulouse": [
+   43.6047,
+   1.4442
+  ],
+  "Grenoble": [
+   45.1885,
+   5.7245
+  ],
+  "Chambéry": [
+   45.5646,
+   5.9178
+  ]
+ },
+ "trajets": [
+  {
+   "de": "Paris",
+   "a": "Lyon",
+   "total": 41.3,
+   "tickets": [
+    {
+     "societe": "APRR",
+     "autoroutes": "A6",
+     "de": "Fleury-en-Bière",
+     "a": "Villefranche-Limas",
+     "prix": 41.3
+    }
+   ]
+  },
+  {
+   "de": "Paris",
+   "a": "Marseille",
+   "total": 69.4,
+   "tickets": [
+    {
+     "societe": "APRR",
+     "autoroutes": "A6",
+     "de": "Fleury-en-Bière",
+     "a": "Villefranche-Limas",
+     "prix": 41.3
+    },
+    {
+     "societe": "ASF",
+     "autoroutes": "A7",
+     "de": "Vienne",
+     "a": "Lançon-Provence",
+     "prix": 28.1
+    }
+   ]
+  },
+  {
+   "de": "Paris",
+   "a": "Nice",
+   "total": 90.6,
+   "tickets": [
+    {
+     "societe": "APRR",
+     "autoroutes": "A6",
+     "de": "Fleury-en-Bière",
+     "a": "Villefranche-Limas",
+     "prix": 41.3
+    },
+    {
+     "societe": "ASF",
+     "autoroutes": "A7",
+     "de": "Vienne",
+     "a": "Lançon-Provence",
+     "prix": 28.1
+    },
+    {
+     "societe": "Escota",
+     "autoroutes": "A8",
+     "de": "Aix-en-Provence (début de l'A8)",
+     "a": "Mandelieu",
+     "prix": 17.7
+    },
+    {
+     "societe": "Escota",
+     "autoroutes": "A8",
+     "de": "Mandelieu",
+     "a": "Saint-Laurent-du-Var",
+     "prix": 3.5
+    }
+   ]
+  },
+  {
+   "de": "Paris",
+   "a": "Montpellier",
+   "total": 74.1,
+   "tickets": [
+    {
+     "societe": "APRR",
+     "autoroutes": "A6",
+     "de": "Fleury-en-Bière",
+     "a": "Villefranche-Limas",
+     "prix": 41.3
+    },
+    {
+     "societe": "ASF",
+     "autoroutes": "A7, A9",
+     "de": "Vienne",
+     "a": "Baillargues",
+     "prix": 32.8
+    }
+   ]
+  },
+  {
+   "de": "Paris",
+   "a": "Perpignan",
+   "total": 91.8,
+   "tickets": [
+    {
+     "societe": "APRR",
+     "autoroutes": "A6",
+     "de": "Fleury-en-Bière",
+     "a": "Villefranche-Limas",
+     "prix": 41.3
+    },
+    {
+     "societe": "ASF",
+     "autoroutes": "A7, A9",
+     "de": "Vienne",
+     "a": "Perpignan Nord",
+     "prix": 50.5
+    }
+   ]
+  },
+  {
+   "de": "Paris",
+   "a": "Bordeaux",
+   "total": 60.9,
+   "tickets": [
+    {
+     "societe": "Cofiroute",
+     "autoroutes": "A10",
+     "de": "Saint-Arnoult (La Folie-Bessin)",
+     "a": "Tours Centre (Monnaie)",
+     "prix": 26.0
+    },
+    {
+     "societe": "Cofiroute",
+     "autoroutes": "A10",
+     "de": "Tours Centre (Sorigny)",
+     "a": "Virsac",
+     "prix": 34.9
+    }
+   ]
+  },
+  {
+   "de": "Paris",
+   "a": "Nantes",
+   "total": 43.3,
+   "tickets": [
+    {
+     "societe": "Cofiroute",
+     "autoroutes": "A10, A11",
+     "de": "Saint-Arnoult (La Folie-Bessin)",
+     "a": "Angers (Corzé)",
+     "prix": 32.9
+    },
+    {
+     "societe": "Cofiroute",
+     "autoroutes": "A11",
+     "de": "Angers",
+     "a": "Nantes",
+     "prix": 10.4
+    }
+   ]
+  },
+  {
+   "de": "Paris",
+   "a": "Rennes",
+   "total": 32.3,
+   "tickets": [
+    {
+     "societe": "Cofiroute",
+     "autoroutes": "A10, A11, A81",
+     "de": "Saint-Arnoult (La Folie-Bessin)",
+     "a": "Vitré (La Gravelle)",
+     "prix": 32.3
+    }
+   ]
+  },
+  {
+   "de": "Paris",
+   "a": "Tours",
+   "total": 26.0,
+   "tickets": [
+    {
+     "societe": "Cofiroute",
+     "autoroutes": "A10",
+     "de": "Saint-Arnoult (La Folie-Bessin)",
+     "a": "Tours Centre (Monnaie)",
+     "prix": 26.0
+    }
+   ]
+  },
+  {
+   "de": "Paris",
+   "a": "Orléans",
+   "total": 12.0,
+   "tickets": [
+    {
+     "societe": "Cofiroute",
+     "autoroutes": "A10",
+     "de": "Saint-Arnoult (La Folie-Bessin)",
+     "a": "Orléans Nord",
+     "prix": 12.0
+    }
+   ]
+  },
+  {
+   "de": "Paris",
+   "a": "Le Mans",
+   "total": 21.6,
+   "tickets": [
+    {
+     "societe": "Cofiroute",
+     "autoroutes": "A10, A11",
+     "de": "Saint-Arnoult (La Folie-Bessin)",
+     "a": "Le Mans ZI Nord",
+     "prix": 21.6
+    }
+   ]
+  },
+  {
+   "de": "Paris",
+   "a": "Angers",
+   "total": 32.9,
+   "tickets": [
+    {
+     "societe": "Cofiroute",
+     "autoroutes": "A10, A11",
+     "de": "Saint-Arnoult (La Folie-Bessin)",
+     "a": "Angers (Corzé)",
+     "prix": 32.9
+    }
+   ]
+  },
+  {
+   "de": "Paris",
+   "a": "Poitiers",
+   "total": 40.9,
+   "tickets": [
+    {
+     "societe": "Cofiroute",
+     "autoroutes": "A10",
+     "de": "Saint-Arnoult (La Folie-Bessin)",
+     "a": "Tours Centre (Monnaie)",
+     "prix": 26.0
+    },
+    {
+     "societe": "Cofiroute",
+     "autoroutes": "A10",
+     "de": "Tours Centre (Sorigny)",
+     "a": "Poitiers Sud",
+     "prix": 14.9
+    }
+   ]
+  },
+  {
+   "de": "Paris",
+   "a": "Bourges",
+   "total": 24.6,
+   "tickets": [
+    {
+     "societe": "Cofiroute",
+     "autoroutes": "A10, A71",
+     "de": "Saint-Arnoult (La Folie-Bessin)",
+     "a": "Bourges",
+     "prix": 24.6
+    }
+   ]
+  },
+  {
+   "de": "Paris",
+   "a": "Dijon",
+   "total": 22.2,
+   "tickets": [
+    {
+     "societe": "APRR",
+     "autoroutes": "A6",
+     "de": "Fleury-en-Bière",
+     "a": "Pouilly-en-Auxois",
+     "prix": 22.2
+    }
+   ]
+  },
+  {
+   "de": "Lyon",
+   "a": "Marseille",
+   "total": 28.1,
+   "tickets": [
+    {
+     "societe": "ASF",
+     "autoroutes": "A7",
+     "de": "Vienne",
+     "a": "Lançon-Provence",
+     "prix": 28.1
+    }
+   ]
+  },
+  {
+   "de": "Lyon",
+   "a": "Montpellier",
+   "total": 32.8,
+   "tickets": [
+    {
+     "societe": "ASF",
+     "autoroutes": "A7, A9",
+     "de": "Vienne",
+     "a": "Baillargues",
+     "prix": 32.8
+    }
+   ]
+  },
+  {
+   "de": "Lyon",
+   "a": "Nice",
+   "total": 49.3,
+   "tickets": [
+    {
+     "societe": "ASF",
+     "autoroutes": "A7",
+     "de": "Vienne",
+     "a": "Lançon-Provence",
+     "prix": 28.1
+    },
+    {
+     "societe": "Escota",
+     "autoroutes": "A8",
+     "de": "Aix-en-Provence (début de l'A8)",
+     "a": "Mandelieu",
+     "prix": 17.7
+    },
+    {
+     "societe": "Escota",
+     "autoroutes": "A8",
+     "de": "Mandelieu",
+     "a": "Saint-Laurent-du-Var",
+     "prix": 3.5
+    }
+   ]
+  },
+  {
+   "de": "Lyon",
+   "a": "Toulouse",
+   "total": 59.8,
+   "tickets": [
+    {
+     "societe": "ASF",
+     "autoroutes": "A7, A9, A61",
+     "de": "Vienne",
+     "a": "Toulouse Sud-Est",
+     "prix": 59.8
+    }
+   ]
+  },
+  {
+   "de": "Lyon",
+   "a": "Perpignan",
+   "total": 50.5,
+   "tickets": [
+    {
+     "societe": "ASF",
+     "autoroutes": "A7, A9",
+     "de": "Vienne",
+     "a": "Perpignan Nord",
+     "prix": 50.5
+    }
+   ]
+  },
+  {
+   "de": "Lyon",
+   "a": "Grenoble",
+   "total": 13.7,
+   "tickets": [
+    {
+     "societe": "AREA",
+     "autoroutes": "A43, A48",
+     "de": "Saint-Quentin-Fallavier (barrière)",
+     "a": "Voreppe (barrière)",
+     "prix": 13.7
+    }
+   ]
+  },
+  {
+   "de": "Lyon",
+   "a": "Chambéry",
+   "total": 13.4,
+   "tickets": [
+    {
+     "societe": "AREA",
+     "autoroutes": "A43",
+     "de": "Saint-Quentin-Fallavier (barrière)",
+     "a": "Chambéry Nord",
+     "prix": 13.4
+    }
+   ]
+  },
+  {
+   "de": "Marseille",
+   "a": "Nice",
+   "total": 21.2,
+   "tickets": [
+    {
+     "societe": "Escota",
+     "autoroutes": "A8",
+     "de": "Aix-en-Provence (début de l'A8)",
+     "a": "Mandelieu",
+     "prix": 17.7
+    },
+    {
+     "societe": "Escota",
+     "autoroutes": "A8",
+     "de": "Mandelieu",
+     "a": "Saint-Laurent-du-Var",
+     "prix": 3.5
+    }
+   ]
+  },
+  {
+   "de": "Marseille",
+   "a": "Montpellier",
+   "total": 7.4,
+   "tickets": [
+    {
+     "societe": "ASF",
+     "autoroutes": "A54, A9",
+     "de": "Arles",
+     "a": "Baillargues",
+     "prix": 7.4
+    }
+   ]
+  },
+  {
+   "de": "Marseille",
+   "a": "Toulouse",
+   "total": 35.4,
+   "tickets": [
+    {
+     "societe": "ASF",
+     "autoroutes": "A54, A9, A61",
+     "de": "Arles",
+     "a": "Toulouse Sud-Est",
+     "prix": 35.4
+    }
+   ]
+  },
+  {
+   "de": "Montpellier",
+   "a": "Toulouse",
+   "total": 27.6,
+   "tickets": [
+    {
+     "societe": "ASF",
+     "autoroutes": "A9, A61",
+     "de": "Montpellier Saint-Jean de Védas",
+     "a": "Toulouse Sud-Ouest",
+     "prix": 27.6
+    }
+   ]
+  },
+  {
+   "de": "Montpellier",
+   "a": "Perpignan",
+   "total": 17.4,
+   "tickets": [
+    {
+     "societe": "ASF",
+     "autoroutes": "A9",
+     "de": "Montpellier Saint-Jean de Védas",
+     "a": "Perpignan Nord",
+     "prix": 17.4
+    }
+   ]
+  },
+  {
+   "de": "Toulouse",
+   "a": "Bordeaux",
+   "total": 22.9,
+   "tickets": [
+    {
+     "societe": "ASF",
+     "autoroutes": "A62",
+     "de": "Toulouse Nord-Est",
+     "a": "Saint-Selve",
+     "prix": 22.9
+    }
+   ]
+  },
+  {
+   "de": "Toulouse",
+   "a": "Perpignan",
+   "total": 22.5,
+   "tickets": [
+    {
+     "societe": "ASF",
+     "autoroutes": "A61, A9",
+     "de": "Toulouse Sud-Est",
+     "a": "Perpignan Nord",
+     "prix": 22.5
+    }
+   ]
+  },
+  {
+   "de": "Bordeaux",
+   "a": "Montpellier",
+   "total": 51.1,
+   "tickets": [
+    {
+     "societe": "ASF",
+     "autoroutes": "A62",
+     "de": "Toulouse Nord-Est",
+     "a": "Saint-Selve",
+     "prix": 22.9
+    },
+    {
+     "societe": "ASF",
+     "autoroutes": "A61, A9",
+     "de": "Toulouse Sud-Est",
+     "a": "Montpellier Saint-Jean de Védas",
+     "prix": 28.2
+    }
+   ]
+  },
+  {
+   "de": "Bordeaux",
+   "a": "Nantes",
+   "total": 33.2,
+   "tickets": [
+    {
+     "societe": "ASF",
+     "autoroutes": "A10, A83",
+     "de": "Virsac",
+     "a": "Le Bignon",
+     "prix": 33.2
+    }
+   ]
+  },
+  {
+   "de": "Nantes",
+   "a": "Angers",
+   "total": 10.4,
+   "tickets": [
+    {
+     "societe": "Cofiroute",
+     "autoroutes": "A11",
+     "de": "Angers",
+     "a": "Nantes",
+     "prix": 10.4
+    }
+   ]
+  }
+ ]
+}

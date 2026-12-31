@@ -24,6 +24,7 @@ import jeu_page  # noqa: E402
 import partage  # noqa: E402
 import voyageurs  # noqa: E402
 import extras_aires as ex  # noqa: E402
+import pages_route as pr  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 INDEX_HTML = ROOT / "index.html"
@@ -1309,7 +1310,7 @@ def render_hub_page(all_routes):
   </div>
   <div class="hub-grid">{tiles}</div>
   <div class="filters" style="margin-top:36px;"><span class="filters-label">Vous partez à l'étranger ? Les aires avec restaurant :</span> {voyageurs.liens_html()}</div>
-  <footer class="legal"><a href="../">← Retour à Rest'Autoroute</a> · <a href="../aire-de-repos/">Aire de repos la plus proche de vous</a> · <a href="../prix-carburant-autoroute/">Prix des carburants sur autoroute</a>{LEGAL_LINKS_HTML}</footer>
+  <footer class="legal"><a href="../">← Retour à Rest'Autoroute</a> · <a href="../aire-de-repos/">Aire de repos la plus proche de vous</a> · <a href="../prix-carburant-autoroute/">Prix des carburants sur autoroute</a> · <a href="../prix-peage-autoroute/">Prix du péage</a> · <a href="../calendrier-bison-fute-2027/">Calendrier Bison Futé 2027</a>{LEGAL_LINKS_HTML}</footer>
   {FEEDBACK_WIDGET_HTML}
 </div>
 </body>
@@ -1964,7 +1965,7 @@ def render_confidentialite(ed):
 
 
 def build_sitemap(all_routes, brands):
-    urls = [f"{DOMAIN}/", f"{DOMAIN}/aires/", f"{DOMAIN}/aire-de-repos/", f"{DOMAIN}/prix-carburant-autoroute/", f"{DOMAIN}/aire-de-repos-sur-mon-trajet/", f"{DOMAIN}/jeu/", f"{DOMAIN}/restaurants/", f"{DOMAIN}/mentions-legales/", f"{DOMAIN}/confidentialite/"]
+    urls = [f"{DOMAIN}/", f"{DOMAIN}/aires/", f"{DOMAIN}/aire-de-repos/", f"{DOMAIN}/prix-carburant-autoroute/", f"{DOMAIN}/prix-peage-autoroute/", f"{DOMAIN}/calendrier-bison-fute-2027/", f"{DOMAIN}/aire-de-repos-sur-mon-trajet/", f"{DOMAIN}/jeu/", f"{DOMAIN}/restaurants/", f"{DOMAIN}/mentions-legales/", f"{DOMAIN}/confidentialite/"]
     for r in all_routes:
         slug = r["id"].lower()
         urls.append(f"{DOMAIN}/aires/{slug}/")
@@ -2030,6 +2031,18 @@ def main():
         html = html.replace("<style>\n", "<style>\n.static-text h3 { font-size: 15px; margin: 18px 0 4px; }\n", 1).replace(f"{SVG_DEFS}\n", f"{SVG_DEFS}\n{TOP_AD_HTML}\n", 1)
         (ROOT / "prix-carburant-autoroute").mkdir(exist_ok=True)
         (ROOT / "prix-carburant-autoroute" / "index.html").write_text(partage.ajouter(html), encoding="utf-8")
+
+    # Préparer la route : jours chargés (Bison Futé) et prix du péage des grands trajets.
+    for slug, h1, page, donnees in (("calendrier-bison-fute-2027", "Calendrier Bison Futé 2027 : quand partir ?", pr.page_bison, ("jours.json", pr.jours_json)),
+                                    ("prix-peage-autoroute", "Prix du péage des grands trajets", pr.page_peages, ("trajets.json", pr.peages_json))):
+        if (pr.BISON if slug.startswith("calendrier") else pr.PEAGES) is None:
+            continue
+        t, d, body = page(routes)
+        html = render_static_page(slug, t, d, h1, body)
+        html = html.replace("<style>\n", "<style>\n" + pr.CSS, 1).replace(f"{SVG_DEFS}\n", f"{SVG_DEFS}\n{TOP_AD_HTML}\n", 1)
+        (ROOT / slug).mkdir(exist_ok=True)
+        (ROOT / slug / "index.html").write_text(partage.ajouter(html), encoding="utf-8")
+        (ROOT / slug / donnees[0]).write_text(donnees[1](), encoding="utf-8")
 
     trip_dir = ROOT / "aire-de-repos-sur-mon-trajet"
     trip_dir.mkdir(exist_ok=True)
